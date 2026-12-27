@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.56.1]
+
+- Fixed: package references after the rename now use imports, so local names cannot shadow them.
+
+## [1.56.0]
+
+- Renamed Aveonix to AveFiles, with the app ID app.avefiles. It installs as a new app.
+
 ## [1.55.0]
 
 - Changing theme is animated: a sunrise for Light, a moonrise for Dark and lights out for Black.

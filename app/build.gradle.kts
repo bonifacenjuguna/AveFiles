@@ -4,7 +4,7 @@ plugins {
 }
 
 android {
-    namespace = "com.aveonix.app"
+    namespace = "app.avefiles"
     compileSdk {
         version = release(37) {
             minorApiLevel = 1
@@ -12,11 +12,11 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.aveonix.app"
+        applicationId = "app.avefiles"
         minSdk = 26
         targetSdk = 36
-        versionCode = 77
-        versionName = "1.55.0"
+        versionCode = 79
+        versionName = "1.56.1"
         if (file("src/main/cpp/lame").exists()) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 

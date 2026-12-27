@@ -1,7 +1,7 @@
 #include <jni.h>
 #include <stdlib.h>
 #include <lame.h>
-#define F(name) Java_com_aveonix_app_ui_screens_Mp3_##name
+#define F(name) Java_app_avefiles_ui_screens_Mp3_##name
 
 JNIEXPORT jlong JNICALL F(open)(JNIEnv *env, jobject self, jint rate, jint channels, jint kbps) {
     lame_t l = lame_init();
