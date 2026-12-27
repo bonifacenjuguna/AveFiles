@@ -71,7 +71,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                         } catch (e: Exception) {
                             failed += "PDF: ${e.message ?: "could not be saved"}"
                         } catch (_: OutOfMemoryError) {
-                            failed += "PDF: not enough memory, try Small size"
+                            failed += com.aveonix.app.Words.of(com.aveonix.app.R.string.pdf_memory)
                         }
                     } else source.forEachIndexed { i, file ->
                         ensureActive()

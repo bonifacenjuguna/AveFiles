@@ -277,7 +277,9 @@ internal fun Secret(value: String, label: String, show: Boolean, toggle: () -> U
         ),
         keyboardActions = if (done != null) KeyboardActions(onDone = { done() }) else KeyboardActions.Default,
         trailingIcon = {
-            com.aveonix.app.ui.WordButton(toggle, if (show) Glyphs.EyeOff else Glyphs.Eye, if (show) stringResource(R.string.vault_hide_pw) else stringResource(R.string.vault_show_pw), modifier = Modifier.padding(end = 4.dp))
+            androidx.compose.material3.IconButton(toggle, Modifier.padding(end = 4.dp)) {
+                androidx.compose.material3.Icon(if (show) Glyphs.EyeOff else Glyphs.Eye, if (show) stringResource(R.string.vault_hide_pw) else stringResource(R.string.vault_show_pw))
+            }
         },
     )
 }

@@ -144,7 +144,7 @@ private fun Overview(model: AveonixViewModel) {
         shown.forEach {
             Line({ model.openCategory(it) }) {
                 Box(Modifier.size(10.dp).clip(CircleShape).background(colour(it.kind)))
-                Text(if (it == Category.APPS) "APK files" else stringResource(it.title), Modifier.weight(1f))
+                Text(if (it == Category.APPS) com.aveonix.app.Words.of(com.aveonix.app.R.string.apk_files) else stringResource(it.title), Modifier.weight(1f))
                 Text(size(model.sizes[it] ?: 0L), color = muted)
                 Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = muted)
             }
@@ -431,7 +431,7 @@ private fun Results(model: AveonixViewModel, empty: String, scan: (List<File>, (
 /** Storage roots by their short names, so that the telling end of a path fits. */
 private fun shortNote(note: String, model: AveonixViewModel): String =
     model.volumes.fold(note) { text, volume ->
-        text.replace(volume.path + "/", if (volume.usb) "OTG/" else if (volume.removable) "External/" else "Internal/")
+        text.replace(volume.path + "/", (if (volume.usb) "OTG" else if (volume.removable) com.aveonix.app.Words.of(com.aveonix.app.R.string.w_external) else com.aveonix.app.Words.of(com.aveonix.app.R.string.w_internal)) + "/")
     }
 
 /** A small look at a picture, so that it can be judged before it is ticked. */

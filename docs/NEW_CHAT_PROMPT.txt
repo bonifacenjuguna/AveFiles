@@ -1,6 +1,6 @@
 1.54.0 is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (switching between British and American English, language search). Then the new features, starting with swipe clean-up. Follow docs/HANDOFF.md and the design rules in docs/PRODUCT.md.
 
-Current version: 1.54.1
+Current version: 1.54.2
 
 ## Translation rule (applies to every change)
 

@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.54.2]
+
+- "APK files" is now translated.
+- The password eye no longer has words under it.
+- Redesigned README.
+
 ## [1.54.1]
 
 - Simplified Chinese (简体中文) in Settings > Language, and used automatically on Simplified Chinese phones.

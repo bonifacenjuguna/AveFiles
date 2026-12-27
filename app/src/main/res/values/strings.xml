@@ -1116,4 +1116,7 @@
     <string name="x_keeping">Keeping %1$s of %2$s · saves as %3$s</string>
     <string name="x_differs">First difference at byte %1$s. %2$s positions differ.</string>
     <string name="x_saved_files">Saved files: %1$s</string>
+    <string name="apk_files">APK files</string>
+    <string name="otg_drive">OTG drive</string>
+    <string name="pdf_memory">PDF: not enough memory, try Small size</string>
 </resources>

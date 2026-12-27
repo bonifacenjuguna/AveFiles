@@ -257,7 +257,7 @@ fun AppsPage(model: AveonixViewModel) {
                 )
             }
             PrimaryTabRow(pager.currentPage) {
-                listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_installed), "APK files").forEachIndexed { i, label ->
+                listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_installed), com.aveonix.app.Words.of(com.aveonix.app.R.string.apk_files)).forEachIndexed { i, label ->
                     Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(label) })
                 }
             }

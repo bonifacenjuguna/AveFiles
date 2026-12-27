@@ -1095,4 +1095,7 @@
     <string name="x_keeping">保留 %2$s 中的 %1$s · 保存后时长 %3$s</string>
     <string name="x_differs">第一处差异位于第 %1$s 字节，共 %2$s 处不同。</string>
     <string name="x_saved_files">已保存 %1$s 个文件</string>
+    <string name="apk_files">APK 文件</string>
+    <string name="otg_drive">OTG 存储设备</string>
+    <string name="pdf_memory">PDF：内存不足，请尝试“小”尺寸</string>
 </resources>

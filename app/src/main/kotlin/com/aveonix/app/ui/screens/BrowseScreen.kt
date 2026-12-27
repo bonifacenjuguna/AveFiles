@@ -361,7 +361,7 @@ private fun folderName(model: AveonixViewModel, path: String): String {
     val volume = model.volumes.firstOrNull { it.path == path }
     return when {
         volume == null -> File(path).name
-        volume.usb -> "OTG drive"
+        volume.usb -> com.aveonix.app.Words.of(com.aveonix.app.R.string.otg_drive)
         volume.removable -> stringResource(R.string.storage_removable)
         else -> stringResource(R.string.storage_internal)
     }

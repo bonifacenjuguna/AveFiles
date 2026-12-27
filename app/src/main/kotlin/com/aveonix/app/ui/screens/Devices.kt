@@ -26,7 +26,7 @@ import com.aveonix.app.ui.icons.Glyphs
 import kotlinx.coroutines.delay
 
 private var notice by mutableStateOf<String?>(null)
-private fun title(volume: Volume) = if (volume.usb) "OTG drive" else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_65_memory_card)
+private fun title(volume: Volume) = if (volume.usb) com.aveonix.app.Words.of(com.aveonix.app.R.string.otg_drive) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_65_memory_card)
 private fun icon(volume: Volume) = if (volume.usb) Glyphs.Usb else Glyphs.SdCard
 
 /** Reads storage again when a drive or card comes or goes. */
