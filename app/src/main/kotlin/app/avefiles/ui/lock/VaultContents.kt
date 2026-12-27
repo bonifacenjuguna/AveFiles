@@ -175,7 +175,6 @@ private fun Home(model: AveFilesViewModel, lock: () -> Unit, open: (Shelf) -> Un
                         when {
                             model.vault.damaged -> Words.of(R.string.m_136_the_vault_list_cannot_be_read)
                             files.isEmpty() -> Words.of(R.string.m_137_nothing_hidden_yet)
-                            files.size == 1 -> "1 file, encrypted"
                             else -> Words.of(R.string.z_enc, Words.count(R.plurals.file_count, files.size))
                         },
                         color = if (model.vault.damaged) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,

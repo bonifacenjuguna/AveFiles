@@ -1291,4 +1291,5 @@
     <string name="name_extracted">Extraído</string>
     <string name="name_locked">protegido</string>
     <string name="name_unlocked">sin contraseña</string>
+    <string name="ed_8d_spin">Giro 8D</string>
 </resources>

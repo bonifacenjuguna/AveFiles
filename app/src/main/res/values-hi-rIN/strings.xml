@@ -48,7 +48,7 @@
     <string name="busy_delete">मिटाया जा रहा है</string>
     <string name="keep_open">AveFiles खुला रखें</string>
     <string name="done_kept_both">%1$s। नाम पहले से थे, इसलिए दोनों रखे गए।</string>
-    <string name="done_some_failed">%1$s। %2$d पूरे नहीं हो सके: %3$s</string>
+    <string name="done_some_failed">%1$s। अधूरे आइटम: %2$d। कारण: %3$s</string>
     <string name="done_cancelled">रोक दिया गया। पूरे हो चुके आइटम वैसे ही रहेंगे; अधूरे नहीं बदले गए।</string>
     <string name="done_nothing">पहले से इसी फ़ोल्डर में है।</string>
     <string name="problem_name_empty">कोई नाम लिखें।</string>
@@ -1057,22 +1057,22 @@
     <string name="z_free">%1$s खाली</string>
     <string name="z_used">%2$s में से %1$s इस्तेमाल</string>
     <string name="z_gone">%1$s हमेशा के लिए मिटाया गया</string>
-    <string name="z_out">बाहर निकाले गए</string>
-    <string name="z_in">वॉल्ट में ले जाए गए</string>
+    <string name="z_out">वॉल्ट से बाहर</string>
+    <string name="z_in">वॉल्ट में</string>
     <string name="z_space">। %1$s के लिए जगह कम है</string>
-    <string name="z_nomove">। %1$s ले जाए नहीं जा सके</string>
+    <string name="z_nomove">। ले जाने में विफल: %1$s</string>
     <string name="z_kept">। %1$s: मूल फ़ाइल हटाई नहीं जा सकी</string>
     <string name="z_stopped">। रोक दिया गया</string>
     <string name="z_used_name">%1$s · नाम पहले से इस्तेमाल में है</string>
     <string name="z_badname">यह नाम मान्य नहीं है। / \\ : * ? \" &lt; &gt; | न लिखें</string>
-    <string name="z_skip">%1$s छोड़ दिए जाएँगे। कुछ भी ऊपर से नहीं लिखा जाता।</string>
+    <string name="z_skip">छोड़े जाने वाले आइटम: %1$s। कुछ भी ऊपर से नहीं लिखा जाता।</string>
     <string name="z_sha">"SHA-256 %1$s…  कॉपी करने के लिए टैप करें"</string>
     <string name="z_before">पहले %1$s · अब %2$s</string>
-    <string name="z_located">%1$s में जगह की जानकारी है</string>
+    <string name="z_located">जगह की जानकारी वाली फ़ोटो: %1$s</string>
     <string name="z_nosave">सेव नहीं हो सका</string>
     <string name="z_disc">%1$s डिस्कनेक्ट हुआ</string>
     <string name="z_freeof">%2$s में से %1$s खाली</string>
-    <string name="z_noread">%1$s पढ़े नहीं जा सके</string>
+    <string name="z_noread">पढ़ने में विफल: %1$s</string>
     <string name="z_compress">कंप्रेस करें</string>
     <string name="z_convert">कन्वर्ट करें</string>
     <string name="z_ring">रिंगटोन</string>
@@ -1271,4 +1271,5 @@
     <string name="name_extracted">निकाला गया</string>
     <string name="name_locked">लॉक</string>
     <string name="name_unlocked">अनलॉक</string>
+    <string name="ed_8d_spin">8D घुमाव</string>
 </resources>

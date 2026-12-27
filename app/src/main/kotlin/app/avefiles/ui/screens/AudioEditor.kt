@@ -439,7 +439,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                     Level(stringResource(R.string.s_110_echo), fx.echo, 0f..0.8f) { set(fx.copy(echo = it)) }
                     Chips {
                         Chip(stringResource(R.string.ed_reduce_vocals), Glyphs.Audio, fx.karaoke) { set(fx.copy(karaoke = !fx.karaoke)) }
-                        Chip("8D spin", Glyphs.Rotate, fx.spin) { set(fx.copy(spin = !fx.spin)) }
+                        Chip(stringResource(R.string.ed_8d_spin), Glyphs.Rotate, fx.spin) { set(fx.copy(spin = !fx.spin)) }
                         Chip(stringResource(R.string.ed_reverse), Glyphs.Previous, fx.reverse) { set(fx.copy(reverse = !fx.reverse)) }
                         Chip(stringResource(R.string.ed_max_loudness), Glyphs.Volume, fx.normalize) { set(fx.copy(normalize = !fx.normalize)) }
                         Chip(stringResource(R.string.ed_mono), Glyphs.Flip, fx.mono) { set(fx.copy(mono = !fx.mono)) }

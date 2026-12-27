@@ -1107,7 +1107,7 @@
     <string name="z_used">已用 %1$s，共 %2$s</string>
     <string name="z_gone">已永久删除 %1$s</string>
     <string name="z_out">已移出</string>
-    <string name="z_in">已移入保险库</string>
+    <string name="z_in">已移入保险箱</string>
     <string name="z_space">。空间不足，%1$s 未处理</string>
     <string name="z_nomove">。%1$s 无法移动</string>
     <string name="z_kept">。%1$s：无法删除原文件</string>
@@ -1145,14 +1145,14 @@
     <string name="z_c15">无法创建文件夹</string>
     <string name="z_c16">不安全的条目</string>
     <string name="z_c17">没有上级文件夹</string>
-    <string name="z_c18">无法创建保险库</string>
+    <string name="z_c18">无法创建保险箱</string>
     <string name="z_c19">移动时文件发生了变化</string>
     <string name="z_c20">无法保存该文件</string>
     <string name="z_c21">无法使用该文件夹</string>
     <string name="z_c22">无法命名该文件</string>
-    <string name="z_c23">无法保存保险库列表</string>
-    <string name="z_c24">不是保险库文件</string>
-    <string name="z_c25">保险库文件已损坏</string>
+    <string name="z_c23">无法保存保险箱列表</string>
+    <string name="z_c24">不是保险箱文件</string>
+    <string name="z_c25">保险箱文件已损坏</string>
     <string name="z_c26">文件已损坏或密钥错误</string>
     <string name="z_c27">存在多余内容</string>
     <string name="z_c28">字符串未结束</string>
@@ -1240,4 +1240,5 @@
     <string name="name_extracted">已解压</string>
     <string name="name_locked">已加锁</string>
     <string name="name_unlocked">已解锁</string>
+    <string name="ed_8d_spin">8D 环绕</string>
 </resources>

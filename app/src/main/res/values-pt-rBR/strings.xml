@@ -1211,4 +1211,5 @@
     <string name="name_extracted">Extraído</string>
     <string name="name_locked">bloqueado</string>
     <string name="name_unlocked">desbloqueado</string>
+    <string name="ed_8d_spin">Giro 8D</string>
 </resources>

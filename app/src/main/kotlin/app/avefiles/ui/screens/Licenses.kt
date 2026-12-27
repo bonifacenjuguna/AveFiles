@@ -28,8 +28,8 @@ import app.avefiles.ui.icons.Glyphs
 private class Credit(@StringRes val group: Int, val name: String, @StringRes val use: Int, val owner: String, val licence: String)
 
 private val credits = listOf(
-    Credit(R.string.lic_g_foundations, "Jetpack Compose and AndroidX", R.string.lic_compose, "The Android Open Source Project", "Apache-2.0"),
-    Credit(R.string.lic_g_foundations, "Kotlin and coroutines", R.string.lic_kotlin, "JetBrains s.r.o. and contributors", "Apache-2.0"),
+    Credit(R.string.lic_g_foundations, "Jetpack Compose, AndroidX", R.string.lic_compose, "The Android Open Source Project", "Apache-2.0"),
+    Credit(R.string.lic_g_foundations, "Kotlin, kotlinx.coroutines", R.string.lic_kotlin, "JetBrains s.r.o. and contributors", "Apache-2.0"),
     Credit(R.string.lic_g_foundations, "Guava", R.string.lic_guava, "Copyright (C) The Guava Authors", "Apache-2.0"),
     Credit(R.string.lic_g_foundations, "JSpecify", R.string.lic_jspecify, "Copyright The JSpecify Authors", "Apache-2.0"),
     Credit(R.string.lic_g_video, "AndroidX Media3", R.string.lic_media3, "The Android Open Source Project", "Apache-2.0"),

@@ -47,6 +47,10 @@ Check each of these before releasing a new one.
 | One word served two labels of different gender or meaning | Search `R.string.<name>` to see every place before translating a short word | No |
 | Rare file names stayed English: PDF (locked) and (unlocked) copies, saved frames, unnamed shares and ZIPs, recovered items | Search for names built from variables and `?:` fallbacks, including in `core` | Partly |
 | A percent sign before a space, like "100% se", was read as a format code and failed lint | Add `formatted="false"` to that string | Yes |
+| A line typed into Kotlin began with a digit, so no check saw it ("1 file, encrypted", "8D spin") | Use string resources for these too | Yes |
+| The same thing had two names, like the Chinese vault | Search the file for the other word before adding one | No |
+| A Hindi verb was plural although the count could be one | Write "Label: count" | No |
+| Decimals ignored the language, like "1.5 kHz" | Format with `NumberFormat` and `Words.locale()` | No |
 | Punctuation was copied from English | Use the language's own full stop and quotes | No |
 | A mark from another template style, like "{0}", showed on screen | Join text only the way the English string does | Yes |
 | A space the English keeps at the end of a piece was dropped | Keep the double quotes and the space | Yes |

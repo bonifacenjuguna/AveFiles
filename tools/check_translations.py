@@ -155,6 +155,12 @@ for f in glob.glob(str(root / "kotlin/**/*.kt"), recursive=True):
         failed = True
         print(f"{pathlib.Path(f).name}: number formatted without Words.locale(): {bad}")
 
+# English that starts with a digit, such as "1 file, encrypted", slips past the count below.
+for f in root.glob("kotlin/**/*.kt"):
+    for bad in re.findall(r'"\d[A-Z]? [a-z]{3,}[^"$\n]*"', re.sub(r"(?m)^\s*(//|/\*|\*).*$", "", f.read_text(encoding="utf-8"))):
+        failed = True
+        print(f"{f.name}: English typed into Kotlin: {bad}")
+
 # A rough count: quoted text that starts with a capital and has a space in it.
 left = {}
 for f in glob.glob(str(root / "kotlin/**/*.kt"), recursive=True):

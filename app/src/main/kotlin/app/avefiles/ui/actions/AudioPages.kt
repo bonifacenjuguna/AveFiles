@@ -288,7 +288,7 @@ fun SoundControls(model: AveFilesViewModel, withSpeed: Boolean = true, padding: 
             sound.levels.forEachIndexed { i, level ->
                 val hz = sound.frequencies[i]
                 Band(
-                    if (hz >= 1000) "${(hz / 1000f).toString().removeSuffix(".0")} kHz" else "$hz Hz",
+                    if (hz >= 1000) "${java.text.NumberFormat.getInstance(app.avefiles.Words.locale()).format(hz / 1000.0)} kHz" else "$hz Hz",
                     "${if (level > 0) "+" else ""}${level / 100} dB",
                     level.toFloat(), sound.lowest.toFloat()..sound.highest.toFloat(), sound.on, Modifier.weight(1f),
                 ) { sound.band(i, it.roundToInt()) }

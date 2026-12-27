@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.61.2]
+
+- Fixed: "1 file, encrypted" in the vault and "8D spin" in the audio editor were English in every language.
+- Fixed: Chinese used two words for the vault; Hindi vault and file messages read wrongly for one item.
+- Fixed: kHz values use the language's decimal mark.
+- Changed: two credit names no longer contain the English word "and".
+- Added: a translation check for English that starts with a digit.
+- Not yet compiled or tested on a phone.
+
 ## [1.61.1]
 
 - Fixed: a Spanish volume note broke Android lint, which stopped the CI and Release builds.
