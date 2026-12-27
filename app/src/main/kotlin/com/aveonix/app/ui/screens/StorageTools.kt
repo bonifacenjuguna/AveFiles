@@ -106,7 +106,7 @@ fun OrganisePage(model: AveonixViewModel) {
     @Suppress("DEPRECATION")
     val downloads = remember { Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) }
     var last by remember { mutableStateOf(lastMoves(context)) }
-    var skipped by remember { mutableStateOf(setOf("Other"))) }
+    var skipped by remember { mutableStateOf(setOf("Other")) }
     var open by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var said by remember { mutableStateOf<String?>(null) }

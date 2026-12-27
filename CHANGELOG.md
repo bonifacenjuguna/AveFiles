@@ -4,6 +4,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.54.4]
+
+- Fixed: the app failed to build in 1.54.3 (syntax error in Organise Downloads).
+
 ## [1.54.3]
 
 - Fixed: picture export on Auto, the Flat equalizer preset and the Other group in Organise when the app is in Chinese.
