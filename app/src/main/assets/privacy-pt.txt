@@ -1,4 +1,5 @@
 Em vigor desde 26 de dezembro de 2026
+Esta é uma tradução. Em caso de divergência com a versão em inglês, prevalece a versão em inglês.
 
 O AveFiles é um gerenciador de arquivos. Ele funciona no seu celular e não tem permissão de internet. Não coletamos, recebemos, vendemos nem compartilhamos seus dados.
 

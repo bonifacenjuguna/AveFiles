@@ -4,6 +4,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.62.1]
+
+- Fixed: Hindi messages that were wrong for one item or for the gender of the word (renamed, put back, moved, saved, deleted, hidden), and "Free" on Home.
+- Fixed: the Chinese note after a selected size began with a stray "items" word.
+- Fixed: Chinese dates and "time ago" used Traditional characters on a Traditional Chinese phone with Simplified chosen.
+- Fixed: app icon shortcuts kept the old words after the phone's language changed.
+- Changed: clearer Spanish, Portuguese, Indonesian and Bengali wording, and units on time values.
+- Changed: the Spanish, Portuguese and Indonesian privacy pages say the English version prevails, as the others do.
+- Changed: British English spells Minimise and Equaliser.
+- Not yet compiled or tested on a phone. No translation has been reviewed by a native speaker.
+
 ## [1.62.0]
 
 - Added: Indonesian (Bahasa Indonesia), in Settings under Language. Phones set to Indonesian use it on Device default, whether they report `in` or `id`.

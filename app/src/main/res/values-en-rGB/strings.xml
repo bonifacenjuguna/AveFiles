@@ -8,4 +8,7 @@
     <string name="cancelled">Cancelled</string>
     <string name="cancelled_nothing">Cancelled, nothing was saved</string>
     <string name="page_colour">Page colour: %1$s</string>
+    <string name="minimize">Minimise</string>
+    <string name="equalizer">Equaliser</string>
+    <string name="no_equalizer">This phone does not offer an equaliser.</string>
 </resources>

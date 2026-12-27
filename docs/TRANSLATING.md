@@ -63,6 +63,8 @@ Check each of these before releasing a new one.
 | Single words typed into a list, like "muted" on the video timeline, stayed English | Use string resources | Partly (`"word".takeIf`) |
 | Speeds like "1.5x" and "0,25" ignored the decimal mark | Use `Words.number` | Partly (speed and ± buttons) |
 | A button that shows a shorter word found it by English, and two translations matched | Keep those labels different from every other string | Yes |
+| A counter word followed a size, like Chinese "12 MB items selected" | See what is shown above or before a sentence, not only the string | No |
+| Dates used Traditional characters on a Traditional Chinese phone | `Words.locale()` keeps the phone's region only when the script matches too | No |
 
 ## Words used in Indonesian
 

@@ -167,7 +167,7 @@
     <string name="display">Exibição</string>
     <string name="resumed_at">Retomado em %1$s</string>
     <string name="start_over">Começar de novo</string>
-    <string name="next_in">Próximo em %1$d</string>
+    <string name="next_in">Próximo em %1$d s</string>
     <string name="replay">Rever</string>
     <string name="play_next_now">Tocar em seguida</string>
     <string name="more_label">Mais</string>
@@ -501,11 +501,11 @@
     <string name="vt_effects">Efeitos</string>
     <string name="vt_canvas">Tela de fundo</string>
     <string name="vt_original">Original</string>
-    <string name="vt_length_value">Duração %1$.1fs</string>
-    <string name="vt_starts_in_file_value">Começa no arquivo em %1$.1fs</string>
-    <string name="vt_ends_in_file_value">Termina no arquivo em %1$.1fs</string>
-    <string name="vt_fade_in_value">Fade de entrada %1$.1fs</string>
-    <string name="vt_fade_out_value">Fade de saída %1$.1fs</string>
+    <string name="vt_length_value">Duração %1$.1f s</string>
+    <string name="vt_starts_in_file_value">Começa no arquivo em %1$.1f s</string>
+    <string name="vt_ends_in_file_value">Termina no arquivo em %1$.1f s</string>
+    <string name="vt_fade_in_value">Fade de entrada %1$.1f s</string>
+    <string name="vt_fade_out_value">Fade de saída %1$.1f s</string>
     <string name="vt_speed_value">Velocidade %1$.2f×</string>
     <string name="vt_between">Entre os clipes %1$d e %2$d</string>
     <string name="ed_stop">Parar</string>
@@ -517,7 +517,7 @@
     <string name="ed_pause">Pausar</string>
     <string name="ed_play">Tocar</string>
     <string name="ed_cut_silence">Cortar silêncio</string>
-    <string name="ed_loudest_30s">30s mais altos</string>
+    <string name="ed_loudest_30s">30 s mais altos</string>
     <string name="ed_start_here">Começar aqui</string>
     <string name="ed_end_here">Terminar aqui</string>
     <string name="ed_whole_song">Música inteira</string>
@@ -536,8 +536,8 @@
     <string name="ed_back">Voltar</string>
     <string name="ed_choose_a_video">Escolher um vídeo</string>
     <string name="ed_choose_a_song">Escolher uma música</string>
-    <string name="ed_fade_in_value">Fade de entrada %1$.1fs</string>
-    <string name="ed_fade_out_value">Fade de saída %1$.1fs</string>
+    <string name="ed_fade_in_value">Fade de entrada %1$.1f s</string>
+    <string name="ed_fade_out_value">Fade de saída %1$.1f s</string>
     <string name="ed_speed_pitch_value">Velocidade + tom %1$.2f×</string>
     <string name="ed_bass_value">Graves %1$d dB</string>
     <string name="ed_treble_value">Agudos %1$d dB</string>
@@ -894,7 +894,7 @@
     <string name="m_173_extra_copies">Cópias extras</string>
     <string name="m_174_extracted_zips">Zips extraídos</string>
     <string name="m_175_installers_you_no_longer_need">Instaladores de que você não precisa mais</string>
-    <string name="m_176_measuring_u2026_files">Medindo\u2026 %1$s arquivos</string>
+    <string name="m_176_measuring_u2026_files">Medindo\u2026 Arquivos: %1$s</string>
     <string name="m_177_all_files">Todos os arquivos</string>
     <string name="m_179_put_back_of">Itens restaurados: %1$s de %2$s</string>
     <string name="m_180_moved">Itens movidos: %1$s</string>
@@ -1058,7 +1058,7 @@
     <string name="w_free">Livre</string>
     <string name="x_about_mb">Cerca de %1$s MB</string>
     <string name="x_keeping">Mantendo %1$s de %2$s · salva como %3$s</string>
-    <string name="x_differs">Primeira diferença no byte %1$s. %2$s posições diferem.</string>
+    <string name="x_differs">Primeira diferença no byte %1$s. Posições diferentes: %2$s.</string>
     <string name="x_saved_files">Arquivos salvos: %1$s</string>
     <string name="apk_files">Arquivos APK</string>
     <string name="otg_drive">Unidade OTG</string>

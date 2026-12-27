@@ -19,6 +19,10 @@ class StorageWidget : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
         if (intent.action != REFRESH && intent.action != Intent.ACTION_LOCALE_CHANGED) return
+        // App icon shortcuts keep their old words until published again.
+        if (intent.action == Intent.ACTION_LOCALE_CHANGED) {
+            Shortcuts.publish(context.createConfigurationContext(AppLanguage.override(AppLanguage.tag(context))))
+        }
         val manager = AppWidgetManager.getInstance(context)
         onUpdate(context, manager, manager.getAppWidgetIds(ComponentName(context, StorageWidget::class.java)))
     }

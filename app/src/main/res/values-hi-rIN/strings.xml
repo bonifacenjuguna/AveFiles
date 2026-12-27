@@ -40,7 +40,7 @@
     <string name="action_cancel">रद्द करें</string>
     <string name="action_confirm">पुष्टि करें</string>
     <string name="action_drop">यहाँ छोड़ें</string>
-    <string name="delete_body">ये ट्रैश में जाएँगी, जहाँ से आप इन्हें वापस ला सकते हैं।</string>
+    <string name="delete_body">ये ट्रैश में जाएँगे, जहाँ से आप इन्हें वापस ला सकते हैं।</string>
     <string name="delete_hold">मिटाने के लिए दबाए रखें</string>
     <string name="and_more">और %d</string>
     <string name="busy_copy">कॉपी हो रहा है</string>
@@ -206,7 +206,7 @@
     <string name="edit_discard">आपके बदलाव हटा दें?</string>
     <string name="edit_discard_yes">त्यागें</string>
     <string name="edit_keep">बदलाव जारी रखें</string>
-    <string name="delete_forever_body">ट्रैश बंद है। ये हमेशा के लिए मिट जाएँगी और वापस नहीं लाई जा सकतीं।</string>
+    <string name="delete_forever_body">ट्रैश बंद है। ये हमेशा के लिए मिट जाएँगे और वापस नहीं लाए जा सकते।</string>
     <string name="trash_settings">ट्रैश सेटिंग</string>
     <string name="trash_use">ट्रैश इस्तेमाल करें</string>
     <string name="trash_off_note">बंद: मिटाई गई फ़ाइलें तुरंत हट जाती हैं। ट्रैश में पहले से मौजूद आइटम की गिनती चलती रहेगी।</string>
@@ -257,8 +257,8 @@
     <string name="junk_apk">इंस्टॉलर फ़ाइलें</string>
     <string name="junk_large">बड़ी फ़ाइलें</string>
     <string name="scanning">स्कैन हो रहा है…</string>
-    <string name="selected_to_trash">चुनी गईं। जगह खाली करने के लिए बाद में ट्रैश खाली करें।</string>
-    <string name="selected_forever">चुनी गईं। मिटाना स्थायी है।</string>
+    <string name="selected_to_trash">चुना गया। जगह खाली करने के लिए बाद में ट्रैश खाली करें।</string>
+    <string name="selected_forever">चुना गया। मिटाना स्थायी है।</string>
     <string name="delete_selected">चुने हुए मिटाएँ (%1$d)</string>
     <string name="reclaim">जगह खाली करें</string>
     <string name="move_to_vault">वॉल्ट में ले जाएँ</string>
@@ -486,11 +486,11 @@
     <string name="vt_effects">इफ़ेक्ट</string>
     <string name="vt_canvas">कैनवस</string>
     <string name="vt_original">मूल</string>
-    <string name="vt_length_value">लंबाई %1$.1fs</string>
-    <string name="vt_starts_in_file_value">फ़ाइल में %1$.1fs से शुरू</string>
-    <string name="vt_ends_in_file_value">फ़ाइल में %1$.1fs पर खत्म</string>
-    <string name="vt_fade_in_value">फ़ेड इन %1$.1fs</string>
-    <string name="vt_fade_out_value">फ़ेड आउट %1$.1fs</string>
+    <string name="vt_length_value">लंबाई %1$.1f से॰</string>
+    <string name="vt_starts_in_file_value">फ़ाइल में %1$.1f से॰ से शुरू</string>
+    <string name="vt_ends_in_file_value">फ़ाइल में %1$.1f से॰ पर खत्म</string>
+    <string name="vt_fade_in_value">फ़ेड इन %1$.1f से॰</string>
+    <string name="vt_fade_out_value">फ़ेड आउट %1$.1f से॰</string>
     <string name="vt_speed_value">गति %1$.2f×</string>
     <string name="vt_between">क्लिप %1$d और %2$d के बीच</string>
     <string name="ed_stop">रोकें</string>
@@ -521,8 +521,8 @@
     <string name="ed_back">वापस</string>
     <string name="ed_choose_a_video">वीडियो चुनें</string>
     <string name="ed_choose_a_song">गाना चुनें</string>
-    <string name="ed_fade_in_value">फ़ेड इन %1$.1fs</string>
-    <string name="ed_fade_out_value">फ़ेड आउट %1$.1fs</string>
+    <string name="ed_fade_in_value">फ़ेड इन %1$.1f से॰</string>
+    <string name="ed_fade_out_value">फ़ेड आउट %1$.1f से॰</string>
     <string name="ed_speed_pitch_value">गति + पिच %1$.2f×</string>
     <string name="ed_bass_value">बेस %1$d dB</string>
     <string name="ed_treble_value">ट्रेबल %1$d dB</string>
@@ -657,7 +657,7 @@
     <string name="s_109_volume">वॉल्यूम</string>
     <string name="s_110_echo">गूँज</string>
     <string name="s_111_card">कार्ड</string>
-    <string name="s_112_free">मुक्त</string>
+    <string name="s_112_free">खाली जगह</string>
     <string name="s_113_continue">जारी रखें</string>
     <string name="s_114_start_over">शुरू से करें</string>
     <string name="s_115_hold_to_see_the_original">मूल देखने के लिए दबाए रखें</string>
@@ -790,8 +790,8 @@
     <string name="m_81_photos_into_a_tidy_document">फ़ोटो से साफ़-सुथरा दस्तावेज़</string>
     <string name="m_82_share_photos_without_the_priva">निजी ब्योरे के बिना फ़ोटो शेयर करें</string>
     <string name="m_83_not_now">अभी नहीं</string>
-    <string name="m_84_renamed">%1$s आइटम का नाम बदला गया</string>
-    <string name="m_85_put_back">%1$s आइटम वापस रखे गए</string>
+    <string name="m_84_renamed">नाम बदले गए आइटम: %1$s</string>
+    <string name="m_85_put_back">वापस रखे गए आइटम: %1$s</string>
     <string name="m_86_move_to_vault">वॉल्ट में ले जाएँ</string>
     <string name="m_87_new_window">नई विंडो</string>
     <string name="m_88_could_not_delete">मिटाया नहीं जा सका</string>
@@ -813,7 +813,7 @@
     <string name="m_104_size_largest_first">आकार (बड़े पहले)</string>
     <string name="m_105_size_smallest_first">आकार (छोटे पहले)</string>
     <string name="m_106_sort_by">इस क्रम में लगाएँ</string>
-    <string name="m_107_saved_of_to_the_avefiles_folder">%2$s में से %1$s, Pictures, Movies, Music, Documents या Download के AveFiles फ़ोल्डर में सेव हुए</string>
+    <string name="m_107_saved_of_to_the_avefiles_folder">Pictures, Movies, Music, Documents या Download के AveFiles फ़ोल्डर में सेव: %2$s में से %1$s</string>
     <string name="m_108_view_contents">अंदर की चीज़ें देखें</string>
     <string name="m_109_extract_here">यहाँ निकालें</string>
     <string name="m_110_show_in_folder">फ़ोल्डर में दिखाएँ</string>
@@ -879,10 +879,10 @@
     <string name="m_173_extra_copies">अतिरिक्त कॉपी</string>
     <string name="m_174_extracted_zips">निकाली जा चुकी Zip</string>
     <string name="m_175_installers_you_no_longer_need">इंस्टॉलर जिनकी अब ज़रूरत नहीं</string>
-    <string name="m_176_measuring_u2026_files">नापा जा रहा है\u2026 %1$s फ़ाइलें</string>
+    <string name="m_176_measuring_u2026_files">नापा जा रहा है\u2026 फ़ाइलें: %1$s</string>
     <string name="m_177_all_files">सभी फ़ाइलें</string>
-    <string name="m_179_put_back_of">%2$s में से %1$s वापस रखे गए</string>
-    <string name="m_180_moved">%1$s आइटम ले जाए गए</string>
+    <string name="m_179_put_back_of">वापस रखे गए आइटम: %2$s में से %1$s</string>
+    <string name="m_180_moved">ले जाए गए आइटम: %1$s</string>
     <string name="m_182_photo_editor">फ़ोटो एडिटर</string>
     <string name="m_183_video_editor">वीडियो एडिटर</string>
     <string name="m_184_audio_editor">ऑडियो एडिटर</string>
@@ -1043,7 +1043,7 @@
     <string name="w_free">खुला</string>
     <string name="x_about_mb">लगभग %1$s MB</string>
     <string name="x_keeping">%2$s में से %1$s रहेगा · %3$s में सेव होगा</string>
-    <string name="x_differs">पहला अंतर बाइट %1$s पर। %2$s जगहें अलग हैं।</string>
+    <string name="x_differs">पहला अंतर बाइट %1$s पर। अलग जगहें: %2$s।</string>
     <string name="x_saved_files">सेव की गई फ़ाइलें: %1$s</string>
     <string name="apk_files">APK फ़ाइलें</string>
     <string name="otg_drive">OTG ड्राइव</string>
@@ -1056,7 +1056,7 @@
     <string name="c_days">%1$s दिन</string>
     <string name="z_free">%1$s खाली</string>
     <string name="z_used">%2$s में से %1$s इस्तेमाल</string>
-    <string name="z_gone">%1$s हमेशा के लिए मिटाया गया</string>
+    <string name="z_gone">हमेशा के लिए मिटाया: %1$s</string>
     <string name="z_out">वॉल्ट से बाहर</string>
     <string name="z_in">वॉल्ट में</string>
     <string name="z_space">। %1$s के लिए जगह कम है</string>
@@ -1076,7 +1076,7 @@
     <string name="z_compress">कंप्रेस करें</string>
     <string name="z_convert">कन्वर्ट करें</string>
     <string name="z_ring">रिंगटोन</string>
-    <string name="z_failed">, %1$s नहीं हो सके</string>
+    <string name="z_failed">, विफल: %1$s</string>
     <string name="z_enc">%1$s, एन्क्रिप्टेड</string>
     <string name="z_c0">इमेज</string>
     <string name="z_c1">वीडियो</string>
@@ -1112,7 +1112,7 @@
     <string name="z_c31">मान नहीं है</string>
     <string name="z_c32">अनचाहा अक्षर</string>
     <string name="z_nopreview">%1$s · इस तरह की फ़ाइल का प्रीव्यू नहीं है। “इससे खोलें” के लिए ⋮ दबाएँ।</string>
-    <string name="z_hidden">%1$s · %2$s को छिपाया</string>
+    <string name="z_hidden">%1$s · छिपाया गया: %2$s</string>
     <string name="z_camera">कैमरा %1$s</string>
     <string name="z_taken">खींचने की तारीख</string>
     <string name="z_keeping">%1$s रहेगा</string>

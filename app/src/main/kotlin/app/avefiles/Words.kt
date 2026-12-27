@@ -52,7 +52,9 @@ object Words {
     fun locale(): java.util.Locale {
         val chosen = java.util.Locale.forLanguageTag(AppLanguage.tag(app))
         val phone = AppLanguage.phone()
-        return AppLanguage.latinDigits(if (phone.language == chosen.language) phone else chosen)
+        // A Traditional Chinese phone shares the language code, but its dates would use the other script.
+        val same = phone.language == chosen.language && (phone.language != "zh" || AppLanguage.simplifiedChinese(phone))
+        return AppLanguage.latinDigits(if (same) phone else chosen)
     }
 
     fun date(time: Long, style: Int = java.text.DateFormat.MEDIUM): String =

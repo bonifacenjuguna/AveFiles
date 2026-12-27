@@ -294,8 +294,8 @@
     <string name="junk_apk">安装包</string>
     <string name="junk_large">大文件</string>
     <string name="scanning">正在扫描…</string>
-    <string name="selected_to_trash">项已选择。清空回收站后即可释放空间。</string>
-    <string name="selected_forever">项已选择。删除后无法恢复。</string>
+    <string name="selected_to_trash">已选择。清空回收站后即可释放空间。</string>
+    <string name="selected_forever">已选择。删除后无法恢复。</string>
     <string name="delete_selected">删除所选 (%1$d)</string>
     <string name="reclaim">释放空间</string>
     <plurals name="delete_forever_title">
@@ -1202,7 +1202,7 @@
     <string name="language_coming_soon">即将推出</string>
     <string name="language_coming_soon_note">将在后续更新中提供。</string>
     <string name="language_soon">敬请期待</string>
-    <string name="language_device_soon">你的手机：%1$s。该语言即将推出，目前 AveFiles 使用英语（英国）。</string>
+    <string name="language_device_soon">您的手机：%1$s。该语言即将推出，目前 AveFiles 使用英语（英国）。</string>
     <string name="language_turkish">土耳其语（Türkçe）</string>
     <string name="language_vietnamese">越南语（Tiếng Việt）</string>
     <string name="language_russian">俄语（Русский）</string>

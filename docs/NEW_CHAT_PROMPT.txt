@@ -1,6 +1,6 @@
-1.62.0 (Indonesian, typed words on the video timeline, decimal marks) is delivered, not yet compiled or tried on a phone. 1.61.1 and later have not had a full lint and APK run. Next: fix whatever CI finds first, then whatever the phone check finds. For Indonesian: switch in Settings and also set the phone to Indonesian on Device default (try Android 14 or older as well as 15 or newer), then check long words under icons, the widget, the notification, picture-in-picture, app icon shortcuts and the privacy page. Still open from earlier: Spanish, Portuguese, Bengali, Hindi and Chinese phone checks.
+1.62.1 (review of every translation and the code that joins it) is delivered, not yet compiled or tried on a phone. 1.61.1 and later have not had a full lint and APK run. Next: fix whatever CI finds first, then whatever the phone check finds. Phone checks still open for Spanish, Portuguese, Indonesian, Bengali, Hindi and Chinese: long words under icons, the widget, app icon shortcuts after a phone language change, and Chinese dates on a Traditional Chinese phone with Simplified chosen.
 
-Current version: 1.62.0
+Current version: 1.62.1
 
 ## Translation rule (applies to every change)
 

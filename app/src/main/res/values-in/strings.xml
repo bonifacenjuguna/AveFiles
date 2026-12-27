@@ -193,7 +193,7 @@
     <string name="display">Tampilan</string>
     <string name="resumed_at">Dilanjutkan dari %1$s</string>
     <string name="start_over">Mulai dari awal</string>
-    <string name="next_in">Berikutnya dalam %1$d</string>
+    <string name="next_in">Berikutnya dalam %1$d dtk</string>
     <string name="replay">Putar ulang</string>
     <string name="play_next_now">Putar berikutnya</string>
     <string name="more_label">Lainnya</string>
@@ -538,8 +538,8 @@
     <string name="vt_canvas">Kanvas</string>
     <string name="vt_original">Asli</string>
     <string name="vt_length_value">Durasi %1$.1f dtk</string>
-    <string name="vt_starts_in_file_value">Mulai pada detik file %1$.1f</string>
-    <string name="vt_ends_in_file_value">Selesai pada detik file %1$.1f</string>
+    <string name="vt_starts_in_file_value">Awal di file: %1$.1f dtk</string>
+    <string name="vt_ends_in_file_value">Akhir di file: %1$.1f dtk</string>
     <string name="vt_fade_in_value">Memudar masuk %1$.1f dtk</string>
     <string name="vt_fade_out_value">Memudar keluar %1$.1f dtk</string>
     <string name="vt_speed_value">Kecepatan %1$.2f×</string>
@@ -1103,8 +1103,8 @@
     <string name="c_shared">Dibagikan ke AveFiles: %1$s</string>
     <string name="c_pictures">Gambar: %1$s</string>
     <string name="c_tracks">Trek di pustaka Anda: %1$s</string>
-    <string name="c_under_day">&lt;1 hr</string>
-    <string name="c_days">%1$s hr</string>
+    <string name="c_under_day">&lt;1 hari</string>
+    <string name="c_days">%1$s hari</string>
     <plurals name="rename_items_1">
         <item quantity="other">Ganti nama %1$s item</item>
     </plurals>
@@ -1134,7 +1134,7 @@
     <string name="z_skip">%1$s akan dilewati. Tidak ada yang ditimpa.</string>
     <string name="z_sha">"SHA-256 %1$s…  Ketuk untuk menyalin"</string>
     <string name="z_before">%1$s sebelumnya · %2$s sekarang</string>
-    <string name="z_located">%1$s punya lokasi</string>
+    <string name="z_located">%1$s berisi data lokasi</string>
     <string name="z_nosave">tidak bisa disimpan</string>
     <string name="z_disc">%1$s terputus</string>
     <string name="z_freeof">%1$s kosong dari %2$s</string>

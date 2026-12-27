@@ -207,12 +207,12 @@
     <string name="display">Pantalla</string>
     <string name="resumed_at">Reanudado en %1$s</string>
     <string name="start_over">Empezar de nuevo</string>
-    <string name="next_in">Siguiente en %1$d</string>
+    <string name="next_in">Siguiente en %1$d s</string>
     <string name="replay">Ver de nuevo</string>
     <string name="play_next_now">Reproducir siguiente</string>
     <string name="more_label">Más</string>
     <string name="no_tracks">No hay otras pistas.</string>
-    <string name="off">No</string>
+    <string name="off">Desactivado</string>
     <string name="no_subtitles">No hay subtítulos. Pon un archivo de subtítulos en la misma carpeta.</string>
     <string name="sync">Retraso: %1$.2f s</string>
     <string name="text_size">Tamaño del texto</string>
