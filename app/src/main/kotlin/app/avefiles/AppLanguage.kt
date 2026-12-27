@@ -22,6 +22,8 @@ object AppLanguage {
     fun choose(activity: Activity, tag: String) {
         if (tag == choice(activity)) return
         preferences(activity).edit().putString("choice", tag).apply()
+        // The home screen widget is drawn outside the app, so it is told to redraw.
+        activity.sendBroadcast(android.content.Intent(activity, StorageWidget::class.java).setAction("app.avefiles.WIDGET_REFRESH"))
         activity.recreate()
     }
 

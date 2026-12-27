@@ -83,7 +83,7 @@ class PlaybackService : Service() {
 
         private fun build(context: Context, player: Player): Notification {
             fun action(name: String, icon: Int, label: Int) = Notification.Action.Builder(
-                Icon.createWithResource(context, icon), context.getString(label),
+                Icon.createWithResource(context, icon), Words.of(label),
                 PendingIntent.getService(context, 0, Intent(context, PlaybackService::class.java).setAction(name), PendingIntent.FLAG_IMMUTABLE),
             ).build()
             return Notification.Builder(context, CHANNEL)

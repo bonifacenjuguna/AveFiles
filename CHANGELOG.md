@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.57.2]
+
+- Fixed: Hindi wording for moves that changed nothing, rename and move counts, the next video countdown and several labels that shared one word.
+- Fixed: equalizer preset names and "Cannot create" or "Cannot read" errors now follow the app language.
+- Fixed: OTG drives could show as a memory card on Hindi or Chinese phones, or when the drive has its own name.
+- Fixed: the playback notification and storage widget now use the language chosen in the app.
+- Fixed: JSON error messages in the text editor are translated.
+- Fixed: the Hindi "used" label on Home is no longer letter spaced, and long words under icons can use two lines.
+
 ## [1.57.1]
 
 - Fixed: missing or wrong icons on buttons and chips in Hindi and Simplified Chinese.

@@ -36,6 +36,26 @@ private val coreText = mapOf(
     "Missing value" to R.string.z_c31,
     "Unexpected character" to R.string.z_c32,
     "Expected a quoted name" to R.string.z_c33,
+    "Normal" to R.string.z_p0,
+    "Classical" to R.string.z_p1,
+    "Dance" to R.string.z_p2,
+    "Flat" to R.string.z_p3,
+    "Folk" to R.string.z_p4,
+    "Heavy Metal" to R.string.z_p5,
+    "Hip Hop" to R.string.z_p6,
+    "Jazz" to R.string.z_p7,
+    "Pop" to R.string.z_p8,
+    "Rock" to R.string.z_p9,
 )
 
-fun coreWords(text: String): String = coreText[text]?.let { Words.of(it) } ?: text
+private val onLine = Regex("(.+) on line (\\d+)")
+
+fun coreWords(text: String): String = coreText[text]?.let { Words.of(it) }
+    ?: onLine.matchEntire(text)?.let { Words.of(R.string.z_line, coreWords(it.groupValues[1]), it.groupValues[2]) }
+    ?: when {
+        text == "Expected :" -> Words.of(R.string.z_colon)
+        text.startsWith("Expected , or ") -> Words.of(R.string.z_comma, text.removePrefix("Expected , or "))
+        text.startsWith("Cannot create ") -> Words.of(R.string.z_cannot_create, text.removePrefix("Cannot create "))
+        text.startsWith("Cannot read ") -> Words.of(R.string.z_cannot_read, text.removePrefix("Cannot read "))
+        else -> text
+    }

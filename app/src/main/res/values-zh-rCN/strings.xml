@@ -1178,4 +1178,19 @@
     <string name="short_the_start">开头</string>
     <string name="short_the_end">结尾</string>
     <string name="z_c33">此处应为带引号的名称</string>
+    <string name="z_p0">标准</string>
+    <string name="z_p1">古典</string>
+    <string name="z_p2">舞曲</string>
+    <string name="z_p3">平直</string>
+    <string name="z_p4">民谣</string>
+    <string name="z_p5">重金属</string>
+    <string name="z_p6">嘻哈</string>
+    <string name="z_p7">爵士</string>
+    <string name="z_p8">流行</string>
+    <string name="z_p9">摇滚</string>
+    <string name="z_cannot_create">无法创建 %1$s</string>
+    <string name="z_cannot_read">无法读取 %1$s</string>
+    <string name="z_line">%1$s（第 %2$s 行）</string>
+    <string name="z_colon">应为 “:”</string>
+    <string name="z_comma">应为 “,” 或 “%1$s”</string>
 </resources>

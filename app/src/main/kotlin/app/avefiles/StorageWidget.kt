@@ -30,6 +30,7 @@ class StorageWidget : AppWidgetProvider() {
         fun size(bytes: Long) = Formatter.formatFileSize(context, bytes)
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         val views = RemoteViews(context.packageName, R.layout.widget_storage).apply {
+            setContentDescription(R.id.widget_refresh, Words.of(R.string.s_48_refresh))
             setTextViewText(R.id.widget_free, Words.of(R.string.z_free, size(stats.availableBytes)))
             setTextViewText(R.id.widget_used, Words.of(R.string.z_used, size(used), size(total)))
             setProgressBar(R.id.widget_bar, 1000, (used * 1000 / total).toInt(), false)

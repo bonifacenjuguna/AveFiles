@@ -1199,4 +1199,19 @@
     <string name="short_the_start">The start</string>
     <string name="short_the_end">The end</string>
     <string name="z_c33">Expected a quoted name</string>
+    <string name="z_p0">Normal</string>
+    <string name="z_p1">Classical</string>
+    <string name="z_p2">Dance</string>
+    <string name="z_p3">Flat</string>
+    <string name="z_p4">Folk</string>
+    <string name="z_p5">Heavy Metal</string>
+    <string name="z_p6">Hip Hop</string>
+    <string name="z_p7">Jazz</string>
+    <string name="z_p8">Pop</string>
+    <string name="z_p9">Rock</string>
+    <string name="z_cannot_create">Cannot create %1$s</string>
+    <string name="z_cannot_read">Cannot read %1$s</string>
+    <string name="z_line">%1$s (line %2$s)</string>
+    <string name="z_colon">Expected :</string>
+    <string name="z_comma">Expected , or %1$s</string>
 </resources>

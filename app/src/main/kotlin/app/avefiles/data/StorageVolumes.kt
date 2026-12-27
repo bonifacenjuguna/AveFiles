@@ -28,10 +28,19 @@ object StorageVolumes {
                 else runCatching { File(found.javaClass.getMethod("getPath").invoke(found) as String) }.getOrNull()
                 // Android has no public "is USB" flag, so the description is the clue.
                 val name = found.getDescription(context).lowercase()
-                root?.let { volume(it, true, "usb" in name || "otg" in name) }
+                // The description follows the phone's language, and a drive may show only its own label.
+                val usb = listOf("usb", "otg", "u 盘", "u盘", "यूएसबी").any { it in name } ||
+                    ("sd" !in name && storageDevicePlugged(context))
+                root?.let { volume(it, true, usb) }
             }
         return (listOfNotNull(volume(internal, false)) + removable).also { known = it }
     }
+
+    private fun storageDevicePlugged(context: Context): Boolean = runCatching {
+        context.getSystemService(android.hardware.usb.UsbManager::class.java).deviceList.values.any { device ->
+            (0 until device.interfaceCount).any { device.getInterface(it).interfaceClass == android.hardware.usb.UsbConstants.USB_CLASS_MASS_STORAGE }
+        }
+    }.getOrDefault(false)
 
     private fun volume(root: File, removable: Boolean, usb: Boolean = false): Volume? = try {
         val stats = StatFs(root.absolutePath)

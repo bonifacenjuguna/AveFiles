@@ -96,7 +96,7 @@ internal fun WordButton(
         androidx.compose.foundation.layout.Arrangement.Center, androidx.compose.ui.Alignment.CenterHorizontally,
     ) {
         Icon(icon, if (bare) label else null, Modifier.size(22.dp), tint = colour)
-        if (!bare) Text(word, color = colour, maxLines = 1, fontSize = 10.sp, lineHeight = 12.sp)
+        if (!bare) Text(word, color = colour, maxLines = 2, fontSize = 10.sp, lineHeight = 13.sp, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
     }
 }
 

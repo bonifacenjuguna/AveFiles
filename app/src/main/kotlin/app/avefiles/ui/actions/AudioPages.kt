@@ -281,7 +281,7 @@ fun SoundControls(model: AveFilesViewModel, withSpeed: Boolean = true, padding: 
         // Opens already scrolled to the one in use.
         val row = rememberLazyListState(sound.chosen.coerceAtLeast(0))
         LazyRow(state = row, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            itemsIndexed(sound.presets) { i, preset -> Pick(sound.chosen == i, preset) { sound.preset(i) } }
+            itemsIndexed(sound.presets) { i, preset -> Pick(sound.chosen == i, app.avefiles.coreWords(preset)) { sound.preset(i) } }
             if (sound.chosen < 0) item { Pick(true, stringResource(R.string.s_54_custom)) {} }
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {

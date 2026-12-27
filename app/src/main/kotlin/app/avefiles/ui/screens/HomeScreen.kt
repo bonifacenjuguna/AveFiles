@@ -228,7 +228,9 @@ private fun StorageRing(model: AveFilesViewModel) {
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
                     Text("$figure", color = paint, style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Black, shadow = soft))
                     Text("%", Modifier.offset(x = if (figure >= 100) 43.dp else 31.dp, y = (-7).dp), color = paint, style = MaterialTheme.typography.titleSmall.copy(shadow = soft))
-                    Text(stringResource(R.string.ui_used), Modifier.offset(y = 27.dp), color = paint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 3.sp, shadow = soft))
+                    val used = stringResource(R.string.ui_used)
+                    // Spacing breaks the joined top line of Devanagari.
+                    Text(used, Modifier.offset(y = 27.dp), color = paint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = if (used.any { it in '\u0900'..'\u097F' }) 0.sp else 3.sp, shadow = soft))
                 }
             }
             figures(colors.onSurface, air)
