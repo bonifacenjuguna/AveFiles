@@ -130,36 +130,36 @@ fun SortButton(labels: List<String>, chosen: Int, pick: (Int) -> Unit) {
 
 /** The icon that stands for a command; its words are still read out by screen readers. */
 fun iconFor(label: String): ImageVector? {
-    val l = label.lowercase()
+    val l = Words.english(label).lowercase()
     fun has(vararg words: String) = words.any { it in l }
     return when {
-        has("select all", "全选") -> Glyphs.SelectAll
-        has("cancel", "close", "not now", "stop", "取消", "关闭", "暂不", "停止") -> Glyphs.Close
-        has("done", "select", "完成", "选择") -> Glyphs.Check
-        has("undo", "reset", "start over", "撤销", "重置", "重新开始") -> Glyphs.Undo
-        has("clear", "delete", "remove", "清除", "删除", "移除") -> Glyphs.Trash
-        has("save", "保存") -> Glyphs.Save
-        has("share", "分享") -> Glyphs.Share
-        has("open folder", "show in", "打开文件夹", "所在文件夹") || l == "show" -> Glyphs.Browse
-        has("pause", "暂停") -> Glyphs.Pause
-        has("continue", "keep going", "keep editing", "resume", "继续") -> Glyphs.Play
-        has("keep both", "compare", "保留两", "比较") -> Glyphs.Copy
-        has("skip", "跳过") -> Glyphs.Next
-        has("rename", "重命名") -> Glyphs.Rename
-        has("rotate", "refresh", "旋转", "刷新") -> Glyphs.Rotate
-        has("turn on", "settings", "开启", "设置") -> Glyphs.Gear
+        has("select all") -> Glyphs.SelectAll
+        has("cancel", "close", "not now", "stop") -> Glyphs.Close
+        has("done", "select") -> Glyphs.Check
+        has("undo", "reset", "start over") -> Glyphs.Undo
+        has("clear", "delete", "remove") -> Glyphs.Trash
+        has("save") -> Glyphs.Save
+        has("share") -> Glyphs.Share
+        has("open folder", "show in") || l == "show" -> Glyphs.Browse
+        has("pause") -> Glyphs.Pause
+        has("continue", "keep going", "keep editing", "resume") -> Glyphs.Play
+        has("keep both", "compare") -> Glyphs.Copy
+        has("skip") -> Glyphs.Next
+        has("rename") -> Glyphs.Rename
+        has("rotate", "refresh") -> Glyphs.Rotate
+        has("turn on", "settings") -> Glyphs.Gear
         has("cover", "resize") -> if (has("resize")) Glyphs.Resize else Glyphs.Image
-        has("create", "new", "创建", "新建") -> Glyphs.Plus
+        has("create", "new") -> Glyphs.Plus
         has("up") && l.length == 2 -> Glyphs.Back
         has("pdf") -> Glyphs.Document
-        has("details", "info", "详情", "信息") -> Glyphs.Info
-        has("vault", "保险") -> Glyphs.Lock
-        has("hide", "hidden", "隐藏") -> Glyphs.EyeOff
-        has("playlist", "播放列表") -> Glyphs.Playlist
-        has("list", "列表") -> Glyphs.Rows
-        has("grid", "网格") -> Glyphs.Grid
-        has("audio", "音频") -> Glyphs.Audio
-        has("editor", "编辑器") -> Glyphs.Edit
+        has("details", "info") -> Glyphs.Info
+        has("vault") -> Glyphs.Lock
+        has("hide", "hidden") -> Glyphs.EyeOff
+        has("playlist") -> Glyphs.Playlist
+        has("list") -> Glyphs.Rows
+        has("grid") -> Glyphs.Grid
+        has("audio") -> Glyphs.Audio
+        has("editor") -> Glyphs.Edit
         else -> null
     }
 }

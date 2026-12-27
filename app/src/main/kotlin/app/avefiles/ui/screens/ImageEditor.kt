@@ -983,7 +983,7 @@ internal fun Pill(label: String, on: Boolean = false, marked: Boolean = false, i
 
 /** Every choice gets a picture beside its word, picked from what the word says. */
 private fun pillIcon(label: String): ImageVector? {
-    val word = label.lowercase()
+    val word = Words.english(label).lowercase()
     fun has(vararg parts: String) = parts.any { it in word }
     return when {
         ':' in word || word == "original" || word == "free" -> Glyphs.Frame

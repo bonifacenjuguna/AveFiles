@@ -1,5 +1,7 @@
 package app.avefiles.ui
 
+import androidx.compose.ui.res.stringResource
+import app.avefiles.R
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -74,14 +76,16 @@ internal fun WordButton(
         .let { if (enabled) it else it.copy(alpha = 0.38f) }
     val bare = !words || icon in listOf(Glyphs.Back, Glyphs.Close, Glyphs.Menu, Glyphs.More, Glyphs.Search, Glyphs.Undo, Glyphs.Redo,
         Glyphs.Play, Glyphs.Pause, Glyphs.Next, Glyphs.Previous)
+    val english = app.avefiles.Words.english(label)
     val word = when {
-        label.startsWith("Page colo") -> label.substringAfter("Page ").substringBefore(':').replaceFirstChar { it.uppercase() }
-        label.startsWith("Go to the ") -> label.removePrefix("Go to the ").replaceFirstChar { it.uppercase() }
-        label == "Find and replace" -> "Find"
-        label == "Replace this match" -> "Replace"
-        label == "Bigger preview" -> "Bigger"
-        label == "Show the tools" -> "Tools"
-        label == "Remove from history" -> "Remove"
+        english.startsWith("Page colo") -> stringResource(R.string.short_colour)
+        english == "Go to the start" -> stringResource(R.string.short_the_start)
+        english == "Go to the end" -> stringResource(R.string.short_the_end)
+        english == "Find and replace" -> stringResource(R.string.ui_find)
+        english == "Replace this match" -> stringResource(R.string.short_replace)
+        english == "Bigger preview" -> stringResource(R.string.short_bigger)
+        english == "Show the tools" -> stringResource(R.string.tools_title)
+        english == "Remove from history" -> stringResource(R.string.remove_label)
         else -> label
     }
     androidx.compose.foundation.layout.Column(

@@ -35,6 +35,7 @@ private val coreText = mapOf(
     "Nested too deeply" to R.string.z_c30,
     "Missing value" to R.string.z_c31,
     "Unexpected character" to R.string.z_c32,
+    "Expected a quoted name" to R.string.z_c33,
 )
 
 fun coreWords(text: String): String = coreText[text]?.let { Words.of(it) } ?: text

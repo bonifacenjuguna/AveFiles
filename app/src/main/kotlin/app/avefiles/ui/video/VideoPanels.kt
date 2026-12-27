@@ -149,7 +149,7 @@ private fun Toggle(label: Int, on: Boolean, icon: ImageVector? = null, change: (
 
 @Composable
 private fun trackName(number: Int, language: String): String {
-    val name = if (language.isBlank() || language == "und") "" else Locale(language).displayLanguage
+    val name = if (language.isBlank() || language == "und") "" else Locale(language).getDisplayLanguage(androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
     return stringResource(R.string.track_number, number + 1) + if (name.isEmpty()) "" else " · $name"
 }
 
