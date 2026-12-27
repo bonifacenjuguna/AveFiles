@@ -29,7 +29,7 @@ object StorageVolumes {
                 // Android has no public "is USB" flag, so the description is the clue.
                 val name = found.getDescription(context).lowercase()
                 // The description follows the phone's language, and a drive may show only its own label.
-                val usb = listOf("usb", "otg", "u 盘", "u盘", "यूएसबी").any { it in name } ||
+                val usb = listOf("usb", "otg", "u 盘", "u盘", "यूएसबी", "ইউএসবি").any { it in name } ||
                     ("sd" !in name && storageDevicePlugged(context))
                 root?.let { volume(it, true, usb) }
             }

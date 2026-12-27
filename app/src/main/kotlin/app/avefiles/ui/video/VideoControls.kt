@@ -59,7 +59,7 @@ import kotlinx.coroutines.withContext
 
 fun clock(ms: Int): String {
     val s = ms / 1000
-    return if (s >= 3600) "%d:%02d:%02d".format(s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(s / 60, s % 60)
+    return if (s >= 3600) "%d:%02d:%02d".format(app.avefiles.Words.locale(), s / 3600, s / 60 % 60, s % 60) else "%d:%02d".format(app.avefiles.Words.locale(), s / 60, s % 60)
 }
 
 @Composable

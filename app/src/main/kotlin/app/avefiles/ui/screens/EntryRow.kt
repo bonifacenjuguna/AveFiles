@@ -126,7 +126,7 @@ fun EntryRow(
 @Composable
 private fun details(entry: FileEntry): String {
     val first = if (!entry.isFolder) {
-        Format.size(entry.size)
+        Format.size(entry.size, app.avefiles.Words.locale())
     } else {
         when (val count = entry.childCount) {
             null -> stringResource(R.string.restricted)
@@ -148,7 +148,7 @@ internal fun folderSize(model: AveFilesViewModel, entry: FileEntry): String? {
             FolderSizes.total(java.io.File(entry.path)) { !coroutineContext.isActive }
         }?.also { model.folderBytes[entry.path] = it }
     }
-    return bytes?.let { Format.size(it) }
+    return bytes?.let { Format.size(it, app.avefiles.Words.locale()) }
 }
 
 // Two walks at a time, so scrolling stays smooth.

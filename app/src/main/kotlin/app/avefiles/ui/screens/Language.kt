@@ -58,6 +58,7 @@ private val languages = listOf(
     Language(AppLanguage.AMERICAN, R.string.language_english_us, R.drawable.flag_us),
     Language(AppLanguage.CHINESE_SIMPLIFIED, R.string.language_chinese_simplified, R.drawable.flag_cn),
     Language(AppLanguage.HINDI, R.string.language_hindi, R.drawable.flag_in),
+    Language(AppLanguage.BENGALI, R.string.language_bengali, R.drawable.flag_bd),
 )
 
 // To release one: add its strings, move its line into [languages] and map it in AppLanguage.tag.
@@ -65,7 +66,6 @@ private val planned = listOf(
     Language(AppLanguage.SPANISH, R.string.language_spanish, R.drawable.flag_es),
     Language(AppLanguage.PORTUGUESE_BRAZIL, R.string.language_portuguese_brazil, R.drawable.flag_br),
     Language(AppLanguage.INDONESIAN, R.string.language_indonesian, R.drawable.flag_id),
-    Language(AppLanguage.BENGALI, R.string.language_bengali, R.drawable.flag_bd),
     Language(AppLanguage.SWAHILI, R.string.language_swahili, R.drawable.flag_tz),
     Language(AppLanguage.TURKISH, R.string.language_turkish, R.drawable.flag_tr),
     Language(AppLanguage.VIETNAMESE, R.string.language_vietnamese, R.drawable.flag_vn),

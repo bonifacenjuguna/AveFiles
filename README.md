@@ -9,7 +9,7 @@ A private Android file manager with built-in media tools.
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Privacy](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 
-Current version: 1.58.0
+Current version: 1.59.0
 
 [Features](#features) · [Install](#install) · [Build](#build) · [Privacy](#privacy) · [Roadmap](ROADMAP.md)
 
@@ -28,7 +28,7 @@ Current version: 1.58.0
 
 ## Languages
 
-English (United Kingdom) · English (United States) · 简体中文
+English (United Kingdom) · English (United States) · 简体中文 · हिन्दी · বাংলা
 
 Want to add one? See the [translation guide](docs/TRANSLATING.md).
 

@@ -51,7 +51,7 @@ object Words {
     fun locale(): java.util.Locale {
         val chosen = java.util.Locale.forLanguageTag(AppLanguage.tag(app))
         val phone = AppLanguage.phone()
-        return if (phone.language == chosen.language) phone else chosen
+        return AppLanguage.latinDigits(if (phone.language == chosen.language) phone else chosen)
     }
 
     fun date(time: Long, style: Int = java.text.DateFormat.MEDIUM): String =

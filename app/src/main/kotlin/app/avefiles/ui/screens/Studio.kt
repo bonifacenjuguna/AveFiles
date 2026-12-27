@@ -57,7 +57,7 @@ private fun forget(context: Context, kind: String, path: String?) {
     store.edit().putStringSet(kind, left).apply()
 }
 
-private fun size(bytes: Long) = if (bytes < 1_000_000) "${bytes / 1000} KB" else "%.1f MB".format(bytes / 1e6)
+private fun size(bytes: Long) = if (bytes < 1_000_000) "${bytes / 1000} KB" else "%.1f MB".format(app.avefiles.Words.locale(), bytes / 1e6)
 
 @Composable
 internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, String>>, close: () -> Unit, open: (String?) -> Unit) {

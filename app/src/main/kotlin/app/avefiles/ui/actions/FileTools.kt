@@ -150,7 +150,7 @@ fun CompareSheet(model: AveFilesViewModel, paths: List<String>) {
         if (found == null && !failed) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(vertical = 8.dp))
         if (found != null) Text(
             if (found.same) stringResource(R.string.s_61_every_byte_matches_even_if_nam)
-            else Words.of(R.string.x_differs, "%,d".format(found.firstDifference!! + 1), "%,d".format(found.differing)),
+            else Words.of(R.string.x_differs, "%,d".format(app.avefiles.Words.locale(), found.firstDifference!! + 1), "%,d".format(app.avefiles.Words.locale(), found.differing)),
             color = colors.onSurfaceVariant,
         )
         files.forEachIndexed { i, file ->
@@ -161,7 +161,7 @@ fun CompareSheet(model: AveFilesViewModel, paths: List<String>) {
                     Text(file.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
                     Text(file.parent.orEmpty(), maxLines = 1, overflow = TextOverflow.StartEllipsis, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Text(
-                        "${Formatter.formatFileSize(context, file.length())} (${"%,d".format(file.length())} B) · ${DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))}",
+                        "${Formatter.formatFileSize(context, file.length())} (${"%,d".format(app.avefiles.Words.locale(), file.length())} B) · ${DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))}",
                         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
                     )
                 }

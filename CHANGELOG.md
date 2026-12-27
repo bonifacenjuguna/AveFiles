@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.59.0]
+
+- Added: Bengali (বাংলা), in Settings under Language. Phones set to Bengali use it on Device default.
+- Changed: numbers stay as 0-9 in Bengali, including dates, times and sizes.
+- Fixed: the Home "used" label is not letter spaced in Bengali, and OTG drives are recognised on Bengali phones.
+- Not yet compiled or tested on a phone.
+
 ## [1.58.0]
 
 - Added: a Coming soon panel in Settings under Language, listing Spanish, Portuguese (Brazil), Indonesian, Bengali, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai. They cannot be chosen yet.

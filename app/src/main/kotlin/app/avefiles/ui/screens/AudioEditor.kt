@@ -62,7 +62,7 @@ private val Quiet = Color(0xFF1C1C20)
 private val Grey = Color(0xFF8A8A92)
 private const val BARS = 160
 
-private fun clock(ms: Long) = "%d:%02d.%d".format(ms / 60_000, ms / 1000 % 60, ms / 100 % 10)
+private fun clock(ms: Long) = "%d:%02d.%d".format(app.avefiles.Words.locale(), ms / 60_000, ms / 1000 % 60, ms / 100 % 10)
 
 @Composable
 fun AudioEditorWindow(model: AveFilesViewModel, path: String) {
@@ -302,7 +302,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                 val seconds = (end - start) / 1000f / fx.speed
                 if (type == "m4a" || type == "mp3") {
                     Chips { listOf(64, 96, 128, 192, 256, 320).forEach { FilterChip(kbps == it, { kbps = it }, { Text("$it kbps") }) } }
-                    Text(Words.of(R.string.x_about_mb, "%.1f".format(seconds * kbps / 8000)))
+                    Text(Words.of(R.string.x_about_mb, "%.1f".format(app.avefiles.Words.locale(), seconds * kbps / 8000)))
                     OutlinedTextField(title, { title = it }, label = { Text(stringResource(R.string.ui_title)) }, singleLine = true)
                     OutlinedTextField(artist, { artist = it }, label = { Text(stringResource(R.string.ui_artist)) }, singleLine = true)
                     OutlinedTextField(album, { album = it }, label = { Text(stringResource(R.string.ui_album)) }, singleLine = true)

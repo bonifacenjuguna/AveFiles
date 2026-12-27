@@ -70,7 +70,7 @@ private val Ink = Color(0xFF0B0B10)
 private val Panel = Color(0xFF15151D)
 private val Grey = Color(0xFF8A8A92)
 
-private fun stamp(ms: Long) = "%d:%02d.%d".format(ms / 60_000, ms / 1000 % 60, ms / 100 % 10)
+private fun stamp(ms: Long) = "%d:%02d.%d".format(app.avefiles.Words.locale(), ms / 60_000, ms / 1000 % 60, ms / 100 % 10)
 
 @Composable
 fun VideoEditorWindow(model: AveFilesViewModel, path: String, close: () -> Unit) {
@@ -654,7 +654,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
                     Choices(listOf(0 to stringResource(R.string.ed_auto), 1 to stringResource(R.string.ed_this_frame), 2 to stringResource(R.string.ed_import)), if (coverImage != null) 2 else if (coverAt != null) 1 else 0) {
                         if (it == 2) pickingCover = true else { coverImage = null; coverAt = if (it == 1) editor.playhead else null }
                     }
-                    Text("$w × $h · ${Words.of(R.string.x_about_mb, "%.0f".format(project.duration / 1000f * (bitrate + 128_000) / 8e6f))} · MP4")
+                    Text("$w × $h · ${Words.of(R.string.x_about_mb, "%.0f".format(app.avefiles.Words.locale(), project.duration / 1000f * (bitrate + 128_000) / 8e6f))} · MP4")
                 }
             },
         )

@@ -14,12 +14,12 @@ object AppLanguage {
     const val AMERICAN = "en-US"
     const val CHINESE_SIMPLIFIED = "zh-CN"
     const val HINDI = "hi-IN"
+    const val BENGALI = "bn"
 
     // Planned. The language screen lists these, but they cannot be chosen until their strings exist.
     const val SPANISH = "es"
     const val PORTUGUESE_BRAZIL = "pt-BR"
     const val INDONESIAN = "id"
-    const val BENGALI = "bn"
     const val SWAHILI = "sw"
     const val TURKISH = "tr"
     const val VIETNAMESE = "vi"
@@ -50,6 +50,7 @@ object AppLanguage {
         val phone = phone()
         if (simplifiedChinese(phone)) return CHINESE_SIMPLIFIED
         if (phone.language == "hi") return HINDI
+        if (phone.language == "bn") return BENGALI
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH
     }
 
@@ -60,6 +61,11 @@ object AppLanguage {
     /** Changes the language only, so that font size, rotation and the rest still follow the phone. */
     fun override(tag: String) = Configuration().apply {
         fontScale = 0f
-        setLocale(Locale.forLanguageTag(tag))
+        setLocale(latinDigits(Locale.forLanguageTag(tag)))
     }
+
+    /** Bengali locales count in Bengali digits, but much of the app writes 0-9, so one kind is kept throughout. */
+    fun latinDigits(locale: Locale): Locale =
+        if (locale.language != "bn") locale
+        else Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build()
 }

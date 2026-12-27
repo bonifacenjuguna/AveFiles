@@ -239,7 +239,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         Hold.TRACK_START, Hold.TRACK_END, Hold.TRACK -> now.tracks.firstOrNull { it.id == track?.id }?.let { if (hold == Hold.TRACK) it.start else it.end(now.duration) - it.start }
                         else -> null
                     }
-                    tip = length?.let { last to "%.1fs".format(it / 1000f) }
+                    tip = length?.let { last to "%.1fs".format(app.avefiles.Words.locale(), it / 1000f) }
                     // A layer carried up onto the strip goes back to being a clip.
                     if (hold == Hold.TITLE && (title?.from ?: -1L) >= 0) {
                         val above = lastY < 80.dp.toPx()
@@ -356,7 +356,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
         val step = listOf(500L, 1000, 2000, 5000, 10_000, 30_000, 60_000, 300_000).firstOrNull { it * perMs >= 56.dp.toPx() } ?: 600_000L
         var mark = ((editor.playhead - (size.width / 2 / perMs).toLong()).coerceAtLeast(0) / step) * step
         while (mark <= project.duration && x(mark) < size.width) {
-            label("%d:%02d".format(mark / 60_000, mark / 1000 % 60), x(mark) + 3.dp.toPx(), 14.dp.toPx())
+            label("%d:%02d".format(app.avefiles.Words.locale(), mark / 60_000, mark / 1000 % 60), x(mark) + 3.dp.toPx(), 14.dp.toPx())
             drawLine(Color(0xFF4A4A52), Offset(x(mark), 16.dp.toPx()), Offset(x(mark), 21.dp.toPx()), 1.dp.toPx())
             mark += step
         }
@@ -483,7 +483,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     canvas.restore()
                 }
                 drawRoundRect(Color.White, Offset(left, up), Size(wide, high), round, style = Stroke(2.dp.toPx()))
-                label(if (dropping) Words.of(R.string.m_185_drop_as_layer) else "%.1fs".format(moving.duration / 1000f), left + 6.dp.toPx(), up + high - 6.dp.toPx(), true)
+                label(if (dropping) Words.of(R.string.m_185_drop_as_layer) else "%.1fs".format(app.avefiles.Words.locale(), moving.duration / 1000f), left + 6.dp.toPx(), up + high - 6.dp.toPx(), true)
             }
         }
         tip?.let { (at, value) ->

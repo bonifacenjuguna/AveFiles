@@ -181,7 +181,7 @@ private fun MiniPlayer(player: Player, lift: MutableFloatState, hide: () -> Unit
     }
 }
 
-private fun time(ms: Int) = "%d:%02d".format(ms / 60000, ms / 1000 % 60)
+private fun time(ms: Int) = "%d:%02d".format(app.avefiles.Words.locale(), ms / 60000, ms / 1000 % 60)
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
