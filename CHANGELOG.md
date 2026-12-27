@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.59.2]
+
+- Fixed: words added to saved file names (copy, edited, new, clean, picture) and the default PDF name follow the app language.
+- Fixed: the language list sorts by the app language's rules.
+- Fixed: punctuation in a Bengali JSON error, and a Chinese rename button that said files for items.
+- Added: checks for leftover English, missing plural forms, untranslated core errors and English in file names.
+- Added: a list of earlier translation mistakes in docs/TRANSLATING.md.
+- Not yet compiled or tested on a phone.
+
 ## [1.59.1]
 
 - Fixed: spaces in some messages were lost in every language ("Keeping" ran into the file name).

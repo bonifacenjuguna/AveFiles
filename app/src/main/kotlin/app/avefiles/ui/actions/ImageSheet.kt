@@ -44,7 +44,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
     val scope = rememberCoroutineScope()
     var files by remember(tool, paths) { mutableStateOf(paths.map(::File)) }
     var rule by remember { mutableStateOf(PictureRule()) }
-    var pdf by remember { mutableStateOf(PdfRule()) }
+    var pdf by remember { mutableStateOf(PdfRule(name = app.avefiles.Words.of(app.avefiles.R.string.z_c0))) }
     var job by remember { mutableStateOf<Job?>(null) }
     var at by remember { mutableIntStateOf(0) }
     var outcome by remember(tool, paths) { mutableStateOf<Outcome?>(null) }

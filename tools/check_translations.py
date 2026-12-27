@@ -22,6 +22,47 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
     failed |= bool(problems)
     print(f"{name}: {len(problems)} problem(s)", *problems, sep="\n  ")
 
+# Names and brands that are meant to stay as they are. Add here only on purpose.
+SAME_AS_ENGLISH = {"app_name", "ui_avefiles", "s_158_pip", "lic_markdown", "w_abc", "m_60_play_store", "ed_nightcore"}
+# Plural forms each language must have. Add a language here before translating it.
+FORMS = {code: {"one", "other"} for code in ("bn", "hi", "es", "pt", "it", "fr", "de", "tr", "sw")}
+FORMS |= {code: {"other"} for code in ("zh", "id", "th", "vi")}
+FORMS["ru"] = {"one", "few", "many", "other"}
+
+english_tree = {e.get("name"): "".join(e.itertext()) for e in ET.parse(root / "res/values/strings.xml").getroot() if e.tag == "string"}
+for path in sorted(root.glob("res/values-*/strings.xml")):
+    name = path.parent.name
+    if name.startswith("values-en"):
+        continue
+    lang, problems = name.split("-")[1], []
+    if lang not in FORMS:
+        problems.append(f"add the plural forms of '{lang}' to FORMS in this script")
+    for e in ET.parse(path).getroot():
+        key = e.get("name")
+        if e.tag == "plurals":
+            gone = FORMS.get(lang, {"other"}) - {i.get("quantity") for i in e}
+            if gone:
+                problems.append(f"plural {key} lacks: {', '.join(sorted(gone))}")
+        elif key not in SAME_AS_ENGLISH and "".join(e.itertext()) == english_tree.get(key) and re.search("[A-Za-z]{2}", english_tree[key]):
+            problems.append(f"still English: {key}")
+    if problems:
+        failed = True
+        print(f"{name}:", *problems, sep="\n  ")
+
+# Errors from the core module reach the screen through CoreWords, so each needs a line there.
+core_words = (root / "kotlin/app/avefiles/CoreWords.kt").read_text(encoding="utf-8")
+for f in (root.parents[2] / "core/src/main").glob("**/*.kt"):
+    for message in re.findall(r'(?:IOException|\bfail)\("([^"$]+)"', f.read_text(encoding="utf-8")):
+        if message != "Expected :" and f'"{message}"' not in core_words:
+            failed = True
+            print(f"{f.name}: add to CoreWords.kt: {message}")
+
+# English added to a file name, such as "photo (edited).jpg".
+for f in root.glob("kotlin/**/*.kt"):
+    for bad in re.findall(r'\} \([a-z]+\)[."]', f.read_text(encoding="utf-8")):
+        failed = True
+        print(f"{f.name}: English in a file name: {bad}")
+
 def values(path):
     return {e.get("name"): "".join(e.itertext()) for e in ET.parse(path).getroot() if e.tag == "string"}
 
@@ -84,6 +125,8 @@ for f in glob.glob(str(root / "kotlin/**/*.kt"), recursive=True):
 # A rough count: quoted text that starts with a capital and has a space in it.
 left = {}
 for f in glob.glob(str(root / "kotlin/**/*.kt"), recursive=True):
+    if pathlib.Path(f).name in ("CoreWords.kt", "Licenses.kt"):  # lookup keys and legal notices
+        continue
     n = len(re.findall(r'"[A-Z][a-z’]* [^"\n]+"', open(f, encoding="utf-8").read()))
     if n:
         left[pathlib.Path(f).name] = n

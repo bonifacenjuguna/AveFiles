@@ -1261,4 +1261,9 @@
     <string name="lic_unicode">PDF फ़ाइलों में लिखने की दिशा और लिपियाँ</string>
     <string name="lic_feather">वे आइकन जिनसे Lucide बना</string>
     <string name="lic_lame">MP3 एन्कोडिंग, अलग लाइब्रेरी के रूप में। सोर्स: lame.sourceforge.io</string>
+    <string name="name_copy">कॉपी</string>
+    <string name="name_edited">बदली हुई</string>
+    <string name="name_new">नई</string>
+    <string name="name_clean">साफ़</string>
+    <string name="name_picture">तस्वीर</string>
 </resources>

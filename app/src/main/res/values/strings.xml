@@ -1251,4 +1251,9 @@
     <string name="lic_unicode">Text direction and scripts in PDF files</string>
     <string name="lic_feather">Icons that Lucide grew from</string>
     <string name="lic_lame">MP3 encoding, as a separate library. Source: lame.sourceforge.io</string>
+    <string name="name_copy">copy</string>
+    <string name="name_edited">edited</string>
+    <string name="name_new">new</string>
+    <string name="name_clean">clean</string>
+    <string name="name_picture">picture</string>
 </resources>

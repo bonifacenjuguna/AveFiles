@@ -92,7 +92,7 @@ internal fun decodeAudio(
 /** Writes the chosen part with its effects. Without [into], a new M4A beside the original. */
 internal fun exportAudio(
     source: File, fromUs: Long, toUs: Long, fx: Fx, peak: Float, into: File? = null,
-    name: String = "${source.nameWithoutExtension} (edited)", type: String = "m4a", kbps: Int = 192,
+    name: String = "${source.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})", type: String = "m4a", kbps: Int = 192,
     stop: () -> Boolean = { false },
     progress: (Float) -> Unit,
 ): File? {

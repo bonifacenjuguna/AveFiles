@@ -91,7 +91,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
     val cancel = remember { java.util.concurrent.atomic.AtomicBoolean(false) }
     var confirm by remember { mutableStateOf(false) }
     var exporting by remember { mutableStateOf(false) }
-    var name by remember { mutableStateOf("${file.nameWithoutExtension} (edited)") }
+    var name by remember { mutableStateOf("${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})") }
     var type by remember { mutableStateOf("m4a") }
     var kbps by remember { mutableIntStateOf(if (startWith == "compress") 96 else 192) }
     var title by remember { mutableStateOf("") }

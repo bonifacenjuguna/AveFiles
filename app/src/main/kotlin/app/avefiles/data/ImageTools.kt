@@ -130,12 +130,12 @@ private fun save(folder: File, name: String, write: (File) -> Unit): File {
 
 fun saveConverted(file: File, rule: PictureRule): File {
     val (bytes, type) = convert(file, rule)
-    return save(file.parentFile!!, "${file.nameWithoutExtension} (new).$type") { it.writeBytes(bytes) }
+    return save(file.parentFile!!, "${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_new)}).$type") { it.writeBytes(bytes) }
 }
 
 fun saveClean(file: File): File {
     val clean = checkNotNull(MetadataStrip.strip(file.readBytes(), turnOf(file))) { Words.of(R.string.m_94_only_jpg_png_and_webp) }
-    return save(file.parentFile!!, "${file.nameWithoutExtension} (clean).${file.extension}") { it.writeBytes(clean) }
+    return save(file.parentFile!!, "${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_clean)}).${file.extension}") { it.writeBytes(clean) }
 }
 
 /** One page per picture. [step] is told the page being made and returns false to stop. */

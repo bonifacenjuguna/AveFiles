@@ -148,7 +148,7 @@ private fun save(
     }
     @Suppress("DEPRECATION")
     val encoder = when (type) { "png" -> Bitmap.CompressFormat.PNG; "webp" -> Bitmap.CompressFormat.WEBP; else -> Bitmap.CompressFormat.JPEG }
-    SafeSave.publish(original.parentFile!!, "${original.nameWithoutExtension} (edited).$type", journal) { part ->
+    SafeSave.publish(original.parentFile!!, "${original.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)}).$type", journal) { part ->
         part.outputStream().use { out.compress(encoder, quality, it) }
     }
 }.getOrElse {

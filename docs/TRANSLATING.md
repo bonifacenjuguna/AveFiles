@@ -22,6 +22,28 @@ Never type visible text into Kotlin. Add it to `values/strings.xml` and use `str
 
 Outside composables, use `Words.of(R.string.name, args)`.
 
+# Mistakes made in earlier languages
+
+Check each of these before releasing a new one.
+
+| What went wrong | What to do | Checked by script |
+|---|---|---|
+| Spaces vanished and words ran together | Quote values with edge or double spaces | Yes |
+| Two labels shared one word and got the wrong icon | Give them different words | Yes |
+| English stayed inside a translation file | Translate it, or list a real brand name in `SAME_AS_ENGLISH` | Yes (whole values only) |
+| A plural form was missing | Add the language to `FORMS` with every form it needs | Yes |
+| English was added to saved file names, like "(edited)" | Use the `name_…` strings | Yes (this pattern) |
+| The default PDF name and the sorting of the language list stayed English | Use `Words.of` and `Words.locale()`, never `Locale.UK` | No |
+| Errors from the core module showed in English | Add them to `CoreWords.kt` | Yes (literal `IOException` and `fail` messages) |
+| Dates and "time ago" followed the phone, not the app | Use `Words.date` and `Words.ago` | No |
+| Numbers ignored the app language | Format with `Words.locale()` | Yes |
+| Widget and notification kept the old language | Test both after switching | No |
+| USB drives showed as memory cards | Check `data/StorageVolumes.kt` on a phone in that language | No |
+| Letter spacing broke Hindi and Bengali script | Check the Home "used" label and other spaced labels | No |
+| Long words were cut off under icons | Check narrow buttons on a phone | No |
+| Privacy and licences pages stayed English | Add `privacy-<lang>.txt` and the `lic_…` strings | Privacy: yes |
+| Punctuation was copied from English | Use the language's own full stop and quotes | No |
+
 # Planned languages
 
 Spanish, Portuguese (Brazil), Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

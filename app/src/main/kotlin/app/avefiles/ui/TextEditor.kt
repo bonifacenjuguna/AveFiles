@@ -113,7 +113,7 @@ fun TextEditor(model: AveFilesViewModel, session: TextSession, close: () -> Unit
         scope.launch {
             val target = withContext(Dispatchers.IO) {
                 runCatching {
-                    val to = if (!copy) file else FileNames.free(file.parentFile!!, "${file.nameWithoutExtension} (copy).${file.extension}", false)
+                    val to = if (!copy) file else FileNames.free(file.parentFile!!, "${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_copy)}).${file.extension}", false)
                     TextEdit.safeWrite(to, out)
                     to
                 }.getOrNull()

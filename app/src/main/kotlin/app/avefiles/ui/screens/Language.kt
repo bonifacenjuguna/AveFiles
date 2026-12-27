@@ -88,7 +88,7 @@ internal fun LanguagePage(choice: String, choose: (String) -> Unit, close: () ->
     val known = languages.any { Locale.forLanguageTag(it.tag).language == phone.language } &&
         (phone.language != "zh" || AppLanguage.simplifiedChinese(phone))
     var query by rememberSaveable { mutableStateOf("") }
-    val collator = Collator.getInstance(Locale.UK)
+    val collator = Collator.getInstance(app.avefiles.Words.locale())
     val shown = languages.map { it to stringResource(it.label) }
         .filter { it.second.contains(query.trim(), ignoreCase = true) }
         .sortedWith { one, other -> collator.compare(one.second, other.second) }

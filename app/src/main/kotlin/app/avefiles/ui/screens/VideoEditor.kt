@@ -467,7 +467,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
                     val at = c.from + ((time - p.startOf(i)) * c.speed).toLong()
                     lastPicture(c.copy(to = at + 60), w, h, p.fill)?.let { picture ->
                         paintOver(android.graphics.Canvas(picture), w.toFloat(), h.toFloat(), p, time, old.toMap(), images.toMap())
-                        SafeSave.publish(File(path).parentFile!!, "${File(path).nameWithoutExtension} (picture).jpg", journal) { part ->
+                        SafeSave.publish(File(path).parentFile!!, "${File(path).nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_picture)}).jpg", journal) { part ->
                             part.outputStream().use { picture.compress(Bitmap.CompressFormat.JPEG, 95, it) }
                         }
                     }
@@ -629,7 +629,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
         scope.launch { withContext(Dispatchers.IO) { coverBytes(files.first()) }?.let { coverImage = it; coverAt = null } ?: run { message = Words.of(R.string.m_16_could_not_read_that_picture) } }
     }
     if (exporting) {
-        var name by remember { mutableStateOf("${File(path).nameWithoutExtension} (edited)") }
+        var name by remember { mutableStateOf("${File(path).nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})") }
         var short by remember { mutableIntStateOf(if (startWith == "compress") 480 else 1080) }
         var fps by remember { mutableIntStateOf(0) }
         var quality by remember { mutableIntStateOf(1) }

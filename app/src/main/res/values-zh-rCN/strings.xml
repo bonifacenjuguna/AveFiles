@@ -1098,7 +1098,7 @@
     <string name="c_tracks">库中有 %1$s 首曲目</string>
     <string name="c_under_day">不到1天</string>
     <string name="c_days">%1$s天</string>
-    <plurals name="rename_items_1"><item quantity="other">重命名 %1$s 个文件</item></plurals>
+    <plurals name="rename_items_1"><item quantity="other">重命名 %1$s 项</item></plurals>
     <plurals name="rename_items_2"><item quantity="other">重命名 %1$s 项</item></plurals>
     <plurals name="delete_files"><item quantity="other">删除 %1$s 个文件？</item></plurals>
     <plurals name="last_moved"><item quantity="other">上次：移动了 %1$s 个文件</item></plurals>
@@ -1230,4 +1230,9 @@
     <string name="lic_unicode">PDF 文件中的文字方向和书写系统</string>
     <string name="lic_feather">Lucide 的前身图标</string>
     <string name="lic_lame">MP3 编码，作为独立的库。源码：lame.sourceforge.io</string>
+    <string name="name_copy">副本</string>
+    <string name="name_edited">已编辑</string>
+    <string name="name_new">新</string>
+    <string name="name_clean">已清理</string>
+    <string name="name_picture">画面</string>
 </resources>

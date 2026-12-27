@@ -1212,7 +1212,7 @@
     <string name="z_cannot_read">%1$s পড়া যায় না</string>
     <string name="z_line">%1$s (লাইন %2$s)</string>
     <string name="z_colon">: থাকার কথা</string>
-    <string name="z_comma">, অথবা %1$s থাকার কথা</string>
+    <string name="z_comma">“,” অথবা “%1$s” থাকার কথা</string>
     <string name="doc_unreadable">ফাইলটি খুব বড় অথবা পড়া যাচ্ছে না।</string>
     <string name="language_spanish">স্প্যানিশ (Español)</string>
     <string name="language_portuguese_brazil">পর্তুগিজ, ব্রাজিল (Português)</string>
@@ -1250,4 +1250,9 @@
     <string name="lic_unicode">PDF ফাইলে লেখার দিক ও লিপি</string>
     <string name="lic_feather">যে আইকন থেকে Lucide এসেছে</string>
     <string name="lic_lame">MP3 এনকোডিং, আলাদা লাইব্রেরি হিসেবে। সোর্স: lame.sourceforge.io</string>
+    <string name="name_copy">কপি</string>
+    <string name="name_edited">সম্পাদিত</string>
+    <string name="name_new">নতুন</string>
+    <string name="name_clean">পরিষ্কার</string>
+    <string name="name_picture">ছবি</string>
 </resources>
