@@ -1,0 +1,7 @@
+1.54.0 is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (switching between British and American English, language search). Then the new features, starting with swipe clean-up. Follow docs/HANDOFF.md and the design rules in docs/PRODUCT.md.
+
+Current version: 1.56.1
+
+## Translation rule (applies to every change)
+
+Any new or changed UI, tool, message or feature must add its text to `values/strings.xml` and to **every** full translation in the same change. Never type visible text into Kotlin. Run `python3 tools/check_translations.py` before finishing. See `docs/TRANSLATING.md`.
