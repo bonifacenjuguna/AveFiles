@@ -149,7 +149,6 @@
     <string name="all">All</string>
     <string name="find">Search</string>
     <string name="share">Share</string>
-    <string name="select_day">Select this day</string>
     <string name="apps">Apps</string>
     <string name="archives">Archives</string>
     <string name="search_files">Search your files</string>
@@ -317,7 +316,6 @@
     <string name="selected_to_trash">Selected. Empty Trash afterwards to free the space.</string>
     <string name="selected_forever">Selected. Deleting is permanent.</string>
     <string name="delete_selected">Delete selected (%1$d)</string>
-    <string name="free_only">%1$s free</string>
     <string name="reclaim">Reclaim space</string>
     <plurals name="delete_forever_title">
         <item quantity="one">Delete %d item forever?</item>
@@ -355,7 +353,9 @@
     <string name="ringtone">Ringtone</string>
     <string name="message_tone">Message tone</string>
     <string name="alarm_tone">Alarm</string>
-    <string name="set_as_done">Sound set</string>
+    <string name="ringtone_set">Ringtone set</string>
+    <string name="message_tone_set">Message tone set</string>
+    <string name="alarm_set">Alarm sound set</string>
     <string name="set_as_allow">Allow this, then choose Set as again</string>
     <string name="mini_window">Mini window</string>
 </resources>

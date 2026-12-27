@@ -1,13 +1,8 @@
 package com.aveonix.app.ui.screens
 
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import com.aveonix.app.ui.fastScroll
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.provider.MediaStore
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -18,9 +13,7 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -38,7 +31,7 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private class ToolEntry(val group: String, val name: String, val icon: ImageVector, val colours: List<Color>, val open: () -> Unit)
+private class ToolEntry(val group: String, val name: String, val icon: ImageVector, val open: () -> Unit)
 
 /** A searchable grid in named groups, so that new tools only need one line each. */
 @Composable
@@ -56,18 +49,18 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
         model.storagePage = page
     }
     val tools = listOf(
-        ToolEntry("Create", "Photo editor", Glyphs.PhotoStudio, listOf(Color(0xFFFF4D8D), Color(0xFFFF7A45), Color(0xFFFFC53D))) { studio = "photo" },
-        ToolEntry("Create", "Video editor", Glyphs.VideoStudio, listOf(Color(0xFF7C5CFF), Color(0xFF3B82F6), Color(0xFF22D3EE))) { studio = "video" },
-        ToolEntry("Create", "Audio editor", Glyphs.AudioStudio, listOf(Color(0xFF059669), Color(0xFF14B8A6), Color(0xFF38BDF8))) { studio = "audio" },
-        ToolEntry("Create", "Resize & convert", Glyphs.Resize, listOf(Color(0xFFF59E0B), Color(0xFFEF4444))) { studio = "resize" },
-        ToolEntry("Create", "Images to PDF", Glyphs.Document, listOf(Color(0xFFEF4444), Color(0xFFEC4899))) { studio = "pdf" },
-        ToolEntry("Storage", stringResource(R.string.reclaim), Glyphs.Pie, listOf(Color(0xFF0EA5E9), Color(0xFF6366F1))) { storage(StoragePage.RECLAIM) },
-        ToolEntry("Storage", stringResource(R.string.duplicates), Glyphs.Copy, listOf(Color(0xFFA855F7), Color(0xFFEC4899))) { storage(StoragePage.DUPLICATES) },
-        ToolEntry("Storage", stringResource(R.string.clean_up), Glyphs.Trash, listOf(Color(0xFF65A30D), Color(0xFF10B981))) { storage(StoragePage.CLEAN_UP) },
-        ToolEntry("Storage", stringResource(R.string.folder_sizes), Glyphs.Folder, listOf(Color(0xFFEAB308), Color(0xFFF97316))) { storage(StoragePage.SIZES) },
-        ToolEntry("Storage", stringResource(R.string.organise), Glyphs.Sort, listOf(Color(0xFF06B6D4), Color(0xFF3B82F6))) { storage(StoragePage.ORGANISE) },
-        ToolEntry("Privacy", stringResource(R.string.hidden_files), Glyphs.EyeOff, listOf(Color(0xFF475569), Color(0xFF6366F1))) { hidden = true },
-        ToolEntry("Privacy", "Remove details", Glyphs.Wand, listOf(Color(0xFFF43F5E), Color(0xFF8B5CF6))) { studio = "clean" },
+        ToolEntry("Create", "Photo editor", Glyphs.PhotoStudio) { studio = "photo" },
+        ToolEntry("Create", "Video editor", Glyphs.VideoStudio) { studio = "video" },
+        ToolEntry("Create", "Audio editor", Glyphs.AudioStudio) { studio = "audio" },
+        ToolEntry("Create", "Resize & convert", Glyphs.Resize) { studio = "resize" },
+        ToolEntry("Create", "Images to PDF", Glyphs.Document) { studio = "pdf" },
+        ToolEntry("Storage", stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
+        ToolEntry("Storage", stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
+        ToolEntry("Storage", stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
+        ToolEntry("Storage", stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
+        ToolEntry("Storage", stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
+        ToolEntry("Privacy", stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
+        ToolEntry("Privacy", "Remove details", Glyphs.Wand) { studio = "clean" },
     ).filter { it.name.contains(query.trim(), ignoreCase = true) }
     if (hidden) {
         HiddenFiles(model) { hidden = false }
@@ -86,8 +79,8 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
                 }
                 items(list.size) { i ->
                     Column(Modifier.clickable { if (!model.needsAccess()) list[i].open() }.padding(vertical = 8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                        Box(Modifier.size(56.dp).clip(CircleShape).background(Brush.linearGradient(list[i].colours)), Alignment.Center) {
-                            Icon(list[i].icon, null, Modifier.size(26.dp), tint = Color.White)
+                        Box(Modifier.size(56.dp).clip(CircleShape).background(MaterialTheme.colorScheme.onBackground), Alignment.Center) {
+                            Icon(list[i].icon, null, Modifier.size(26.dp), tint = MaterialTheme.colorScheme.background)
                         }
                         Text(list[i].name, Modifier.padding(top = 6.dp), style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
                     }

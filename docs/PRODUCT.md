@@ -225,7 +225,7 @@ Design direction: Gallery (your files are the design) plus Deck (layered sheets 
 - Big moments for opening and moving; instant response for scrolling.
 - Real thumbnails first.
 - **No cards.** No boxed, tinted or rounded blocks around rows or sections; use flat rows, spacing and thin dividers. The only exception is the existing Home page cards.
-- **No gradients.**
+- **No gradients.** Tool icons are plain black and white circles.
 - **No emoji as icons.** Use the app's own vector glyphs.
 - Do not redesign a page that was not asked for.
 - Browse sorts but never splits the list into headed groups.
@@ -245,7 +245,7 @@ Design direction: Gallery (your files are the design) plus Deck (layered sheets 
 
 | Where | Transition |
 |---|---|
-| App launch | The top sheet of the Deck rises and the others settle behind it |
+| App launch | No custom intro (not in use; removed in 1.52.0) |
 | Bottom tabs | Content slides in the tab's direction; the indicator stretches, then snaps |
 | Drawer | Screen scales and tilts back; drawer items follow one after another |
 | Open folder | Folder unfolds from the tapped spot and folds back on return |
@@ -288,7 +288,7 @@ Every transition uses one of three springs. Starting values for Compose, to be t
 | Moment | Behaviour |
 |---|---|
 | First launch | A short line says why file access is needed, with one button to grant it |
-| Access granted | The Deck assembles itself |
+| Access granted | No custom animation |
 | Access denied | Explain what cannot be shown and offer to try again |
 | Empty folder | The sheet stays, with actions to create a folder or move files here |
 | Loading | Placeholders in the final layout, replaced in place by real content |

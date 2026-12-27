@@ -68,7 +68,7 @@ open class MainActivity : ComponentActivity() {
         val coldStart = savedInstanceState == null
         if (coldStart) receive(intent)
         Shortcuts.publish(this)
-        setContent { AveonixApp(playIntro = coldStart) }
+        setContent { AveonixApp() }
     }
 }
 

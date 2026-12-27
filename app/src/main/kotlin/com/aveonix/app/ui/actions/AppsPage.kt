@@ -1,6 +1,5 @@
 package com.aveonix.app.ui.actions
 
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.HorizontalDivider
 import com.aveonix.app.ui.autoFocus
 import com.aveonix.app.ui.fastScroll
@@ -35,7 +34,6 @@ import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*

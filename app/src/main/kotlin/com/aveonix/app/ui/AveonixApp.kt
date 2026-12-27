@@ -51,7 +51,7 @@ import com.aveonix.app.ui.theme.Motion
 import com.aveonix.app.ui.theme.isDark
 
 @Composable
-fun AveonixApp(playIntro: Boolean, model: AveonixViewModel = viewModel()) {
+fun AveonixApp(model: AveonixViewModel = viewModel()) {
     val context = LocalContext.current
     val dark = isDark(model.themeMode)
     val systemAnimationsOff = remember {
@@ -76,20 +76,6 @@ fun AveonixApp(playIntro: Boolean, model: AveonixViewModel = viewModel()) {
     CompositionLocalProvider(LocalReducedMotion provides (model.reduceMotion || systemAnimationsOff)) {
         AveonixTheme(dark, model.themeMode == com.aveonix.app.data.ThemeMode.BLACK) {
             Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                var intro by rememberSaveable { mutableStateOf(playIntro) }
-                var wasDenied by rememberSaveable { mutableStateOf(false) }
-                LaunchedEffect(model.hasAccess) {
-                    when (model.hasAccess) {
-                        false -> wasDenied = true
-                        // Access was just granted: the Deck assembles itself.
-                        true -> if (wasDenied) {
-                            wasDenied = false
-                            intro = true
-                        }
-                        null -> Unit
-                    }
-                }
-
                 val granted = model.hasAccess
                 if (granted == true || (granted == false && model.skippedAccess)) Shell(model)
                 if (granted == true) {

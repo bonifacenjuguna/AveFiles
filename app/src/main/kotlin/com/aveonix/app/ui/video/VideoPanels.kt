@@ -1,5 +1,6 @@
 package com.aveonix.app.ui.video
 
+import androidx.lifecycle.viewModelScope
 import com.aveonix.app.ui.RulerBar
 import androidx.compose.foundation.layout.Box
 import androidx.compose.ui.text.font.FontWeight
@@ -7,10 +8,7 @@ import com.aveonix.app.ui.Pick
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.PaddingValues
-import android.provider.OpenableColumns
 import android.widget.Toast
-import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContracts
 import android.content.Context
 import android.graphics.Bitmap
 import android.media.MediaScannerConnection
@@ -228,7 +226,6 @@ private fun Queue(model: AveonixViewModel) {
 private fun More(model: AveonixViewModel, texture: TextureView?, close: () -> Unit) {
     val video = model.video
     val context = LocalContext.current
-    val scope = rememberCoroutineScope()
     val path = video.current?.path ?: return
     Toggle(R.string.mini_window, video.miniWindow, Glyphs.Pip, video::chooseMiniWindow)
     Toggle(R.string.auto_next, video.autoNext, Glyphs.Next, video::chooseAutoNext)
@@ -255,8 +252,8 @@ private fun More(model: AveonixViewModel, texture: TextureView?, close: () -> Un
         // Read the picture on screen first; writing it happens in the background.
         val picture = texture?.getBitmap(video.width, video.height)
         close()
-        if (picture != null) scope.launch {
-            val saved = withContext(Dispatchers.IO) { saveFrame(context, picture) }
+        if (picture != null) model.viewModelScope.launch {
+            val saved = withContext(Dispatchers.IO) { saveFrame(context.applicationContext, picture) }
             model.show(if (saved) R.string.frame_saved else R.string.problem_failed)
         }
     }

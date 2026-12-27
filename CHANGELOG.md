@@ -62,6 +62,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Editor history can be cleared one item at a time or all at once.
 - Not yet compiled or tested on a phone.
 
+## [1.52.0]
+
+- The video player's lock also holds the screen rotation.
+- Audio track and Mute have different icons.
+- Fixed: the message after Save this frame now appears.
+- Set as uses a bell and says which sound was set.
+- Tools: plain black and white circles, no gradients.
+- Audio buttons no longer include Shuffle.
+- Removed unused code, imports, icons and strings.
+
 ## [1.51.1]
 
 - Storage ring liquid: whitish on dark themes, blue on light.

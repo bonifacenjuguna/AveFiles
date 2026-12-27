@@ -13,7 +13,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import com.aveonix.app.AveonixViewModel
-import com.aveonix.app.R
 import com.aveonix.app.ui.icons.Glyphs
 import com.aveonix.core.FileKind
 import com.aveonix.core.FileKinds

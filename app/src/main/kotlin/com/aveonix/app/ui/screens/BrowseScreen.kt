@@ -1,7 +1,6 @@
 package com.aveonix.app.ui.screens
 
 import com.aveonix.app.ui.fastScroll
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import android.content.Intent
 import com.aveonix.app.WindowActivity
 import androidx.compose.material3.DropdownMenu
@@ -45,7 +44,6 @@ import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton

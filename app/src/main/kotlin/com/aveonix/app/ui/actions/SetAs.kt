@@ -44,7 +44,7 @@ fun SetAsDialog(model: AveonixViewModel) {
         }
         return
     }
-    fun apply(type: Int) {
+    fun apply(type: Int, done: Int) {
         model.setAs = null
         if (!Settings.System.canWrite(context)) {
             // Android asks for this once, on its own screen.
@@ -55,7 +55,7 @@ fun SetAsDialog(model: AveonixViewModel) {
         val app = context.applicationContext
         MediaScannerConnection.scanFile(app, arrayOf(path), null) { _, uri ->
             val ok = uri != null && runCatching { RingtoneManager.setActualDefaultRingtoneUri(app, type, uri) }.isSuccess
-            android.os.Handler(app.mainLooper).post { model.show(if (ok) R.string.set_as_done else R.string.problem_failed) }
+            android.os.Handler(app.mainLooper).post { model.show(if (ok) done else R.string.problem_failed) }
         }
     }
     AlertDialog(
@@ -63,8 +63,11 @@ fun SetAsDialog(model: AveonixViewModel) {
         title = { Text(stringResource(R.string.set_as)) },
         text = {
             Column {
-                listOf(R.string.ringtone to RingtoneManager.TYPE_RINGTONE, R.string.message_tone to RingtoneManager.TYPE_NOTIFICATION, R.string.alarm_tone to RingtoneManager.TYPE_ALARM)
-                    .forEach { (label, type) -> TextButton({ apply(type) }) { Text(stringResource(label)) } }
+                listOf(
+                    Triple(R.string.ringtone, RingtoneManager.TYPE_RINGTONE, R.string.ringtone_set),
+                    Triple(R.string.message_tone, RingtoneManager.TYPE_NOTIFICATION, R.string.message_tone_set),
+                    Triple(R.string.alarm_tone, RingtoneManager.TYPE_ALARM, R.string.alarm_set),
+                ).forEach { (label, type, done) -> TextButton({ apply(type, done) }) { Text(stringResource(label)) } }
             }
         },
         confirmButton = { TextButton({ model.setAs = null }) { Text(stringResource(R.string.close)) } },

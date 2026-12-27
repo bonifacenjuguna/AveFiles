@@ -121,9 +121,11 @@ fun VideoScreen(model: AveonixViewModel) {
         onDispose { view.keepScreenOn = false }
     }
 
-    LaunchedEffect(full, orientation, pip) {
+    LaunchedEffect(full, orientation, pip, locked) {
         if (pip) return@LaunchedEffect
         activity?.requestedOrientation = when {
+            // Locking holds the screen the way it is, until it is unlocked.
+            locked -> ActivityInfo.SCREEN_ORIENTATION_LOCKED
             !full -> ActivityInfo.SCREEN_ORIENTATION_UNSPECIFIED
             orientation == 1 -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_LANDSCAPE
             else -> ActivityInfo.SCREEN_ORIENTATION_SENSOR_PORTRAIT

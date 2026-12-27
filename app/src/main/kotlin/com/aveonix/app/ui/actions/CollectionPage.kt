@@ -221,7 +221,7 @@ fun CollectionPage(model: AveonixViewModel) {
                                 if (chosen.size == 2) DropdownMenuItem({ Text("Compare") }, { more = false; model.compare(chosen.map { it.path }) }, leadingIcon = { Icon(Glyphs.Copy, null) })
                                 if (chosen.size == 1) item(R.string.info, Glyphs.Info) { model.details = chosen.first().path }
                                 if (chosen.size == 1 && chosen.first().kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.clearSelection(); model.setAs = chosen.first().path }
-                                if (chosen.size == 1 && com.aveonix.core.FileKinds.of(chosen.first().path) == com.aveonix.core.FileKind.AUDIO) item(R.string.set_as, Glyphs.Audio) { model.setAs = chosen.first().path }
+                                if (chosen.size == 1 && com.aveonix.core.FileKinds.of(chosen.first().path) == com.aveonix.core.FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = chosen.first().path }
                                 item(R.string.move_to_vault, Glyphs.Lock) { model.moveToVault(chosen.map { it.path }) }
                             }
                         }
@@ -259,7 +259,6 @@ fun CollectionPage(model: AveonixViewModel) {
                 }
                 if (!mixed && songs.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button({ model.player.play(songs, 0) }) { Text(stringResource(R.string.play_all)) }
-                    OutlinedButton({ model.player.play(songs.shuffled(), 0) }) { Text(stringResource(R.string.shuffle)) }
                     OutlinedButton({ model.audioPage = AudioPage.Playlists }) { Text(stringResource(R.string.playlists)) }
                     OutlinedButton({ model.audioPage = AudioPage.History }) { Text(stringResource(R.string.history)) }
                 }
@@ -371,7 +370,7 @@ fun CollectionPage(model: AveonixViewModel) {
                                                 item(R.string.open_label, Glyphs.PlayLine) { open(entry) }
                                                 item(R.string.info, Glyphs.Info) { model.details = entry.path }
                                                 if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.setAs = entry.path }
-                                                if (com.aveonix.core.FileKinds.of(entry.path) == com.aveonix.core.FileKind.AUDIO) item(R.string.set_as, Glyphs.Audio) { model.setAs = entry.path }
+                                                if (com.aveonix.core.FileKinds.of(entry.path) == com.aveonix.core.FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = entry.path }
                                                 if (com.aveonix.core.FileKinds.of(entry.name) == com.aveonix.core.FileKind.AUDIO) item(R.string.edit_audio, Glyphs.Scissors) { model.audioEdit = entry.path }
                                                 if (com.aveonix.core.FileKinds.of(entry.name) == com.aveonix.core.FileKind.VIDEO) item(R.string.open_in_editor, Glyphs.Edit) { model.videoEdit = entry.path }
                                                 item(R.string.share, Glyphs.Share) { shareFiles(context, listOf(entry.path)) }

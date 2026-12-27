@@ -1,13 +1,8 @@
 package com.aveonix.app.ui.screens
 
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import com.aveonix.app.ui.fastScroll
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
-import android.graphics.Bitmap
-import android.graphics.BitmapFactory
 import android.provider.MediaStore
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -17,21 +12,10 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.asImageBitmap
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
-import com.aveonix.app.AveonixViewModel
-import com.aveonix.app.ImageTool
-import com.aveonix.app.R
-import com.aveonix.app.StoragePage
-import com.aveonix.app.Tab
-import com.aveonix.app.ui.HiddenFiles
 import com.aveonix.app.ui.icons.Glyphs
 import com.aveonix.core.FileEntry
 import java.io.File

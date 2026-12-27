@@ -5,10 +5,8 @@ package com.aveonix.app.ui.screens
 import android.graphics.Bitmap
 import kotlinx.coroutines.isActive
 import kotlinx.coroutines.CoroutineScope
-import androidx.compose.ui.graphics.Brush
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.compose.rememberLauncherForActivityResult
-import android.os.Build
 import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.media.MediaScannerConnection
@@ -39,9 +37,7 @@ import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
@@ -356,13 +352,6 @@ private fun VideoEditor(model: AveonixViewModel, path: String, close: () -> Unit
         }
     }
 
-    /** Puts a clip after the one under the playhead. */
-    fun insert(next: Clip) {
-        val p = editor.project
-        val i = p.indexAt(editor.playhead) + 1
-        editor.change(p.copy(clips = p.clips.toMutableList().apply { add(i.coerceAtMost(size), next) }))
-        editor.select(clip = next.id)
-    }
     fun replace(next: Clip) {
         editor.change(next)
         editor.select(clip = next.id)
@@ -396,25 +385,6 @@ private fun VideoEditor(model: AveonixViewModel, path: String, close: () -> Unit
         }
     }
 
-    val addPhotos = rememberLauncherForActivityResult(ActivityResultContracts.GetMultipleContents()) { chosen ->
-        if (chosen.isNotEmpty()) work("Adding photos") {
-            chosen.forEachIndexed { i, uri ->
-                val next = withContext(Dispatchers.IO) {
-                    readPhoto(context, uri)?.let { photo ->
-                        // A copy is kept, so that the slow zoom can be turned on later.
-                        val copy = File(madeFolder(context), "source-${System.nanoTime()}.jpg")
-                        copy.outputStream().use { photo.compress(Bitmap.CompressFormat.JPEG, 95, it) }
-                        photoClip(context, photo, false, editor.newId(), copy.path) { !isActive }
-                    }
-                }
-                if (next != null) {
-                    editor.change(editor.project.copy(clips = editor.project.clips + next))
-                    editor.select(clip = next.id)
-                } else message = "A photo could not be added"
-                progress = (i + 1f) / chosen.size
-            }
-        }
-    }
     val addPicture = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) scope.launch {
             val file = withContext(Dispatchers.IO) {

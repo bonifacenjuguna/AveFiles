@@ -95,7 +95,7 @@ fun VideoControls(
                     Press(Glyphs.Back, R.string.back_label) { model.video.close() }
                     Text(entry.name.substringBeforeLast('.'), Modifier.weight(1f), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
                     Press(Glyphs.Captions, R.string.subtitles, 44, video.subtitleFile != null || video.textTrack >= 0, words = false) { onPanel(Panel.SUBTITLES) }
-                    Press(Glyphs.Volume, R.string.audio_track, 44, words = false) { onPanel(Panel.AUDIO) }
+                    Press(Glyphs.Tracks, R.string.audio_track, 44, words = false) { onPanel(Panel.AUDIO) }
                     Press(Glyphs.More, R.string.info, 44) { onPanel(Panel.MORE) }
                 }
 
@@ -124,7 +124,7 @@ fun VideoControls(
                         Tool(Glyphs.Gauge, "${video.speed}x") { onPanel(Panel.SPEED) }
                         Tool(Glyphs.Resize, stringResource(R.string.display)) { onPanel(Panel.DISPLAY) }
                         Tool(Glyphs.Gear, stringResource(R.string.equalizer)) { onPanel(Panel.SOUND) }
-                        Tool(Glyphs.Volume, stringResource(if (muted) R.string.tool_unmute else R.string.tool_mute)) {
+                        Tool(if (muted) Glyphs.VolumeOff else Glyphs.Volume, stringResource(if (muted) R.string.tool_unmute else R.string.tool_mute)) {
                             audio.adjustStreamVolume(AudioManager.STREAM_MUSIC, AudioManager.ADJUST_TOGGLE_MUTE, 0)
                             muted = !muted
                             onTouch()
