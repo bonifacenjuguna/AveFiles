@@ -6,12 +6,13 @@ import android.content.res.Configuration
 import android.content.res.Resources
 import java.util.Locale
 
-/** Which English the screens are written in. */
+/** Which language the screens are written in. */
 object AppLanguage {
     /** Follow the phone. This is what a new install does. */
     const val DEVICE = "device"
     const val BRITISH = "en-GB"
     const val AMERICAN = "en-US"
+    const val CHINESE_SIMPLIFIED = "zh-CN"
 
     private fun preferences(context: Context) = context.getSharedPreferences("language", Context.MODE_PRIVATE)
 
@@ -30,8 +31,13 @@ object AppLanguage {
         val chosen = choice(context)
         if (chosen != DEVICE) return chosen
         val phone = phone()
+        if (simplifiedChinese(phone)) return CHINESE_SIMPLIFIED
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH
     }
+
+    /** Traditional Chinese readers are not given Simplified by default. */
+    fun simplifiedChinese(locale: Locale) = locale.language == "zh" &&
+        (locale.script == "Hans" || (locale.script != "Hant" && locale.country !in setOf("TW", "HK", "MO")))
 
     /** Changes the language only, so that font size, rotation and the rest still follow the phone. */
     fun override(tag: String) = Configuration().apply {

@@ -213,8 +213,8 @@ private fun Songs(model: AveonixViewModel, paths: List<String>, list: String?) {
     }
     if (list != null && sure) AlertDialog(
         onDismissRequest = { sure = false },
-        title = { Text("Delete playlist?") },
-        text = { Text("The songs stay on your phone.") },
+        title = { Text(stringResource(R.string.ui_delete_playlist)) },
+        text = { Text(stringResource(R.string.ui_the_songs_stay_on_your_phone)) },
         confirmButton = {
             com.aveonix.app.ui.IconAct({
                 library.delete(list)
@@ -278,7 +278,7 @@ fun SoundControls(model: AveonixViewModel, withSpeed: Boolean = true, padding: P
         val row = rememberLazyListState(sound.chosen.coerceAtLeast(0))
         LazyRow(state = row, horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             itemsIndexed(sound.presets) { i, preset -> Pick(sound.chosen == i, preset) { sound.preset(i) } }
-            if (sound.chosen < 0) item { Pick(true, "Custom") {} }
+            if (sound.chosen < 0) item { Pick(true, stringResource(R.string.s_54_custom)) {} }
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 4.dp)) {
             sound.levels.forEachIndexed { i, level ->

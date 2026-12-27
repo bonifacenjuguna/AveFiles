@@ -362,7 +362,7 @@ fun VideoScreen(model: AveonixViewModel) {
                     Modifier.align(if (jump > 0) Alignment.CenterEnd else Alignment.CenterStart).padding(32.dp),
                 )
                 if (abs(swipe) > 0.18f) Badge(
-                    if (swipe < 0) "Next video" else "Previous video",
+                    if (swipe < 0) stringResource(R.string.s_159_next_video) else stringResource(R.string.s_160_previous_video),
                     Modifier.align(if (swipe < 0) Alignment.CenterEnd else Alignment.CenterStart).padding(32.dp),
                 )
                 // Same spot and size as the double tap card.

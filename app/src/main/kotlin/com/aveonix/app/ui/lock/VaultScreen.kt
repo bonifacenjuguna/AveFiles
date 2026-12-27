@@ -1,40 +1,76 @@
 package com.aveonix.app.ui.lock
 
+import androidx.compose.ui.res.pluralStringResource
 import androidx.activity.compose.BackHandler
+import androidx.compose.ui.res.pluralStringResource
 import androidx.activity.compose.LocalActivity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.background
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.layout.*
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.material3.*
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.PasswordVisualTransformation
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.pluralStringResource
 import androidx.lifecycle.Lifecycle
+import androidx.compose.ui.res.pluralStringResource
 import androidx.lifecycle.LifecycleOwner
+import androidx.compose.ui.res.pluralStringResource
 import androidx.lifecycle.compose.LifecycleEventEffect
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.app.AveonixViewModel
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.app.R
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.app.VaultPage
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.app.data.Unlock
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.app.ui.actions.HoldButton
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.app.ui.icons.Glyphs
+import androidx.compose.ui.res.pluralStringResource
 import com.aveonix.core.VaultSecret
+import androidx.compose.ui.res.pluralStringResource
 import kotlinx.coroutines.Dispatchers
+import androidx.compose.ui.res.pluralStringResource
 import kotlinx.coroutines.delay
+import androidx.compose.ui.res.pluralStringResource
 import kotlinx.coroutines.launch
+import androidx.compose.ui.res.pluralStringResource
 import kotlinx.coroutines.withContext
 
 /** Flat full pages: no cards, one thing to do on each. */
@@ -51,9 +87,9 @@ fun VaultScreen(model: AveonixViewModel) {
     Surface(Modifier.fillMaxSize()) {
         Box(Modifier.safeDrawingPadding().imePadding()) {
             when {
-                page == VaultPage.RESET -> Door("Reset vault", close) { Reset(model) }
+                page == VaultPage.RESET -> Door(stringResource(R.string.vault_reset), close) { Reset(model) }
                 model.vault.isOpen -> VaultContents(model, close)
-                else -> Door("Vault", close) { Enter(model) }
+                else -> Door(stringResource(R.string.s_72_vault), close) { Enter(model) }
             }
         }
     }
@@ -107,9 +143,9 @@ private fun ColumnScope.Enter(model: AveonixViewModel) {
 
     if (exists) {
         Hero(
-            Glyphs.Lock, "Vault is locked",
-            if (waiting > 0) "Type your password to move $waiting selected ${if (waiting == 1) "item" else "items"} in."
-            else "Type your password to open it.",
+            Glyphs.Lock, stringResource(R.string.vault_locked),
+            if (waiting > 0) pluralStringResource(R.plurals.vault_type_move, waiting, waiting)
+            else stringResource(R.string.vault_type_open),
         )
         fun open() {
             if (working || wait > 0 || !VaultSecret.fits(password)) return
@@ -125,23 +161,23 @@ private fun ColumnScope.Enter(model: AveonixViewModel) {
                 }
             }
         }
-        Secret(password, "Password", show, { show = !show }, ::open) { password = it; wrong = false }
-        if (wait > 0) Text("Too many wrong tries. Wait $wait s", color = MaterialTheme.colorScheme.error)
-        else if (wrong) Text("That password is not right", color = MaterialTheme.colorScheme.error)
+        Secret(password, stringResource(R.string.vault_password), show, { show = !show }, ::open) { password = it; wrong = false }
+        if (wait > 0) Text(stringResource(R.string.vault_wait, wait), color = MaterialTheme.colorScheme.error)
+        else if (wrong) Text(stringResource(R.string.ui_that_password_is_not_right), color = MaterialTheme.colorScheme.error)
         Button(::open, Modifier.fillMaxWidth().height(54.dp), enabled = !working && wait == 0 && VaultSecret.fits(password)) {
-            if (working) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text("Unlock")
+            if (working) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp) else Text(stringResource(R.string.ui_unlock))
         }
     } else if (!creating) {
-        Hero(Glyphs.Lock, "A private place", "For the files only you should open.")
+        Hero(Glyphs.Lock, stringResource(R.string.vault_private), stringResource(R.string.vault_private_body))
         Spacer(Modifier.height(8.dp))
-        Point(Glyphs.Lock, "Its own password", "${VaultSecret.MIN} to ${VaultSecret.MAX} characters. Numbers, letters, symbols: any mix you like. Longer is safer.")
-        Point(Glyphs.Info, "No way to recover it", "If you forget it, the vault can only be reset, and what is inside is lost.")
-        Point(Glyphs.Trash, "Tied to this app", "Uninstalling Aveonix or clearing its data removes everything in the vault.")
-        Button({ creating = true }, Modifier.fillMaxWidth().padding(top = 16.dp).height(54.dp)) { Text("Set up vault") }
+        Point(Glyphs.Lock, stringResource(R.string.vault_own), stringResource(R.string.vault_rules, VaultSecret.MIN, VaultSecret.MAX))
+        Point(Glyphs.Info, stringResource(R.string.vault_no_recover), stringResource(R.string.vault_no_recover_body))
+        Point(Glyphs.Trash, stringResource(R.string.vault_tied), stringResource(R.string.vault_tied_body))
+        Button({ creating = true }, Modifier.fillMaxWidth().padding(top = 16.dp).height(54.dp)) { Text(stringResource(R.string.ui_set_up_vault)) }
     } else {
-        Hero(Glyphs.Lock, "Create a password", "Remember it well. It cannot be recovered.")
-        Secret(password, "Password", show, { show = !show }) { password = it }
-        Secret(again, "Type it again", show, { show = !show }) { again = it }
+        Hero(Glyphs.Lock, stringResource(R.string.vault_create_pw), stringResource(R.string.vault_remember))
+        Secret(password, stringResource(R.string.vault_password), show, { show = !show }) { password = it }
+        Secret(again, stringResource(R.string.vault_again), show, { show = !show }) { again = it }
         Text(lengthHint(password, again), style = MaterialTheme.typography.bodySmall, color = muted)
         Button(
             {
@@ -155,13 +191,14 @@ private fun ColumnScope.Enter(model: AveonixViewModel) {
             },
             Modifier.fillMaxWidth().height(54.dp),
             enabled = !working && VaultSecret.fits(password) && password == again,
-        ) { Text("Create vault") }
+        ) { Text(stringResource(R.string.ui_create_vault)) }
     }
 }
 
+@Composable
 internal fun lengthHint(password: String, again: String) =
-    if (again.isNotEmpty() && again != password) "The two do not match yet"
-    else "${password.length} characters (${VaultSecret.MIN} to ${VaultSecret.MAX})"
+    if (again.isNotEmpty() && again != password) stringResource(R.string.vault_mismatch)
+    else stringResource(R.string.vault_length, password.length, VaultSecret.MIN, VaultSecret.MAX)
 
 /** Reached only from Settings: explain, prove it is the phone's owner, then hold. */
 @Composable
@@ -182,9 +219,9 @@ private fun ColumnScope.Reset(model: AveonixViewModel) {
     DisposableEffect(Unit) { onDispose { model.lock.confirming = false } }
 
     if (!proved) {
-        Hero(Glyphs.Trash, "Start over?", "Reset is for a forgotten password, or for a fresh start.")
-        Point(Glyphs.Trash, "Everything inside is erased", "It does not go to Trash and cannot be brought back.")
-        Point(Glyphs.Lock, "The password is removed", "You set a new one the next time you open the vault.")
+        Hero(Glyphs.Trash, stringResource(R.string.vault_start_over), stringResource(R.string.vault_start_body))
+        Point(Glyphs.Trash, stringResource(R.string.vault_erased), stringResource(R.string.vault_erased_body))
+        Point(Glyphs.Lock, stringResource(R.string.vault_removed), stringResource(R.string.vault_removed_body))
         Button(
             {
                 if (secured) {
@@ -195,11 +232,11 @@ private fun ColumnScope.Reset(model: AveonixViewModel) {
             Modifier.fillMaxWidth().padding(top = 16.dp).height(54.dp),
         ) {
             Icon(Glyphs.Fingerprint, null, Modifier.size(20.dp))
-            Text(if (secured) "Verify it is you" else "Continue", Modifier.padding(start = 10.dp))
+            Text(if (secured) stringResource(R.string.vault_verify) else stringResource(R.string.vault_continue), Modifier.padding(start = 10.dp))
         }
     } else {
-        Hero(Glyphs.Trash, "Last step", "Hold the button to erase the vault. Let go to stop.")
-        HoldButton("Hold to reset", Modifier.fillMaxWidth()) {
+        Hero(Glyphs.Trash, stringResource(R.string.vault_last), stringResource(R.string.vault_last_body))
+        HoldButton(stringResource(R.string.vault_hold), Modifier.fillMaxWidth()) {
             model.vault.store.reset()
             model.vaultPage = null
             model.show(R.string.vault_was_reset)
@@ -240,7 +277,7 @@ internal fun Secret(value: String, label: String, show: Boolean, toggle: () -> U
         ),
         keyboardActions = if (done != null) KeyboardActions(onDone = { done() }) else KeyboardActions.Default,
         trailingIcon = {
-            com.aveonix.app.ui.WordButton(toggle, if (show) Glyphs.EyeOff else Glyphs.Eye, if (show) "Hide password" else "Show password", modifier = Modifier.padding(end = 4.dp))
+            com.aveonix.app.ui.WordButton(toggle, if (show) Glyphs.EyeOff else Glyphs.Eye, if (show) stringResource(R.string.vault_hide_pw) else stringResource(R.string.vault_show_pw), modifier = Modifier.padding(end = 4.dp))
         },
     )
 }

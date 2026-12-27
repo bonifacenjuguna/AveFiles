@@ -53,6 +53,7 @@ private class Language(val tag: String, @StringRes val label: Int, @DrawableRes 
 private val languages = listOf(
     Language(AppLanguage.BRITISH, R.string.language_english_gb, R.drawable.flag_gb),
     Language(AppLanguage.AMERICAN, R.string.language_english_us, R.drawable.flag_us),
+    Language(AppLanguage.CHINESE_SIMPLIFIED, R.string.language_chinese_simplified, R.drawable.flag_cn),
 )
 
 /** The words for the current choice, as shown in Settings. */
@@ -63,8 +64,9 @@ internal fun languageLabel(choice: String): String =
 @Composable
 internal fun LanguagePage(choice: String, choose: (String) -> Unit, close: () -> Unit) {
     val phone = AppLanguage.phone()
-    val name = phone.getDisplayName(Locale.UK)
-    val known = languages.any { Locale.forLanguageTag(it.tag).language == phone.language }
+    val name = phone.getDisplayName(androidx.compose.ui.platform.LocalConfiguration.current.locales[0])
+    val known = languages.any { Locale.forLanguageTag(it.tag).language == phone.language } &&
+        (phone.language != "zh" || AppLanguage.simplifiedChinese(phone))
     var query by rememberSaveable { mutableStateOf("") }
     val collator = Collator.getInstance(Locale.UK)
     val shown = languages.map { it to stringResource(it.label) }

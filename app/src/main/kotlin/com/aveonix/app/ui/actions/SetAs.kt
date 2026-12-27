@@ -25,7 +25,7 @@ fun SetAsDialog(model: AveonixViewModel) {
     val path = model.setAs ?: return
     val context = LocalContext.current
     val title = stringResource(R.string.set_as)
-    // A picture goes to Android's own "Set as" list: contact photo, profile photo, wallpaper.
+    // A picture goes to Android's own com.aveonix.app.Words.of(com.aveonix.app.R.string.m_133_set_as) list: contact photo, profile photo, wallpaper.
     if (FileKinds.of(File(path).name) == FileKind.IMAGE) {
         LaunchedEffect(path) {
             model.setAs = null

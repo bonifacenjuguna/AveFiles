@@ -94,7 +94,7 @@ fun DocumentViewer(model: AveonixViewModel) {
             scope.launch {
                 val opened = withContext(Dispatchers.IO) { runCatching { TextSession.open(file) }.getOrNull() }
                 if (opened != null) model.editor = opened
-                else Toast.makeText(context, "Only UTF-8 text up to 300 KB can be edited", Toast.LENGTH_LONG).show()
+                else Toast.makeText(context, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_0_only_utf_8_text_up_to_300_kb_c), Toast.LENGTH_LONG).show()
             }
         }
         Immersive(!bars && editor == null)
@@ -106,15 +106,15 @@ fun DocumentViewer(model: AveonixViewModel) {
             ) {
                 AnimatedVisibility(bars) {
                     Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-                        BarIcon(Glyphs.Back, "Back") { model.document = null }
+                        BarIcon(Glyphs.Back, stringResource(R.string.s_0_back)) { model.document = null }
                         Column(Modifier.weight(1f).padding(horizontal = 4.dp)) {
                             Text(file.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                             state.position?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant) }
                         }
-                        BarIcon(Glyphs.Share, "Share") {
+                        BarIcon(Glyphs.Share, stringResource(R.string.s_1_share)) {
                             if (!shareFiles(context, listOf(path))) model.show(R.string.share_failed)
                         }
-                        if (editable) BarIcon(Glyphs.Edit, "Edit") { edit() }
+                        if (editable) BarIcon(Glyphs.Edit, stringResource(R.string.s_2_edit)) { edit() }
                         if (paged || markdown) {
                             BarIcon(if (tone == Tone.NIGHT) Glyphs.Moon else if (tone == Tone.SEPIA) Glyphs.Light else Glyphs.Sun, stringResource(R.string.page_colour, tone.label)) {
                                 tone = Tone.entries[(tone.ordinal + 1) % 3]
@@ -122,25 +122,25 @@ fun DocumentViewer(model: AveonixViewModel) {
                             }
                         }
                         Box {
-                            BarIcon(Glyphs.More, "More") { menu = true }
+                            BarIcon(Glyphs.More, stringResource(R.string.s_3_more)) { menu = true }
                             DropdownMenu(menu, { menu = false }) {
                                 fun pick(act: () -> Unit) = { menu = false; act() }
-                                MenuRow("Open with", Glyphs.OpenOut, pick {
+                                MenuRow(stringResource(R.string.s_4_open_with), Glyphs.OpenOut, pick {
                                     if (!openWithAnotherApp(context, model.entry(file))) model.show(R.string.no_app_for_file)
                                 })
                                 val liked = path in model.favorites
                                 MenuRow(stringResource(if (liked) R.string.favourite_remove else R.string.favourite_add), if (liked) Glyphs.StarFilled else Glyphs.Star, pick { model.toggleFavorite(path) })
-                                if (paged) MenuRow(if (swipe) "Scroll pages" else "Swipe pages", if (swipe) Glyphs.Rows else Glyphs.Chevron, pick {
+                                if (paged) MenuRow(if (swipe) stringResource(R.string.s_5_scroll_pages) else stringResource(R.string.s_6_swipe_pages), if (swipe) Glyphs.Rows else Glyphs.Chevron, pick {
                                     swipe = !swipe
                                     saved.edit().putBoolean("swipe", swipe).apply()
                                 })
-                                if (markdown) MenuRow(if (source) "Show preview" else "Show source", if (source) Glyphs.Eye else Glyphs.Code, pick { source = !source })
+                                if (markdown) MenuRow(if (source) stringResource(R.string.s_7_show_preview) else stringResource(R.string.s_8_show_source), if (source) Glyphs.Eye else Glyphs.Code, pick { source = !source })
                                 state.action?.let { (label, act) -> MenuRow(label, Glyphs.Lock, pick(act)) }
-                                MenuRow("Details", Glyphs.Info, pick { model.details = path })
+                                MenuRow(stringResource(R.string.s_9_details), Glyphs.Info, pick { model.details = path })
                                 // A file another app lent us is only a temporary copy here.
                                 if (!path.startsWith(context.cacheDir.path)) {
-                                    MenuRow("Move to vault", Glyphs.Lock, pick { model.document = null; model.moveToVault(listOf(path)) })
-                                    MenuRow("Delete", Glyphs.Trash, pick { model.document = null; model.askDelete(setOf(path)) })
+                                    MenuRow(stringResource(R.string.s_10_move_to_vault), Glyphs.Lock, pick { model.document = null; model.moveToVault(listOf(path)) })
+                                    MenuRow(stringResource(R.string.s_11_delete), Glyphs.Trash, pick { model.document = null; model.askDelete(setOf(path)) })
                                 }
                             }
                         }
@@ -213,7 +213,7 @@ private fun Other(path: String, onTap: () -> Unit) {
 }
 
 @Composable
-private fun Problem() = Text("Can\u2019t show this file. It may be damaged or password protected.", Modifier.padding(16.dp))
+private fun Problem() = Text(stringResource(R.string.s_12_can_u2019t_show_this_file_it_m), Modifier.padding(16.dp))
 
 @Composable
 private fun Office(path: String, swipe: Boolean, tone: Tone, onTap: () -> Unit) {
@@ -280,7 +280,7 @@ private fun Pdf(model: AveonixViewModel, path: String, swipe: Boolean, tone: Ton
     var asking by remember { mutableStateOf(false) }
     val pdf = opened
     if (pdf == null) {
-        PasswordField(if (wrong) "Wrong password, or a damaged file" else "This PDF needs a password", "Unlock") { typed ->
+        PasswordField(if (wrong) stringResource(R.string.s_13_wrong_password_or_a_damaged_fi) else stringResource(R.string.s_14_this_pdf_needs_a_password), stringResource(R.string.s_15_unlock)) { typed ->
             scope.launch {
                 opened = withContext(Dispatchers.IO) {
                     val plain = File.createTempFile("unlocked", ".pdf", context.cacheDir)
@@ -302,16 +302,16 @@ private fun Pdf(model: AveonixViewModel, path: String, swipe: Boolean, tone: Ton
                 val target = FileNames.free(source.parentFile!!, "${source.nameWithoutExtension} ($label).pdf", false)
                 runCatching { rewrite(context, source, password, new, target) }.onFailure { target.delete() }.isSuccess
             }
-            Toast.makeText(context, if (saved) "Saved a copy beside the original" else "Could not save the copy", Toast.LENGTH_LONG).show()
+            Toast.makeText(context, if (saved) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_1_saved_a_copy_beside_the_origin) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_2_could_not_save_the_copy), Toast.LENGTH_LONG).show()
             if (saved) model.refresh()
         }
     }
     DisposableEffect(password) {
-        state.action = if (password.isEmpty()) "Set password" to { asking = !asking }
-        else "Save without password" to { copy(null, "unlocked") }
+        state.action = if (password.isEmpty()) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_46_set_password) to { asking = !asking }
+        else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_47_save_without_password) to { copy(null, "unlocked") }
         onDispose { state.action = null }
     }
-    if (asking) PasswordField("New password for a copy", "Lock") { asking = false; copy(it, "locked") }
+    if (asking) PasswordField(stringResource(R.string.s_16_new_password_for_a_copy), stringResource(R.string.s_17_lock)) { asking = false; copy(it, "locked") }
     Pages(pdf.pageCount, path, swipe, tone, state, onTap) { index ->
         synchronized(lock) {
             if (closed) return@synchronized null
@@ -373,7 +373,7 @@ private fun Pages(count: Int, key: String, swipe: Boolean, tone: Tone, state: Vi
         val shown = page
         if (shown == null) Box(Modifier.fillMaxWidth().height(400.dp))
         else Image(
-            shown.asImageBitmap(), "Page ${index + 1}", Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth,
+            shown.asImageBitmap(), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_48_page, index + 1), Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth,
             colorFilter = tone.tint?.let { ColorFilter.colorMatrix(ColorMatrix(it)) },
         )
     }

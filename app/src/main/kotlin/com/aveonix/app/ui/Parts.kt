@@ -1,5 +1,7 @@
 package com.aveonix.app.ui
 
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.graphics.vector.ImageVector
 import com.aveonix.app.ui.theme.Motion
@@ -92,22 +94,22 @@ fun NowPlayingName(text: String, modifier: Modifier = Modifier) {
 }
 
 fun sortLabel(order: SortOrder) = when (order) {
-    SortOrder.NAME_AZ -> "File name (A to Z)"
-    SortOrder.NAME_ZA -> "File name (Z to A)"
-    SortOrder.NEWEST -> "Modified (newest first)"
-    SortOrder.OLDEST -> "Modified (oldest first)"
-    SortOrder.TYPE_AZ -> "Type (A to Z)"
-    SortOrder.TYPE_ZA -> "Type (Z to A)"
-    SortOrder.LARGEST -> "Size (largest first)"
-    SortOrder.SMALLEST -> "Size (smallest first)"
+    SortOrder.NAME_AZ -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_98_file_name_a_to_z)
+    SortOrder.NAME_ZA -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_99_file_name_z_to_a)
+    SortOrder.NEWEST -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_100_modified_newest_first)
+    SortOrder.OLDEST -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_101_modified_oldest_first)
+    SortOrder.TYPE_AZ -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_102_type_a_to_z)
+    SortOrder.TYPE_ZA -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_103_type_z_to_a)
+    SortOrder.LARGEST -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_104_size_largest_first)
+    SortOrder.SMALLEST -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_105_size_smallest_first)
 }
 
-/** The arrows button and its "Sort by" list; the one in use is blue. */
+/** The arrows button and its com.aveonix.app.Words.of(com.aveonix.app.R.string.m_106_sort_by) list; the one in use is blue. */
 @Composable
 fun SortButton(labels: List<String>, chosen: Int, pick: (Int) -> Unit) {
     var open by remember { mutableStateOf(false) }
     Box {
-        com.aveonix.app.ui.WordButton({ open = true }, Glyphs.Sort, "Sort by", words = false)
+        com.aveonix.app.ui.WordButton({ open = true }, Glyphs.Sort, stringResource(R.string.s_21_sort_by), words = false)
         DropdownMenu(open, { open = false }) {
             Text(
                 "SORT BY", Modifier.padding(horizontal = 16.dp, vertical = 8.dp),

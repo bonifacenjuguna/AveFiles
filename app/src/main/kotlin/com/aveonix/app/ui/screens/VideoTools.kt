@@ -1,5 +1,7 @@
 package com.aveonix.app.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 import android.graphics.Bitmap
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.RepeatMode
@@ -35,13 +37,13 @@ import kotlin.math.roundToInt
 internal val VideoBlue = Color(0xFF3B82F6)
 private val Grey = Color(0xFF8A8A92)
 
-internal enum class Sheet(val label: String, val icon: ImageVector, val tint: Color) {
-    EDIT("Edit", Glyphs.Scissors, Color(0xFF7C5CFF)), CROSS("Transition", Glyphs.Sparkles, Color(0xFFEC4899)),
-    SPEED("Speed", Glyphs.Gauge, Color(0xFFF59E0B)), SOUND("Volume", Glyphs.Volume, Color(0xFF10B981)),
-    AUDIO("Music", Glyphs.Audio, Color(0xFF14B8A6)), TEXT("Text", Glyphs.Type, Color(0xFF3B82F6)),
-    STICKER("Sticker", Glyphs.Sticker, Color(0xFFF97316)), FILTERS("Filters", Glyphs.Wand, Color(0xFF8B5CF6)),
-    ADJUST("Adjust", Glyphs.Sliders, Color(0xFF06B6D4)), EFFECTS("Effects", Glyphs.Image, Color(0xFFEF4444)),
-    CANVAS("Canvas", Glyphs.Frame, Color(0xFF64748B)),
+internal enum class Sheet(@androidx.annotation.StringRes val label: Int, val icon: ImageVector, val tint: Color) {
+    EDIT(R.string.vt_edit, Glyphs.Scissors, Color(0xFF7C5CFF)), CROSS(R.string.vt_transition, Glyphs.Sparkles, Color(0xFFEC4899)),
+    SPEED(R.string.vt_speed, Glyphs.Gauge, Color(0xFFF59E0B)), SOUND(R.string.vt_volume, Glyphs.Volume, Color(0xFF10B981)),
+    AUDIO(R.string.vt_music, Glyphs.Audio, Color(0xFF14B8A6)), TEXT(R.string.vt_text, Glyphs.Type, Color(0xFF3B82F6)),
+    STICKER(R.string.vt_sticker, Glyphs.Sticker, Color(0xFFF97316)), FILTERS(R.string.vt_filters, Glyphs.Wand, Color(0xFF8B5CF6)),
+    ADJUST(R.string.vt_adjust, Glyphs.Sliders, Color(0xFF06B6D4)), EFFECTS(R.string.vt_effects, Glyphs.Image, Color(0xFFEF4444)),
+    CANVAS(R.string.vt_canvas, Glyphs.Frame, Color(0xFF64748B)),
 }
 
 /** The jobs a tool panel cannot do by itself, because they need a picker, the player or a worker. */
@@ -89,114 +91,114 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
     when (sheet) {
         Sheet.EDIT -> {
             Pills {
-                Pill("Split", icon = Glyphs.Scissors) { editor.split() }
-                Pill("Push in", icon = Glyphs.Sparkles) { editor.zoomMove(clip, true) }
-                Pill("Pull out", icon = Glyphs.Sparkles) { editor.zoomMove(clip, false) }
-                if (clip.keys.isNotEmpty()) Pill("Clear keyframes", icon = Glyphs.Trash) { editor.change(editor.shown(clip).copy(keys = emptyList())) }
-                Pill("Cut before playhead", icon = Glyphs.Scissors) { editor.cut(true) }
-                Pill("Cut after playhead", icon = Glyphs.Scissors) { editor.cut(false) }
-                Pill("Frame back", icon = Glyphs.Previous) { editor.scrub(editor.playhead - 33) }
-                Pill("Frame forward", icon = Glyphs.Next) { editor.scrub(editor.playhead + 33) }
+                Pill(stringResource(R.string.vt_split), icon = Glyphs.Scissors) { editor.split() }
+                Pill(stringResource(R.string.vt_push_in), icon = Glyphs.Sparkles) { editor.zoomMove(clip, true) }
+                Pill(stringResource(R.string.vt_pull_out), icon = Glyphs.Sparkles) { editor.zoomMove(clip, false) }
+                if (clip.keys.isNotEmpty()) Pill(stringResource(R.string.vt_clear_keyframes), icon = Glyphs.Trash) { editor.change(editor.shown(clip).copy(keys = emptyList())) }
+                Pill(stringResource(R.string.vt_cut_before_playhead), icon = Glyphs.Scissors) { editor.cut(true) }
+                Pill(stringResource(R.string.vt_cut_after_playhead), icon = Glyphs.Scissors) { editor.cut(false) }
+                Pill(stringResource(R.string.vt_frame_back), icon = Glyphs.Previous) { editor.scrub(editor.playhead - 33) }
+                Pill(stringResource(R.string.vt_frame_forward), icon = Glyphs.Next) { editor.scrub(editor.playhead + 33) }
                 if (project.clips.size > 1) {
-                    Pill("Move earlier", icon = Glyphs.Back) { editor.shift(clip.id, -1) }
-                    Pill("Move later", icon = Glyphs.Chevron) { editor.shift(clip.id, 1) }
+                    Pill(stringResource(R.string.vt_move_earlier), icon = Glyphs.Back) { editor.shift(clip.id, -1) }
+                    Pill(stringResource(R.string.vt_move_later), icon = Glyphs.Chevron) { editor.shift(clip.id, 1) }
                 }
-                Pill("Reset clip", icon = Glyphs.Undo) {
+                Pill(stringResource(R.string.vt_reset_clip), icon = Glyphs.Undo) {
                     editor.change(clip.copy(speed = 1f, volume = 1f, look = Look.NONE, strength = 1f, values = emptyMap(), turns = 0, mirrored = false, zoom = 1f, panX = 0f, panY = 0f, keys = emptyList()))
                 }
-                Pill("Duplicate", icon = Glyphs.Copy) {
+                Pill(stringResource(R.string.vt_duplicate), icon = Glyphs.Copy) {
                     val twin = clip.copy(id = editor.newId(), cross = Cross.NONE)
                     editor.change(project.copy(clips = project.clips.toMutableList().apply { add(indexOf(clip) + 1, twin) }))
                 }
-                if (project.clips.size > 1) Pill("Delete", icon = Glyphs.Trash) {
+                if (project.clips.size > 1) Pill(stringResource(R.string.vt_delete), icon = Glyphs.Trash) {
                     editor.change(project.copy(clips = project.clips - clip))
                     editor.select()
                 }
             }
             Pills {
-                if (!clip.photo) Pill("Reverse", clip.reversed, icon = Glyphs.Undo) { act.reverse(clip) }
-                Pill("Freeze frame", icon = Glyphs.Pause) { act.freeze() }
-                if (clip.photo) Pill("Slow zoom", clip.moving, icon = Glyphs.Sparkles) { act.move(clip, !clip.moving) }
-                Pill("Rotate", icon = Glyphs.Rotate) { editor.change(clip.copy(turns = (clip.turns + 1) % 4)) }
-                Pill("Mirror", clip.mirrored, icon = Glyphs.Flip) { editor.change(clip.copy(mirrored = !clip.mirrored)) }
-                Pill("Reset framing") { editor.change(clip.copy(zoom = 1f, panX = 0f, panY = 0f, keys = emptyList())) }
-                Pill("Save picture", icon = Glyphs.Save) { act.savePicture() }
+                if (!clip.photo) Pill(stringResource(R.string.vt_reverse), clip.reversed, icon = Glyphs.Undo) { act.reverse(clip) }
+                Pill(stringResource(R.string.vt_freeze_frame), icon = Glyphs.Pause) { act.freeze() }
+                if (clip.photo) Pill(stringResource(R.string.vt_slow_zoom), clip.moving, icon = Glyphs.Sparkles) { act.move(clip, !clip.moving) }
+                Pill(stringResource(R.string.vt_rotate), icon = Glyphs.Rotate) { editor.change(clip.copy(turns = (clip.turns + 1) % 4)) }
+                Pill(stringResource(R.string.vt_mirror), clip.mirrored, icon = Glyphs.Flip) { editor.change(clip.copy(mirrored = !clip.mirrored)) }
+                Pill(stringResource(R.string.vt_reset_framing)) { editor.change(clip.copy(zoom = 1f, panX = 0f, panY = 0f, keys = emptyList())) }
+                Pill(stringResource(R.string.vt_save_picture), icon = Glyphs.Save) { act.savePicture() }
             }
-            Hint("Hold a clip to reorder · pull its ends to trim · ◇ adds a transition")
+            Hint(stringResource(R.string.vt_hold_a_clip_to_reorder_pull_its_ends_to))
         }
         Sheet.CROSS -> {
             val target = project.clips.firstOrNull { it.id == editor.cross } ?: project.clips.drop(1).firstOrNull { it.id == clip.id } ?: project.clips.getOrNull(1)
-            if (target == null) Hint("Add a second clip to use transitions") else {
+            if (target == null) Hint(stringResource(R.string.vt_add_a_second_clip_to_use_transitions)) else {
                 val loop = rememberInfiniteTransition(label = "cross")
                 val p by loop.animateFloat(0f, 1f, infiniteRepeatable(tween(1200, easing = LinearEasing), RepeatMode.Restart), label = "p")
-                Hint("Between clip ${project.clips.indexOf(target)} and ${project.clips.indexOf(target) + 1}")
+                Hint(stringResource(R.string.vt_between, project.clips.indexOf(target), project.clips.indexOf(target) + 1))
                 Pills { Cross.entries.forEach { c -> CrossCard(c, picture, target.cross == c, p) { editor.change(target.copy(cross = c)) } } }
                 if (target.cross != Cross.NONE) {
-                    Drag(editor, "Length ${"%.1f".format(target.crossMs / 1000f)}s", target.crossMs.toFloat(), 200f..2000f) { editor.live(target.copy(crossMs = it.roundToInt())) }
-                    Pills { Pill("Use on every cut") { editor.change(project.copy(clips = project.clips.map { it.copy(cross = target.cross, crossMs = target.crossMs) })) } }
+                    Drag(editor, stringResource(R.string.vt_length_value, target.crossMs / 1000f), target.crossMs.toFloat(), 200f..2000f) { editor.live(target.copy(crossMs = it.roundToInt())) }
+                    Pills { Pill(stringResource(R.string.vt_use_on_every_cut)) { editor.change(project.copy(clips = project.clips.map { it.copy(cross = target.cross, crossMs = target.crossMs) })) } }
                 }
             }
         }
         Sheet.SPEED -> {
-            Drag(editor, "Speed ${"%.2f".format(clip.speed)}×", clip.speed, 0.25f..4f) { editor.live(clip.copy(speed = (it * 20).roundToInt() / 20f)) }
+            Drag(editor, stringResource(R.string.vt_speed_value, clip.speed), clip.speed, 0.25f..4f) { editor.live(clip.copy(speed = (it * 20).roundToInt() / 20f)) }
             Pills { listOf(0.25f, 0.5f, 1f, 1.5f, 2f, 4f).forEach { Pill("$it×", clip.speed == it) { editor.change(clip.copy(speed = it)) } } }
-            Pills { Pill("Speed on all clips", icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(speed = clip.speed) })) } }
+            Pills { Pill(stringResource(R.string.vt_speed_on_all_clips), icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(speed = clip.speed) })) } }
         }
         Sheet.SOUND -> {
-            Drag(editor, "Clip volume", clip.volume, 0f..2f) { editor.live(clip.copy(volume = it)) }
+            Drag(editor, stringResource(R.string.vt_clip_volume), clip.volume, 0f..2f) { editor.live(clip.copy(volume = it)) }
             Pills {
-                Pill("Mute", clip.volume == 0f) { editor.change(clip.copy(volume = if (clip.volume == 0f) 1f else 0f)) }
-                Pill("Volume on all clips", icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(volume = clip.volume) })) }
-                Pill("Mute all") { editor.change(project.copy(clips = project.clips.map { it.copy(volume = 0f) })) }
-                if (!clip.photo && clip.speed == 1f) Pill("Detach sound", icon = Glyphs.Audio) { act.extract(clip) }
+                Pill(stringResource(R.string.vt_mute), clip.volume == 0f) { editor.change(clip.copy(volume = if (clip.volume == 0f) 1f else 0f)) }
+                Pill(stringResource(R.string.vt_volume_on_all_clips), icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(volume = clip.volume) })) }
+                Pill(stringResource(R.string.vt_mute_all)) { editor.change(project.copy(clips = project.clips.map { it.copy(volume = 0f) })) }
+                if (!clip.photo && clip.speed == 1f) Pill(stringResource(R.string.vt_detach_sound), icon = Glyphs.Audio) { act.extract(clip) }
             }
-            Hint("Above 100% is heard in the saved video")
+            Hint(stringResource(R.string.vt_above_100_is_heard_in_the_saved_video))
         }
         Sheet.AUDIO -> {
             Pills {
-                Pill("Add music", true, icon = Glyphs.Audio) { act.addMusic() }
-                if (track != null) Pill("Remove", icon = Glyphs.Trash) { editor.change(project.copy(tracks = project.tracks - track)); editor.select() }
+                Pill(stringResource(R.string.vt_add_music), true, icon = Glyphs.Audio) { act.addMusic() }
+                if (track != null) Pill(stringResource(R.string.vt_remove), icon = Glyphs.Trash) { editor.change(project.copy(tracks = project.tracks - track)); editor.select() }
             }
-            if (track == null) Hint("Tap a sound on the timeline to trim, move and fade it") else {
+            if (track == null) Hint(stringResource(R.string.vt_tap_a_sound_on_the_timeline_to_trim_move)) else {
                 Text(File(track.path).name, color = Color.White, maxLines = 1)
-                Drag(editor, "Volume", track.volume, 0f..2f) { editor.live(track.copy(volume = it)) }
-                Drag(editor, "Starts in file ${"%.1f".format(track.from / 1000f)}s", track.from.toFloat(), 0f..(track.to - 500).coerceAtLeast(1).toFloat()) { editor.live(track.copy(from = it.toLong())) }
-                Drag(editor, "Ends in file ${"%.1f".format(track.to / 1000f)}s", track.to.toFloat(), (track.from + 500).coerceAtMost(track.length).toFloat()..track.length.toFloat()) { editor.live(track.copy(to = it.toLong())) }
-                Drag(editor, "Fade in ${"%.1f".format(track.fadeIn / 1000f)}s", track.fadeIn.toFloat(), 0f..5000f) { editor.live(track.copy(fadeIn = it.toInt())) }
-                Drag(editor, "Fade out ${"%.1f".format(track.fadeOut / 1000f)}s", track.fadeOut.toFloat(), 0f..5000f) { editor.live(track.copy(fadeOut = it.toInt())) }
+                Drag(editor, stringResource(R.string.vt_volume), track.volume, 0f..2f) { editor.live(track.copy(volume = it)) }
+                Drag(editor, stringResource(R.string.vt_starts_in_file_value, track.from / 1000f), track.from.toFloat(), 0f..(track.to - 500).coerceAtLeast(1).toFloat()) { editor.live(track.copy(from = it.toLong())) }
+                Drag(editor, stringResource(R.string.vt_ends_in_file_value, track.to / 1000f), track.to.toFloat(), (track.from + 500).coerceAtMost(track.length).toFloat()..track.length.toFloat()) { editor.live(track.copy(to = it.toLong())) }
+                Drag(editor, stringResource(R.string.vt_fade_in_value, track.fadeIn / 1000f), track.fadeIn.toFloat(), 0f..5000f) { editor.live(track.copy(fadeIn = it.toInt())) }
+                Drag(editor, stringResource(R.string.vt_fade_out_value, track.fadeOut / 1000f), track.fadeOut.toFloat(), 0f..5000f) { editor.live(track.copy(fadeOut = it.toInt())) }
                 Pills {
-                    Pill("Repeat to the end", track.loop) { editor.change(track.copy(loop = !track.loop)) }
-                    Pill("End at playhead") {
+                    Pill(stringResource(R.string.vt_repeat_to_the_end), track.loop) { editor.change(track.copy(loop = !track.loop)) }
+                    Pill(stringResource(R.string.vt_end_at_playhead)) {
                         val length = editor.playhead - track.start
                         if (length >= 500) editor.change(track.copy(loop = false, to = (track.from + length).coerceAtMost(track.length)))
                     }
-                    Pill("Start at playhead") { editor.change(track.copy(start = editor.playhead.coerceAtMost((project.duration - 200).coerceAtLeast(0)))) }
+                    Pill(stringResource(R.string.vt_start_at_playhead)) { editor.change(track.copy(start = editor.playhead.coerceAtMost((project.duration - 200).coerceAtLeast(0)))) }
                 }
             }
         }
         Sheet.TEXT, Sheet.STICKER -> {
-            if (sheet == Sheet.TEXT) Pills { Pill("Add text", true, icon = Glyphs.Plus) { act.type(0L) } }
+            if (sheet == Sheet.TEXT) Pills { Pill(stringResource(R.string.vt_add_text), true, icon = Glyphs.Plus) { act.type(0L) } }
             else {
-                Pills { Pill("Photo on top", true, icon = Glyphs.Image) { act.addPicture() } }
+                Pills { Pill(stringResource(R.string.vt_photo_on_top), true, icon = Glyphs.Image) { act.addPicture() } }
                 Pills { Stickers.forEach { Text(it, Modifier.clickable { act.addTitle(it, true) }.padding(2.dp), style = MaterialTheme.typography.headlineMedium) } }
             }
-            if (title == null) Hint("Drag on the video to place · pinch to size and turn") else {
+            if (title == null) Hint(stringResource(R.string.vt_drag_on_the_video_to_place_pinch_to_size)) else {
                 val words = !title.sticker && title.image == null
                 Pills {
-                    if (words) Pill("Edit words") { act.type(title.id) }
-                    if (title.keys.isNotEmpty()) Pill("Clear keyframes", icon = Glyphs.Trash) { editor.change(title.copy(keys = emptyList())) }
-                    Pill("Show from here") { if (editor.playhead < title.end - 200) editor.change(title.copy(start = editor.playhead)) }
-                    Pill("Hide from here") { if (editor.playhead > title.start + 200) editor.change(title.copy(end = editor.playhead)) }
-                    Pill("Whole video") { editor.change(title.copy(start = 0, end = project.duration)) }
-                    Pill("Duplicate") {
+                    if (words) Pill(stringResource(R.string.vt_edit_words)) { act.type(title.id) }
+                    if (title.keys.isNotEmpty()) Pill(stringResource(R.string.vt_clear_keyframes), icon = Glyphs.Trash) { editor.change(title.copy(keys = emptyList())) }
+                    Pill(stringResource(R.string.vt_show_from_here)) { if (editor.playhead < title.end - 200) editor.change(title.copy(start = editor.playhead)) }
+                    Pill(stringResource(R.string.vt_hide_from_here)) { if (editor.playhead > title.start + 200) editor.change(title.copy(end = editor.playhead)) }
+                    Pill(stringResource(R.string.vt_whole_video)) { editor.change(title.copy(start = 0, end = project.duration)) }
+                    Pill(stringResource(R.string.vt_duplicate)) {
                         val twin = title.copy(id = editor.newId(), x = (title.x + 0.05f).coerceAtMost(1f), y = (title.y + 0.05f).coerceAtMost(1f), keys = title.keys.map { it.copy(x = it.x + 0.05f, y = it.y + 0.05f) })
                         editor.change(project.copy(titles = project.titles + twin))
                         editor.select(title = twin.id)
                     }
-                    Pill("Delete", icon = Glyphs.Trash) { editor.change(project.copy(titles = project.titles - title)); editor.select() }
+                    Pill(stringResource(R.string.vt_delete), icon = Glyphs.Trash) { editor.change(project.copy(titles = project.titles - title)); editor.select() }
                 }
                 Pills { Anim.entries.filter { words || it != Anim.TYPE }.forEach { a -> Pill(a.label, title.anim == a) { editor.change(title.copy(anim = a)) } } }
-                Drag(editor, "Opacity", title.alpha, 0.1f..1f) { editor.live(title.copy(alpha = it)) }
+                Drag(editor, stringResource(R.string.vt_opacity), title.alpha, 0.1f..1f) { editor.live(title.copy(alpha = it)) }
                 if (words) {
                     Dots(title.colour) { editor.change(title.copy(colour = it)) }
                     Pills { TextStyle.entries.forEach { s -> Pill(s.label, title.style == s) { editor.change(title.copy(style = s)) } } }
@@ -205,7 +207,7 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
             }
         }
         Sheet.FILTERS -> {
-            if (clip.look != Look.NONE) Drag(editor, "Strength", clip.strength, 0f..1f) { editor.live(clip.copy(strength = it)) }
+            if (clip.look != Look.NONE) Drag(editor, stringResource(R.string.vt_strength), clip.strength, 0f..1f) { editor.live(clip.copy(strength = it)) }
             Pills {
                 Look.entries.forEach { look ->
                     Column(Modifier.clickable { editor.change(clip.copy(look = look, strength = 1f)) }, horizontalAlignment = Alignment.CenterHorizontally) {
@@ -219,7 +221,7 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
                     }
                 }
             }
-            Pills { Pill("Apply to all clips") { editor.change(project.copy(clips = project.clips.map { it.copy(look = clip.look, strength = clip.strength, values = clip.values) })) } }
+            Pills { Pill(stringResource(R.string.vt_apply_to_all_clips)) { editor.change(project.copy(clips = project.clips.map { it.copy(look = clip.look, strength = clip.strength, values = clip.values) })) } }
         }
         Sheet.ADJUST -> {
             var param by remember { mutableStateOf(Param.EXPOSURE) }
@@ -228,28 +230,28 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
                 editor.live(clip.copy(values = if (it == 0f) clip.values - param else clip.values + (param to it)))
             }
             Pills { Param.entries.filter { it != Param.VIGNETTE && it != Param.GRAIN }.forEach { Pill(it.label, param == it, it in clip.values) { param = it } } }
-            Pills { Pill("Clear ${param.label.lowercase()}", icon = Glyphs.Close) { editor.change(clip.copy(values = clip.values - param)) } }
+            Pills { Pill(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_68_clear, param.label.lowercase()), icon = Glyphs.Close) { editor.change(clip.copy(values = clip.values - param)) } }
         }
         Sheet.EFFECTS -> {
-            Drag(editor, "Vignette", project.vignette, 0f..1f) { editor.project = editor.project.copy(vignette = it) }
+            Drag(editor, stringResource(R.string.vt_vignette), project.vignette, 0f..1f) { editor.project = editor.project.copy(vignette = it) }
             Pills {
-                Pill("Film grain", project.grain) { editor.change(project.copy(grain = !project.grain)) }
-                Pill("Cinema bars", project.bars) { editor.change(project.copy(bars = !project.bars)) }
-                Pill("Light leak", project.leak) { editor.change(project.copy(leak = !project.leak)) }
-                Pill("Progress line", project.meter) { editor.change(project.copy(meter = !project.meter)) }
+                Pill(stringResource(R.string.vt_film_grain), project.grain) { editor.change(project.copy(grain = !project.grain)) }
+                Pill(stringResource(R.string.vt_cinema_bars), project.bars) { editor.change(project.copy(bars = !project.bars)) }
+                Pill(stringResource(R.string.vt_light_leak), project.leak) { editor.change(project.copy(leak = !project.leak)) }
+                Pill(stringResource(R.string.vt_progress_line), project.meter) { editor.change(project.copy(meter = !project.meter)) }
             }
-            Hint("Effects cover the whole video")
+            Hint(stringResource(R.string.vt_effects_cover_the_whole_video))
         }
         Sheet.CANVAS -> {
             Pills {
-                listOf("Original" to 0f, "9:16" to 9f / 16, "16:9" to 16f / 9, "1:1" to 1f, "4:5" to 0.8f, "4:3" to 4f / 3, "21:9" to 21f / 9)
+                listOf(stringResource(R.string.vt_original) to 0f, "9:16" to 9f / 16, "16:9" to 16f / 9, "1:1" to 1f, "4:5" to 0.8f, "4:3" to 4f / 3, "21:9" to 21f / 9)
                     .forEach { (name, r) -> Pill(name, project.ratio == r) { editor.change(project.copy(ratio = r)) } }
             }
             Pills {
-                Pill("Fit", !project.fill) { editor.change(project.copy(fill = false)) }
-                Pill("Fill", project.fill) { editor.change(project.copy(fill = true)) }
+                Pill(stringResource(R.string.vt_fit), !project.fill) { editor.change(project.copy(fill = false)) }
+                Pill(stringResource(R.string.vt_fill), project.fill) { editor.change(project.copy(fill = true)) }
             }
-            Hint("Pinch the video to frame it · double tap to reset")
+            Hint(stringResource(R.string.vt_pinch_the_video_to_frame_it_double_tap_t))
         }
     }
 }

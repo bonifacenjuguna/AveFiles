@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.actions
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import androidx.compose.material3.HorizontalDivider
 import com.aveonix.app.ui.autoFocus
@@ -85,7 +87,7 @@ private fun loadApps(context: Context): List<Row1> {
         val bytes = size?.total ?: File(app.sourceDir).length()
         Row1(
             info.packageName, app.loadLabel(manager).toString(),
-            if (size == null) "Version ${info.versionName.orEmpty()}" else Formatter.formatFileSize(context, bytes),
+            if (size == null) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_51_version, info.versionName.orEmpty()) else Formatter.formatFileSize(context, bytes),
             bitmap(app.loadIcon(manager)), bytes, info.lastUpdateTime, info.firstInstallTime,
             // A system app without a launcher icon is a "system file" the person did not choose.
             system = AppStats.isSystem(info) && manager.getLaunchIntentForPackage(info.packageName) == null,
@@ -103,9 +105,9 @@ private fun loadApks(context: Context, files: List<FileEntry>): List<Row1> = fil
     val have = found?.second
     val status = when {
         mine == null -> "Unreadable"
-        have == null -> "Not installed"
+        have == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_52_not_installed)
         mine > have -> "Update"
-        mine < have -> "Older than installed"
+        mine < have -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_53_older_than_installed)
         else -> "Installed"
     }
     Row1(
@@ -214,44 +216,44 @@ fun AppsPage(model: AveonixViewModel) {
         val paths = withContext(Dispatchers.IO) {
             rows.mapNotNull { if (it.entry != null) it.id else copyApk(context, it, false)?.path }
         }
-        if (!shareFiles(context, paths)) say("Could not share")
+        if (!shareFiles(context, paths)) say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_9_could_not_share))
     }
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                com.aveonix.app.ui.WordButton({ if (picked.isEmpty()) model.collection = null else picked = emptySet() }, if (picked.isEmpty()) Glyphs.Back else Glyphs.Close, "Back")
+                com.aveonix.app.ui.WordButton({ if (picked.isEmpty()) model.collection = null else picked = emptySet() }, if (picked.isEmpty()) Glyphs.Back else Glyphs.Close, stringResource(R.string.s_0_back))
                 Text(
-                    if (picked.isEmpty()) "Apps" else "${picked.size} selected",
+                    if (picked.isEmpty()) stringResource(R.string.s_42_apps) else "${picked.size} selected",
                     Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.titleLarge,
                 )
                 if (picked.isEmpty()) {
-                    com.aveonix.app.ui.WordButton({ query = if (query == null) "" else null }, Glyphs.Search, "Search")
+                    com.aveonix.app.ui.WordButton({ query = if (query == null) "" else null }, Glyphs.Search, stringResource(R.string.s_43_search))
                     SortButton(
                         if (apk) SortOrder.entries.map(::sortLabel) else appSorts.map(::sortLabel) + RECENTLY_INSTALLED,
                         if (apk) apkSort else appSort,
                     ) { if (apk) apkSort = it else appSort = it }
-                    Menu(Glyphs.More, "More") { close ->
-                        if (!apk) Item(if (showSystem) "Hide system files" else "Show system files", close) { systemAt = 1 - systemAt }
-                        Item("Select all", close) { picked = visible.map { it.id }.toSet() }
+                    Menu(Glyphs.More, stringResource(R.string.s_3_more)) { close ->
+                        if (!apk) Item(if (showSystem) stringResource(R.string.s_44_hide_system_files) else stringResource(R.string.s_45_show_system_files), close) { systemAt = 1 - systemAt }
+                        Item(stringResource(R.string.s_19_select_all), close) { picked = visible.map { it.id }.toSet() }
                         if (apk) {
-                            Item("Select installed", close) { picked = visible.filter { it.status == "Installed" }.map { it.id }.toSet() }
-                            Item("Select older versions", close) { picked = visible.filter { it.status == "Older than installed" }.map { it.id }.toSet() }
+                            Item(stringResource(R.string.s_46_select_installed), close) { picked = visible.filter { it.status == "Installed" }.map { it.id }.toSet() }
+                            Item(stringResource(R.string.s_47_select_older_versions), close) { picked = visible.filter { it.status == "Older than installed" }.map { it.id }.toSet() }
                         }
-                        Item("Refresh", close) { resumed++ }
+                        Item(stringResource(R.string.s_48_refresh), close) { resumed++ }
                     }
                 } else {
-                    com.aveonix.app.ui.WordButton({ share(chosen) }, Glyphs.Share, "Share", words = false)
+                    com.aveonix.app.ui.WordButton({ share(chosen) }, Glyphs.Share, stringResource(R.string.s_1_share), words = false)
                     com.aveonix.app.ui.WordButton({
                         if (apk) model.askDelete(picked) else queue = chosen.filter { !it.system }.map { it.id }
                         if (!apk) picked = emptySet()
-                    }, Glyphs.Trash, if (apk) "Delete" else "Uninstall", words = false)
-                    com.aveonix.app.ui.WordButton({ picked = visible.map { it.id }.toSet() }, Glyphs.SelectAll, "Select all", words = false)
+                    }, Glyphs.Trash, if (apk) stringResource(R.string.s_11_delete) else stringResource(R.string.s_49_uninstall), words = false)
+                    com.aveonix.app.ui.WordButton({ picked = visible.map { it.id }.toSet() }, Glyphs.SelectAll, stringResource(R.string.s_19_select_all), words = false)
                 }
             }
             query?.let { text ->
                 OutlinedTextField(
                     text, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 12.dp).autoFocus(), singleLine = true,
-                    shape = CircleShape, placeholder = { Text(if (apk) "Search APK files" else "Search apps") },
+                    shape = CircleShape, placeholder = { Text(if (apk) stringResource(R.string.s_50_search_apk_files) else stringResource(R.string.s_51_search_apps)) },
                 )
             }
             PrimaryTabRow(pager.currentPage) {
@@ -275,10 +277,10 @@ fun AppsPage(model: AveonixViewModel) {
                         Column {
                             Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
                                 Column(Modifier.weight(1f)) {
-                                    Text("See real app sizes", style = MaterialTheme.typography.titleSmall)
-                                    Text("Choose Aveonix, allow usage access, then come back.", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                    Text(stringResource(R.string.ui_see_real_app_sizes), style = MaterialTheme.typography.titleSmall)
+                                    Text(stringResource(R.string.ui_choose_aveonix_allow_usage_access_then_c), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                 }
-                                com.aveonix.app.ui.IconAct({ AppStats.openSettings(context) }, label = "Turn on")
+                                com.aveonix.app.ui.IconAct({ AppStats.openSettings(context) }, label = stringResource(R.string.s_52_turn_on))
                             }
                             HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
                         }
@@ -325,7 +327,7 @@ fun AppsPage(model: AveonixViewModel) {
                                 Text(row.note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                             }
                             if (picked.isNotEmpty()) SelectMark(on)
-                            else com.aveonix.app.ui.WordButton({ if (page == 0) card = row else model.quick = row.id }, Glyphs.More, "Options for ${row.name}")
+                            else com.aveonix.app.ui.WordButton({ if (page == 0) card = row else model.quick = row.id }, Glyphs.More, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_54_options_for, row.name))
                         }
                     }
                     }
@@ -340,25 +342,25 @@ fun AppsPage(model: AveonixViewModel) {
             listOfNotNull(
                 Act("Open", Glyphs.OpenOut) {
                     context.packageManager.getLaunchIntentForPackage(row.id)?.let { context.startActivity(it) }
-                        ?: say("This app has no screen to open")
+                        ?: say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_10_this_app_has_no_screen_to_open))
                 },
-                Act("App settings", Glyphs.Sliders) { AppStats.openInfo(context, row.id) },
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_55_app_settings), Glyphs.Sliders) { AppStats.openInfo(context, row.id) },
                 Act("Details", Glyphs.Info) { details = row },
-                Act("Share APK", Glyphs.Share) { share(listOf(row)) },
-                Act("Save APK", Glyphs.Save) {
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_56_share_apk), Glyphs.Share) { share(listOf(row)) },
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_57_save_apk), Glyphs.Save) {
                     scope.launch {
                         val saved = withContext(Dispatchers.IO) { copyApk(context, row, true) }
                         say(when {
-                            saved == null -> "Could not save"
-                            row.split -> "Saved the base APK only; this app has split parts"
+                            saved == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_58_could_not_save)
+                            row.split -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_59_saved_the_base_apk_only_this_a)
                             else -> "Saved to Download/Aveonix"
                         })
                     }
                 },
-                Act("Play Store", Glyphs.Store) {
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_60_play_store), Glyphs.Store) {
                     runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${row.id}"))) }
                 },
-                Act("Copy package name", Glyphs.Clipboard) {
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_61_copy_package_name), Glyphs.Clipboard) {
                     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("package", row.id))
                 },
                 if (row.system) null else Act("Uninstall", Glyphs.Trash) { queue = listOf(row.id) },
@@ -369,13 +371,13 @@ fun AppsPage(model: AveonixViewModel) {
         fun bytes(n: Long) = Formatter.formatFileSize(context, n)
         AlertDialog(
             onDismissRequest = { details = null },
-            confirmButton = { com.aveonix.app.ui.IconAct({ details = null }, label = "Close") },
+            confirmButton = { com.aveonix.app.ui.IconAct({ details = null }, label = stringResource(R.string.s_53_close)) },
             title = { Text(row.name) },
             text = {
                 Text(
-                    "Package: ${row.id}\nVersion: ${row.version}\n" + (row.size?.let {
-                        "App: ${bytes(it.app)}\nData: ${bytes(it.data)}\nOf which cache: ${bytes(it.cache)}\nTotal: ${bytes(it.total)}"
-                    } ?: "Turn on exact sizes in the top menu to see data and cache."),
+                    com.aveonix.app.Words.of(com.aveonix.app.R.string.m_62_package_nversion_n, row.id, row.version) + (row.size?.let {
+                        com.aveonix.app.Words.of(com.aveonix.app.R.string.m_63_app_ndata_nof_which_cache_ntot, bytes(it.app), bytes(it.data), bytes(it.cache), bytes(it.total))
+                    } ?: com.aveonix.app.Words.of(com.aveonix.app.R.string.m_64_turn_on_exact_sizes_in_the_top)),
                 )
             },
         )

@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.screens
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import com.aveonix.app.ui.fastScroll
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -47,8 +49,8 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    com.aveonix.app.ui.WordButton(close, Glyphs.Close, "Close")
-                    Text(if (chosen.isEmpty()) "Add to video" else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
+                    com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
+                    Text(if (chosen.isEmpty()) stringResource(R.string.s_136_add_to_video) else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
                 }
                 Row(Modifier.fillMaxWidth()) {
                     for ((label, value) in listOf("Videos" to false, "Photos" to true)) Text(
@@ -57,7 +59,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                         style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center,
                     )
                 }
-                if (paths?.isEmpty() == true) Text("Nothing found.", Modifier.padding(16.dp))
+                if (paths?.isEmpty() == true) Text(stringResource(R.string.ui_nothing_found), Modifier.padding(16.dp))
                 val grid = rememberLazyGridState()
                 LazyVerticalGrid(com.aveonix.app.ui.Fit(3, 140.dp), Modifier.weight(1f).fastScroll(grid), grid) {
                     items(paths.orEmpty().size) { i ->
@@ -73,7 +75,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                 }
                 val ready = chosen.isNotEmpty() && (!needsVideo || chosen.any { !isPicture(it) })
                 Button({ pick(chosen) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = ready) {
-                    Text(if (needsVideo && !ready) "Choose at least one video" else "Add ${chosen.size}")
+                    Text(if (needsVideo && !ready) stringResource(R.string.s_137_choose_at_least_one_video) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_156_add, chosen.size))
                 }
             }
         }

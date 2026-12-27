@@ -1,4 +1,6 @@
 package com.aveonix.app.ui
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import android.widget.Toast
 import androidx.compose.foundation.*
@@ -101,7 +103,7 @@ fun TextEditor(model: AveonixViewModel, session: TextSession, close: () -> Unit)
 
     fun save(copy: Boolean, then: () -> Unit = {}) {
         if (busy) return
-        if (!copy && file.lastModified() != session.stamp) return say("This file changed elsewhere. Save a copy instead.")
+        if (!copy && file.lastModified() != session.stamp) return say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_3_this_file_changed_elsewhere_sa))
         busy = true
         val snapshot = session.value.text
         val out = session.onDisk()
@@ -114,10 +116,10 @@ fun TextEditor(model: AveonixViewModel, session: TextSession, close: () -> Unit)
                 }.getOrNull()
             }
             busy = false
-            if (target == null) return@launch say("Could not save. The original is unchanged.")
+            if (target == null) return@launch say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_4_could_not_save_the_original_is))
             // A copy leaves the original unsaved, so only a real save clears the warning.
             if (!copy) { session.saved = snapshot; session.stamp = target.lastModified() }
-            say(if (copy) "Saved ${target.name}" else "Saved")
+            say(if (copy) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_5_saved, target.name) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_6_saved))
             model.refresh()
             then()
         }
@@ -152,28 +154,28 @@ fun TextEditor(model: AveonixViewModel, session: TextSession, close: () -> Unit)
 
     Column(Modifier.fillMaxSize()) {
         Row(Modifier.fillMaxWidth().height(48.dp).padding(horizontal = 2.dp), verticalAlignment = Alignment.CenterVertically) {
-            BarIcon(Glyphs.Back, "Back") { if (session.dirty) session.leaving = true else close() }
+            BarIcon(Glyphs.Back, stringResource(R.string.s_0_back)) { if (session.dirty) session.leaving = true else close() }
             Text(
                 (if (session.dirty) "\u2022 " else "") + file.name,
                 Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
             )
-            BarIcon(Glyphs.Undo, "Undo") { session.undo() }
-            BarIcon(Glyphs.Redo, "Redo") { session.redo() }
-            BarIcon(Glyphs.Search, "Find and replace") { finding = !finding }
-            BarIcon(Glyphs.Save, "Save") { if (session.dirty) save(false) }
+            BarIcon(Glyphs.Undo, stringResource(R.string.s_24_undo)) { session.undo() }
+            BarIcon(Glyphs.Redo, stringResource(R.string.s_25_redo)) { session.redo() }
+            BarIcon(Glyphs.Search, stringResource(R.string.s_26_find_and_replace)) { finding = !finding }
+            BarIcon(Glyphs.Save, stringResource(R.string.s_27_save)) { if (session.dirty) save(false) }
             Box {
-                BarIcon(Glyphs.More, "More") { menu = true }
+                BarIcon(Glyphs.More, stringResource(R.string.s_3_more)) { menu = true }
                 DropdownMenu(menu, { menu = false }) {
                     fun pick(act: () -> Unit) = { menu = false; act() }
-                    MenuRow("Save a copy", Glyphs.Copy, pick { save(true) })
-                    MenuRow("Go to line", Glyphs.Down, pick { going = "" })
-                    MenuRow(if (wrap) "Turn wrap off" else "Wrap lines", Glyphs.Rows, pick { wrap = !wrap; prefs.edit().putBoolean("wrap", wrap).apply() })
-                    MenuRow(if (numbers) "Hide line numbers" else "Line numbers", if (numbers) Glyphs.EyeOff else Glyphs.Eye, pick { numbers = !numbers; prefs.edit().putBoolean("numbers", numbers).apply() })
-                    MenuRow("Text size: $size", Glyphs.Resize, pick { size = if (size >= 22) 10 else size + 2; prefs.edit().putInt("textSize", size).apply() })
-                    if (json) MenuRow("Check and format JSON", Glyphs.Code, pick {
+                    MenuRow(stringResource(R.string.s_28_save_a_copy), Glyphs.Copy, pick { save(true) })
+                    MenuRow(stringResource(R.string.s_29_go_to_line), Glyphs.Down, pick { going = "" })
+                    MenuRow(if (wrap) stringResource(R.string.s_30_turn_wrap_off) else stringResource(R.string.s_31_wrap_lines), Glyphs.Rows, pick { wrap = !wrap; prefs.edit().putBoolean("wrap", wrap).apply() })
+                    MenuRow(if (numbers) stringResource(R.string.s_32_hide_line_numbers) else stringResource(R.string.s_33_line_numbers), if (numbers) Glyphs.EyeOff else Glyphs.Eye, pick { numbers = !numbers; prefs.edit().putBoolean("numbers", numbers).apply() })
+                    MenuRow(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_49_text_size, size), Glyphs.Resize, pick { size = if (size >= 22) 10 else size + 2; prefs.edit().putInt("textSize", size).apply() })
+                    if (json) MenuRow(stringResource(R.string.s_34_check_and_format_json), Glyphs.Code, pick {
                         TextEdit.formatJson(text).fold(
-                            { session.change(TextFieldValue(it), group = false); say("Valid JSON, formatted") },
-                            { say(it.message ?: "Not valid JSON") },
+                            { session.change(TextFieldValue(it), group = false); say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_7_valid_json_formatted)) },
+                            { say(it.message ?: com.aveonix.app.Words.of(com.aveonix.app.R.string.m_8_not_valid_json)) },
                         )
                     })
                 }
@@ -181,15 +183,15 @@ fun TextEditor(model: AveonixViewModel, session: TextSession, close: () -> Unit)
         }
         if (finding) {
             Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(query, { query = it }, Modifier.weight(1f), placeholder = { Text("Find") }, singleLine = true,
+                OutlinedTextField(query, { query = it }, Modifier.weight(1f), placeholder = { Text(stringResource(R.string.ui_find)) }, singleLine = true,
                     suffix = { Text(if (found.isEmpty()) "0" else "${current.coerceAtMost(found.lastIndex) + 1}/${found.size}") })
-                BarIcon(Glyphs.Previous, "Previous match") { step(-1) }
-                BarIcon(Glyphs.Next, "Next match") { step(1) }
+                BarIcon(Glyphs.Previous, stringResource(R.string.s_35_previous_match)) { step(-1) }
+                BarIcon(Glyphs.Next, stringResource(R.string.s_36_next_match)) { step(1) }
             }
             Row(Modifier.padding(start = 12.dp, top = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                OutlinedTextField(replacement, { replacement = it }, Modifier.weight(1f), placeholder = { Text("Replace with") }, singleLine = true)
-                BarIcon(Glyphs.Check, "Replace this match", words = true) { replace(false) }
-                BarIcon(Glyphs.SelectAll, "Replace all", words = true) { replace(true) }
+                OutlinedTextField(replacement, { replacement = it }, Modifier.weight(1f), placeholder = { Text(stringResource(R.string.ui_replace_with)) }, singleLine = true)
+                BarIcon(Glyphs.Check, stringResource(R.string.s_37_replace_this_match), words = true) { replace(false) }
+                BarIcon(Glyphs.SelectAll, stringResource(R.string.s_38_replace_all), words = true) { replace(true) }
             }
         }
         val style = TextStyle(MaterialTheme.colorScheme.onSurface, size.sp, fontFamily = FontFamily.Monospace)
@@ -235,22 +237,22 @@ fun TextEditor(model: AveonixViewModel, session: TextSession, close: () -> Unit)
         fun go() { typed.toIntOrNull()?.let { show(TextEdit.lineStart(text, it), 0) }; going = null }
         AlertDialog(
             { going = null },
-            confirmButton = { IconAct({ go() }, label = "Go", icon = Glyphs.Check) },
-            dismissButton = { IconAct({ going = null }, label = "Cancel") },
-            title = { Text("Go to line") },
+            confirmButton = { IconAct({ go() }, label = stringResource(R.string.s_39_go), icon = Glyphs.Check) },
+            dismissButton = { IconAct({ going = null }, label = stringResource(R.string.s_22_cancel)) },
+            title = { Text(stringResource(R.string.ui_go_to_line)) },
             text = { OutlinedTextField(typed, { going = it.filter(Char::isDigit) }, singleLine = true, keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number)) },
         )
     }
     if (session.leaving) AlertDialog(
         { session.leaving = false },
-        confirmButton = { IconAct({ session.leaving = false; save(false, close) }, label = "Save") },
+        confirmButton = { IconAct({ session.leaving = false; save(false, close) }, label = stringResource(R.string.s_27_save)) },
         dismissButton = {
             Row {
-                IconAct({ close() }, label = "Discard", icon = Glyphs.Trash)
-                IconAct({ session.leaving = false }, label = "Keep editing", icon = Glyphs.Edit)
+                IconAct({ close() }, label = stringResource(R.string.s_40_discard), icon = Glyphs.Trash)
+                IconAct({ session.leaving = false }, label = stringResource(R.string.s_41_keep_editing), icon = Glyphs.Edit)
             }
         },
-        title = { Text("Unsaved changes") },
-        text = { Text("Save changes to ${file.name}?") },
+        title = { Text(stringResource(R.string.ui_unsaved_changes)) },
+        text = { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_50_save_changes_to, file.name)) },
     )
 }

@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.screens
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.GridItemSpan
@@ -63,9 +65,9 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
         .let { all -> when (order) { 1 -> all.sortedByDescending { it.length() }; 2 -> all.sortedBy { it.name.lowercase() }; else -> all.sortedByDescending { it.lastModified() } } }
     // Tools that change many pictures at once keep no history, so they explain themselves instead.
     val steps = when (kind) {
-        "resize" -> listOf("Pick one photo or many", "Choose a size, format and quality", "Save new copies")
-        "pdf" -> listOf("Pick photos in page order", "Choose how the pages look", "Save them as one PDF")
-        "clean" -> listOf("Pick the photos to share", "Location and camera details are removed", "Send the clean copies")
+        "resize" -> listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_19_pick_one_photo_or_many), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_20_choose_a_size_format_and_quali), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_21_save_new_copies))
+        "pdf" -> listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_22_pick_photos_in_page_order), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_23_choose_how_the_pages_look), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_24_save_them_as_one_pdf))
+        "clean" -> listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_25_pick_the_photos_to_share), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_26_location_and_camera_details_ar), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_27_send_the_clean_copies))
         else -> emptyList()
     }
     fun start(path: String?, action: String = "") { startWith = action; open(path) }
@@ -75,10 +77,10 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
         var shown by remember { mutableStateOf(false) }
         Text("⋮", Modifier.clip(CircleShape).clickable { shown = true }.padding(horizontal = 14.dp, vertical = 6.dp), style = MaterialTheme.typography.titleLarge)
         DropdownMenu(shown, { shown = false }) {
-            DropdownMenuItem({ Text("Open") }, { shown = false; start(file.path) })
-            DropdownMenuItem({ Text("Share") }, { shown = false; com.aveonix.app.data.shareFiles(context, listOf(file.path)) })
-            DropdownMenuItem({ Text("Details") }, { shown = false; about = file })
-            DropdownMenuItem({ Text("Remove from history") }, { shown = false; forget(context, kind, file.path); changes++ })
+            DropdownMenuItem({ Text(stringResource(R.string.ui_open)) }, { shown = false; start(file.path) })
+            DropdownMenuItem({ Text(stringResource(R.string.ui_share)) }, { shown = false; com.aveonix.app.data.shareFiles(context, listOf(file.path)) })
+            DropdownMenuItem({ Text(stringResource(R.string.ui_details)) }, { shown = false; about = file })
+            DropdownMenuItem({ Text(stringResource(R.string.ui_remove_from_history)) }, { shown = false; forget(context, kind, file.path); changes++ })
         }
     }
 
@@ -90,13 +92,13 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
 
     if (clearing) AlertDialog(
         onDismissRequest = { clearing = false },
-        title = { Text("Clear all history?") },
-        text = { Text("Your saved files stay on the phone.") },
-        confirmButton = { com.aveonix.app.ui.IconAct({ forget(context, kind, null); clearing = false; changes++ }, label = "Clear") },
-        dismissButton = { com.aveonix.app.ui.IconAct({ clearing = false }, label = "Cancel") },
+        title = { Text(stringResource(R.string.ui_clear_all_history)) },
+        text = { Text(stringResource(R.string.ui_your_saved_files_stay_on_the_phone)) },
+        confirmButton = { com.aveonix.app.ui.IconAct({ forget(context, kind, null); clearing = false; changes++ }, label = stringResource(R.string.s_18_clear)) },
+        dismissButton = { com.aveonix.app.ui.IconAct({ clearing = false }, label = stringResource(R.string.s_22_cancel)) },
     )
     about?.let { file ->
-        AlertDialog({ about = null }, { TextButton({ about = null }) { Text("Close") } }, title = { Text(file.name) },
+        AlertDialog({ about = null }, { TextButton({ about = null }) { Text(stringResource(R.string.ui_close)) } }, title = { Text(file.name) },
             text = { Text("${facts(file)}\n${file.extension.uppercase()}\n${file.parent}") })
     }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
@@ -105,33 +107,33 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Column {
                         Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                            com.aveonix.app.ui.WordButton(close, Glyphs.Back, "Back")
+                            com.aveonix.app.ui.WordButton(close, Glyphs.Back, stringResource(R.string.s_0_back))
                             Spacer(Modifier.weight(1f))
                             if (files.isNotEmpty()) Box {
                                 var shown by remember { mutableStateOf(false) }
                                 Text("⋮", Modifier.clip(CircleShape).clickable { shown = true }.padding(horizontal = 20.dp, vertical = 8.dp), style = MaterialTheme.typography.headlineSmall)
                                 DropdownMenu(shown, { shown = false }) {
-                                    listOf("Newest first", "Largest first", "By name").forEachIndexed { n, label ->
+                                    listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_75_newest_first), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_76_largest_first), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_77_by_name)).forEachIndexed { n, label ->
                                         DropdownMenuItem({ Text(label) }, { order = n; shown = false }, trailingIcon = { if (order == n) Icon(com.aveonix.app.ui.icons.Glyphs.Check, null) })
                                     }
-                                    DropdownMenuItem({ Text("Clear history") }, { shown = false; clearing = true })
+                                    DropdownMenuItem({ Text(stringResource(R.string.ui_clear_history)) }, { shown = false; clearing = true })
                                 }
                             }
                         }
                         Column(Modifier.padding(horizontal = 20.dp)) {
                             Text(title, style = MaterialTheme.typography.headlineMedium)
                             Text(when (kind) {
-                                "photo" -> "Your gallery of edits · ${files.size}"
-                                "video" -> "Cut, layer and export"
+                                "photo" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_78_your_gallery_of_edits, files.size)
+                                "video" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_79_cut_layer_and_export)
                                 "audio" -> "${files.size} tracks in your library"
-                                "resize" -> "Smaller files, any format"
-                                "pdf" -> "Photos into a tidy document"
-                                else -> "Share photos without the private details"
+                                "resize" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_80_smaller_files_any_format)
+                                "pdf" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_81_photos_into_a_tidy_document)
+                                else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_82_share_photos_without_the_priva)
                             }, color = colors.primary)
                         }
                         Button({ startWith = ""; open(null) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(52.dp)) {
                             Icon(Glyphs.Plus, null)
-                            Text("Import", Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+                            Text(stringResource(R.string.ui_import), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
                         }
                         if (shortcuts.isNotEmpty()) Row(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(8.dp)) {
                             shortcuts.forEach { (name, action) ->
@@ -148,7 +150,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                                 Text(step, Modifier.padding(start = 14.dp))
                             }
                         }
-                        if (steps.isEmpty()) Text(if (files.isEmpty()) "Nothing yet. What you save shows up here." else if (kind == "video") "Your videos" else "Recent work",
+                        if (steps.isEmpty()) Text(if (files.isEmpty()) stringResource(R.string.s_145_nothing_yet_what_you_save_show) else if (kind == "video") stringResource(R.string.s_146_your_videos) else stringResource(R.string.s_147_recent_work),
                             Modifier.padding(20.dp), style = MaterialTheme.typography.titleMedium)
                     }
                 }

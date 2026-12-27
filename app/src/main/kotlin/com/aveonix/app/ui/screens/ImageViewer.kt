@@ -151,7 +151,7 @@ fun Preview(model: AveonixViewModel, fromPage: Boolean = false) {
                             fun item(label: Int, icon: ImageVector, act: () -> Unit) =
                                 DropdownMenuItem({ Text(stringResource(label)) }, { menu = false; act() }, leadingIcon = { Icon(icon, null) })
                             if (items.size > 1) item(R.string.viewer_slideshow, Glyphs.PlayLine) { playing = true; bars = false }
-                            DropdownMenuItem({ Text("Open with") }, {
+                            DropdownMenuItem({ Text(stringResource(R.string.ui_open_with)) }, {
                                 menu = false
                                 playing = false
                                 if (!openWithAnotherApp(context, entry)) model.show(R.string.no_app_for_file)

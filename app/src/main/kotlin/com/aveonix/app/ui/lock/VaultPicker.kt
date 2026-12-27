@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.lock
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
@@ -53,19 +55,19 @@ internal fun VaultPicker(model: AveonixViewModel, kind: FileKind?, close: () -> 
     fun selectable(entry: FileEntry) = !entry.isFolder || kind == null
 
     Column(Modifier.fillMaxSize()) {
-        VaultBar("Add files", ::up, folder) {
-            com.aveonix.app.ui.WordButton({ picked = picked + entries.orEmpty().filter(::selectable).map { it.path } }, Glyphs.SelectAll, "Select all", words = false)
-            com.aveonix.app.ui.WordButton(close, Glyphs.Close, "Close")
+        VaultBar(stringResource(R.string.s_78_add_files), ::up, folder) {
+            com.aveonix.app.ui.WordButton({ picked = picked + entries.orEmpty().filter(::selectable).map { it.path } }, Glyphs.SelectAll, stringResource(R.string.s_19_select_all), words = false)
+            com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
         }
         if (roots.size > 1) Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
             roots.forEach { volume ->
-                FilterChip(folder?.startsWith(volume.path) == true, { folder = volume.path }, { Text(if (volume.removable) "External" else "Internal") })
+                FilterChip(folder?.startsWith(volume.path) == true, { folder = volume.path }, { Text(if (volume.removable) stringResource(R.string.s_91_external) else stringResource(R.string.s_92_internal)) })
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             val list = entries
             if (list == null) CircularProgressIndicator(Modifier.align(Alignment.Center))
-            else if (list.isEmpty()) Text("Nothing to add here", Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
+            else if (list.isEmpty()) Text(stringResource(R.string.ui_nothing_to_add_here), Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
             else LazyColumn {
                 items(list, key = { it.path }) { entry ->
                     fun toggle() {
@@ -96,6 +98,6 @@ internal fun VaultPicker(model: AveonixViewModel, kind: FileKind?, close: () -> 
             },
             Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).height(54.dp),
             enabled = picked.isNotEmpty(),
-        ) { Text(if (picked.isEmpty()) "Choose files" else "Move ${picked.size} to vault") }
+        ) { Text(if (picked.isEmpty()) stringResource(R.string.s_93_choose_files) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_144_move_to_vault, picked.size)) }
     }
 }

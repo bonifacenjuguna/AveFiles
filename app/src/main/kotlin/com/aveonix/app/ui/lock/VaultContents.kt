@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.lock
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import com.aveonix.app.ui.autoFocus
 import androidx.compose.foundation.lazy.grid.rememberLazyGridState
@@ -92,16 +94,16 @@ internal fun VaultContents(model: AveonixViewModel, lock: () -> Unit) {
             Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), tonalElevation = 3.dp) {
                 Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
                     Text(
-                        if (deleting.size == 1) "Delete “${deleting[0].name}”?" else "Delete ${deleting.size} files?",
+                        if (deleting.size == 1) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_134_delete, deleting[0].name) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_135_delete_files, deleting.size),
                         style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
-                    Text("This is permanent. Nothing goes to Trash.", color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    HoldButton("Hold to delete", Modifier.fillMaxWidth()) {
+                    Text(stringResource(R.string.ui_this_is_permanent_nothing_goes_to_trash), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    HoldButton(stringResource(R.string.s_70_hold_to_delete), Modifier.fillMaxWidth()) {
                         vault.delete(deleting)
                         deleting = emptyList()
                         viewing = null
                     }
-                    com.aveonix.app.ui.IconAct({ deleting = emptyList() }, label = "Cancel")
+                    com.aveonix.app.ui.IconAct({ deleting = emptyList() }, label = stringResource(R.string.s_22_cancel))
                 }
             }
         }
@@ -135,7 +137,7 @@ private fun Progress(model: AveonixViewModel) {
             Text(job.name, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
             LinearProgressIndicator({ job.fraction }, Modifier.fillMaxWidth().padding(top = 6.dp))
         }
-        com.aveonix.app.ui.WordButton(model.vault::cancelJob, Glyphs.Close, "Stop")
+        com.aveonix.app.ui.WordButton(model.vault::cancelJob, Glyphs.Close, stringResource(R.string.s_71_stop))
     }
 }
 
@@ -146,12 +148,12 @@ private fun Home(model: AveonixViewModel, lock: () -> Unit, open: (Shelf) -> Uni
     var menu by remember { mutableStateOf(false) }
     val groups = remember(files) { files.groupBy { it.kind } }
     Column(Modifier.fillMaxSize()) {
-        VaultBar("Vault", lock) {
-            com.aveonix.app.ui.WordButton(lock, Glyphs.Lock, "Lock vault", words = false)
+        VaultBar(stringResource(R.string.s_72_vault), lock) {
+            com.aveonix.app.ui.WordButton(lock, Glyphs.Lock, stringResource(R.string.s_73_lock_vault), words = false)
             Box {
-                com.aveonix.app.ui.WordButton({ menu = true }, Glyphs.More, "More")
+                com.aveonix.app.ui.WordButton({ menu = true }, Glyphs.More, stringResource(R.string.s_3_more))
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem({ Text("Change password") }, { menu = false; password() })
+                    DropdownMenuItem({ Text(stringResource(R.string.ui_change_password)) }, { menu = false; password() })
                 }
             }
         }
@@ -162,8 +164,8 @@ private fun Home(model: AveonixViewModel, lock: () -> Unit, open: (Shelf) -> Uni
                     Text(Formatter.formatFileSize(context, files.sumOf { it.size }), style = MaterialTheme.typography.displaySmall)
                     Text(
                         when {
-                            model.vault.damaged -> "The vault list cannot be read. Nothing has been changed."
-                            files.isEmpty() -> "Nothing hidden yet"
+                            model.vault.damaged -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_136_the_vault_list_cannot_be_read)
+                            files.isEmpty() -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_137_nothing_hidden_yet)
                             files.size == 1 -> "1 file, encrypted"
                             else -> "${files.size} files, encrypted"
                         },
@@ -189,7 +191,7 @@ private fun Home(model: AveonixViewModel, lock: () -> Unit, open: (Shelf) -> Uni
         }
         Button(add, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).height(54.dp)) {
             Icon(Glyphs.Plus, null, Modifier.size(20.dp))
-            Text("Add files", Modifier.padding(start = 8.dp))
+            Text(stringResource(R.string.ui_add_files), Modifier.padding(start = 8.dp))
         }
     }
 }
@@ -241,34 +243,34 @@ private fun ShelfPage(
 
     Column(Modifier.fillMaxSize()) {
         if (selecting) VaultBar("${chosen.size} selected", { chosenIds = emptySet() }) {
-            com.aveonix.app.ui.WordButton({ chosenIds = shown.map { it.id }.toSet() }, Glyphs.SelectAll, "Select all", words = false)
+            com.aveonix.app.ui.WordButton({ chosenIds = shown.map { it.id }.toSet() }, Glyphs.SelectAll, stringResource(R.string.s_19_select_all), words = false)
         } else VaultBar(shelf.title, back, "${shown.size} · ${Formatter.formatShortFileSize(context, shown.sumOf { it.size })}") {
-            com.aveonix.app.ui.WordButton({ search = if (search == null) "" else null }, Glyphs.Search, "Search")
+            com.aveonix.app.ui.WordButton({ search = if (search == null) "" else null }, Glyphs.Search, stringResource(R.string.s_43_search))
             Box {
-                com.aveonix.app.ui.WordButton({ sorting = true }, Glyphs.Sort, "Sort", words = false)
+                com.aveonix.app.ui.WordButton({ sorting = true }, Glyphs.Sort, stringResource(R.string.s_74_sort), words = false)
                 DropdownMenu(sorting, { sorting = false }) {
                     Order.entries.forEach { choice ->
                         DropdownMenuItem(
                             { Text(choice.label) }, { orderAt = (choice).ordinal; sorting = false },
-                            trailingIcon = if (choice == order) ({ Icon(Glyphs.Check, "Chosen") }) else null,
+                            trailingIcon = if (choice == order) ({ Icon(Glyphs.Check, stringResource(R.string.s_75_chosen)) }) else null,
                         )
                     }
                 }
             }
-            if (visual) com.aveonix.app.ui.WordButton({ gridAt = 1 - gridAt }, if (grid) Glyphs.Rows else Glyphs.Grid, if (grid) "List" else "Grid", words = false)
-            com.aveonix.app.ui.WordButton(add, Glyphs.Plus, "Add files", words = false)
+            if (visual) com.aveonix.app.ui.WordButton({ gridAt = 1 - gridAt }, if (grid) Glyphs.Rows else Glyphs.Grid, if (grid) stringResource(R.string.s_76_list) else stringResource(R.string.s_77_grid), words = false)
+            com.aveonix.app.ui.WordButton(add, Glyphs.Plus, stringResource(R.string.s_78_add_files), words = false)
         }
         search?.let { typed ->
             OutlinedTextField(
                 typed, { search = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).autoFocus(),
-                singleLine = true, shape = CircleShape, placeholder = { Text("Search ${shelf.title.lowercase()}") },
+                singleLine = true, shape = CircleShape, placeholder = { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_138_search, shelf.title.lowercase())) },
             )
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (shown.isEmpty()) {
                 Column(Modifier.align(Alignment.Center).padding(32.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
-                    Hero(Glyphs.of(shelf.kind), if (search == null) "No ${shelf.title.lowercase()} yet" else "No matches", if (search == null) "Files you move in appear here." else "Try another name.")
-                    if (search == null) FilledTonalButton(add) { Text("Add files") }
+                    Hero(Glyphs.of(shelf.kind), if (search == null) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_139_no_yet, shelf.title.lowercase()) else stringResource(R.string.s_79_no_matches), if (search == null) stringResource(R.string.s_80_files_you_move_in_appear_here) else stringResource(R.string.s_81_try_another_name))
+                    if (search == null) FilledTonalButton(add) { Text(stringResource(R.string.ui_add_files)) }
                 }
             } else if (grid) {
                 val grid = rememberLazyGridState()
@@ -306,16 +308,16 @@ private fun ShelfPage(
                                 )
                             }
                             if (selecting) SelectMark(picked, Modifier.padding(end = 12.dp)) else Box {
-                                com.aveonix.app.ui.WordButton({ more = true }, Glyphs.More, "More")
+                                com.aveonix.app.ui.WordButton({ more = true }, Glyphs.More, stringResource(R.string.s_3_more))
                                 DropdownMenu(more, { more = false }) {
                                     @Composable
                                     fun entry(label: String, icon: ImageVector, act: () -> Unit) =
                                         DropdownMenuItem({ Text(label) }, { more = false; act() }, leadingIcon = { Icon(icon, null) })
-                                    entry("Open", Glyphs.Eye) { view(item) }
-                                    entry("Move out", Glyphs.Unlock) { model.vault.moveOut(listOf(item)) }
-                                    entry("Rename", Glyphs.Rename) { renaming = item }
-                                    entry("Info", Glyphs.Info) { details = item }
-                                    entry("Delete", Glyphs.Trash) { delete(listOf(item)) }
+                                    entry(stringResource(R.string.s_82_open), Glyphs.Eye) { view(item) }
+                                    entry(stringResource(R.string.s_83_move_out), Glyphs.Unlock) { model.vault.moveOut(listOf(item)) }
+                                    entry(stringResource(R.string.s_84_rename), Glyphs.Rename) { renaming = item }
+                                    entry(stringResource(R.string.s_85_info), Glyphs.Info) { details = item }
+                                    entry(stringResource(R.string.s_11_delete), Glyphs.Trash) { delete(listOf(item)) }
                                 }
                             }
                         }
@@ -326,14 +328,14 @@ private fun ShelfPage(
         if (selecting) Row(Modifier.fillMaxWidth().padding(8.dp), Arrangement.SpaceEvenly) {
             TextButton({ model.vault.moveOut(chosen); chosenIds = emptySet() }, enabled = model.vault.job == null) {
                 Icon(Glyphs.Unlock, null, Modifier.size(20.dp))
-                Text("Move out", Modifier.padding(start = 8.dp))
+                Text(stringResource(R.string.ui_move_out), Modifier.padding(start = 8.dp))
             }
             if (chosen.size == 1) {
-                TextButton({ renaming = chosen[0] }) { Icon(Glyphs.Rename, null, Modifier.size(20.dp)); Text("Rename", Modifier.padding(start = 8.dp)) }
+                TextButton({ renaming = chosen[0] }) { Icon(Glyphs.Rename, null, Modifier.size(20.dp)); Text(stringResource(R.string.ui_rename), Modifier.padding(start = 8.dp)) }
             }
             TextButton({ delete(chosen) }) {
                 Icon(Glyphs.Trash, null, Modifier.size(20.dp))
-                Text("Delete", Modifier.padding(start = 8.dp))
+                Text(stringResource(R.string.ui_delete), Modifier.padding(start = 8.dp))
             }
         }
     }
@@ -343,17 +345,17 @@ private fun ShelfPage(
         var bad by remember(item.id) { mutableStateOf(false) }
         AlertDialog(
             onDismissRequest = { renaming = null },
-            title = { Text("Rename") },
+            title = { Text(stringResource(R.string.ui_rename)) },
             text = {
                 OutlinedTextField(
                     name, { name = it; bad = false }, singleLine = true, isError = bad,
-                    supportingText = if (bad) ({ Text("That name cannot be used") }) else null,
+                    supportingText = if (bad) ({ Text(stringResource(R.string.ui_that_name_cannot_be_used)) }) else null,
                 )
             },
             confirmButton = {
-                com.aveonix.app.ui.IconAct({ model.vault.rename(item, name) { ok -> if (ok) { renaming = null; chosenIds = emptySet() } else bad = true } }, label = "Rename")
+                com.aveonix.app.ui.IconAct({ model.vault.rename(item, name) { ok -> if (ok) { renaming = null; chosenIds = emptySet() } else bad = true } }, label = stringResource(R.string.s_84_rename))
             },
-            dismissButton = { com.aveonix.app.ui.IconAct({ renaming = null }, label = "Cancel") },
+            dismissButton = { com.aveonix.app.ui.IconAct({ renaming = null }, label = stringResource(R.string.s_22_cancel)) },
         )
     }
     details?.let { item -> Details(item) { details = null } }
@@ -368,13 +370,13 @@ internal fun Details(item: VaultItem, close: () -> Unit) {
         title = { Text(item.name) },
         text = {
             Text(
-                "Size: ${Formatter.formatFileSize(context, item.size)}\n" +
-                    "Added: ${format.format(Date(item.added))}\n" +
-                    "Modified: ${format.format(Date(item.modified))}\n" +
-                    "Came from: ${item.from}",
+                com.aveonix.app.Words.of(com.aveonix.app.R.string.m_140_size_n, Formatter.formatFileSize(context, item.size)) +
+                    com.aveonix.app.Words.of(com.aveonix.app.R.string.m_141_added_n, format.format(Date(item.added))) +
+                    com.aveonix.app.Words.of(com.aveonix.app.R.string.m_142_modified_n, format.format(Date(item.modified))) +
+                    com.aveonix.app.Words.of(com.aveonix.app.R.string.m_143_came_from, item.from),
             )
         },
-        confirmButton = { com.aveonix.app.ui.IconAct(close, label = "Close") },
+        confirmButton = { com.aveonix.app.ui.IconAct(close, label = stringResource(R.string.s_53_close)) },
     )
 }
 
@@ -401,12 +403,12 @@ private fun ChangePassword(model: AveonixViewModel, back: () -> Unit) {
     var working by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf(false) }
     BackHandler(onBack = back)
-    Door("Change password", back) {
-        Secret(current, "Current password", show, { show = !show }) { current = it; problem = false }
-        Secret(password, "New password", show, { show = !show }) { password = it }
-        Secret(again, "Type it again", show, { show = !show }) { again = it }
+    Door(stringResource(R.string.s_86_change_password), back) {
+        Secret(current, stringResource(R.string.s_87_current_password), show, { show = !show }) { current = it; problem = false }
+        Secret(password, stringResource(R.string.s_88_new_password), show, { show = !show }) { password = it }
+        Secret(again, stringResource(R.string.s_89_type_it_again), show, { show = !show }) { again = it }
         Text(
-            if (problem) "The current password is not right, or you must wait before trying again" else lengthHint(password, again),
+            if (problem) stringResource(R.string.s_90_the_current_password_is_not_ri) else lengthHint(password, again),
             style = MaterialTheme.typography.bodySmall,
             color = if (problem) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -420,6 +422,6 @@ private fun ChangePassword(model: AveonixViewModel, back: () -> Unit) {
             },
             Modifier.fillMaxWidth().height(54.dp),
             enabled = !working && VaultSecret.fits(current) && VaultSecret.fits(password) && password == again,
-        ) { Text("Change password") }
+        ) { Text(stringResource(R.string.ui_change_password)) }
     }
 }

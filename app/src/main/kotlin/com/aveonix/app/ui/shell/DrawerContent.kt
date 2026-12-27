@@ -77,7 +77,7 @@ fun DrawerContent(model: AveonixViewModel, progress: () -> Float, onClose: () ->
                 Toggle(R.string.show_hidden, model.showHidden) { model.chooseShowHidden(it) }
                 // Deliberately found only here, and only once a vault exists.
                 if (VaultStore(context).exists && model.vault.job == null) Text(
-                    "Reset vault",
+                    stringResource(R.string.s_157_reset_vault),
                     Modifier.fillMaxWidth().clickable { onClose(); model.vaultPage = VaultPage.RESET }.padding(vertical = 12.dp),
                 )
             }

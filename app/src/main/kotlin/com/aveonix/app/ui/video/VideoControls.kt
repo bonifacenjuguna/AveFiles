@@ -120,7 +120,7 @@ fun VideoControls(
                     var muted by remember { mutableStateOf(audio.isStreamMute(AudioManager.STREAM_MUSIC)) }
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.SpaceBetween) {
                         Tool(Glyphs.Lock, stringResource(R.string.tool_lock)) { onLock(true) }
-                        if (video.miniWindow) Tool(Glyphs.Pip, "PiP") { onPip() }
+                        if (video.miniWindow) Tool(Glyphs.Pip, stringResource(R.string.s_158_pip)) { onPip() }
                         Tool(Glyphs.Gauge, "${video.speed}x") { onPanel(Panel.SPEED) }
                         Tool(Glyphs.Resize, stringResource(R.string.display)) { onPanel(Panel.DISPLAY) }
                         Tool(Glyphs.Gear, stringResource(R.string.equalizer)) { onPanel(Panel.SOUND) }

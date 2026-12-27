@@ -1,5 +1,7 @@
 package com.aveonix.app.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 import android.os.Environment
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
@@ -31,7 +33,7 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    com.aveonix.app.ui.WordButton(close, Glyphs.Close, "Close")
+                    com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
                     Text(if (chosen.isEmpty()) title else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
                 }
                 LazyColumn(Modifier.weight(1f)) {
@@ -49,7 +51,7 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
                         )
                     }
                 }
-                if (multi) Button({ pick(chosen) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = chosen.isNotEmpty()) { Text("Add ${chosen.size}") }
+                if (multi) Button({ pick(chosen) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = chosen.isNotEmpty()) { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_156_add, chosen.size)) }
             }
         }
     }

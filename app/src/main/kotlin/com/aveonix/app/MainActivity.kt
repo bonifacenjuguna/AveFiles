@@ -82,5 +82,5 @@ open class MainActivity : ComponentActivity() {
     }
 }
 
-/** "New window": the same app in a task of its own. MainActivity is single-task and cannot repeat. */
+/** com.aveonix.app.Words.of(com.aveonix.app.R.string.m_87_new_window): the same app in a task of its own. MainActivity is single-task and cannot repeat. */
 class WindowActivity : MainActivity()

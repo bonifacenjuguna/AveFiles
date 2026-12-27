@@ -6,7 +6,7 @@ import com.aveonix.core.FileKind
 
 /**
  * What a tap on a file does, the same on every page: it opens inside Aveonix. Another app is
- * only ever asked for through "Open with" or Share.
+ * only ever asked for through com.aveonix.app.Words.of(com.aveonix.app.R.string.m_97_open_with) or Share.
  */
 fun AveonixViewModel.openFile(entry: FileEntry, around: List<FileEntry> = listOf(entry)) {
     fun same() = around.filter { it.kind == entry.kind }.ifEmpty { listOf(entry) }

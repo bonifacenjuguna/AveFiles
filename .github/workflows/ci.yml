@@ -29,6 +29,8 @@ jobs:
       - run: chmod +x gradlew
       - name: Project rules
         run: ./gradlew projectChecks
+      - name: Translations
+        run: python3 tools/check_translations.py
       - name: Unit tests
         run: ./gradlew :core:test
       - name: Android lint

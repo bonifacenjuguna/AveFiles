@@ -73,3 +73,7 @@
 - [ ] Rotate the phone inside a folder; you stay there
 - [ ] Largest font size: rows are still readable
 - [ ] TalkBack reads the menu button, tabs and rows
+
+## Translation rule (applies to every change)
+
+Any new or changed UI, tool, message or feature must add its text to `values/strings.xml` and to **every** full translation in the same change. Never type visible text into Kotlin. Run `python3 tools/check_translations.py` before finishing. See `docs/TRANSLATING.md`.

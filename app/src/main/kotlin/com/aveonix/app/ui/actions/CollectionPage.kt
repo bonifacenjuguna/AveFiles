@@ -162,7 +162,7 @@ fun CollectionPage(model: AveonixViewModel) {
                         SortButton(SortOrder.entries.map(::sortLabel), order.ordinal) { orderAt = it }
                         var options by remember { mutableStateOf(false) }
                         Box {
-                            com.aveonix.app.ui.WordButton({ options = true }, Glyphs.More, "More")
+                            com.aveonix.app.ui.WordButton({ options = true }, Glyphs.More, stringResource(R.string.s_3_more))
                             DropdownMenu(options, { options = false }) {
                                 DropdownMenuItem(
                                     { Text(stringResource(if (tiles) R.string.view_list else R.string.view_grid)) },
@@ -214,11 +214,11 @@ fun CollectionPage(model: AveonixViewModel) {
                                 item(R.string.move_label, Glyphs.Move) { carry(true) }
                                 if (chosen.size > 1) item(R.string.batch_rename, Glyphs.Rename) { model.renaming = chosen.map { it.path }.sorted() }
                                 if (chosen.isNotEmpty() && chosen.all { com.aveonix.app.data.isPhoto(it.path) }) {
-                                    listOf(Triple("Resize & convert", Glyphs.Resize, com.aveonix.app.ImageTool.RESIZE), Triple("Make PDF", Glyphs.Document, com.aveonix.app.ImageTool.PDF), Triple("Remove details", Glyphs.Wand, com.aveonix.app.ImageTool.CLEAN)).forEach { (label, icon, tool) ->
+                                    listOf(Triple(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_111_resize_convert), Glyphs.Resize, com.aveonix.app.ImageTool.RESIZE), Triple(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_112_make_pdf), Glyphs.Document, com.aveonix.app.ImageTool.PDF), Triple(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_113_remove_details), Glyphs.Wand, com.aveonix.app.ImageTool.CLEAN)).forEach { (label, icon, tool) ->
                                         DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, chosen.map { it.path }) }, leadingIcon = { Icon(icon, null) })
                                     }
                                 }
-                                if (chosen.size == 2) DropdownMenuItem({ Text("Compare") }, { more = false; model.compare(chosen.map { it.path }) }, leadingIcon = { Icon(Glyphs.Copy, null) })
+                                if (chosen.size == 2) DropdownMenuItem({ Text(stringResource(R.string.ui_compare)) }, { more = false; model.compare(chosen.map { it.path }) }, leadingIcon = { Icon(Glyphs.Copy, null) })
                                 if (chosen.size == 1) item(R.string.info, Glyphs.Info) { model.details = chosen.first().path }
                                 if (chosen.size == 1 && chosen.first().kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.clearSelection(); model.setAs = chosen.first().path }
                                 if (chosen.size == 1 && com.aveonix.core.FileKinds.of(chosen.first().path) == com.aveonix.core.FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = chosen.first().path }

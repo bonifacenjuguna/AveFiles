@@ -17,7 +17,7 @@ class AppSize(val app: Long, val data: Long, val cache: Long) {
     val total get() = app + data
 }
 
-/** Exact app sizes come from Android and need the "Usage access" switch. */
+/** Exact app sizes come from Android and need the com.aveonix.app.Words.of(com.aveonix.app.R.string.m_92_usage_access) switch. */
 object AppStats {
     @Suppress("DEPRECATION")
     fun allowed(context: Context): Boolean {

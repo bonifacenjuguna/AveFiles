@@ -1,5 +1,7 @@
 package com.aveonix.app.ui.screens
 
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
@@ -24,7 +26,7 @@ import com.aveonix.app.ui.icons.Glyphs
 import kotlinx.coroutines.delay
 
 private var notice by mutableStateOf<String?>(null)
-private fun title(volume: Volume) = if (volume.usb) "OTG drive" else "Memory card"
+private fun title(volume: Volume) = if (volume.usb) "OTG drive" else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_65_memory_card)
 private fun icon(volume: Volume) = if (volume.usb) Glyphs.Usb else Glyphs.SdCard
 
 /** Reads storage again when a drive or card comes or goes. */
@@ -48,7 +50,7 @@ fun WatchStorage(model: AveonixViewModel) {
         val added = now.filter { n -> before.none { it.path == n.path } }
         val gone = before.filter { b -> now.none { it.path == b.path } }
         before = now
-        notice = gone.firstOrNull()?.let { "${title(it)} disconnected" } ?: added.firstOrNull()?.let { "Connected to ${title(it)}" }
+        notice = gone.firstOrNull()?.let { "${title(it)} disconnected" } ?: added.firstOrNull()?.let { com.aveonix.app.Words.of(com.aveonix.app.R.string.m_17_connected_to, title(it)) }
     }
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 }
@@ -84,6 +86,6 @@ internal fun DeviceTag(path: String) {
     val volume = StorageVolumes.known.firstOrNull { it.removable && path.startsWith(it.path + "/") } ?: return
     Row(Modifier.padding(horizontal = 2.dp), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
         Icon(icon(volume), title(volume), Modifier.size(14.dp), tint = MaterialTheme.colorScheme.primary)
-        Text(if (volume.usb) "OTG" else "Card", style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
+        Text(if (volume.usb) "OTG" else stringResource(R.string.s_111_card), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.primary)
     }
 }

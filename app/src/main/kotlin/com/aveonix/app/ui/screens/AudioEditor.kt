@@ -150,7 +150,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
                     start = from
                     end = to
                     at = from
-                    message = "Your last unsaved edit is back"
+                    message = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_11_your_last_unsaved_edit_is_back)
                 }
             }
         }
@@ -229,7 +229,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             progress = null
             busy(false)
             val media = made?.let { runCatching { MediaPlayer().apply { setDataSource(it.path); prepare() } }.getOrNull() }
-            if (media == null) message = if (cancel.get()) cancelled else "Could not preview" else begin(media, 0L)
+            if (media == null) message = if (cancel.get()) cancelled else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_12_could_not_preview) else begin(media, 0L)
         }
     }
     fun set(next: Fx) { if (progress == null) { stop(); fx = next; at = start } }
@@ -266,65 +266,65 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             }
             progress = null
             busy(false)
-            if (saved == null) message = if (full) "Not enough free space" else if (cancel.get()) cancelledNothing else "Could not save this song" else {
+            if (saved == null) message = if (full) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_13_not_enough_free_space) else if (cancel.get()) cancelledNothing else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_14_could_not_save_this_song) else {
                 drafts.edit().remove(file.path).apply()
                 addRecent(context, "audio", saved.path)
                 MediaScannerConnection.scanFile(context, arrayOf(saved.path), null, null)
                 model.refresh()
-                message = "Saved as ${saved.name}"
+                message = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_15_saved_as, saved.name)
             }
         }
     }
     if (picking) Photos({ picking = false }, many = false) { files ->
         picking = false
-        scope.launch { withContext(Dispatchers.IO) { coverBytes(files.first()) }?.let { cover = it } ?: run { message = "Could not read that picture" } }
+        scope.launch { withContext(Dispatchers.IO) { coverBytes(files.first()) }?.let { cover = it } ?: run { message = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_16_could_not_read_that_picture) } }
     }
     if (confirm && progress != null) AlertDialog(
         onDismissRequest = { confirm = false },
-        title = { Text("Stop working?") },
-        text = { Text("The unfinished file will be removed.") },
-        confirmButton = { com.aveonix.app.ui.IconAct({ cancel.set(true); confirm = false }, label = "Stop") },
-        dismissButton = { com.aveonix.app.ui.IconAct({ confirm = false }, label = "Keep going") },
+        title = { Text(stringResource(R.string.ui_stop_working)) },
+        text = { Text(stringResource(R.string.ui_the_unfinished_file_will_be_removed)) },
+        confirmButton = { com.aveonix.app.ui.IconAct({ cancel.set(true); confirm = false }, label = stringResource(R.string.ed_stop)) },
+        dismissButton = { com.aveonix.app.ui.IconAct({ confirm = false }, label = stringResource(R.string.ed_keep_going)) },
     )
     if (exporting) AlertDialog(
         onDismissRequest = { exporting = false },
-        title = { Text("Save a copy") },
-        confirmButton = { com.aveonix.app.ui.IconAct({ save() }, label = "Save") },
-        dismissButton = { com.aveonix.app.ui.IconAct({ exporting = false }, label = "Cancel") },
+        title = { Text(stringResource(R.string.ui_save_a_copy)) },
+        confirmButton = { com.aveonix.app.ui.IconAct({ save() }, label = stringResource(R.string.ed_save)) },
+        dismissButton = { com.aveonix.app.ui.IconAct({ exporting = false }, label = stringResource(R.string.ed_cancel)) },
         text = {
             Column(Modifier.verticalScroll(rememberScrollState())) {
-                OutlinedTextField(name, { name = it }, label = { Text("File name") }, singleLine = true)
+                OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.ui_file_name)) }, singleLine = true)
                 Chips { listOfNotNull("m4a", "mp3".takeIf { Mp3.ready }, "flac", "wav").forEach { FilterChip(type == it, { type = it }, { Text(it.uppercase()) }) } }
                 val seconds = (end - start) / 1000f / fx.speed
                 if (type == "m4a" || type == "mp3") {
                     Chips { listOf(64, 96, 128, 192, 256, 320).forEach { FilterChip(kbps == it, { kbps = it }, { Text("$it kbps") }) } }
                     Text("About ${"%.1f".format(seconds * kbps / 8000)} MB")
-                    OutlinedTextField(title, { title = it }, label = { Text("Title") }, singleLine = true)
-                    OutlinedTextField(artist, { artist = it }, label = { Text("Artist") }, singleLine = true)
-                    OutlinedTextField(album, { album = it }, label = { Text("Album") }, singleLine = true)
+                    OutlinedTextField(title, { title = it }, label = { Text(stringResource(R.string.ui_title)) }, singleLine = true)
+                    OutlinedTextField(artist, { artist = it }, label = { Text(stringResource(R.string.ui_artist)) }, singleLine = true)
+                    OutlinedTextField(album, { album = it }, label = { Text(stringResource(R.string.ui_album)) }, singleLine = true)
                     val art = remember(cover) { cover?.let { BitmapFactory.decodeByteArray(it, 0, it.size)?.asImageBitmap() } }
-                    art?.let { Image(it, "Cover art", Modifier.padding(top = 8.dp).size(96.dp)) }
+                    art?.let { Image(it, stringResource(R.string.s_104_cover_art), Modifier.padding(top = 8.dp).size(96.dp)) }
                     Row {
-                        com.aveonix.app.ui.IconAct({ picking = true }, label = "Choose cover")
-                        if (cover != null) com.aveonix.app.ui.IconAct({ cover = null }, label = "Remove")
+                        com.aveonix.app.ui.IconAct({ picking = true }, label = stringResource(R.string.ed_choose_cover))
+                        if (cover != null) com.aveonix.app.ui.IconAct({ cover = null }, label = stringResource(R.string.s_105_remove))
                     }
-                } else Text("Lossless, larger file. Tags and cover are kept in M4A and MP3 only.")
+                } else Text(stringResource(R.string.ui_lossless_larger_file_tags_and_cover_are))
             }
         },
     )
 
     Column(Modifier.fillMaxSize().background(Color.Black).safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            com.aveonix.app.ui.WordButton({ if (progress != null) confirm = true else close() }, Glyphs.Close, "Close", tint = Color.White)
-            Text("Audio editor", Modifier.weight(1f).padding(start = 8.dp), color = Color.White, style = MaterialTheme.typography.titleLarge)
-            ExportButton(enabled = length != null, label = if (progress != null) "Cancel" else "Export") {
+            com.aveonix.app.ui.WordButton({ if (progress != null) confirm = true else close() }, Glyphs.Close, stringResource(R.string.ed_close), tint = Color.White)
+            Text(stringResource(R.string.ui_audio_editor), Modifier.weight(1f).padding(start = 8.dp), color = Color.White, style = MaterialTheme.typography.titleLarge)
+            ExportButton(enabled = length != null, label = if (progress != null) stringResource(R.string.s_22_cancel) else stringResource(R.string.s_106_export)) {
                 if (progress != null) confirm = true else { stop(); message = null; exporting = true }
             }
         }
         val total = length
         if (total == null) {
             Box(Modifier.fillMaxSize(), Alignment.Center) {
-                if (broken) Text("This file cannot be edited.", color = Color.White) else CircularProgressIndicator(color = Accent)
+                if (broken) Text(stringResource(R.string.ui_this_file_cannot_be_edited), color = Color.White) else CircularProgressIndicator(color = Accent)
             }
             return@Column
         }
@@ -377,11 +377,11 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             Box(
                 Modifier.padding(vertical = 12.dp).size(54.dp).clip(CircleShape).background(Accent).clickable(enabled = progress == null) { toggle() },
                 Alignment.Center,
-            ) { Icon(if (playing) Glyphs.Pause else Glyphs.Play, if (playing) "Pause" else "Play", Modifier.size(22.dp), tint = Color.White) }
+            ) { Icon(if (playing) Glyphs.Pause else Glyphs.Play, if (playing) stringResource(R.string.ed_pause) else stringResource(R.string.ed_play), Modifier.size(22.dp), tint = Color.White) }
             progress?.let {
                 LinearProgressIndicator({ it }, Modifier.fillMaxWidth(), color = Accent)
-                Text("Working…", color = Grey)
-                com.aveonix.app.ui.IconAct({ confirm = true }, label = "Cancel")
+                Text(stringResource(R.string.ui_working), color = Grey)
+                com.aveonix.app.ui.IconAct({ confirm = true }, label = stringResource(R.string.ed_cancel))
             }
             message?.let { Text(it, color = Color.White) }
         }
@@ -389,56 +389,56 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             when (tab) {
                 0 -> {
                     Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
-                        Nudge("Start", start, { trim(start - 100, end) }) { trim(start + 100, end) }
-                        Nudge("End", end, { trim(start, end - 100) }) { trim(start, end + 100) }
+                        Nudge(stringResource(R.string.s_107_start), start, { trim(start - 100, end) }) { trim(start + 100, end) }
+                        Nudge(stringResource(R.string.s_108_end), end, { trim(start, end - 100) }) { trim(start, end + 100) }
                     }
                     Chips {
-                        Chip("Cut silence", Glyphs.Scissors) {
+                        Chip(stringResource(R.string.ed_cut_silence), Glyphs.Scissors) {
                             val loud = peaks.indices.filter { peaks[it] > 0.03f }
                             if (loud.isNotEmpty()) trim(total * loud.first() / BARS, total * (loud.last() + 1) / BARS)
                         }
-                        Chip("Loudest 30s", Glyphs.Sparkles) {
+                        Chip(stringResource(R.string.ed_loudest_30s), Glyphs.Sparkles) {
                             val wide = (30_000L * BARS / total).toInt().coerceIn(1, BARS)
                             val best = (0..BARS - wide).maxBy { i -> (i until i + wide).sumOf { peaks[it].toDouble() } }
                             val from = total * best / BARS
                             trim(0, total); trim(from, from + 30_000)
                         }
-                        Chip("Start here", Glyphs.PlayLine) { trim(at, end) }
-                        Chip("End here", Glyphs.NextLine) { trim(start, at) }
-                        Chip("Whole song", Glyphs.Repeat) { trim(0, total) }
-                        Chip("Cover art", Glyphs.PhotoStudio, cover != null) { picking = true }
+                        Chip(stringResource(R.string.ed_start_here), Glyphs.PlayLine) { trim(at, end) }
+                        Chip(stringResource(R.string.ed_end_here), Glyphs.NextLine) { trim(start, at) }
+                        Chip(stringResource(R.string.ed_whole_song), Glyphs.Repeat) { trim(0, total) }
+                        Chip(stringResource(R.string.ed_cover_art), Glyphs.PhotoStudio, cover != null) { picking = true }
                     }
                 }
                 1 -> Chips {
                     val base = Fx()
-                    Chip("Original", Glyphs.Undo, fx == base) { set(base) }
+                    Chip(stringResource(R.string.ed_original), Glyphs.Undo, fx == base) { set(base) }
                     listOf(
-                        "Slowed + echo" to base.copy(speed = 0.85f, echo = 0.35f, bass = 3f),
-                        "Nightcore" to base.copy(speed = 1.25f, treble = 2f),
-                        "Bass boost" to base.copy(bass = 9f),
-                        "8D" to base.copy(spin = true, echo = 0.15f),
-                        "Karaoke" to base.copy(karaoke = true),
-                        "Ringtone" to base.copy(normalize = true, fadeIn = 1f, fadeOut = 2f),
+                        stringResource(R.string.ed_slowed_echo) to base.copy(speed = 0.85f, echo = 0.35f, bass = 3f),
+                        stringResource(R.string.ed_nightcore) to base.copy(speed = 1.25f, treble = 2f),
+                        stringResource(R.string.ed_bass_boost) to base.copy(bass = 9f),
+                        stringResource(R.string.ed_8d) to base.copy(spin = true, echo = 0.15f),
+                        stringResource(R.string.ed_karaoke) to base.copy(karaoke = true),
+                        stringResource(R.string.ed_ringtone) to base.copy(normalize = true, fadeIn = 1f, fadeOut = 2f),
                     ).forEach { (name, preset) -> Chip(name, Glyphs.Wand, fx == preset) { set(preset) } }
                 }
                 2 -> {
-                    Level("Volume", fx.volume, 0.1f..2f) { set(fx.copy(volume = it)) }
-                    Level("Fade in ${"%.1f".format(fx.fadeIn)}s", fx.fadeIn, 0f..10f) { set(fx.copy(fadeIn = it)) }
-                    Level("Fade out ${"%.1f".format(fx.fadeOut)}s", fx.fadeOut, 0f..10f) { set(fx.copy(fadeOut = it)) }
+                    Level(stringResource(R.string.s_109_volume), fx.volume, 0.1f..2f) { set(fx.copy(volume = it)) }
+                    Level(stringResource(R.string.ed_fade_in_value, fx.fadeIn), fx.fadeIn, 0f..10f) { set(fx.copy(fadeIn = it)) }
+                    Level(stringResource(R.string.ed_fade_out_value, fx.fadeOut), fx.fadeOut, 0f..10f) { set(fx.copy(fadeOut = it)) }
                 }
                 3 -> {
-                    Level("Speed + pitch ${"%.2f".format(fx.speed)}×", fx.speed, 0.5f..2f) { set(fx.copy(speed = it)) }
-                    Level("Bass ${fx.bass.toInt()} dB", fx.bass, -12f..12f) { set(fx.copy(bass = it)) }
-                    Level("Treble ${fx.treble.toInt()} dB", fx.treble, -12f..12f) { set(fx.copy(treble = it)) }
+                    Level(stringResource(R.string.ed_speed_pitch_value, fx.speed), fx.speed, 0.5f..2f) { set(fx.copy(speed = it)) }
+                    Level(stringResource(R.string.ed_bass_value, fx.bass.toInt()), fx.bass, -12f..12f) { set(fx.copy(bass = it)) }
+                    Level(stringResource(R.string.ed_treble_value, fx.treble.toInt()), fx.treble, -12f..12f) { set(fx.copy(treble = it)) }
                 }
                 else -> {
-                    Level("Echo", fx.echo, 0f..0.8f) { set(fx.copy(echo = it)) }
+                    Level(stringResource(R.string.s_110_echo), fx.echo, 0f..0.8f) { set(fx.copy(echo = it)) }
                     Chips {
-                        Chip("Reduce vocals", Glyphs.Audio, fx.karaoke) { set(fx.copy(karaoke = !fx.karaoke)) }
+                        Chip(stringResource(R.string.ed_reduce_vocals), Glyphs.Audio, fx.karaoke) { set(fx.copy(karaoke = !fx.karaoke)) }
                         Chip("8D spin", Glyphs.Rotate, fx.spin) { set(fx.copy(spin = !fx.spin)) }
-                        Chip("Reverse", Glyphs.Previous, fx.reverse) { set(fx.copy(reverse = !fx.reverse)) }
-                        Chip("Max loudness", Glyphs.Volume, fx.normalize) { set(fx.copy(normalize = !fx.normalize)) }
-                        Chip("Mono", Glyphs.Flip, fx.mono) { set(fx.copy(mono = !fx.mono)) }
+                        Chip(stringResource(R.string.ed_reverse), Glyphs.Previous, fx.reverse) { set(fx.copy(reverse = !fx.reverse)) }
+                        Chip(stringResource(R.string.ed_max_loudness), Glyphs.Volume, fx.normalize) { set(fx.copy(normalize = !fx.normalize)) }
+                        Chip(stringResource(R.string.ed_mono), Glyphs.Flip, fx.mono) { set(fx.copy(mono = !fx.mono)) }
                     }
                 }
             }
@@ -515,14 +515,14 @@ internal fun Songs(close: () -> Unit, video: Boolean = false, pick: (String) -> 
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    com.aveonix.app.ui.WordButton(close, Glyphs.Back, "Back")
-                    Text(if (video) "Choose a video" else "Choose a song", style = MaterialTheme.typography.titleLarge)
+                    com.aveonix.app.ui.WordButton(close, Glyphs.Back, stringResource(R.string.ed_back))
+                    Text(if (video) stringResource(R.string.ed_choose_a_video) else stringResource(R.string.ed_choose_a_song), style = MaterialTheme.typography.titleLarge)
                 }
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-                    placeholder = { Text("Search") }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,
+                    placeholder = { Text(stringResource(R.string.ui_search)) }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,
                 )
-                if (paths != null && shown.isEmpty()) Text("Nothing found.", Modifier.padding(20.dp))
+                if (paths != null && shown.isEmpty()) Text(stringResource(R.string.ui_nothing_found), Modifier.padding(20.dp))
                 val scroll = rememberLazyListState()
                 LazyColumn(Modifier.fastScroll(scroll), state = scroll) {
                     items(shown, key = { it }) { path ->

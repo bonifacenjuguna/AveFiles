@@ -221,7 +221,7 @@ private fun StorageRing(model: AveonixViewModel) {
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
                     Text("$figure", color = paint, style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Black, shadow = soft))
                     Text("%", Modifier.offset(x = if (figure >= 100) 43.dp else 31.dp, y = (-7).dp), color = paint, style = MaterialTheme.typography.titleSmall.copy(shadow = soft))
-                    Text("USED", Modifier.offset(y = 27.dp), color = paint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 3.sp, shadow = soft))
+                    Text(stringResource(R.string.ui_used), Modifier.offset(y = 27.dp), color = paint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = 3.sp, shadow = soft))
                 }
             }
             figures(colors.onSurface, air)
@@ -247,7 +247,7 @@ private fun StorageRing(model: AveonixViewModel) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Box(Modifier.size(8.dp).background(if (part == null) colors.onSurface.copy(alpha = 0.25f) else tints[n], CircleShape))
                     Text(
-                        if (part == null) "Free" else stringResource(part.first.title),
+                        if (part == null) stringResource(R.string.s_112_free) else stringResource(part.first.title),
                         Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, maxLines = 1,
                     )
                 }

@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.lock
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
@@ -70,19 +72,19 @@ internal fun VaultViewer(model: AveonixViewModel, item: VaultItem, back: () -> U
     Column(Modifier.fillMaxSize()) {
         VaultBar(item.name, back) {
             Box {
-                com.aveonix.app.ui.WordButton({ menu = true }, Glyphs.More, "More")
+                com.aveonix.app.ui.WordButton({ menu = true }, Glyphs.More, stringResource(R.string.s_3_more))
                 DropdownMenu(menu, { menu = false }) {
-                    DropdownMenuItem({ Text("Move out") }, { menu = false; model.vault.moveOut(listOf(item)); back() })
-                    DropdownMenuItem({ Text("Info") }, { menu = false; info = true })
-                    DropdownMenuItem({ Text("Delete") }, { menu = false; delete() })
+                    DropdownMenuItem({ Text(stringResource(R.string.ui_move_out)) }, { menu = false; model.vault.moveOut(listOf(item)); back() })
+                    DropdownMenuItem({ Text(stringResource(R.string.ui_info)) }, { menu = false; info = true })
+                    DropdownMenuItem({ Text(stringResource(R.string.ui_delete)) }, { menu = false; delete() })
                 }
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth().clipToBounds(), Alignment.Center) {
             val file = copy
             when {
-                !previews -> Note("No preview for this kind of file. Move it out to open it.")
-                failed -> Note("This file could not be opened.")
+                !previews -> Note(stringResource(R.string.s_94_no_preview_for_this_kind_of_fi))
+                failed -> Note(stringResource(R.string.s_95_this_file_could_not_be_opened))
                 file == null -> CircularProgressIndicator()
                 item.kind == FileKind.IMAGE -> Picture(file)
                 item.kind == FileKind.VIDEO -> Video(file) { failed = true }
@@ -216,7 +218,7 @@ private fun Transport(position: Int, length: Int, playing: Boolean, toggle: () -
         )
         Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
             Text(clock(position), style = MaterialTheme.typography.bodySmall)
-            FilledIconButton(toggle, Modifier.size(50.dp)) { Icon(if (playing) Glyphs.Pause else Glyphs.Play, if (playing) "Pause" else "Play") }
+            FilledIconButton(toggle, Modifier.size(50.dp)) { Icon(if (playing) Glyphs.Pause else Glyphs.Play, if (playing) stringResource(R.string.s_96_pause) else stringResource(R.string.s_97_play)) }
             Text(clock(length), style = MaterialTheme.typography.bodySmall)
         }
     }
@@ -265,7 +267,7 @@ private fun Pages(file: File, fail: () -> Unit) {
     LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(pdf.count) { index ->
             val picture by produceState<Bitmap?>(null, index) { value = pdf.page(index) }
-            picture?.let { Image(it.asImageBitmap(), "Page ${index + 1}", Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }
+            picture?.let { Image(it.asImageBitmap(), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_48_page, index + 1), Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }
                 ?: Box(Modifier.fillMaxWidth().aspectRatio(0.7f))
         }
     }

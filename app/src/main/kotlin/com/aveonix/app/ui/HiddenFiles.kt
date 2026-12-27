@@ -1,4 +1,6 @@
 package com.aveonix.app.ui
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import com.aveonix.app.ui.fastScroll
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -53,9 +55,9 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
     val items = list.orEmpty()
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         Row(Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            com.aveonix.app.ui.WordButton(close, Glyphs.Back, "Back")
+            com.aveonix.app.ui.WordButton(close, Glyphs.Back, stringResource(R.string.s_0_back))
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                Text("Hidden files", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
+                Text(stringResource(R.string.ui_hidden_files), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 if (items.isNotEmpty()) {
                     val total = Formatter.formatFileSize(context, items.sumOf { it.bytes })
                     Text("${items.size} ${if (items.size == 1) "item" else "items"} · $total", style = MaterialTheme.typography.bodySmall, color = muted)
@@ -63,7 +65,7 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
             }
             if (items.isNotEmpty()) {
                 val all = picked.size == items.size
-                com.aveonix.app.ui.WordButton({ picked = if (all) emptySet() else items.map { it.entry.box.path }.toSet() }, if (all) com.aveonix.app.ui.icons.Glyphs.Close else com.aveonix.app.ui.icons.Glyphs.SelectAll, if (all) "Clear" else "Select all", words = false)
+                com.aveonix.app.ui.WordButton({ picked = if (all) emptySet() else items.map { it.entry.box.path }.toSet() }, if (all) com.aveonix.app.ui.icons.Glyphs.Close else com.aveonix.app.ui.icons.Glyphs.SelectAll, if (all) stringResource(R.string.s_18_clear) else stringResource(R.string.s_19_select_all), words = false)
             }
         }
         when {
@@ -75,8 +77,8 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
                 Box(Modifier.size(96.dp).clip(CircleShape).background(MaterialTheme.colorScheme.surfaceVariant), Alignment.Center) {
                     Icon(Glyphs.EyeOff, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.primary)
                 }
-                Text("Nothing hidden", Modifier.padding(top = 20.dp, bottom = 6.dp), style = MaterialTheme.typography.titleLarge)
-                Text("Choose Hide on a file or folder and it will wait here, out of sight.", color = muted, textAlign = TextAlign.Center)
+                Text(stringResource(R.string.ui_nothing_hidden), Modifier.padding(top = 20.dp, bottom = 6.dp), style = MaterialTheme.typography.titleLarge)
+                Text(stringResource(R.string.ui_choose_hide_on_a_file_or_folder_and_it_w), color = muted, textAlign = TextAlign.Center)
             }
             else -> {
                 val scroll = rememberLazyListState()
@@ -98,7 +100,7 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
                             Column(Modifier.weight(1f)) {
                                 Text(from.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                                 Text(
-                                    "From ${from.parentFile?.name.orEmpty()}", style = MaterialTheme.typography.bodySmall,
+                                    com.aveonix.app.Words.of(com.aveonix.app.R.string.m_95_from, from.parentFile?.name.orEmpty()), style = MaterialTheme.typography.bodySmall,
                                     color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
@@ -122,7 +124,7 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
                     enabled = picked.isNotEmpty(),
                 ) {
                     Icon(Glyphs.Eye, null, Modifier.size(20.dp))
-                    Text(if (picked.isEmpty()) "Select items to unhide" else "Unhide ${picked.size}", Modifier.padding(start = 10.dp))
+                    Text(if (picked.isEmpty()) stringResource(R.string.s_20_select_items_to_unhide) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_96_unhide, picked.size), Modifier.padding(start = 10.dp))
                 }
             }
         }

@@ -85,14 +85,14 @@ fun FileCard(model: AveonixViewModel) {
     }
     val first = if (apk) listOf(Act("Install", Glyphs.Download) { open() })
     else listOf(
-        Act("View contents", Glyphs.Eye) { if (zip) model.archive = path else model.show(R.string.zip_only) },
-        Act("Extract here", Glyphs.Extract) { if (zip) model.extract(path) else model.show(R.string.zip_only) },
-        Act("Open with", Glyphs.OpenOut) { open() },
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_108_view_contents), Glyphs.Eye) { if (zip) model.archive = path else model.show(R.string.zip_only) },
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_109_extract_here), Glyphs.Extract) { if (zip) model.extract(path) else model.show(R.string.zip_only) },
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_97_open_with), Glyphs.OpenOut) { open() },
     )
     val rest = listOf(
         Act("Info", Glyphs.Info) { model.details = path },
         Act("Share", Glyphs.Share) { shareFiles(context, listOf(path)) },
-        Act("Show in folder", Glyphs.Browse) {
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_110_show_in_folder), Glyphs.Browse) {
             val root = model.volumes.firstOrNull { path.startsWith(it.path) }
             if (root != null) {
                 model.collection = null
@@ -145,7 +145,7 @@ private fun ArchivePage(model: AveonixViewModel, path: String) {
                 Button(
                     { model.archive = null; model.extract(path) },
                     Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = list != null,
-                ) { Text("Extract here") }
+                ) { Text(stringResource(R.string.ui_extract_here)) }
             }
         }
     }

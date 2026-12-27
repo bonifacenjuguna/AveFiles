@@ -61,7 +61,7 @@ private fun load(file: File, percent: Int, longest: Int): Bitmap {
     val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
     BitmapFactory.decodeFile(file.path, bounds)
     val side = max(bounds.outWidth, bounds.outHeight)
-    check(side > 0) { "Not a readable picture" }
+    check(side > 0) { com.aveonix.app.Words.of(com.aveonix.app.R.string.m_93_not_a_readable_picture) }
     var target = (side * percent / 100).coerceAtLeast(1)
     if (longest > 0) target = minOf(target, longest)
     var sample = 1
@@ -131,7 +131,7 @@ fun saveConverted(file: File, rule: PictureRule): File {
 }
 
 fun saveClean(file: File): File {
-    val clean = checkNotNull(MetadataStrip.strip(file.readBytes(), turnOf(file))) { "Only JPG, PNG and WebP" }
+    val clean = checkNotNull(MetadataStrip.strip(file.readBytes(), turnOf(file))) { com.aveonix.app.Words.of(com.aveonix.app.R.string.m_94_only_jpg_png_and_webp) }
     return save(file.parentFile!!, "${file.nameWithoutExtension} (clean).${file.extension}") { it.writeBytes(clean) }
 }
 

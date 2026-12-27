@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3Api::class)
 
 package com.aveonix.app.ui.actions
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import android.content.ClipData
 import android.content.ClipboardManager
@@ -64,32 +66,32 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
     val colors = MaterialTheme.colorScheme
     ToolSheet({ model.renaming = null }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Rename ${files.size} items", Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-            if (rule != RenameRule()) com.aveonix.app.ui.IconAct({ rule = RenameRule(); start = "1" }, label = "Reset")
+            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_114_rename_items, files.size), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+            if (rule != RenameRule()) com.aveonix.app.ui.IconAct({ rule = RenameRule(); start = "1" }, label = stringResource(R.string.s_55_reset))
         }
         // Options and preview scroll together; the button stays put.
         LazyColumn(Modifier.weight(1f, fill = false), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             item {
-                Field(rule.base, "New name (empty keeps each name)") { v ->
+                Field(rule.base, stringResource(R.string.s_56_new_name_empty_keeps_each_name)) { v ->
                     // One shared name needs numbers, so switch them on.
                     rule = rule.copy(base = v, number = if (rule.base.isEmpty() && v.isNotEmpty() && rule.number == Place.OFF) Place.AFTER else rule.number)
                 }
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Field(rule.find, "Find", Modifier.weight(1f)) { rule = rule.copy(find = it) }
-                    Field(rule.replace, "Replace with", Modifier.weight(1f)) { rule = rule.copy(replace = it) }
+                    Field(rule.find, stringResource(R.string.s_57_find), Modifier.weight(1f)) { rule = rule.copy(find = it) }
+                    Field(rule.replace, stringResource(R.string.s_58_replace_with), Modifier.weight(1f)) { rule = rule.copy(replace = it) }
                 }
                 if (rule.find.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-                    Text("Match capitals", Modifier.weight(1f))
+                    Text(stringResource(R.string.ui_match_capitals), Modifier.weight(1f))
                     Switch(rule.matchCase, { rule = rule.copy(matchCase = it) })
                 }
                 Picks("Letters", listOf(LetterCase.KEEP to "Keep", LetterCase.LOWER to "abc", LetterCase.UPPER to "ABC", LetterCase.TITLE to "Abc"), rule.case) { rule = rule.copy(case = it) }
                 Picks("Date", places, rule.date) { rule = rule.copy(date = it) }
-                if (rule.date != Place.OFF) Picks("Format", listOf("yyyy-MM-dd" to "Y-M-D", "dd-MM-yyyy" to "D-M-Y", "yyyyMMdd_HHmm" to "With time"), rule.datePattern) { rule = rule.copy(datePattern = it) }
+                if (rule.date != Place.OFF) Picks("Format", listOf("yyyy-MM-dd" to "Y-M-D", "dd-MM-yyyy" to "D-M-Y", "yyyyMMdd_HHmm" to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_115_with_time)), rule.datePattern) { rule = rule.copy(datePattern = it) }
                 Picks("Number", places, rule.number) { rule = rule.copy(number = it) }
                 if (rule.number != Place.OFF) {
                     Picks("Digits", listOf(1 to "1", 2 to "01", 3 to "001", 4 to "0001"), rule.digits) { rule = rule.copy(digits = it) }
-                    Field(start, "Start at") { v -> start = v.filter(Char::isDigit).take(6); rule = rule.copy(start = start.toIntOrNull() ?: 1) }
-                    Text("Numbers follow the order below.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    Field(start, stringResource(R.string.s_59_start_at)) { v -> start = v.filter(Char::isDigit).take(6); rule = rule.copy(start = start.toIntOrNull() ?: 1) }
+                    Text(stringResource(R.string.ui_numbers_follow_the_order_below), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
                 HorizontalDivider(Modifier.padding(top = 8.dp), color = colors.outlineVariant)
             }
@@ -98,7 +100,7 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
                     Text(item.from.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     val (text, ink) = when (item.state) {
                         RenameState.READY -> item.to.name to colors.primary
-                        RenameState.SAME -> "No change" to colors.onSurfaceVariant
+                        RenameState.SAME -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_116_no_change) to colors.onSurfaceVariant
                         RenameState.TAKEN -> "${item.to.name} · name already used" to colors.error
                         RenameState.INVALID -> "Name not allowed. Avoid / \\ : * ? \" < > |" to colors.error
                     }
@@ -108,7 +110,7 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
         }
         if (blocked > 0) Text("$blocked will be skipped. Nothing gets overwritten.", color = colors.error, style = MaterialTheme.typography.bodySmall)
         Button({ model.batchRename(rule) }, Modifier.fillMaxWidth().padding(top = 8.dp).height(52.dp), enabled = ready > 0) {
-            Text(if (ready == 1) "Rename 1 item" else "Rename $ready items")
+            Text(if (ready == 1) stringResource(R.string.s_60_rename_1_item) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_117_rename_items, ready))
         }
     }
 }
@@ -133,8 +135,8 @@ fun CompareSheet(model: AveonixViewModel, paths: List<String>) {
         val found = result
         Text(
             when {
-                failed -> "Couldn\u2019t read a file"
-                found == null -> "Comparing\u2026 ${(progress * 100).toInt()}%"
+                failed -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_118_couldn_u2019t_read_a_file)
+                found == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_119_comparing_u2026, (progress * 100).toInt())
                 found.same -> "Identical"
                 else -> "Different"
             },
@@ -142,7 +144,7 @@ fun CompareSheet(model: AveonixViewModel, paths: List<String>) {
         )
         if (found == null && !failed) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(vertical = 8.dp))
         if (found != null) Text(
-            if (found.same) "Every byte matches, even if names or dates differ."
+            if (found.same) stringResource(R.string.s_61_every_byte_matches_even_if_nam)
             else "First difference at byte ${"%,d".format(found.firstDifference!! + 1)}. ${"%,d".format(found.differing)} positions differ.",
             color = colors.onSurfaceVariant,
         )
@@ -158,7 +160,7 @@ fun CompareSheet(model: AveonixViewModel, paths: List<String>) {
                         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
                     )
                 }
-                if (found?.same == true) com.aveonix.app.ui.WordButton({ close(); model.askDelete(setOf(file.path)) }, com.aveonix.app.ui.icons.Glyphs.Trash, "Delete this copy")
+                if (found?.same == true) com.aveonix.app.ui.WordButton({ close(); model.askDelete(setOf(file.path)) }, com.aveonix.app.ui.icons.Glyphs.Trash, stringResource(R.string.s_62_delete_this_copy))
             }
             if (found != null) {
                 val hash = if (i == 0) found.hashA else found.hashB
@@ -171,6 +173,6 @@ fun CompareSheet(model: AveonixViewModel, paths: List<String>) {
                 )
             }
         }
-        com.aveonix.app.ui.IconAct(close, Modifier.align(Alignment.End), label = if (found == null && !failed) "Cancel" else "Done")
+        com.aveonix.app.ui.IconAct(close, Modifier.align(Alignment.End), label = if (found == null && !failed) stringResource(R.string.s_22_cancel) else stringResource(R.string.s_23_done))
     }
 }

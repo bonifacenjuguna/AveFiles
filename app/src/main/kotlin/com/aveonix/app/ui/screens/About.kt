@@ -1,4 +1,5 @@
 package com.aveonix.app.ui.screens
+import androidx.compose.ui.res.stringResource
 
 import androidx.compose.runtime.mutableStateOf
 import com.aveonix.app.data.AppStats
@@ -44,23 +45,23 @@ internal fun About(close: () -> Unit) {
         Surface(Modifier.fillMaxSize()) {
             val colors = MaterialTheme.colorScheme
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())) {
-                com.aveonix.app.ui.WordButton(close, Glyphs.Back, "Back")
+                com.aveonix.app.ui.WordButton(close, Glyphs.Back, stringResource(R.string.s_0_back))
                 Column(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                     Image(
                         painterResource(R.drawable.ic_launcher_foreground), null,
                         Modifier.size(96.dp).clip(RoundedCornerShape(26.dp)).background(Color.White).graphicsLayer { scaleX = 1.3f; scaleY = 1.3f },
                     )
-                    Text("Aveonix", Modifier.padding(top = 14.dp), style = MaterialTheme.typography.headlineMedium)
-                    Text("Version $version", color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-                    Text("Your files stay yours.", Modifier.padding(top = 4.dp, bottom = 28.dp), style = MaterialTheme.typography.bodyLarge)
+                    Text(stringResource(R.string.ui_aveonix), Modifier.padding(top = 14.dp), style = MaterialTheme.typography.headlineMedium)
+                    Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_145_version, version), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
+                    Text(stringResource(R.string.ui_your_files_stay_yours), Modifier.padding(top = 4.dp, bottom = 28.dp), style = MaterialTheme.typography.bodyLarge)
                 }
                 Column(Modifier.padding(horizontal = 24.dp)) {
-                    Text("Privacy", style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+                    Text(stringResource(R.string.ui_privacy), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
                     listOf(
-                        Triple(Glyphs.Smartphone, "Stays on your phone", "Aveonix does its work on this device."),
-                        Triple(Glyphs.WifiOff, "No internet", "The app has no internet permission, so it does not send your files anywhere."),
-                        Triple(Glyphs.Ban, "No tracking, no ads", "There are no analytics and no advertising."),
-                        Triple(Glyphs.ShieldCheck, "Permissions kept in check", "The project build fails if a new permission is added without being approved."),
+                        Triple(Glyphs.Smartphone, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_146_stays_on_your_phone), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_147_aveonix_does_its_work_on_this)),
+                        Triple(Glyphs.WifiOff, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_148_no_internet), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_149_the_app_has_no_internet_permis)),
+                        Triple(Glyphs.Ban, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_150_no_tracking_no_ads), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_151_there_are_no_analytics_and_no)),
+                        Triple(Glyphs.ShieldCheck, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_152_permissions_kept_in_check), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_153_the_project_build_fails_if_a_n)),
                     ).forEachIndexed { i, (icon, heading, body) ->
                         if (i > 0) HorizontalDivider(Modifier.padding(start = 56.dp), color = colors.outlineVariant)
                         Row(Modifier.padding(vertical = 14.dp)) {
@@ -103,14 +104,14 @@ private fun AccessSwitches() {
     }
     val colors = MaterialTheme.colorScheme
     Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 24.dp)) {
-        Text("Your access", style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.ui_your_access), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
         listOf(
             Triple("Files", files) {
                 if (StorageAccess.usesSettingsScreen) StorageAccess.openAllFilesSettings(context)
                 else StorageAccess.openAppDetails(context)
             },
-            Triple("App sizes", usage) { AppStats.openSettings(context) },
-            Triple("Installing apps", installs) { open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES) },
+            Triple(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_154_app_sizes), usage) { AppStats.openSettings(context) },
+            Triple(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_155_installing_apps), installs) { open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES) },
         ).forEach { (name, on, change) ->
             Row(Modifier.fillMaxWidth().clickable(onClick = change).padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 // A lit dot for allowed, a hollow one for not.
@@ -122,12 +123,12 @@ private fun AccessSwitches() {
                 )
                 Column(Modifier.weight(1f).padding(start = 16.dp)) {
                     Text(name, style = MaterialTheme.typography.titleSmall)
-                    Text(if (on) "Allowed" else "Not allowed", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                    Text(if (on) stringResource(R.string.s_98_allowed) else stringResource(R.string.s_99_not_allowed), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
-                Text(if (on) "Revoke" else "Allow", color = colors.primary, fontWeight = FontWeight.Bold)
+                Text(if (on) stringResource(R.string.s_100_revoke) else stringResource(R.string.s_101_allow), color = colors.primary, fontWeight = FontWeight.Bold)
             }
         }
-        Text("These open Android’s settings. Android may restart Aveonix after a change.", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.ui_these_open_androids_settings_android_may), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
     }
 }
 
@@ -138,7 +139,7 @@ private fun PolicyLink() {
     var open by remember { mutableStateOf(false) }
     val ink = MaterialTheme.colorScheme.onBackground
     Text(
-        "Read the privacy policy",
+        stringResource(R.string.s_102_read_the_privacy_policy),
         Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).clip(CircleShape)
             .background(ink).clickable { open = true }.padding(vertical = 14.dp),
         color = MaterialTheme.colorScheme.background, style = MaterialTheme.typography.titleSmall,
@@ -148,9 +149,9 @@ private fun PolicyLink() {
         Surface(Modifier.fillMaxSize()) {
             val lines = remember { context.assets.open("privacy.txt").bufferedReader().use { it.readLines() } }
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())) {
-                com.aveonix.app.ui.WordButton({ open = false }, Glyphs.Back, "Back")
+                com.aveonix.app.ui.WordButton({ open = false }, Glyphs.Back, stringResource(R.string.s_0_back))
                 Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
-                    Text("Privacy policy", Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.headlineSmall)
+                    Text(stringResource(R.string.ui_privacy_policy), Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.headlineSmall)
                     lines.forEach {
                         if (it.startsWith("## ")) Text(it.drop(3), Modifier.padding(top = 14.dp, bottom = 4.dp), style = MaterialTheme.typography.titleSmall)
                         else if (it.isNotEmpty()) Text(it, Modifier.padding(bottom = 6.dp), style = MaterialTheme.typography.bodyMedium)

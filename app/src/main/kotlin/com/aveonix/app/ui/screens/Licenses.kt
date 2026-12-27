@@ -51,8 +51,8 @@ internal fun Licenses(close: () -> Unit) {
                 item {
                     com.aveonix.app.ui.WordButton(close, Glyphs.Back, "Back")
                     Column(Modifier.padding(horizontal = 20.dp, vertical = 8.dp)) {
-                        Text("Open source", style = MaterialTheme.typography.headlineLarge)
-                        Text("Aveonix stands on the work of these people. Thank you.", color = MaterialTheme.colorScheme.primary)
+                        Text(stringResource(R.string.ui_open_source), style = MaterialTheme.typography.headlineLarge)
+                        Text(stringResource(R.string.ui_aveonix_stands_on_the_work_of_these_peop), color = MaterialTheme.colorScheme.primary)
                     }
                 }
                 credits.groupBy { it.group }.forEach { (group, members) ->

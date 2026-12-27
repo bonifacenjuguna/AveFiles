@@ -1,4 +1,6 @@
 package com.aveonix.app.ui
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import android.content.Context
 import android.media.MediaScannerConnection
@@ -45,23 +47,23 @@ fun ShareIn(model: AveonixViewModel) {
                     scope.launch {
                         val saved = withContext(Dispatchers.IO) { uris.count { save(context, it) } }
                         busy = false
-                        result = "Saved $saved of ${uris.size} to the Aveonix folder in Pictures, Movies, Music, Documents or Download"
+                        result = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_107_saved_of_to_the_aveonix_folder, saved, uris.size)
                         model.refresh()
                     }
                 },
                 Modifier.fillMaxWidth(), enabled = !busy,
             ) {
                 Icon(Glyphs.Download, null, Modifier.padding(end = 8.dp).size(18.dp))
-                Text("Save a copy")
+                Text(stringResource(R.string.ui_save_a_copy))
             }
             if (uris.size == 1) FilledTonalButton(
                 { model.incoming = uris.single(); model.shared = emptyList() },
                 Modifier.fillMaxWidth(), enabled = !busy,
             ) {
                 Icon(Glyphs.Eye, null, Modifier.padding(end = 8.dp).size(18.dp))
-                Text("Open")
+                Text(stringResource(R.string.ui_open))
             }
-            com.aveonix.app.ui.IconAct({ model.shared = emptyList() }, enabled = !busy, label = if (result == null) "Cancel" else "Done")
+            com.aveonix.app.ui.IconAct({ model.shared = emptyList() }, enabled = !busy, label = if (result == null) stringResource(R.string.s_22_cancel) else stringResource(R.string.s_23_done))
         }
     }
 }

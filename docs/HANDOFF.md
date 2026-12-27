@@ -23,3 +23,7 @@ Anything from outside that ships in the app (library, including what a library b
 1. A line in `ui/screens/Licenses.kt`, in its category, or a new category if none fits.
 2. Its licence text in `app/src/main/assets/licenses/`.
 3. A note in `docs/THIRD_PARTY.md`.
+
+## Translation rule (applies to every change)
+
+Any new or changed UI, tool, message or feature must add its text to `values/strings.xml` and to **every** full translation in the same change. Never type visible text into Kotlin. Run `python3 tools/check_translations.py` before finishing. See `docs/TRANSLATING.md`.

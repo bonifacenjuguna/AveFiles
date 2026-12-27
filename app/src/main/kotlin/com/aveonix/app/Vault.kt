@@ -146,7 +146,7 @@ class VaultController(
         scope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching { open.delete(chosen.map { it.id }.toSet()) }.isSuccess }
             reload()
-            finished(if (ok) "${count(chosen.size)} deleted for good" else "Could not delete", emptyList())
+            finished(if (ok) "${count(chosen.size)} deleted for good" else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_88_could_not_delete), emptyList())
         }
     }
 
@@ -154,11 +154,11 @@ class VaultController(
         val open = box ?: return
         if (job != null) return
         cancel.set(false)
-        job = VaultJob("Moving out", "", 1, chosen.size, 0f)
+        job = VaultJob(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_89_moving_out), "", 1, chosen.size, 0f)
         scope.launch {
             val outcome = withContext(Dispatchers.IO) {
                 val result = Outcome()
-                val meter = Meter("Moving out", chosen.size, chosen.sumOf { it.size })
+                val meter = Meter(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_89_moving_out), chosen.size, chosen.sumOf { it.size })
                 for ((i, item) in chosen.withIndex()) {
                     if (cancel.get()) break
                     meter.start(i, item.name)
@@ -205,7 +205,7 @@ class VaultController(
         val paths = waiting
         waiting = emptyList()
         cancel.set(false)
-        job = VaultJob("Moving into vault", "", 1, paths.size, 0f)
+        job = VaultJob(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_90_moving_into_vault), "", 1, paths.size, 0f)
         scope.launch {
             val outcome = withContext(Dispatchers.IO) { bringIn(open, paths) }
             job = null
@@ -223,7 +223,7 @@ class VaultController(
                 .filter { it.isFile && !Files.isSymbolicLink(it.toPath()) }
                 .toList()
         }.distinct()
-        val meter = Meter("Moving into vault", files.size, files.sumOf { it.length() })
+        val meter = Meter(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_90_moving_into_vault), files.size, files.sumOf { it.length() })
         for ((i, file) in files.withIndex()) {
             if (cancel.get()) break
             meter.start(i, file.name)
@@ -288,7 +288,7 @@ class VaultController(
     private fun count(n: Int) = if (n == 1) "1 file" else "$n files"
 
     private fun describe(verb: String, o: Outcome): String = buildString {
-        append(if (o.done == 0 && o.failed == 0) "Nothing was $verb" else "${count(o.done)} $verb")
+        append(if (o.done == 0 && o.failed == 0) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_91_nothing_was, verb) else "${count(o.done)} $verb")
         if (o.failed > 0) append(if (o.full) ". Not enough space for ${count(o.failed)}" else ". ${count(o.failed)} could not be moved")
         if (o.kept > 0) append(". ${count(o.kept)}: the original could not be removed")
         if (cancel.get()) append(". Stopped")

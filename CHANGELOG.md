@@ -4,6 +4,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.55.0]
+
+- Simplified Chinese (简体中文) in Settings > Language, and used automatically on Simplified Chinese phones.
 - Better keyframes: one-tap button, stepping, motion styles, draggable diamonds, push in and pull out.
 - Keyframes for video framing (zoom, position) and for text and stickers (position, size, turn, opacity).
 - Timeline dragging: edge scrolling, landing line, live length, better snapping, hold to pick up text and music.

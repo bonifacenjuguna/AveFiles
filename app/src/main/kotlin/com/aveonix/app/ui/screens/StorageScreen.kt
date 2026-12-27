@@ -154,17 +154,17 @@ private fun Overview(model: AveonixViewModel) {
         val apps = model.appBytes
         if (apps == null) {
             Line({ model.openCategory(Category.APPS) }) {
-                Text("Installed apps", Modifier.weight(1f))
-                Text(if (model.usageAllowed) "Measuring…" else "Set up in Apps", color = MaterialTheme.colorScheme.primary)
+                Text(stringResource(R.string.ui_installed_apps), Modifier.weight(1f))
+                Text(if (model.usageAllowed) stringResource(R.string.s_138_measuring) else stringResource(R.string.s_139_set_up_in_apps), color = MaterialTheme.colorScheme.primary)
             }
         } else {
             Line({ model.openCategory(Category.APPS) }) {
-                Text("Installed apps and data", Modifier.weight(1f))
+                Text(stringResource(R.string.ui_installed_apps_and_data), Modifier.weight(1f))
                 Text(size(apps), color = muted)
             }
         }
         Line({}) {
-            Text(if (apps == null) "Apps, system and other" else "System and other", Modifier.weight(1f))
+            Text(if (apps == null) stringResource(R.string.s_140_apps_system_and_other) else stringResource(R.string.s_141_system_and_other), Modifier.weight(1f))
             Text(size((used - listed - (apps ?: 0L)).coerceAtLeast(0L)), color = muted)
         }
         Spacer(Modifier.height(20.dp))
@@ -207,7 +207,7 @@ private fun Duplicates(model: AveonixViewModel) {
     val similar = mode == 1
     // Flat text tabs with a line under the chosen one: no boxes.
     Row(Modifier.fillMaxWidth().padding(horizontal = 20.dp)) {
-        listOf("Exact copies", "Similar photos").forEachIndexed { i, label ->
+        listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_157_exact_copies), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_158_similar_photos)).forEachIndexed { i, label ->
             val on = mode == i
             Column(
                 Modifier.weight(1f).selectable(on, role = Role.Tab) { mode = i }.padding(top = 8.dp),
@@ -226,7 +226,7 @@ private fun Duplicates(model: AveonixViewModel) {
     // A fresh list per mode, so ticks never carry across.
     key(similar) {
         if (similar) {
-            Results(model, "No similar photos") { roots, cancelled -> similarPhotos(store, roots, cancelled) }
+            Results(model, stringResource(R.string.s_142_no_similar_photos)) { roots, cancelled -> similarPhotos(store, roots, cancelled) }
         } else {
             Results(model, stringResource(R.string.no_duplicates)) { roots, cancelled ->
                 Care.duplicates(roots, cancelled).flatMap { group ->
@@ -294,9 +294,9 @@ private fun similarPhotos(store: File, roots: List<File>, cancelled: () -> Boole
     return PhotoMatch.groups(photos, cancelled).flatMap { group ->
         val (best, bestMark) = group.first()
         group.drop(1).mapIndexed { i, (file, mark) ->
-            val softer = if (mark.sharpness < bestMark.sharpness * 0.6f) "Blurrier · " else ""
-            val lower = if (mark.pixels < bestMark.pixels * 0.8) "Lower resolution · " else ""
-            Found(Candidate(file.path, file.length(), file.lastModified()), if (i == 0) "Keeping " + best.name else null, softer + lower + file.path, false)
+            val softer = if (mark.sharpness < bestMark.sharpness * 0.6f) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_159_blurrier) else ""
+            val lower = if (mark.pixels < bestMark.pixels * 0.8) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_160_lower_resolution) else ""
+            Found(Candidate(file.path, file.length(), file.lastModified()), if (i == 0) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_161_keeping) + best.name else null, softer + lower + file.path, false)
         }
     }
 }
@@ -307,13 +307,13 @@ private fun CleanUp(model: AveonixViewModel) {
         Junk.TEMPORARY to stringResource(R.string.junk_temporary),
         Junk.EMPTY_FOLDERS to stringResource(R.string.junk_empty),
         Junk.APK to stringResource(R.string.junk_apk),
-        Junk.ARCHIVES to "Zips already fully extracted",
-        Junk.EMPTY_FILES to "Empty files",
-        Junk.SENT_MEDIA to "WhatsApp media you sent",
-        Junk.VOICE_NOTES to "Voice notes older than 90 days",
-        Junk.RECORDINGS to "Screen recordings older than 90 days",
-        Junk.OLD_SCREENSHOTS to "Screenshots older than 90 days",
-        Junk.OLD_DOWNLOADS to "Downloads older than 90 days",
+        Junk.ARCHIVES to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_162_zips_already_fully_extracted),
+        Junk.EMPTY_FILES to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_163_empty_files),
+        Junk.SENT_MEDIA to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_164_whatsapp_media_you_sent),
+        Junk.VOICE_NOTES to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_165_voice_notes_older_than_90_days),
+        Junk.RECORDINGS to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_166_screen_recordings_older_than_9),
+        Junk.OLD_SCREENSHOTS to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_167_screenshots_older_than_90_days),
+        Junk.OLD_DOWNLOADS to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_168_downloads_older_than_90_days),
         Junk.LARGE to stringResource(R.string.junk_large),
     )
     val context = LocalContext.current
@@ -325,7 +325,7 @@ private fun CleanUp(model: AveonixViewModel) {
                 // An installer whose app is already on the phone, same or newer, is safe to drop.
                 val have = if (kind == Junk.APK) AppStats.compare(context, item.path) else null
                 val done = have?.second?.let { it >= PackageInfoCompat.getLongVersionCode(have.first) } == true
-                val note = if (done) "Already installed · ${item.path}" else item.path
+                val note = if (done) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_169_already_installed, item.path) else item.path
                 Found(item, if (i == 0) titles.getValue(kind) else null, note, safe || done)
             }
         }
@@ -338,21 +338,21 @@ private fun Reclaim(model: AveonixViewModel) {
     val context = LocalContext.current
     Results(model, stringResource(R.string.nothing_to_clean)) { roots, cancelled ->
         val copies = Care.duplicates(roots, cancelled).flatMap { group ->
-            group.copies.map { it to "Same as ${group.original.path}" }
+            group.copies.map { it to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_170_same_as, group.original.path) }
         }
         val junk = Care.junk(roots, System.currentTimeMillis(), cancelled)
         val temporary = listOf(Junk.TEMPORARY, Junk.EMPTY_FOLDERS).flatMap { junk[it].orEmpty() }.map { it to it.path }
-        val zips = junk[Junk.ARCHIVES].orEmpty().map { it to "Already extracted: ${it.path}" }
+        val zips = junk[Junk.ARCHIVES].orEmpty().map { it to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_171_already_extracted, it.path) }
         val installers = junk[Junk.APK].orEmpty().filter { item ->
             val found = AppStats.compare(context, item.path)
             found?.second?.let { it >= PackageInfoCompat.getLongVersionCode(found.first) } == true
-        }.map { it to "Already installed: ${it.path}" }
+        }.map { it to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_172_already_installed, it.path) }
         val used = mutableSetOf<String>()
         listOf(
-            "Extra copies" to copies,
+            com.aveonix.app.Words.of(com.aveonix.app.R.string.m_173_extra_copies) to copies,
             "Leftovers" to temporary,
-            "Extracted zips" to zips,
-            "Installers you no longer need" to installers,
+            com.aveonix.app.Words.of(com.aveonix.app.R.string.m_174_extracted_zips) to zips,
+            com.aveonix.app.Words.of(com.aveonix.app.R.string.m_175_installers_you_no_longer_need) to installers,
         ).flatMap { (title, items) ->
             // A file can match two rules but is listed once.
             items.filter { used.add(it.first.path) }

@@ -1,4 +1,6 @@
 package com.aveonix.app.ui.screens
+import androidx.compose.ui.res.stringResource
+import com.aveonix.app.R
 
 import android.content.Context
 import android.os.Environment
@@ -49,22 +51,22 @@ fun FolderSizesPage(model: AveonixViewModel) {
     for (path in trail) node = node?.children?.firstOrNull { it.file.path == path } ?: node
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
         if (model.volumes.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            model.volumes.forEach { Pick(root == it.path, if (it.removable) "External" else "Internal") { volume = it.path } }
+            model.volumes.forEach { Pick(root == it.path, if (it.removable) stringResource(R.string.s_91_external) else stringResource(R.string.s_92_internal)) { volume = it.path } }
         }
         val shown = node
         if (shown == null) {
             LinearProgressIndicator(Modifier.fillMaxWidth().padding(top = 16.dp))
-            Text("Measuring\u2026 $seen files", Modifier.padding(top = 8.dp), color = colors.onSurfaceVariant)
+            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_176_measuring_u2026_files, seen), Modifier.padding(top = 8.dp), color = colors.onSurfaceVariant)
             return@Column
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
-            if (trail.isNotEmpty()) IconAct({ trail = trail.dropLast(1) }, label = "Up")
+            if (trail.isNotEmpty()) IconAct({ trail = trail.dropLast(1) }, label = stringResource(R.string.s_143_up))
             Column(Modifier.weight(1f)) {
                 Text(bytes(shown.size), style = MaterialTheme.typography.headlineSmall)
-                Text("${if (trail.isEmpty()) "All files" else shown.file.name} · ${shown.files} files", maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurfaceVariant)
+                Text("${if (trail.isEmpty()) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_177_all_files) else shown.file.name} · ${shown.files} files", maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurfaceVariant)
             }
-            IconAct({ again++ }, label = "Refresh")
-            IconAct({ model.showInFolder(File(shown.file, ".")) }, label = "Open folder")
+            IconAct({ again++ }, label = stringResource(R.string.s_48_refresh))
+            IconAct({ model.showInFolder(File(shown.file, ".")) }, label = stringResource(R.string.s_144_open_folder))
         }
         key(shown.file.path) {
             LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
@@ -81,7 +83,7 @@ fun FolderSizesPage(model: AveonixViewModel) {
                             Text("${bytes(child.size)} · ${(share * 100).toInt()}%" + if (folder) " · ${child.files} files" else "", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             Box(Modifier.padding(top = 4.dp).fillMaxWidth(share.coerceIn(0.01f, 1f)).height(3.dp).clip(CircleShape).background(colors.primary))
                         }
-                        IconAct({ model.askDelete(setOf(child.file.path)) }, label = "Delete")
+                        IconAct({ model.askDelete(setOf(child.file.path)) }, label = stringResource(R.string.s_11_delete))
                     }
                     HorizontalDivider(color = colors.outlineVariant)
                 }
@@ -124,19 +126,19 @@ fun OrganisePage(model: AveonixViewModel) {
         }
     }
     Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        Text("Sorts loose files in Downloads into folders by type. Unfinished downloads stay.", color = colors.onSurfaceVariant)
+        Text(stringResource(R.string.ui_sorts_loose_files_in_downloads_into_fold), color = colors.onSurfaceVariant)
         said?.let { Text(it, Modifier.padding(top = 8.dp), color = colors.primary) }
         if (last.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text("Last time: ${last.size} files moved", Modifier.weight(1f))
+            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_178_last_time_files_moved, last.size), Modifier.weight(1f))
             IconAct({
                 run {
                     val back = Organise.undo(last)
-                    val text = "Put back $back of ${last.size}"
+                    val text = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_179_put_back_of, back, last.size)
                     saveMoves(context, emptyList())
                     last = emptyList()
                     text
                 }
-            }, enabled = !busy, label = "Undo")
+            }, enabled = !busy, label = stringResource(R.string.s_24_undo))
         }
         LazyColumn(Modifier.weight(1f)) {
             plan?.forEach { (name, files) ->
@@ -156,14 +158,14 @@ fun OrganisePage(model: AveonixViewModel) {
                 }
             }
         }
-        if (plan?.isEmpty() == true) Text("Nothing loose to sort.", Modifier.padding(vertical = 8.dp))
+        if (plan?.isEmpty() == true) Text(stringResource(R.string.ui_nothing_loose_to_sort), Modifier.padding(vertical = 8.dp))
         if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         Button({
             run {
                 val moved = Organise.move(downloads, chosen)
                 if (moved.isNotEmpty()) { saveMoves(context, moved); last = moved }
-                "Moved ${moved.size}" + if (moved.size < count) ", ${count - moved.size} failed" else ""
+                com.aveonix.app.Words.of(com.aveonix.app.R.string.m_180_moved, moved.size) + if (moved.size < count) ", ${count - moved.size} failed" else ""
             }
-        }, Modifier.fillMaxWidth().padding(vertical = 12.dp).height(52.dp), enabled = count > 0 && !busy) { Text("Move $count files") }
+        }, Modifier.fillMaxWidth().padding(vertical = 12.dp).height(52.dp), enabled = count > 0 && !busy) { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_181_move_files, count)) }
     }
 }

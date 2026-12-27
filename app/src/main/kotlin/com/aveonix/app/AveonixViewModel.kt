@@ -217,7 +217,7 @@ class AveonixViewModel(
     var sortTurn by mutableStateOf(0)
         private set
     var only by mutableStateOf<FileKind?>(null)
-    /** "Not now" was chosen, so the app opens without file access from then on. */
+    /** com.aveonix.app.Words.of(com.aveonix.app.R.string.m_83_not_now) was chosen, so the app opens without file access from then on. */
     var skippedAccess by mutableStateOf(choices.getBoolean("access_later", false))
         private set
     /** The access page is up because something that needs files was tapped. */
@@ -539,7 +539,7 @@ class AveonixViewModel(
             preferences.favorites = favorites
             changed(OpReport(touched = touched))
             val failed = moves.size - done.size
-            val text = (if (undoable) "Renamed ${done.size}" else "Put back ${done.size}") + if (failed > 0) ", $failed failed" else ""
+            val text = (if (undoable) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_84_renamed, done.size) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_85_put_back, done.size)) + if (failed > 0) ", $failed failed" else ""
             notice = if (undoable && done.isNotEmpty()) Notice.Undo(text) { rename(done.map { (from, to) -> to to from }, undoable = false) }
             else Notice.Plain(text)
         }
@@ -758,7 +758,7 @@ class AveonixViewModel(
         changed(OpReport(touched = touched))
     }
 
-    /** Every "Move to vault" comes here. The vault asks for its password first. */
+    /** Every com.aveonix.app.Words.of(com.aveonix.app.R.string.m_86_move_to_vault) comes here. The vault asks for its password first. */
     fun moveToVault(paths: List<String>) {
         if (paths.isEmpty()) return
         fun leaving(path: String) = paths.any { path == it || path.startsWith("$it/") }

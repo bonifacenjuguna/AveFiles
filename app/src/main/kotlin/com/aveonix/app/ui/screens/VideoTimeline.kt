@@ -480,7 +480,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     canvas.restore()
                 }
                 drawRoundRect(Color.White, Offset(left, up), Size(wide, high), round, style = Stroke(2.dp.toPx()))
-                label(if (dropping) "Drop as layer" else "%.1fs".format(moving.duration / 1000f), left + 6.dp.toPx(), up + high - 6.dp.toPx(), true)
+                label(if (dropping) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_185_drop_as_layer) else "%.1fs".format(moving.duration / 1000f), left + 6.dp.toPx(), up + high - 6.dp.toPx(), true)
             }
         }
         tip?.let { (at, value) ->

@@ -303,24 +303,24 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
     draft?.takeIf { source != null }?.let { found ->
         AlertDialog(
             onDismissRequest = {},
-            title = { Text("Continue your last edit?") },
+            title = { Text(stringResource(R.string.ui_continue_your_last_edit)) },
             confirmButton = {
                 com.aveonix.app.ui.IconAct({
                     edit = found
                     settled = found
                     nextId = (found.items.maxOfOrNull { it.id } ?: 0L) + 1
                     draft = null
-                }, label = "Continue")
+                }, label = stringResource(R.string.s_113_continue))
             },
-            dismissButton = { com.aveonix.app.ui.IconAct({ PhotoDrafts.delete(context, entry.path); draft = null }, label = "Start over") },
+            dismissButton = { com.aveonix.app.ui.IconAct({ PhotoDrafts.delete(context, entry.path); draft = null }, label = stringResource(R.string.s_114_start_over)) },
         )
     }
 
     Column(Modifier.fillMaxSize().background(Color.Black).pointerInput(Unit) { detectTapGestures { } }.safeDrawingPadding()) {
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             com.aveonix.app.ui.WordButton({ close() }, Glyphs.Close, stringResource(R.string.close), tint = Color.White)
-            com.aveonix.app.ui.WordButton({ undo() }, Glyphs.Undo, "Undo", enabled = past.isNotEmpty(), tint = if (past.isEmpty()) Grey else Color.White)
-            com.aveonix.app.ui.WordButton({ redo() }, Glyphs.Redo, "Redo", enabled = future.isNotEmpty(), tint = if (future.isEmpty()) Grey else Color.White)
+            com.aveonix.app.ui.WordButton({ undo() }, Glyphs.Undo, stringResource(R.string.s_24_undo), enabled = past.isNotEmpty(), tint = if (past.isEmpty()) Grey else Color.White)
+            com.aveonix.app.ui.WordButton({ redo() }, Glyphs.Redo, stringResource(R.string.s_25_redo), enabled = future.isNotEmpty(), tint = if (future.isEmpty()) Grey else Color.White)
             Spacer(Modifier.weight(1f))
             TextButton(
                 { change(PhotoEdit()); ratio = null; selected = null }, enabled = changed && !saving,
@@ -640,12 +640,12 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                     }
                 }
                 if (zoom > 1f) {
-                    Box(Modifier.align(Alignment.TopEnd)) { Pill("Fit ${(zoom * 100).roundToInt()}%") { zoom = 1f; pan = Offset.Zero } }
+                    Box(Modifier.align(Alignment.TopEnd)) { Pill(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_66_fit, (zoom * 100).roundToInt())) { zoom = 1f; pan = Offset.Zero } }
                 }
             }
             if (saving) Column(horizontalAlignment = Alignment.CenterHorizontally) {
                 CircularProgressIndicator(color = Accent)
-                com.aveonix.app.ui.IconAct({ confirm = true }, label = "Cancel")
+                com.aveonix.app.ui.IconAct({ confirm = true }, label = stringResource(R.string.s_22_cancel))
             }
             // Bottom right corner of the preview area.
             Box(
@@ -654,7 +654,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                         detectTapGestures(onPress = { comparing = true; tryAwaitRelease(); comparing = false })
                     },
                 Alignment.Center,
-            ) { Icon(Glyphs.Eye, "Hold to see the original", Modifier.size(22.dp), tint = if (comparing) Accent else Color.White) }
+            ) { Icon(Glyphs.Eye, stringResource(R.string.s_115_hold_to_see_the_original), Modifier.size(22.dp), tint = if (comparing) Accent else Color.White) }
         }
         if (failed) Text(stringResource(R.string.edit_failed), color = Color(0xFFFF8A80))
         Column(
@@ -666,11 +666,11 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
             val pixels = blocks
             when (tool) {
                 Tool.CROP -> {
-                    Slide("Straighten ${edit.straighten.roundToInt()}°", edit.straighten, -20f..20f, { keep() }) { edit = edit.copy(straighten = it) }
+                    Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_67_straighten, edit.straighten.roundToInt()), edit.straighten, -20f..20f, { keep() }) { edit = edit.copy(straighten = it) }
                     Pills {
-                        Pill("Left", icon = Glyphs.TurnLeft) { move(edit.turns + if (edit.mirrored) 1 else 3, edit.mirrored, -90f) { Offset(it.y, 1f - it.x) } }
-                        Pill("Right", icon = Glyphs.Rotate) { move(edit.turns + if (edit.mirrored) 3 else 1, edit.mirrored, 90f) { Offset(1f - it.y, it.x) } }
-                        Pill("Mirror", icon = Glyphs.Flip) { move(edit.turns, !edit.mirrored, 0f) { Offset(1f - it.x, it.y) } }
+                        Pill(stringResource(R.string.s_116_left), icon = Glyphs.TurnLeft) { move(edit.turns + if (edit.mirrored) 1 else 3, edit.mirrored, -90f) { Offset(it.y, 1f - it.x) } }
+                        Pill(stringResource(R.string.s_117_right), icon = Glyphs.Rotate) { move(edit.turns + if (edit.mirrored) 3 else 1, edit.mirrored, 90f) { Offset(1f - it.y, it.x) } }
+                        Pill(stringResource(R.string.s_118_mirror), icon = Glyphs.Flip) { move(edit.turns, !edit.mirrored, 0f) { Offset(1f - it.x, it.y) } }
                     }
                     Pills {
                         listOf(
@@ -690,13 +690,13 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                     }
                     Pills { Param.entries.forEach { Pill(it.label, param == it, edit.value(it) != 0f) { param = it } } }
                     Pills {
-                        Pill("Auto enhance", icon = Glyphs.Sparkles) { picture?.let { change(edit.copy(values = edit.values + autoValues(it))) } }
-                        Pill("Clear ${param.label.lowercase()}", icon = Glyphs.Close) { change(edit.copy(values = edit.values - param)) }
+                        Pill(stringResource(R.string.s_119_auto_enhance), icon = Glyphs.Sparkles) { picture?.let { change(edit.copy(values = edit.values + autoValues(it))) } }
+                        Pill(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_68_clear, param.label.lowercase()), icon = Glyphs.Close) { change(edit.copy(values = edit.values - param)) }
                     }
                 }
                 Tool.FILTERS -> {
                     if (edit.look != Look.NONE) {
-                        Slide("Strength", edit.strength, 0f..1f, { keep() }) { edit = edit.copy(strength = it) }
+                        Slide(stringResource(R.string.s_120_strength), edit.strength, 0f..1f, { keep() }) { edit = edit.copy(strength = it) }
                     }
                     Pills {
                         Look.entries.forEach { look ->
@@ -718,20 +718,20 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                 Tool.CUTOUT -> {
                     val cut = edit.cut
                     if (cut == null) {
-                        Pills { Pill("Remove background", true, icon = Glyphs.Wand) { change(edit.copy(cut = Cutout())) } }
-                        Pills { Pill("Rub it out by hand", icon = Glyphs.Brush) { change(edit.copy(cut = Cutout(auto = false))) } }
-                        Text("Auto works best on plain, even backgrounds", color = Grey, style = MaterialTheme.typography.labelSmall)
+                        Pills { Pill(stringResource(R.string.s_121_remove_background), true, icon = Glyphs.Wand) { change(edit.copy(cut = Cutout())) } }
+                        Pills { Pill(stringResource(R.string.s_122_rub_it_out_by_hand), icon = Glyphs.Brush) { change(edit.copy(cut = Cutout(auto = false))) } }
+                        Text(stringResource(R.string.ui_auto_works_best_on_plain_even_background), color = Grey, style = MaterialTheme.typography.labelSmall)
                     } else {
                         Pills {
-                            Pill("Erase", !restoring) { restoring = false }
-                            Pill("Bring back", restoring) { restoring = true }
-                            Pill("Keep original", icon = Glyphs.Close) { change(edit.copy(cut = null)) }
+                            Pill(stringResource(R.string.s_123_erase), !restoring) { restoring = false }
+                            Pill(stringResource(R.string.s_124_bring_back), restoring) { restoring = true }
+                            Pill(stringResource(R.string.s_125_keep_original), icon = Glyphs.Close) { change(edit.copy(cut = null)) }
                         }
                         if (cut.auto) {
-                            Slide("Strength", cut.strength, 0.05f..1f, { keep() }) { edit = edit.copy(cut = cut.copy(strength = it)) }
+                            Slide(stringResource(R.string.s_120_strength), cut.strength, 0.05f..1f, { keep() }) { edit = edit.copy(cut = cut.copy(strength = it)) }
                         }
-                        Slide("Brush size", rubber, 0.01f..0.2f, {}) { rubber = it }
-                        Pills { Pill("See-through", cut.back == null) { change(edit.copy(cut = cut.copy(back = null))) } }
+                        Slide(stringResource(R.string.s_126_brush_size), rubber, 0.01f..0.2f, {}) { rubber = it }
+                        Pills { Pill(stringResource(R.string.s_127_see_through), cut.back == null) { change(edit.copy(cut = cut.copy(back = null))) } }
                         Dots(cut.back ?: 0) { change(edit.copy(cut = cut.copy(back = it))) }
                     }
                 }
@@ -742,17 +742,17 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                         colour = c
                         if (shape != null) { update(shape.id) { it.copy(colour = c) }; keep() }
                     }
-                    Slide("Thickness", shape?.line ?: penSize, 0.002f..0.04f, { keep() }) { v ->
+                    Slide(stringResource(R.string.s_128_thickness), shape?.line ?: penSize, 0.002f..0.04f, { keep() }) { v ->
                         penSize = v
                         if (shape != null) update(shape.id) { it.copy(line = v) }
                     }
                     val opacity = shape?.alpha ?: penAlpha
-                    Slide("Opacity ${(opacity * 100).roundToInt()}", opacity, 0.1f..1f, { keep() }) { v ->
+                    Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_69_opacity, (opacity * 100).roundToInt()), opacity, 0.1f..1f, { keep() }) { v ->
                         penAlpha = v
                         if (shape != null) update(shape.id) { it.copy(alpha = v) }
                     }
                     if (edit.marks.isNotEmpty() || edit.items.any { it.shape != null }) {
-                        Pills { Pill("Clear drawings") { change(edit.copy(marks = emptyList(), items = edit.items.filter { it.shape == null })); selected = null } }
+                        Pills { Pill(stringResource(R.string.s_129_clear_drawings)) { change(edit.copy(marks = emptyList(), items = edit.items.filter { it.shape == null })); selected = null } }
                     }
                 }
                 Tool.TEXT, Tool.STICKER -> {
@@ -766,25 +766,25 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                             }
                         }
                     } else {
-                        Pills { Pill("Add text", true, icon = Glyphs.Plus) { typing = 0L } }
+                        Pills { Pill(stringResource(R.string.s_130_add_text), true, icon = Glyphs.Plus) { typing = 0L } }
                     }
                     if (chosen == null || chosen.shape != null) {
-                        Text("Drag to move · corners: remove, turn, resize", color = Grey, style = MaterialTheme.typography.labelSmall)
+                        Text(stringResource(R.string.ui_drag_to_move_corners_remove_turn_resize), color = Grey, style = MaterialTheme.typography.labelSmall)
                     } else {
                         val id = chosen.id
                         Pills {
-                            if (!chosen.sticker) Pill("Edit") { typing = id }
-                            Pill("Duplicate") {
+                            if (!chosen.sticker) Pill(stringResource(R.string.s_2_edit)) { typing = id }
+                            Pill(stringResource(R.string.s_131_duplicate)) {
                                 change(edit.copy(items = edit.items + chosen.copy(id = nextId, centre = chosen.centre + Offset(0.04f, 0.04f))))
                                 selected = nextId
                                 nextId++
                             }
-                            Pill("To front") { change(edit.copy(items = edit.items.filter { it.id != id } + chosen)) }
-                            Pill("Delete") { change(edit.copy(items = edit.items.filter { it.id != id })); selected = null }
+                            Pill(stringResource(R.string.s_132_to_front)) { change(edit.copy(items = edit.items.filter { it.id != id } + chosen)) }
+                            Pill(stringResource(R.string.s_11_delete)) { change(edit.copy(items = edit.items.filter { it.id != id })); selected = null }
                         }
-                        Slide("Size", chosen.size.coerceIn(0.015f, 0.6f), 0.015f..0.6f, { keep() }) { v -> update(id) { it.copy(size = v) } }
-                        Slide("Turn ${chosen.angle.roundToInt()}°", chosen.angle.coerceIn(-180f, 180f), -180f..180f, { keep() }) { v -> update(id) { it.copy(angle = v) } }
-                        Slide("Opacity ${(chosen.alpha * 100).roundToInt()}", chosen.alpha, 0.1f..1f, { keep() }) { v -> update(id) { it.copy(alpha = v) } }
+                        Slide(stringResource(R.string.s_133_size), chosen.size.coerceIn(0.015f, 0.6f), 0.015f..0.6f, { keep() }) { v -> update(id) { it.copy(size = v) } }
+                        Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_70_turn, chosen.angle.roundToInt()), chosen.angle.coerceIn(-180f, 180f), -180f..180f, { keep() }) { v -> update(id) { it.copy(angle = v) } }
+                        Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_71_opacity, (chosen.alpha * 100).roundToInt()), chosen.alpha, 0.1f..1f, { keep() }) { v -> update(id) { it.copy(alpha = v) } }
                         if (!chosen.sticker) {
                             Dots(chosen.colour) { c -> update(id) { it.copy(colour = c) }; keep() }
                             Pills { TextStyle.entries.forEach { style -> Pill(style.label, chosen.style == style) { update(id) { it.copy(style = style) }; keep() } } }
@@ -825,9 +825,9 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                         }
                     }
                     if (edit.frame != FrameStyle.NONE) {
-                        Slide("Width ${(edit.frameSize * 100).roundToInt()}", edit.frameSize, 0.01f..0.2f, { keep() }) { edit = edit.copy(frameSize = it) }
+                        Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_72_width, (edit.frameSize * 100).roundToInt()), edit.frameSize, 0.01f..0.2f, { keep() }) { edit = edit.copy(frameSize = it) }
                         if (edit.frame != FrameStyle.FILM && edit.frame != FrameStyle.BLUR) Dots(edit.frameColour) { change(edit.copy(frameColour = it)) }
-                        if (edit.frame == FrameStyle.POLAROID) Pills { Pill("Write caption", true) { typing = -1L } }
+                        if (edit.frame == FrameStyle.POLAROID) Pills { Pill(stringResource(R.string.s_134_write_caption), true) { typing = -1L } }
                     }
                 }
                 Tool.EXPORT -> {
@@ -838,11 +838,11 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                         val space = margins(edit, w, h)
                         val wide = ((w + space.left + space.right) * edit.scale / 100).roundToInt()
                         val tall = ((h + space.top + space.bottom) * edit.scale / 100).roundToInt()
-                        Text("Saves as $wide × $tall", color = Color.White)
+                        Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_73_saves_as, wide, tall), color = Color.White)
                     }
                     Pills { listOf("Auto", "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
                     Pills { listOf(100, 75, 50, 25).forEach { Pill("$it%", edit.scale == it) { change(edit.copy(scale = it)) } } }
-                    Slide("Quality ${quality.roundToInt()}", quality, 40f..100f, {}) { quality = it }
+                    Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_74_quality, quality.roundToInt()), quality, 40f..100f, {}) { quality = it }
                 }
             }
         }
@@ -872,7 +872,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                     else if (text.isNotBlank()) {
                         if (id == 0L) add(text.trim(), false) else { update(id) { it.copy(text = text.trim()) }; keep() }
                     }
-                }, label = "Done")
+                }, label = stringResource(R.string.s_23_done))
             },
         )
     }
@@ -890,7 +890,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
             confirm = false
             if (cancel.get()) file?.delete() else if (file == null) failed = true else {
                 PhotoDrafts.delete(context, entry.path)
-                if (smaller) android.widget.Toast.makeText(context, "Saved smaller to fit this phone's memory", android.widget.Toast.LENGTH_LONG).show()
+                if (smaller) android.widget.Toast.makeText(context, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_18_saved_smaller_to_fit_this_phon), android.widget.Toast.LENGTH_LONG).show()
                 addRecent(context, "photo", file.path)
                 MediaScannerConnection.scanFile(context, arrayOf(file.path), null, null)
                 onSaved()
@@ -907,20 +907,20 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
     }
     if (confirm && saving) AlertDialog(
         onDismissRequest = { confirm = false },
-        title = { Text("Stop saving?") },
-        confirmButton = { com.aveonix.app.ui.IconAct({ cancel.set(true); confirm = false }, label = "Stop") },
-        dismissButton = { com.aveonix.app.ui.IconAct({ confirm = false }, label = "Keep going") },
+        title = { Text(stringResource(R.string.ui_stop_saving)) },
+        confirmButton = { com.aveonix.app.ui.IconAct({ cancel.set(true); confirm = false }, label = stringResource(R.string.s_71_stop)) },
+        dismissButton = { com.aveonix.app.ui.IconAct({ confirm = false }, label = stringResource(R.string.s_135_keep_going)) },
     )
     if (exporting) AlertDialog(
         onDismissRequest = { exporting = false },
-        title = { Text("Save a copy") },
-        confirmButton = { com.aveonix.app.ui.IconAct({ store() }, label = "Save") },
-        dismissButton = { com.aveonix.app.ui.IconAct({ exporting = false }, label = "Cancel") },
+        title = { Text(stringResource(R.string.ui_save_a_copy)) },
+        confirmButton = { com.aveonix.app.ui.IconAct({ store() }, label = stringResource(R.string.s_27_save)) },
+        dismissButton = { com.aveonix.app.ui.IconAct({ exporting = false }, label = stringResource(R.string.s_22_cancel)) },
         text = {
             Column {
                 Pills { listOf("Auto", "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
                 Pills { listOf(100, 75, 50, 25).forEach { Pill("$it%", edit.scale == it) { edit = edit.copy(scale = it) } } }
-                Text("Quality ${quality.roundToInt()}")
+                Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_74_quality, quality.roundToInt()))
                 RulerBar(quality, { quality = it }, valueRange = 40f..100f)
             }
         },

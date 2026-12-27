@@ -49,18 +49,18 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
         model.storagePage = page
     }
     val tools = listOf(
-        ToolEntry("Create", "Photo editor", Glyphs.PhotoStudio) { studio = "photo" },
-        ToolEntry("Create", "Video editor", Glyphs.VideoStudio) { studio = "video" },
-        ToolEntry("Create", "Audio editor", Glyphs.AudioStudio) { studio = "audio" },
-        ToolEntry("Create", "Resize & convert", Glyphs.Resize) { studio = "resize" },
-        ToolEntry("Create", "Images to PDF", Glyphs.Document) { studio = "pdf" },
+        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_182_photo_editor), Glyphs.PhotoStudio) { studio = "photo" },
+        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_183_video_editor), Glyphs.VideoStudio) { studio = "video" },
+        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
+        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
+        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
         ToolEntry("Storage", stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
         ToolEntry("Storage", stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
         ToolEntry("Storage", stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
         ToolEntry("Storage", stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
         ToolEntry("Storage", stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
         ToolEntry("Privacy", stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
-        ToolEntry("Privacy", "Remove details", Glyphs.Wand) { studio = "clean" },
+        ToolEntry("Privacy", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { it.name.contains(query.trim(), ignoreCase = true) }
     if (hidden) {
         HiddenFiles(model) { hidden = false }
@@ -70,7 +70,7 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
         ScreenHeader(stringResource(R.string.tools_title), { model.select(Tab.HOME) }, back = true)
         OutlinedTextField(
             query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
-            placeholder = { Text("Find a tool") }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,
+            placeholder = { Text(stringResource(R.string.ui_find_a_tool)) }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,
         )
         LazyVerticalGrid(GridCells.Adaptive(84.dp), contentPadding = PaddingValues(12.dp, 8.dp, 12.dp, 120.dp)) {
             tools.groupBy { it.group }.forEach { (group, list) ->
@@ -88,18 +88,18 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
             }
         }
     }
-    if (studio == "photo") Studio("photo", "Photo studio", listOf("Compress" to "compress", "Convert" to "export"), { studio = "" }) {
+    if (studio == "photo") Studio("photo", stringResource(R.string.s_148_photo_studio), listOf("Compress" to "compress", "Convert" to "export"), { studio = "" }) {
         if (it == null) picking = true else editing = model.entry(File(it))
     }
-    if (studio == "audio") Studio("audio", "Audio studio", listOf("Compress" to "compress", "Convert" to "export", "Ringtone" to "ringtone"), { studio = "" }) {
+    if (studio == "audio") Studio("audio", stringResource(R.string.s_149_audio_studio), listOf("Compress" to "compress", "Convert" to "export", "Ringtone" to "ringtone"), { studio = "" }) {
         if (it == null) choosingSong = true else model.audioEdit = it
     }
-    if (studio == "video") Studio("video", "Video studio", emptyList(), { studio = "" }) {
+    if (studio == "video") Studio("video", stringResource(R.string.s_150_video_studio), emptyList(), { studio = "" }) {
         if (it == null) choosingVideo = true else model.videoEdit = it
     }
-    if (studio == "resize") Studio("resize", "Resize & convert", emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.RESIZE }
-    if (studio == "pdf") Studio("pdf", "Images to PDF", emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.PDF }
-    if (studio == "clean") Studio("clean", "Remove details", emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.CLEAN }
+    if (studio == "resize") Studio("resize", stringResource(R.string.s_151_resize_convert), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.RESIZE }
+    if (studio == "pdf") Studio("pdf", stringResource(R.string.s_152_images_to_pdf), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.PDF }
+    if (studio == "clean") Studio("clean", stringResource(R.string.s_153_remove_details), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.CLEAN }
     if (choosingVideo) MediaPicker({ choosingVideo = false }, needsVideo = true) { all ->
         choosingVideo = false
         val first = all.first { !isPicture(it) }
@@ -136,10 +136,10 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    com.aveonix.app.ui.WordButton(close, Glyphs.Close, "Close")
-                    Text(if (!many) "Choose a photo" else if (chosen.isEmpty()) "Choose photos" else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
+                    com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
+                    Text(if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
                 }
-                if (paths?.isEmpty() == true) Text("No photos found.", Modifier.padding(16.dp))
+                if (paths?.isEmpty() == true) Text(stringResource(R.string.ui_no_photos_found), Modifier.padding(16.dp))
                 val grid = rememberLazyGridState()
                 LazyVerticalGrid(com.aveonix.app.ui.Fit(3, 140.dp), Modifier.weight(1f).fastScroll(grid), grid) {
                     items(paths.orEmpty().size) { i ->
@@ -156,7 +156,7 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
                         }
                     }
                 }
-                if (many) Button({ pick(chosen.map(::File)) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = chosen.isNotEmpty()) { Text("Continue") }
+                if (many) Button({ pick(chosen.map(::File)) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = chosen.isNotEmpty()) { Text(stringResource(R.string.ui_continue)) }
             }
         }
     }

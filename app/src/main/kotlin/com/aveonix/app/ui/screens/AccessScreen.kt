@@ -43,7 +43,7 @@ private fun Allow(label: String, tap: () -> Unit) {
 internal fun AccessBeacon(onGrant: () -> Unit, modifier: Modifier = Modifier) {
     Column(modifier.fillMaxWidth(), Arrangement.Center, Alignment.CenterHorizontally) {
         Lock(72)
-        Text("Your files are waiting", Modifier.padding(top = 16.dp, bottom = 12.dp), style = MaterialTheme.typography.titleMedium)
+        Text(stringResource(R.string.ui_your_files_are_waiting), Modifier.padding(top = 16.dp, bottom = 12.dp), style = MaterialTheme.typography.titleMedium)
         Allow(stringResource(R.string.access_grant), onGrant)
     }
 }
@@ -67,6 +67,6 @@ fun AccessScreen(denied: Boolean, onGrant: () -> Unit, onLater: () -> Unit) {
             color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center,
         )
         Allow(stringResource(if (denied) R.string.access_retry else R.string.access_grant), onGrant)
-        com.aveonix.app.ui.IconAct(onLater, Modifier.padding(top = 6.dp), label = "Not now")
+        com.aveonix.app.ui.IconAct(onLater, Modifier.padding(top = 6.dp), label = stringResource(R.string.s_103_not_now))
     }
 }

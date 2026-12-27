@@ -312,12 +312,12 @@ private fun SelectionHeader(model: AveonixViewModel) {
                 }
                 if (count > 1) DropdownMenuItem({ Text(stringResource(R.string.batch_rename)) }, { more = false; model.renaming = model.selection.sorted() }, leadingIcon = { com.aveonix.app.ui.iconFor(stringResource(R.string.batch_rename))?.let { Icon(it, null) } })
                 if (model.selection.all { com.aveonix.app.data.isPhoto(it) && java.io.File(it).isFile }) {
-                    listOf("Resize & convert" to com.aveonix.app.ImageTool.RESIZE, "Make PDF" to com.aveonix.app.ImageTool.PDF, "Remove details" to com.aveonix.app.ImageTool.CLEAN).forEach { (label, tool) ->
+                    listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_111_resize_convert) to com.aveonix.app.ImageTool.RESIZE, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_112_make_pdf) to com.aveonix.app.ImageTool.PDF, com.aveonix.app.Words.of(com.aveonix.app.R.string.m_113_remove_details) to com.aveonix.app.ImageTool.CLEAN).forEach { (label, tool) ->
                         DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, model.selection.sorted()) }, leadingIcon = { com.aveonix.app.ui.iconFor(label)?.let { Icon(it, null) } })
                     }
                 }
                 if (count == 2 && model.selection.all { java.io.File(it).isFile }) {
-                    DropdownMenuItem({ Text("Compare") }, { more = false; model.compare(model.selection) }, leadingIcon = { com.aveonix.app.ui.iconFor("Compare")?.let { Icon(it, null) } })
+                    DropdownMenuItem({ Text(stringResource(R.string.ui_compare)) }, { more = false; model.compare(model.selection) }, leadingIcon = { com.aveonix.app.ui.iconFor("Compare")?.let { Icon(it, null) } })
                 }
                 DropdownMenuItem({ Text(stringResource(R.string.hide)) }, { more = false; model.hideFiles(model.selection.toList()) }, leadingIcon = { com.aveonix.app.ui.iconFor(stringResource(R.string.hide))?.let { Icon(it, null) } })
                 DropdownMenuItem({ Text(stringResource(R.string.move_to_vault)) }, { more = false; model.moveToVault(model.selection.toList()) }, leadingIcon = { com.aveonix.app.ui.iconFor(stringResource(R.string.move_to_vault))?.let { Icon(it, null) } })
