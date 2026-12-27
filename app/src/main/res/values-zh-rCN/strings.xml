@@ -352,6 +352,7 @@
     <string name="language_search">搜索语言</string>
     <string name="language_none">未找到语言</string>
     <string name="language_chinese_simplified">简体中文</string>
+    <string name="language_hindi">印地语（हिन्दी）</string>
     <string name="ui_hidden_files">隐藏的文件</string>
     <string name="ui_nothing_hidden">没有隐藏的内容</string>
     <string name="ui_choose_hide_on_a_file_or_folder_and_it_w">对文件或文件夹选择“隐藏”，它就会收在这里，不再显示。</string>

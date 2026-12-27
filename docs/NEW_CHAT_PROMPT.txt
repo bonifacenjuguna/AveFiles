@@ -1,6 +1,6 @@
-1.56.2 (new Like and Liked icon) is delivered, not yet compiled or tried on a phone. 1.54.0 onwards still needs its phone check. Next: fix whatever CI and the phone check find (the new icon in every place, switching between British and American English, language search). Then the new features, starting with swipe clean-up. Follow docs/HANDOFF.md and the design rules in docs/PRODUCT.md.
+1.57.0 (Hindi, new Like icon) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Hindi layout and wording, Chinese, language switching). Then the new features, starting with swipe clean-up. Follow docs/HANDOFF.md and the design rules in docs/PRODUCT.md.
 
-Current version: 1.56.2
+Current version: 1.57.0
 
 ## Translation rule (applies to every change)
 

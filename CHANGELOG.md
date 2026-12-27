@@ -4,6 +4,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.57.0]
+
+- Added: Hindi, in Settings under Language. Phones set to Hindi use it on Device default.
+
 ## [1.56.2]
 
 - Changed: new rounder Like and Liked hand with a cuff button, everywhere it appears, including the launcher shortcut.

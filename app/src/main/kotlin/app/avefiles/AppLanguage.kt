@@ -13,6 +13,7 @@ object AppLanguage {
     const val BRITISH = "en-GB"
     const val AMERICAN = "en-US"
     const val CHINESE_SIMPLIFIED = "zh-CN"
+    const val HINDI = "hi-IN"
 
     private fun preferences(context: Context) = context.getSharedPreferences("language", Context.MODE_PRIVATE)
 
@@ -32,6 +33,7 @@ object AppLanguage {
         if (chosen != DEVICE) return chosen
         val phone = phone()
         if (simplifiedChinese(phone)) return CHINESE_SIMPLIFIED
+        if (phone.language == "hi") return HINDI
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH
     }
 

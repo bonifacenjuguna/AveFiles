@@ -1,0 +1,10 @@
+<!-- The flag of India, drawn for AveFiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="16dp"
+    android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#FF9933" android:pathData="M0,0h60v10h-60z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M0,10h60v10h-60z" />
+    <path android:fillColor="#138808" android:pathData="M0,20h60v10h-60z" />
+    <path android:strokeColor="#000080" android:strokeWidth="0.8" android:pathData="M25.8,15a4.2,4.2 0 1,0 8.4,0a4.2,4.2 0 1,0 -8.4,0z" />
+    <path android:strokeColor="#000080" android:strokeWidth="0.35" android:pathData="M30,15l4.20,0.00M30,15l4.06,1.09M30,15l3.64,2.10M30,15l2.97,2.97M30,15l2.10,3.64M30,15l1.09,4.06M30,15l-0.00,4.20M30,15l-1.09,4.06M30,15l-2.10,3.64M30,15l-2.97,2.97M30,15l-3.64,2.10M30,15l-4.06,1.09M30,15l-4.20,-0.00M30,15l-4.06,-1.09M30,15l-3.64,-2.10M30,15l-2.97,-2.97M30,15l-2.10,-3.64M30,15l-1.09,-4.06M30,15l0.00,-4.20M30,15l1.09,-4.06M30,15l2.10,-3.64M30,15l2.97,-2.97M30,15l3.64,-2.10M30,15l4.06,-1.09" />
+</vector>

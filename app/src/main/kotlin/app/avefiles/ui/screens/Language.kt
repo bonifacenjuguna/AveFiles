@@ -54,6 +54,7 @@ private val languages = listOf(
     Language(AppLanguage.BRITISH, R.string.language_english_gb, R.drawable.flag_gb),
     Language(AppLanguage.AMERICAN, R.string.language_english_us, R.drawable.flag_us),
     Language(AppLanguage.CHINESE_SIMPLIFIED, R.string.language_chinese_simplified, R.drawable.flag_cn),
+    Language(AppLanguage.HINDI, R.string.language_hindi, R.drawable.flag_in),
 )
 
 /** The words for the current choice, as shown in Settings. */
