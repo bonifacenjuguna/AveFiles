@@ -124,7 +124,7 @@ fun VideoControls(
                     Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()), Arrangement.SpaceBetween) {
                         Tool(Glyphs.Lock, stringResource(R.string.tool_lock)) { onLock(true) }
                         if (video.miniWindow) Tool(Glyphs.Pip, stringResource(R.string.s_158_pip)) { onPip() }
-                        Tool(Glyphs.Gauge, "${video.speed}x") { onPanel(Panel.SPEED) }
+                        Tool(Glyphs.Gauge, "${app.avefiles.Words.number(video.speed)}x") { onPanel(Panel.SPEED) }
                         Tool(Glyphs.Resize, stringResource(R.string.display)) { onPanel(Panel.DISPLAY) }
                         Tool(Glyphs.Gear, stringResource(R.string.equalizer)) { onPanel(Panel.SOUND) }
                         Tool(if (muted) Glyphs.VolumeOff else Glyphs.Volume, stringResource(if (muted) R.string.tool_unmute else R.string.tool_mute)) {

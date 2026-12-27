@@ -356,7 +356,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             }
                         }
                     tool(Glyphs.Rows, stringResource(if (list) R.string.queue_hide else R.string.queue)) { list = !list }
-                    tool(Glyphs.Gauge, "${player.speed}x") { speeds = true }
+                    tool(Glyphs.Gauge, "${app.avefiles.Words.number(player.speed)}x") { speeds = true }
                     tool(Glyphs.Moon, if (player.sleepMinutes == 0) stringResource(R.string.sleep) else "${player.sleepMinutes}m") { player.nextSleep() }
                 }
             }

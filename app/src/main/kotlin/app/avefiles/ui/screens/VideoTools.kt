@@ -143,7 +143,7 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
         }
         Sheet.SPEED -> {
             Drag(editor, stringResource(R.string.vt_speed_value, clip.speed), clip.speed, 0.25f..4f) { editor.live(clip.copy(speed = (it * 20).roundToInt() / 20f)) }
-            Pills { listOf(0.25f, 0.5f, 1f, 1.5f, 2f, 4f).forEach { Pill("$it×", clip.speed == it) { editor.change(clip.copy(speed = it)) } } }
+            Pills { listOf(0.25f, 0.5f, 1f, 1.5f, 2f, 4f).forEach { Pill("${app.avefiles.Words.number(it)}×", clip.speed == it) { editor.change(clip.copy(speed = it)) } } }
             Pills { Pill(stringResource(R.string.vt_speed_on_all_clips), icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(speed = clip.speed) })) } }
         }
         Sheet.SOUND -> {

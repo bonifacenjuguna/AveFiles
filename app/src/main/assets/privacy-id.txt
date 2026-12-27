@@ -1,0 +1,29 @@
+Berlaku 26 Desember 2026
+
+AveFiles adalah pengelola file. Aplikasi ini bekerja di ponsel Anda dan tidak punya izin internet. Kami tidak mengumpulkan, menerima, menjual, atau membagikan data Anda.
+
+## Apa yang dibaca AveFiles, dan alasannya
+File dan folder: untuk menampilkan, membuka, mencari, menyalin, memindahkan, mengganti nama, menghapus, dan mengeditnya, serta mencari duplikat dan file yang tidak terpakai.
+Daftar aplikasi terinstal: untuk menampilkan aplikasi dan file aplikasi Anda, serta membagikan, menginstal, atau mencopotnya saat Anda minta.
+Ukuran aplikasi (hanya jika Anda mengizinkan akses penggunaan): untuk menunjukkan ruang yang dipakai tiap aplikasi.
+
+## Apa yang disimpan AveFiles di ponsel Anda
+Setelan, file yang disukai, playlist, riwayat pencarian, riwayat tontonan dan pemutaran, draf editor, indeks file, dan pratinjau sementara.
+File brankas, terenkripsi, di penyimpanan pribadi aplikasi.
+File yang dihapus mungkin disimpan di folder Sampah di penyimpanan Anda sampai benar-benar dihapus.
+
+## Apa yang keluar dari ponsel Anda
+AveFiles tidak mengirim apa pun. File hanya keluar dari aplikasi saat Anda membagikannya atau membukanya dengan aplikasi lain. Setelah itu berlaku kebijakan privasi aplikasi tersebut.
+Cadangan Android dimatikan untuk AveFiles.
+
+## Apa yang tidak dipakai AveFiles
+Tanpa internet, kamera, mikrofon, lokasi, atau kontak. Tanpa iklan, analitik, atau pelacakan.
+Buka kunci dengan sidik jari atau wajah ditangani oleh Android. AveFiles tidak pernah menerima sidik jari atau wajah Anda.
+
+## Pilihan Anda
+Aktifkan atau nonaktifkan akses kapan saja di Tentang dan privasi, pada bagian Akses Anda.
+Hapus data aplikasi atau copot AveFiles untuk menghapus yang disimpannya. Ini juga menghapus brankas, jadi keluarkan file Anda lebih dulu. File yang sudah ada di penyimpanan Anda, termasuk folder Sampah, tetap ada.
+
+## Perubahan dan kontak
+Jika kebijakan ini berubah, tanggal di atas ikut berubah. Jika AveFiles suatu saat mulai mengumpulkan data, kebijakan ini akan menyatakannya lebih dulu.
+Pertanyaan: gunakan email kontak pengembang di halaman AveFiles di Google Play.

@@ -1,6 +1,6 @@
-1.61.2 (Spanish, the lint fix and leftover English in all languages) is delivered, not yet compiled or tried on a phone. Lint reports only its first error in the log, and the APK step has not run since the failure. Next: fix whatever CI and the phone check find (Spanish layout, long words under icons and wording; Portuguese; Bengali layout and digits; Hindi and Chinese; language switching).
+1.62.0 (Indonesian, typed words on the video timeline, decimal marks) is delivered, not yet compiled or tried on a phone. 1.61.1 and later have not had a full lint and APK run. Next: fix whatever CI finds first, then whatever the phone check finds. For Indonesian: switch in Settings and also set the phone to Indonesian on Device default (try Android 14 or older as well as 15 or newer), then check long words under icons, the widget, the notification, picture-in-picture, app icon shortcuts and the privacy page. Still open from earlier: Spanish, Portuguese, Bengali, Hindi and Chinese phone checks.
 
-Current version: 1.61.2
+Current version: 1.62.0
 
 ## Translation rule (applies to every change)
 

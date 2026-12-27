@@ -1,6 +1,6 @@
 # Adding a language
 
-1. Copy `app/src/main/res/values/strings.xml` to `values-<lang>[-r<REGION>]/` and translate the values. Keep names and placeholders (`%1$s`, `%d`). Use the plural forms that language needs.
+1. Copy `app/src/main/res/values/strings.xml` to `values-<lang>[-r<REGION>]/` and translate the values. Indonesian, Hebrew and Yiddish folders use the old codes `values-in`, `values-iw` and `values-ji`. Keep names and placeholders (`%1$s`, `%d`). Use the plural forms that language needs.
 2. Add the tag to `AppLanguage.kt`, and map phone locales to it in `AppLanguage.tag`.
 3. Add one line to `languages` in `ui/screens/Language.kt`, a `flag_xx.xml`, and a `language_…` label in every full translation.
 4. Add `assets/privacy-<lang>.txt`, a translation of `assets/privacy.txt` with the same headings.
@@ -58,8 +58,16 @@ Check each of these before releasing a new one.
 | A sentence with a full stop was put inside brackets | Write "Label: value" instead | No |
 | Two different words became one, like Files and Archives ("archivos"), or Fit and Adjust ("ajustar") | Choose a second word before starting | No |
 
-When adding Indonesian: Android may report the phone's language as `in`, not `id`. Compare it with `Locale("id").language`, not the text `"id"`.
+| A `values-id` folder would never load; Android looks in `values-in` | Use the old code for the folder | Yes |
+| Android 14 and older call Indonesian `in`, newer versions `id` | Use `AppLanguage.assetCode` before comparing or building a file name | No |
+| Single words typed into a list, like "muted" on the video timeline, stayed English | Use string resources | Partly (`"word".takeIf`) |
+| Speeds like "1.5x" and "0,25" ignored the decimal mark | Use `Words.number` | Partly (speed and ± buttons) |
+| A button that shows a shorter word found it by English, and two translations matched | Keep those labels different from every other string | Yes |
+
+## Words used in Indonesian
+
+Vault: Brankas · Trash: Sampah · Archive: Arsip · File: file · Folder: folder · Memory card: kartu memori · Play: Putar · Rotate: Rotasi · Delete: Hapus · Remove: Singkirkan · Clear: Bersihkan · Move out: Keluarkan · Trim: Pangkas · Split: Pisahkan · Repeat: Pengulangan · Redo: Lakukan lagi
 
 # Planned languages
 
-Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.
+Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

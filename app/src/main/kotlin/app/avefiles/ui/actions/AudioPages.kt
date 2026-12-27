@@ -305,7 +305,7 @@ fun SoundControls(model: AveFilesViewModel, withSpeed: Boolean = true, padding: 
         }
         if (withSpeed) {
             // Tapping the reading goes back to normal speed.
-            Level(stringResource(R.string.speed), "${player.speed}x", player.speed, 0.5f..2f, tap = { player.changeSpeed(1f) }) {
+            Level(stringResource(R.string.speed), "${app.avefiles.Words.number(player.speed)}x", player.speed, 0.5f..2f, tap = { player.changeSpeed(1f) }) {
                 player.changeSpeed((it * 20).roundToInt() / 20f)
             }
         }

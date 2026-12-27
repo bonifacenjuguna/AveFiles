@@ -151,7 +151,7 @@ private fun PolicyLink() {
     if (open) Dialog({ open = false }, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             val lines = remember { 
-                val own = "privacy-${app.avefiles.Words.locale().language}.txt"
+                val own = "privacy-${app.avefiles.AppLanguage.assetCode(app.avefiles.Words.locale())}.txt"
                 val name = if (own in context.assets.list("").orEmpty()) own else "privacy.txt"
                 context.assets.open(name).bufferedReader().use { it.readLines() }
              }

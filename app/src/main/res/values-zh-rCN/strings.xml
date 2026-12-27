@@ -1241,4 +1241,7 @@
     <string name="name_locked">已加锁</string>
     <string name="name_unlocked">已解锁</string>
     <string name="ed_8d_spin">8D 环绕</string>
+    <string name="tag_photo">照片</string>
+    <string name="tag_reversed">已倒放</string>
+    <string name="tag_muted">已静音</string>
 </resources>

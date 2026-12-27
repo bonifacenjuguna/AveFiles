@@ -26,12 +26,16 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
 SAME_AS_ENGLISH = {"app_name", "ui_avefiles", "s_158_pip", "lic_markdown", "w_abc", "m_60_play_store", "ed_nightcore"}
 # Words one language writes the same way as English.
 SAME_IN = {"pt": set("""place_downloads apps playlists zoom lock_one lock_five vt_volume vt_original ed_original ed_mono ed_auto s_42_apps s_109_volume s_156_keyframe w_apps w_fade w_pop w_zoom w_polaroid w_neon w_original w_mono w_noir w_volume w_auto c_days z_c5 z_p0 z_p2 z_p4 z_p5 z_p6 z_p7 z_p8 z_p9 language_bengali""".split()),
-    "es": set("""apps lock_one lock_five zoom vt_original ed_original ed_mono ed_auto ed_karaoke s_42_apps w_apps w_audio w_pop w_zoom w_polaroid w_original w_mono w_noir w_sans w_serif w_abc w_auto w_sepia z_c2 z_c5 z_p0 z_p4 z_p6 z_p7 z_p8 z_p9 z_p2 only_audio only_videos details info language_hindi ui_info vt_sticker ed_video s_85_info w_videos w_info w_sticker z_c1 lic_g_video""".split())}
+    "es": set("""apps lock_one lock_five zoom vt_original ed_original ed_mono ed_auto ed_karaoke s_42_apps w_apps w_audio w_pop w_zoom w_polaroid w_original w_mono w_noir w_sans w_serif w_abc w_auto w_sepia z_c2 z_c5 z_p0 z_p4 z_p6 z_p7 z_p8 z_p9 z_p2 only_audio only_videos details info language_hindi ui_info vt_sticker ed_video s_85_info w_videos w_info w_sticker z_c1 lic_g_video""".split()),
+    "in": set("""zoom bass only_videos only_audio details info playlists ed_video ed_mono ed_8d ed_karaoke ed_nightcore ed_bass_value ed_treble_value s_109_volume s_85_info s_156_keyframe ui_info ui_album vt_edit vt_volume vt_zoom w_videos w_audio w_info w_folder w_format w_margin w_detail w_abc w_zoom w_polaroid w_sans w_serif w_label w_neon w_oval w_sepia w_mono w_noir w_volume w_preset z_c1 z_c2 z_c7 z_p0 z_p2 z_p4 z_p6 z_p7 z_p8 z_p9 lic_g_video lic_markdown file_count folder_count m_62_package_nversion_n w_files w_letter language_hindi language_bengali language_swahili language_thai s_42_apps viewer_edit edit_audio alarm_tone s_2_edit s_92_internal w_internal""".split())}
 # Plural forms each language must have. Add a language here before translating it.
 FORMS = {code: {"one", "other"} for code in ("bn", "hi", "es", "pt", "it", "fr", "de", "tr", "sw")}
 # CLDR also gives these a form for large round numbers; lint asks for it.
 FORMS |= {code: {"one", "many", "other"} for code in ("es", "pt")}
-FORMS |= {code: {"other"} for code in ("zh", "id", "th", "vi")}
+FORMS |= {code: {"other"} for code in ("zh", "in", "th", "vi")}
+# Android looks for these under their old codes, so a folder with the new code is never loaded.
+OLD_CODES = {"id": "in", "he": "iw", "yi": "ji"}
+ASSET_CODE = {old: new for new, old in OLD_CODES.items()}
 FORMS["ru"] = {"one", "few", "many", "other"}
 
 english_tree = {e.get("name"): "".join(e.itertext()) for e in ET.parse(root / "res/values/strings.xml").getroot() if e.tag == "string"}
@@ -40,6 +44,8 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
     if name.startswith("values-en"):
         continue
     lang, problems = name.split("-")[1], []
+    if lang in OLD_CODES:
+        problems.append(f"Android does not load this folder; rename it values-{OLD_CODES[lang]}")
     if lang not in FORMS:
         problems.append(f"add the plural forms of '{lang}' to FORMS in this script")
     for e in ET.parse(path).getroot():
@@ -121,6 +127,8 @@ def icon(chooser, label):
         if py == "else" or eval(py, {"l": word}):
             return result + str("resize" in word) if "resize" in result else result
 
+chrome = (root / "kotlin/app/avefiles/ui/ViewerChrome.kt").read_text(encoding="utf-8")
+SHORTENED = re.findall(r'english == "([^"]+)"', chrome)
 choosers = [rules("ui/Parts.kt", "iconFor"), rules("ui/screens/ImageEditor.kt", "pillIcon")]
 english = {k: plain(v) for k, v in values(root / "res/values/strings.xml").items()}
 for path in sorted(root.glob("res/values*/strings.xml")):
@@ -141,7 +149,15 @@ for path in sorted(root.glob("res/values*/strings.xml")):
             text = other.get(key, source)
             if "%" not in text and any(icon(c, back[text]) != icon(c, source) for c in choosers):
                 problems.append(f'wrong icon for {key}: "{text}" reads back as "{back[text]}", not "{source}"')
+        # Buttons that show a shorter word find their label by its English, so it must read back the same.
+        for source in SHORTENED:
+            for key in (k for k, v in english.items() if v == source):
+                text = other.get(key, source)
+                if back.get(text, source) != source:
+                    problems.append(f'short word lost for {key}: "{text}" reads back as "{back[text]}"')
+        # Labels with a number or name in them are matched by pattern, and must keep their icon too.
         lang = name.split("-")[1]
+        lang = ASSET_CODE.get(lang, lang)
         policy, own = root / "assets/privacy.txt", root / f"assets/privacy-{lang}.txt"
         heads = lambda f: sum(l.startswith("## ") for l in f.read_text(encoding="utf-8").splitlines())
         if not own.exists() or heads(own) != heads(policy):
@@ -160,6 +176,17 @@ for f in root.glob("kotlin/**/*.kt"):
     for bad in re.findall(r'"\d[A-Z]? [a-z]{3,}[^"$\n]*"', re.sub(r"(?m)^\s*(//|/\*|\*).*$", "", f.read_text(encoding="utf-8"))):
         failed = True
         print(f"{f.name}: English typed into Kotlin: {bad}")
+
+# Single words typed into a list, such as "muted".takeIf, and numbers that skip the language's decimal mark.
+for f in root.glob("kotlin/**/*.kt"):
+    text = f.read_text(encoding="utf-8")
+    for bad in re.findall(r'"[a-z]{3,}"\.takeIf \{[^}]*\}(?=, |,\n)', text):
+        if f.name not in ("AudioEditor.kt", "ImageTools.kt"):  # a file type, and a key translated where shown
+            failed = True
+            print(f"{f.name}: word typed into Kotlin: {bad}")
+    for bad in re.findall(r'"\$\{[\w.]*[sS]peed\}[x×]"|Text\("[-+]\d+\.\d+"\)', text):
+        failed = True
+        print(f"{f.name}: decimal number without the language's mark, use Words.number: {bad}")
 
 # A rough count: quoted text that starts with a capital and has a space in it.
 left = {}

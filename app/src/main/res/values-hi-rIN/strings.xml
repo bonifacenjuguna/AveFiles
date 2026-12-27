@@ -1272,4 +1272,7 @@
     <string name="name_locked">लॉक</string>
     <string name="name_unlocked">अनलॉक</string>
     <string name="ed_8d_spin">8D घुमाव</string>
+    <string name="tag_photo">फ़ोटो</string>
+    <string name="tag_reversed">उलटा</string>
+    <string name="tag_muted">म्यूट</string>
 </resources>

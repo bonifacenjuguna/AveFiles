@@ -1261,4 +1261,7 @@
     <string name="name_locked">লক করা</string>
     <string name="name_unlocked">আনলক করা</string>
     <string name="ed_8d_spin">8D ঘূর্ণন</string>
+    <string name="tag_photo">ছবি</string>
+    <string name="tag_reversed">উল্টো</string>
+    <string name="tag_muted">মিউট</string>
 </resources>

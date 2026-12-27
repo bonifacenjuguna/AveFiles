@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.62.0]
+
+- Added: Indonesian (Bahasa Indonesia), in Settings under Language. Phones set to Indonesian use it on Device default, whether they report `in` or `id`.
+- Fixed: "photo", "reversed" and "muted" on the video timeline were English in every language.
+- Fixed: speed values and the subtitle delay buttons use the language's decimal mark.
+- Added: translation checks for folders Android does not load, lost short button words, single typed words and unformatted speeds.
+- Not yet compiled or tested on a phone. The Indonesian wording has not been reviewed by a native speaker.
+
 ## [1.61.2]
 
 - Fixed: "1 file, encrypted" in the vault and "8D spin" in the audio editor were English in every language.

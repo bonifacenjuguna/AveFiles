@@ -388,8 +388,8 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
             }
             if (faded) drawRect(Color.Black.copy(alpha = 0.6f), Offset(left, top), Size(wide, high))
             val tags = listOfNotNull(
-                "photo".takeIf { clip.photo }, "reversed".takeIf { clip.reversed },
-                "${clip.speed}×".takeIf { clip.speed != 1f }, "muted".takeIf { clip.volume == 0f },
+                Words.of(R.string.tag_photo).takeIf { clip.photo }, Words.of(R.string.tag_reversed).takeIf { clip.reversed },
+                "${Words.number(clip.speed)}×".takeIf { clip.speed != 1f }, Words.of(R.string.tag_muted).takeIf { clip.volume == 0f },
                 clip.look.label.takeIf { clip.look != Look.NONE },
             ).joinToString(" · ")
             if (tags.isNotEmpty()) label(tags, left + 6.dp.toPx(), top + high - 5.dp.toPx(), true)

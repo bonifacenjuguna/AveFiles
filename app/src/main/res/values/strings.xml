@@ -1262,4 +1262,7 @@
     <string name="name_locked">locked</string>
     <string name="name_unlocked">unlocked</string>
     <string name="ed_8d_spin">8D spin</string>
+    <string name="tag_photo">photo</string>
+    <string name="tag_reversed">reversed</string>
+    <string name="tag_muted">muted</string>
 </resources>

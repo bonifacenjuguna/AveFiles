@@ -58,6 +58,13 @@ object Words {
     fun date(time: Long, style: Int = java.text.DateFormat.MEDIUM): String =
         java.text.DateFormat.getDateInstance(style, locale()).format(java.util.Date(time))
 
+    /** A speed or step such as 1.5 or 0.25, with the language's decimal mark. */
+    fun number(value: Float): String = java.text.NumberFormat.getInstance(locale()).run {
+        minimumFractionDigits = 1
+        maximumFractionDigits = 2
+        format(value.toDouble())
+    }
+
     /** "5 minutes ago" in the app's language; older than a week shows the date. */
     fun ago(time: Long): String {
         val minutes = (System.currentTimeMillis() - time) / 60_000

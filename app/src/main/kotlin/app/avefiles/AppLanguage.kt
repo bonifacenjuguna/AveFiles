@@ -17,9 +17,9 @@ object AppLanguage {
     const val BENGALI = "bn"
     const val PORTUGUESE_BRAZIL = "pt-BR"
     const val SPANISH = "es"
+    const val INDONESIAN = "id"
 
     // Planned. The language screen lists these, but they cannot be chosen until their strings exist.
-    const val INDONESIAN = "id"
     const val SWAHILI = "sw"
     const val TURKISH = "tr"
     const val VIETNAMESE = "vi"
@@ -56,8 +56,13 @@ object AppLanguage {
         // Brazilian is the only Portuguese so far, so every Portuguese phone gets it.
         if (phone.language == "pt") return PORTUGUESE_BRAZIL
         if (phone.language == "es") return SPANISH
+        // Android 14 and older call Indonesian "in", newer versions "id". This gives whichever is in use.
+        if (assetCode(phone) == INDONESIAN) return INDONESIAN
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH
     }
+
+    /** The code used in asset file names, the same on every Android version. */
+    fun assetCode(locale: Locale): String = if (locale.language == "in") "id" else locale.language
 
     /** Traditional Chinese readers are not given Simplified by default. */
     fun simplifiedChinese(locale: Locale) = locale.language == "zh" &&

@@ -192,8 +192,8 @@ private fun Subtitles(model: AveFilesViewModel) {
 private fun Sync(value: Int, set: (Int) -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
         Text(stringResource(R.string.sync, value / 1000f), Modifier.weight(1f))
-        TextButton({ set(value - 250) }) { Text("-0.25") }
-        TextButton({ set(value + 250) }) { Text("+0.25") }
+        TextButton({ set(value - 250) }) { Text("-" + app.avefiles.Words.number(0.25f)) }
+        TextButton({ set(value + 250) }) { Text("+" + app.avefiles.Words.number(0.25f)) }
         IconAct({ set(0) }, label = stringResource(R.string.reset))
     }
 }
@@ -290,7 +290,7 @@ private fun saveFrame(context: Context, picture: Bitmap): Boolean = runCatching 
 
 @Composable
 fun SpeedPicker(speed: Float, options: List<Float>, range: ClosedFloatingPointRange<Float>, set: (Float) -> Unit) {
-    Text("${speed}x", style = MaterialTheme.typography.titleLarge)
+    Text("${app.avefiles.Words.number(speed)}x", style = MaterialTheme.typography.titleLarge)
     RulerBar(speed, { set((it * 20).roundToInt() / 20f) }, valueRange = range)
     options.chunked(3).forEach { line ->
         Row(Modifier.fillMaxWidth()) {
