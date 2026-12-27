@@ -9,6 +9,9 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Fixed: file dates, date headings and "time ago" text followed the phone's language instead of the app's.
 - Fixed: rename date options kept the old language after switching.
 - Fixed: the unreadable Markdown message is translated.
+- Fixed: the date, rename and Markdown fixes above apply to Simplified Chinese as well as Hindi.
+- Fixed: the Chinese message for a move that changed nothing was garbled.
+- Fixed: Chinese labels that shared one word (such as Off and Close, or Trim and Crop) could get the wrong icon.
 
 ## [1.57.2]
 

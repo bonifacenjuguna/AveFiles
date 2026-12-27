@@ -185,7 +185,7 @@
     <string name="unlock">解锁</string>
     <string name="subtitles">字幕</string>
     <string name="audio_track">音轨</string>
-    <string name="display">显示</string>
+    <string name="display">画面</string>
     <string name="resumed_at">从 %1$s 继续播放</string>
     <string name="start_over">从头播放</string>
     <string name="next_in">%1$d 秒后播放下一个</string>
@@ -193,7 +193,7 @@
     <string name="play_next_now">播放下一个</string>
     <string name="more_label">更多</string>
     <string name="no_tracks">未找到其他音轨。</string>
-    <string name="off">关闭</string>
+    <string name="off">关</string>
     <string name="no_subtitles">未找到字幕。请将字幕文件放在同一文件夹中。</string>
     <string name="sync">延迟 %1$.2f 秒</string>
     <string name="text_size">文字大小</string>
@@ -841,7 +841,7 @@
     <string name="m_88_could_not_delete">无法删除</string>
     <string name="m_89_moving_out">正在移出</string>
     <string name="m_90_moving_into_vault">正在移入保险箱</string>
-    <string name="m_91_nothing_was">没有任何内容被%1$s</string>
+    <string name="m_91_nothing_was">%1$s：无任何内容</string>
     <string name="m_92_usage_access">使用情况访问权限</string>
     <string name="m_93_not_a_readable_picture">无法读取此图片</string>
     <string name="m_94_only_jpg_png_and_webp">仅支持 JPG、PNG 和 WebP</string>
@@ -1007,10 +1007,10 @@
     <string name="w_flash">闪白</string>
     <string name="w_slide">滑动</string>
     <string name="w_push_up">上推</string>
-    <string name="w_wipe">擦除</string>
+    <string name="w_wipe">划像</string>
     <string name="w_circle">圆形</string>
     <string name="w_zoom">缩放</string>
-    <string name="w_spin">旋转</string>
+    <string name="w_spin">转圈</string>
     <string name="w_leftovers">残留文件</string>
     <string name="w_border">边框</string>
     <string name="w_rounded">圆角</string>
@@ -1063,7 +1063,7 @@
     <string name="w_hue">色相</string>
     <string name="w_vignette">暗角</string>
     <string name="w_grain">颗粒</string>
-    <string name="w_trim">裁剪</string>
+    <string name="w_trim">修剪</string>
     <string name="w_presets">预设</string>
     <string name="w_volume">音量</string>
     <string name="w_tune">调音</string>
@@ -1082,7 +1082,7 @@
     <string name="w_draw">涂画</string>
     <string name="w_text">文字</string>
     <string name="w_sticker">贴纸</string>
-    <string name="w_frame">边框</string>
+    <string name="w_frame">画框</string>
     <string name="w_auto">自动</string>
     <string name="w_free">自由</string>
     <string name="x_about_mb">约 %1$s MB</string>
