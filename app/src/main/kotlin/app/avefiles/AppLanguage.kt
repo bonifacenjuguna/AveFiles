@@ -29,6 +29,8 @@ object AppLanguage {
     const val FRENCH = "fr"
     const val THAI = "th"
 
+    private val OWN_DIGITS = setOf("ar", "as", "bn", "fa", "mr", "my", "ne")
+
     private fun preferences(context: Context) = context.getSharedPreferences("language", Context.MODE_PRIVATE)
 
     fun choice(context: Context): String = preferences(context).getString("choice", DEVICE) ?: DEVICE
@@ -64,8 +66,8 @@ object AppLanguage {
         setLocale(latinDigits(Locale.forLanguageTag(tag)))
     }
 
-    /** Bengali locales count in Bengali digits, but much of the app writes 0-9, so one kind is kept throughout. */
+    /** Some languages count in their own digits, but much of the app writes 0-9, so one kind is kept throughout. */
     fun latinDigits(locale: Locale): Locale =
-        if (locale.language != "bn") locale
+        if (locale.language !in OWN_DIGITS) locale
         else Locale.Builder().setLocale(locale).setUnicodeLocaleKeyword("nu", "latn").build()
 }

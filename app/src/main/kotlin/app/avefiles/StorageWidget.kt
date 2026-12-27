@@ -27,7 +27,8 @@ class StorageWidget : AppWidgetProvider() {
         val stats = StatFs(Environment.getExternalStorageDirectory().path)
         val total = stats.totalBytes.coerceAtLeast(1)
         val used = total - stats.availableBytes
-        fun size(bytes: Long) = Formatter.formatFileSize(context, bytes)
+        val local = context.createConfigurationContext(AppLanguage.override(AppLanguage.tag(context)))
+        fun size(bytes: Long) = Formatter.formatFileSize(local, bytes)
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         val views = RemoteViews(context.packageName, R.layout.widget_storage).apply {
             setContentDescription(R.id.widget_refresh, Words.of(R.string.s_48_refresh))

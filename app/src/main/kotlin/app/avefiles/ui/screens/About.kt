@@ -150,7 +150,11 @@ private fun PolicyLink() {
     )
     if (open) Dialog({ open = false }, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
-            val lines = remember { context.assets.open("privacy.txt").bufferedReader().use { it.readLines() } }
+            val lines = remember { 
+                val own = "privacy-${app.avefiles.Words.locale().language}.txt"
+                val name = if (own in context.assets.list("").orEmpty()) own else "privacy.txt"
+                context.assets.open(name).bufferedReader().use { it.readLines() }
+             }
             Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())) {
                 WordButton({ open = false }, Glyphs.Back, stringResource(R.string.s_0_back))
                 Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {

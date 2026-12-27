@@ -465,7 +465,7 @@ class VideoSession(private val context: Context, private val player: Player) {
         }
         next.setOnErrorListener { _, _, _ ->
             dropDub()
-            android.widget.Toast.makeText(context, R.string.audio_bad, android.widget.Toast.LENGTH_SHORT).show()
+            android.widget.Toast.makeText(context, Words.of(R.string.audio_bad), android.widget.Toast.LENGTH_SHORT).show()
             true
         }
         runCatching {

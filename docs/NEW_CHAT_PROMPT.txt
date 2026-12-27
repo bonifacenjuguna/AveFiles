@@ -1,6 +1,6 @@
-1.59.0 (Bengali) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Bengali layout, wording and digits; Hindi and Chinese; language switching).
+1.59.1 (Bengali and translation fixes) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Bengali layout, wording and digits; Hindi and Chinese; language switching).
 
-Current version: 1.59.0
+Current version: 1.59.1
 
 ## Translation rule (applies to every change)
 

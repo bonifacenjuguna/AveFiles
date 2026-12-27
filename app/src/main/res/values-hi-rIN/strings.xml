@@ -862,9 +862,9 @@
     <string name="m_156_add">%1$s जोड़ें</string>
     <string name="m_157_exact_copies">हूबहू कॉपी</string>
     <string name="m_158_similar_photos">मिलती-जुलती फ़ोटो</string>
-    <string name="m_159_blurrier">ज़्यादा धुंधली · </string>
-    <string name="m_160_lower_resolution">कम रेज़ोल्यूशन · </string>
-    <string name="m_161_keeping">रखी जा रही है </string>
+    <string name="m_159_blurrier">"ज़्यादा धुंधली · "</string>
+    <string name="m_160_lower_resolution">"कम रेज़ोल्यूशन · "</string>
+    <string name="m_161_keeping">"रखी जा रही है "</string>
     <string name="m_162_zips_already_fully_extracted">पूरी तरह निकाली जा चुकी Zip</string>
     <string name="m_163_empty_files">खाली फ़ाइलें</string>
     <string name="m_164_whatsapp_media_you_sent">आपका भेजा WhatsApp मीडिया</string>
@@ -1066,7 +1066,7 @@
     <string name="z_used_name">%1$s · नाम पहले से इस्तेमाल में है</string>
     <string name="z_badname">यह नाम मान्य नहीं है। / \\ : * ? \" &lt; &gt; | न लिखें</string>
     <string name="z_skip">%1$s छोड़ दिए जाएँगे। कुछ भी ऊपर से नहीं लिखा जाता।</string>
-    <string name="z_sha">SHA-256 %1$s…  कॉपी करने के लिए टैप करें</string>
+    <string name="z_sha">"SHA-256 %1$s…  कॉपी करने के लिए टैप करें"</string>
     <string name="z_before">पहले %1$s · अब %2$s</string>
     <string name="z_located">%1$s में जगह की जानकारी है</string>
     <string name="z_nosave">सेव नहीं हो सका</string>
@@ -1119,7 +1119,7 @@
     <string name="z_layer">▶ परत</string>
     <string name="z_voice">आवाज़</string>
     <string name="z_music">संगीत: %1$s</string>
-    <string name="z_loop">  (लूप)</string>
+    <string name="z_loop">"  (लूप)"</string>
     <string name="z_recent">इंस्टॉल (नए पहले)</string>
     <plurals name="item_count">
         <item quantity="one">%d आइटम</item>
@@ -1241,4 +1241,24 @@
     <string name="language_german">जर्मन (Deutsch)</string>
     <string name="language_french">फ़्रेंच (Français)</string>
     <string name="language_thai">थाई (ไทย)</string>
+    <string name="lic_g_foundations">ऐप की बुनियाद</string>
+    <string name="lic_g_fonts">फ़ॉन्ट और टेक्स्ट डेटा</string>
+    <string name="lic_g_icons">आइकन</string>
+    <string name="lic_g_video">वीडियो</string>
+    <string name="lic_g_documents">दस्तावेज़</string>
+    <string name="lic_g_sound">ध्वनि</string>
+    <string name="lic_compose">स्क्रीन और ऐप की बुनियाद</string>
+    <string name="lic_kotlin">प्रोग्रामिंग भाषा और बैकग्राउंड का काम</string>
+    <string name="lic_guava">Media3 के इस्तेमाल किए साझा टूल</string>
+    <string name="lic_jspecify">लाइब्रेरी के इस्तेमाल किए कोड एनोटेशन</string>
+    <string name="lic_media3">वीडियो एडिटर का प्रीव्यू और एक्सपोर्ट</string>
+    <string name="lic_pdfbox">PDF संभालना, Apache PDFBox और FontBox पर आधारित</string>
+    <string name="lic_bouncy">PdfBox-Android की इस्तेमाल की गई क्रिप्टोग्राफ़ी</string>
+    <string name="lic_markdown">Markdown</string>
+    <string name="lic_autolink">Markdown में लिंक</string>
+    <string name="lic_liberation">PDF फ़ाइलों के लिए विकल्प फ़ॉन्ट</string>
+    <string name="lic_adobe">PDF फ़ाइलों का टेक्स्ट पढ़ना</string>
+    <string name="lic_unicode">PDF फ़ाइलों में लिखने की दिशा और लिपियाँ</string>
+    <string name="lic_feather">वे आइकन जिनसे Lucide बना</string>
+    <string name="lic_lame">MP3 एन्कोडिंग, अलग लाइब्रेरी के रूप में। सोर्स: lame.sourceforge.io</string>
 </resources>

@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.59.1]
+
+- Fixed: spaces in some messages were lost in every language ("Keeping" ran into the file name).
+- Fixed: the open source licences screen and privacy policy follow Bengali, Hindi and Chinese. Licence texts stay in English.
+- Fixed: the unplayable audio message, widget sizes and PDF errors follow the app language.
+- Fixed: the Chinese "All" button in Trash, and some Bengali wording.
+- Added: translation checks for lost spaces, wrong icons, the privacy policy and numbers written without a language.
+- Not yet compiled or tested on a phone.
+
 ## [1.59.0]
 
 - Added: Bengali (বাংলা), in Settings under Language. Phones set to Bengali use it on Device default.

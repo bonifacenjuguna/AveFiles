@@ -73,7 +73,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
                         try {
                             savePdf(context, source, pdf) { at = it; isActive }?.let(made::add)
                         } catch (e: Exception) {
-                            failed += "PDF: ${e.message ?: Words.of(R.string.z_nosave)}"
+                            failed += "PDF: ${e.message?.takeIf { Words.locale().language == "en" } ?: Words.of(R.string.z_nosave)}"
                         } catch (_: OutOfMemoryError) {
                             failed += Words.of(R.string.pdf_memory)
                         }
