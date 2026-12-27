@@ -4,6 +4,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.54.6]
+
+- Fixed: build error in the text editor introduced in 1.54.5.
+
 ## [1.54.5]
 
 - Fixed: more Simplified Chinese text, missing button icons in Chinese, and selecting installed or older APKs in Chinese.
