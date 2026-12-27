@@ -34,7 +34,7 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
-                    Text(if (chosen.isEmpty()) title else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
+                    Text(if (chosen.isEmpty()) title else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge)
                 }
                 LazyColumn(Modifier.weight(1f)) {
                     if (folder != root) item { ListItem({ Text("..") }, Modifier.clickable { folder = folder.parentFile ?: root }, leadingContent = { Icon(Glyphs.Folder, null) }) }

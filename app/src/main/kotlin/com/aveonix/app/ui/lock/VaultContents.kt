@@ -97,7 +97,7 @@ internal fun VaultContents(model: AveonixViewModel, lock: () -> Unit) {
             Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), tonalElevation = 3.dp) {
                 Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
                     Text(
-                        if (deleting.size == 1) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_134_delete, deleting[0].name) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_135_delete_files, deleting.size),
+                        if (deleting.size == 1) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_134_delete, deleting[0].name) else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.delete_files, deleting.size),
                         style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                     Text(stringResource(R.string.ui_this_is_permanent_nothing_goes_to_trash), color = MaterialTheme.colorScheme.onSurfaceVariant)
@@ -136,7 +136,7 @@ private fun Progress(model: AveonixViewModel) {
     }
     Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = Alignment.CenterVertically) {
         Column(Modifier.weight(1f)) {
-            Text("${job.title} · ${job.index} of ${job.count}", style = MaterialTheme.typography.labelLarge)
+            Text("${job.title} · ${job.index} / ${job.count}", style = MaterialTheme.typography.labelLarge)
             Text(job.name, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
             LinearProgressIndicator({ job.fraction }, Modifier.fillMaxWidth().padding(top = 6.dp))
         }

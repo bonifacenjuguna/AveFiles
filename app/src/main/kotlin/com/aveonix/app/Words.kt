@@ -11,6 +11,9 @@ object Words {
         val words = app.createConfigurationContext(AppLanguage.override(AppLanguage.tag(app)))
         return if (args.isEmpty()) words.getString(id) else words.getString(id, *args)
     }
+
+    fun count(@androidx.annotation.PluralsRes id: Int, n: Int): String =
+        app.createConfigurationContext(AppLanguage.override(AppLanguage.tag(app))).resources.getQuantityString(id, n, n)
 }
 
 class AveonixApp : Application() {

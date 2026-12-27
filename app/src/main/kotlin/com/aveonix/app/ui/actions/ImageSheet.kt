@@ -99,7 +99,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
 
     ToolSheet(close, locked = { busy.value }) {
         val count = files.size
-        val pictures = if (count == 1) "1 picture" else "$count pictures"
+        val pictures = com.aveonix.app.Words.of(com.aveonix.app.R.string.c_pictures, count)
         Text(
             when (tool) { ImageTool.RESIZE -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_111_resize_convert); ImageTool.PDF -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_120_images_to_pdf); ImageTool.CLEAN -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_113_remove_details) },
             style = MaterialTheme.typography.titleLarge,
@@ -175,7 +175,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
             }
         }
         if (running) {
-            Text("${at + 1} of $count", Modifier.padding(top = 8.dp))
+            Text("${at + 1} / $count", Modifier.padding(top = 8.dp))
             LinearProgressIndicator({ (at + 1f) / count }, Modifier.fillMaxWidth().padding(vertical = 6.dp))
             com.aveonix.app.ui.IconAct({ job?.cancel() }, Modifier.align(Alignment.End), label = stringResource(R.string.s_22_cancel))
         } else if (done != null) {

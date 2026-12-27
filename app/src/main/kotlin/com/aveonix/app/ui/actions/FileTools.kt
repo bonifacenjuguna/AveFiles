@@ -66,7 +66,7 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
     val colors = MaterialTheme.colorScheme
     ToolSheet({ model.renaming = null }) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_114_rename_items, files.size), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
+            Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.rename_items_1, files.size), Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
             if (rule != RenameRule()) com.aveonix.app.ui.IconAct({ rule = RenameRule(); start = "1" }, label = stringResource(R.string.s_55_reset))
         }
         // Options and preview scroll together; the button stays put.
@@ -110,7 +110,7 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
         }
         if (blocked > 0) Text("$blocked will be skipped. Nothing gets overwritten.", color = colors.error, style = MaterialTheme.typography.bodySmall)
         Button({ model.batchRename(rule) }, Modifier.fillMaxWidth().padding(top = 8.dp).height(52.dp), enabled = ready > 0) {
-            Text(if (ready == 1) stringResource(R.string.s_60_rename_1_item) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_117_rename_items, ready))
+            Text(if (ready == 1) stringResource(R.string.s_60_rename_1_item) else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.rename_items_2, ready))
         }
     }
 }

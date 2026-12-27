@@ -195,7 +195,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
     var nextId by remember { mutableStateOf(1L) }
     var zoom by remember { mutableStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
-    var format by remember { mutableStateOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto)) }
+    var format by remember { mutableStateOf("Auto") }
     var quality by remember { mutableStateOf(95f) }
     var comparing by remember { mutableStateOf(false) }
     // The id of the text being typed: 0 is a new text, -1 is the frame caption.
@@ -841,7 +841,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                         val tall = ((h + space.top + space.bottom) * edit.scale / 100).roundToInt()
                         Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_73_saves_as, wide, tall), color = Color.White)
                     }
-                    Pills { listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto), "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
+                    Pills { listOf("Auto", "JPG", "PNG", "WEBP").forEach { Pill(if (it == "Auto") com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto) else it, format == it) { format = it } } }
                     Pills { listOf(100, 75, 50, 25).forEach { Pill("$it%", edit.scale == it) { change(edit.copy(scale = it)) } } }
                     Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_74_quality, quality.roundToInt()), quality, 40f..100f, {}) { quality = it }
                 }
@@ -919,7 +919,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
         dismissButton = { com.aveonix.app.ui.IconAct({ exporting = false }, label = stringResource(R.string.s_22_cancel)) },
         text = {
             Column {
-                Pills { listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto), "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
+                Pills { listOf("Auto", "JPG", "PNG", "WEBP").forEach { Pill(if (it == "Auto") com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto) else it, format == it) { format = it } } }
                 Pills { listOf(100, 75, 50, 25).forEach { Pill("$it%", edit.scale == it) { edit = edit.copy(scale = it) } } }
                 Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_74_quality, quality.roundToInt()))
                 RulerBar(quality, { quality = it }, valueRange = 40f..100f)

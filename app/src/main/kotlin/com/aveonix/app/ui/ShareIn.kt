@@ -38,7 +38,7 @@ fun ShareIn(model: AveonixViewModel) {
             Modifier.fillMaxWidth().padding(horizontal = 24.dp).padding(bottom = 24.dp),
             Arrangement.spacedBy(10.dp), Alignment.CenterHorizontally,
         ) {
-            Text(if (uris.size == 1) "1 file shared with Aveonix" else "${uris.size} files shared with Aveonix", style = MaterialTheme.typography.titleMedium)
+            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.c_shared, com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, uris.size)), style = MaterialTheme.typography.titleMedium)
             result?.let { Text(it, style = MaterialTheme.typography.bodyMedium) }
             if (busy) CircularProgressIndicator()
             if (result == null) Button(

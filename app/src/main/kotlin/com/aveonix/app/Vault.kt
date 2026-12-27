@@ -285,7 +285,7 @@ class VaultController(
         }
     }
 
-    private fun count(n: Int) = if (n == 1) "1 file" else "$n files"
+    private fun count(n: Int) = com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, n)
 
     private fun describe(verb: String, o: Outcome): String = buildString {
         append(if (o.done == 0 && o.failed == 0) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_91_nothing_was, verb) else "${count(o.done)} $verb")

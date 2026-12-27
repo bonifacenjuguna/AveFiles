@@ -865,10 +865,8 @@
     <string name="m_111_resize_convert">调整尺寸与转换</string>
     <string name="m_112_make_pdf">生成 PDF</string>
     <string name="m_113_remove_details">移除详细信息</string>
-    <string name="m_114_rename_items">重命名 %1$s 个文件</string>
     <string name="m_115_with_time">附带时间</string>
     <string name="m_116_no_change">无变化</string>
-    <string name="m_117_rename_items">重命名 %1$s 项</string>
     <string name="m_118_couldn_u2019t_read_a_file">无法读取某个文件</string>
     <string name="m_119_comparing_u2026">正在比较… %1$s%%</string>
     <string name="m_120_images_to_pdf">图片转 PDF</string>
@@ -886,7 +884,6 @@
     <string name="m_132_save_clean_copies">保存清理后的副本</string>
     <string name="m_133_set_as">设为</string>
     <string name="m_134_delete">删除“%1$s”？</string>
-    <string name="m_135_delete_files">删除 %1$s 个文件？</string>
     <string name="m_136_the_vault_list_cannot_be_read">无法读取保险箱列表，未作任何更改。</string>
     <string name="m_137_nothing_hidden_yet">还没有隐藏内容</string>
     <string name="m_138_search">搜索%1$s</string>
@@ -929,10 +926,8 @@
     <string name="m_175_installers_you_no_longer_need">不再需要的安装包</string>
     <string name="m_176_measuring_u2026_files">正在测量… %1$s 个文件</string>
     <string name="m_177_all_files">所有文件</string>
-    <string name="m_178_last_time_files_moved">上次：移动了 %1$s 个文件</string>
     <string name="m_179_put_back_of">已放回 %2$s 项中的 %1$s 项</string>
     <string name="m_180_moved">已移动 %1$s 项</string>
-    <string name="m_181_move_files">移动 %1$s 个文件</string>
     <string name="m_182_photo_editor">照片编辑器</string>
     <string name="m_183_video_editor">视频编辑器</string>
     <string name="m_184_audio_editor">音频编辑器</string>
@@ -1098,4 +1093,15 @@
     <string name="apk_files">APK 文件</string>
     <string name="otg_drive">OTG 存储设备</string>
     <string name="pdf_memory">PDF：内存不足，请尝试“小”尺寸</string>
+    <string name="c_sort_by">排序方式</string>
+    <string name="c_shared">已分享到 Aveonix：%1$s</string>
+    <string name="c_pictures">%1$s 张图片</string>
+    <string name="c_tracks">库中有 %1$s 首曲目</string>
+    <string name="c_under_day">不到1天</string>
+    <string name="c_days">%1$s天</string>
+    <plurals name="rename_items_1"><item quantity="other">重命名 %1$s 个文件</item></plurals>
+    <plurals name="rename_items_2"><item quantity="other">重命名 %1$s 项</item></plurals>
+    <plurals name="delete_files"><item quantity="other">删除 %1$s 个文件？</item></plurals>
+    <plurals name="last_moved"><item quantity="other">上次：移动了 %1$s 个文件</item></plurals>
+    <plurals name="move_files"><item quantity="other">移动 %1$s 个文件</item></plurals>
 </resources>

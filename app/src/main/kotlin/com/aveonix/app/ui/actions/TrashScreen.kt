@@ -306,7 +306,7 @@ private fun Line(
                 drawCircle(track, style = Stroke(3.dp.toPx()))
                 drawArc(tint, -90f, 360f * (left.toFloat() / days).coerceIn(0f, 1f), false, style = Stroke(3.dp.toPx(), cap = StrokeCap.Round))
             }
-            Text(if (left <= 1) "<1d" else "${left}d", style = MaterialTheme.typography.labelMedium, color = tint)
+            Text(if (left <= 1) com.aveonix.app.Words.of(com.aveonix.app.R.string.c_under_day) else com.aveonix.app.Words.of(com.aveonix.app.R.string.c_days, left), style = MaterialTheme.typography.labelMedium, color = tint)
         }
     }
 }

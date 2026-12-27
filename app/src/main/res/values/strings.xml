@@ -886,10 +886,8 @@
     <string name="m_111_resize_convert">Resize &amp; convert</string>
     <string name="m_112_make_pdf">Make PDF</string>
     <string name="m_113_remove_details">Remove details</string>
-    <string name="m_114_rename_items">Rename %1$s items</string>
     <string name="m_115_with_time">With time</string>
     <string name="m_116_no_change">No change</string>
-    <string name="m_117_rename_items">Rename %1$s items</string>
     <string name="m_118_couldn_u2019t_read_a_file">Couldn\u2019t read a file</string>
     <string name="m_119_comparing_u2026">Comparing\u2026 %1$s%%</string>
     <string name="m_120_images_to_pdf">Images to PDF</string>
@@ -907,7 +905,6 @@
     <string name="m_132_save_clean_copies">Save clean copies</string>
     <string name="m_133_set_as">Set as</string>
     <string name="m_134_delete">Delete “%1$s”?</string>
-    <string name="m_135_delete_files">Delete %1$s files?</string>
     <string name="m_136_the_vault_list_cannot_be_read">The vault list cannot be read. Nothing has been changed.</string>
     <string name="m_137_nothing_hidden_yet">Nothing hidden yet</string>
     <string name="m_138_search">Search %1$s</string>
@@ -950,10 +947,8 @@
     <string name="m_175_installers_you_no_longer_need">Installers you no longer need</string>
     <string name="m_176_measuring_u2026_files">Measuring\u2026 %1$s files</string>
     <string name="m_177_all_files">All files</string>
-    <string name="m_178_last_time_files_moved">Last time: %1$s files moved</string>
     <string name="m_179_put_back_of">Put back %1$s of %2$s</string>
     <string name="m_180_moved">Moved %1$s</string>
-    <string name="m_181_move_files">Move %1$s files</string>
     <string name="m_182_photo_editor">Photo editor</string>
     <string name="m_183_video_editor">Video editor</string>
     <string name="m_184_audio_editor">Audio editor</string>
@@ -1119,4 +1114,15 @@
     <string name="apk_files">APK files</string>
     <string name="otg_drive">OTG drive</string>
     <string name="pdf_memory">PDF: not enough memory, try Small size</string>
+    <string name="c_sort_by">SORT BY</string>
+    <string name="c_shared">Shared with Aveonix: %1$s</string>
+    <string name="c_pictures">Pictures: %1$s</string>
+    <string name="c_tracks">Tracks in your library: %1$s</string>
+    <string name="c_under_day">&lt;1d</string>
+    <string name="c_days">%1$sd</string>
+    <plurals name="rename_items_1"><item quantity="one">Rename %1$s item</item><item quantity="other">Rename %1$s items</item></plurals>
+    <plurals name="rename_items_2"><item quantity="one">Rename %1$s item</item><item quantity="other">Rename %1$s items</item></plurals>
+    <plurals name="delete_files"><item quantity="one">Delete %1$s file?</item><item quantity="other">Delete %1$s files?</item></plurals>
+    <plurals name="last_moved"><item quantity="one">Last time: %1$s file moved</item><item quantity="other">Last time: %1$s files moved</item></plurals>
+    <plurals name="move_files"><item quantity="one">Move %1$s file</item><item quantity="other">Move %1$s files</item></plurals>
 </resources>

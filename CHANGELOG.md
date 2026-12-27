@@ -4,9 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.54.3]
+
+- Fixed: picture export on Auto, the Flat equalizer preset and the Other group in Organise when the app is in Chinese.
+- Fixed: "1 files" and "1 items" wording.
+
 ## [1.54.2]
 
-- "APK files" is now translated.
+- "APK files", "SORT BY", storage labels and file counts are now translated.
 - The password eye no longer has words under it.
 - Redesigned README.
 

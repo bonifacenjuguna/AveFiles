@@ -125,7 +125,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                             Text(when (kind) {
                                 "photo" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_78_your_gallery_of_edits, files.size)
                                 "video" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_79_cut_layer_and_export)
-                                "audio" -> "${files.size} tracks in your library"
+                                "audio" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.c_tracks, files.size)
                                 "resize" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_80_smaller_files_any_format)
                                 "pdf" -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_81_photos_into_a_tidy_document)
                                 else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_82_share_photos_without_the_priva)

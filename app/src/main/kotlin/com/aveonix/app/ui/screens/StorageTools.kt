@@ -106,7 +106,7 @@ fun OrganisePage(model: AveonixViewModel) {
     @Suppress("DEPRECATION")
     val downloads = remember { Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS) }
     var last by remember { mutableStateOf(lastMoves(context)) }
-    var skipped by remember { mutableStateOf(setOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_other))) }
+    var skipped by remember { mutableStateOf(setOf("Other"))) }
     var open by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var said by remember { mutableStateOf<String?>(null) }
@@ -129,7 +129,7 @@ fun OrganisePage(model: AveonixViewModel) {
         Text(stringResource(R.string.ui_sorts_loose_files_in_downloads_into_fold), color = colors.onSurfaceVariant)
         said?.let { Text(it, Modifier.padding(top = 8.dp), color = colors.primary) }
         if (last.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_178_last_time_files_moved, last.size), Modifier.weight(1f))
+            Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.last_moved, last.size), Modifier.weight(1f))
             IconAct({
                 run {
                     val back = Organise.undo(last)
@@ -147,7 +147,7 @@ fun OrganisePage(model: AveonixViewModel) {
                         Icon(Glyphs.Folder, null)
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                             Text(name)
-                            Text("${files.size} files · ${bytes(files.sumOf { it.length() })}", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, files.size) + " · " + bytes(files.sumOf { it.length() }), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
                         Switch(name !in skipped, { skipped = if (it) skipped - name else skipped + name }, enabled = !busy)
                     }
@@ -166,6 +166,6 @@ fun OrganisePage(model: AveonixViewModel) {
                 if (moved.isNotEmpty()) { saveMoves(context, moved); last = moved }
                 com.aveonix.app.Words.of(com.aveonix.app.R.string.m_180_moved, moved.size) + if (moved.size < count) ", ${count - moved.size} failed" else ""
             }
-        }, Modifier.fillMaxWidth().padding(vertical = 12.dp).height(52.dp), enabled = count > 0 && !busy) { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_181_move_files, count)) }
+        }, Modifier.fillMaxWidth().padding(vertical = 12.dp).height(52.dp), enabled = count > 0 && !busy) { Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.move_files, count)) }
     }
 }

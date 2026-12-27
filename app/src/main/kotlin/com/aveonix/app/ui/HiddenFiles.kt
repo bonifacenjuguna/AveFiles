@@ -60,7 +60,7 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
                 Text(stringResource(R.string.ui_hidden_files), style = MaterialTheme.typography.headlineSmall, modifier = Modifier.semantics { heading() })
                 if (items.isNotEmpty()) {
                     val total = Formatter.formatFileSize(context, items.sumOf { it.bytes })
-                    Text("${items.size} ${if (items.size == 1) "item" else "items"} · $total", style = MaterialTheme.typography.bodySmall, color = muted)
+                    Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.item_count, items.size) + " · $total", style = MaterialTheme.typography.bodySmall, color = muted)
                 }
             }
             if (items.isNotEmpty()) {

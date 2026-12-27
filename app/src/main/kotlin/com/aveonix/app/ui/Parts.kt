@@ -112,7 +112,7 @@ fun SortButton(labels: List<String>, chosen: Int, pick: (Int) -> Unit) {
         com.aveonix.app.ui.WordButton({ open = true }, Glyphs.Sort, stringResource(R.string.s_21_sort_by), words = false)
         DropdownMenu(open, { open = false }) {
             Text(
-                "SORT BY", Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                com.aveonix.app.Words.of(com.aveonix.app.R.string.c_sort_by), Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
                 style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             labels.forEachIndexed { i, label ->

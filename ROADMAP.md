@@ -1,6 +1,6 @@
 # Aveonix Roadmap
 
-Current version: 1.54.2
+Current version: 1.54.3
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
