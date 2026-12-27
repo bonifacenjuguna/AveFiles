@@ -74,25 +74,27 @@ fun AveonixApp(model: AveonixViewModel = viewModel()) {
     }
 
     CompositionLocalProvider(LocalReducedMotion provides (model.reduceMotion || systemAnimationsOff)) {
-        AveonixTheme(dark, model.themeMode == com.aveonix.app.data.ThemeMode.BLACK) {
-            Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
-                val granted = model.hasAccess
-                if (granted == true || (granted == false && model.skippedAccess)) Shell(model)
-                if (granted == true) {
-                    LaunchedEffect(model.shortcut, model.volumes) { model.runShortcut() }
-                    Incoming(model)
-                    if (!model.lock.locked) ShareIn(model)
-                }
-                if (granted == false && (!model.skippedAccess || model.askingAccess)) {
-                    BackHandler(enabled = model.askingAccess) { model.askingAccess = false }
-                    AccessScreen(model.askedForAccess, rememberAccessRequest(model)) { model.accessLater() }
-                }
+        com.aveonix.app.ui.theme.ThemeReveal(model.themeMode) { shown ->
+            AveonixTheme(isDark(shown), shown == com.aveonix.app.data.ThemeMode.BLACK) {
+                Box(Modifier.fillMaxSize().background(MaterialTheme.colorScheme.background)) {
+                    val granted = model.hasAccess
+                    if (granted == true || (granted == false && model.skippedAccess)) Shell(model)
+                    if (granted == true) {
+                        LaunchedEffect(model.shortcut, model.volumes) { model.runShortcut() }
+                        Incoming(model)
+                        if (!model.lock.locked) ShareIn(model)
+                    }
+                    if (granted == false && (!model.skippedAccess || model.askingAccess)) {
+                        BackHandler(enabled = model.askingAccess) { model.askingAccess = false }
+                        AccessScreen(model.askedForAccess, rememberAccessRequest(model)) { model.accessLater() }
+                    }
 
-                com.aveonix.app.ui.screens.WatchStorage(model)
-                if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
-                if (!model.lock.locked) model.videoEdit?.let { com.aveonix.app.ui.screens.VideoEditorWindow(model, it) { model.videoEdit = null } }
+                    com.aveonix.app.ui.screens.WatchStorage(model)
+                    if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
+                    if (!model.lock.locked) model.videoEdit?.let { com.aveonix.app.ui.screens.VideoEditorWindow(model, it) { model.videoEdit = null } }
 
-                LockGate(model)
+                    LockGate(model)
+                }
             }
         }
     }

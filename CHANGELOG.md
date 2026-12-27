@@ -4,6 +4,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.55.0]
+
+- Changing theme is animated: a sunrise for Light, a moonrise for Dark and lights out for Black.
+
 ## [1.54.6]
 
 - Fixed: build error in the text editor introduced in 1.54.5.
