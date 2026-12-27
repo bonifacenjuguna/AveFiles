@@ -49,8 +49,6 @@ import app.avefiles.ui.theme.Motion
 import app.avefiles.ui.theme.kindTint
 import app.avefiles.core.FileEntry
 import app.avefiles.core.Format
-import java.text.DateFormat
-import java.util.Date
 
 /**
  * One file or folder. Selected rows lift; a row under the carry stack grows and
@@ -137,7 +135,7 @@ private fun details(entry: FileEntry): String {
         }
     }
     if (entry.modified <= 0L) return first
-    val date = remember(entry.modified) { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(entry.modified)) }
+    val date = remember(entry.modified) { app.avefiles.Words.date(entry.modified) }
     return "$first  ·  $date"
 }
 

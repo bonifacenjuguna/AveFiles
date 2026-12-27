@@ -23,7 +23,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.animation.*
@@ -369,7 +368,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                         else Text(entry.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                                         DeviceTag(entry.path)
                                         Text(
-                                            "$size, ${DateUtils.getRelativeTimeSpanString(entry.modified)}",
+                                            "$size, ${app.avefiles.Words.ago(entry.modified)}",
                                             style = MaterialTheme.typography.bodySmall,
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                         )

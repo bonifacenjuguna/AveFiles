@@ -7,7 +7,6 @@ import app.avefiles.R
 
 import app.avefiles.ui.fastScroll
 import androidx.compose.foundation.lazy.rememberLazyListState
-import android.text.format.DateUtils
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
@@ -107,7 +106,7 @@ fun HiddenFiles(model: AveFilesViewModel, close: () -> Unit) {
                                     color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    Words.of(R.string.z_hidden, Formatter.formatFileSize(context, secret.bytes), DateUtils.getRelativeTimeSpanString(secret.entry.at)),
+                                    Words.of(R.string.z_hidden, Formatter.formatFileSize(context, secret.bytes), app.avefiles.Words.ago(secret.entry.at)),
                                     style = MaterialTheme.typography.bodySmall, color = muted,
                                 )
                             }

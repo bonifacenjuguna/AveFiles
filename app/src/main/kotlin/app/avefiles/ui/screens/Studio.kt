@@ -95,7 +95,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
     fun Picture(file: File, shape: Modifier) =
         Thumb(FileEntry(file.name, file.path, false, file.length(), file.lastModified(), null), shape, max = 512)
 
-    fun facts(file: File) = "${size(file.length())} · ${android.text.format.DateUtils.getRelativeTimeSpanString(file.lastModified())}"
+    fun facts(file: File) = "${size(file.length())} · ${app.avefiles.Words.ago(file.lastModified())}"
 
     if (clearing) AlertDialog(
         onDismissRequest = { clearing = false },

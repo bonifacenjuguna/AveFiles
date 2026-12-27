@@ -44,7 +44,7 @@ internal fun MarkdownPage(model: AveFilesViewModel, path: String, paper: String,
                 val text = file.readText()
                 if (source) "<pre>${text.replace("&", "&amp;").replace("<", "&lt;")}</pre>"
                 else inline(Markdown.html(text), file.parentFile!!)
-            }.getOrDefault("<p>This file is too large or can\u2019t be read.</p>")
+            }.getOrDefault("<p>${app.avefiles.Words.of(app.avefiles.R.string.doc_unreadable)}</p>")
         }
     }
     val shown = body ?: return LinearProgressIndicator()

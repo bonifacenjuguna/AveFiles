@@ -58,7 +58,7 @@ internal fun <T> Picks(label: String, options: List<Pair<T, String>>, chosen: T,
 internal fun Field(value: String, label: String, modifier: Modifier = Modifier.fillMaxWidth(), change: (String) -> Unit) =
     OutlinedTextField(value, change, modifier, singleLine = true, label = { Text(label) }, shape = CircleShape)
 
-private val places = listOf(Place.OFF to Words.of(R.string.w_off), Place.BEFORE to Words.of(R.string.w_before), Place.AFTER to Words.of(R.string.w_after))
+private val places get() = listOf(Place.OFF to Words.of(R.string.w_off), Place.BEFORE to Words.of(R.string.w_before), Place.AFTER to Words.of(R.string.w_after))
 
 @Composable
 fun RenameSheet(model: AveFilesViewModel, paths: List<String>) {

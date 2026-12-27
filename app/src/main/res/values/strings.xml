@@ -1214,4 +1214,5 @@
     <string name="z_line">%1$s (line %2$s)</string>
     <string name="z_colon">Expected :</string>
     <string name="z_comma">Expected , or %1$s</string>
+    <string name="doc_unreadable">This file is too large or can’t be read.</string>
 </resources>

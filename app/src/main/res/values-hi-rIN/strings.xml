@@ -1224,4 +1224,5 @@
     <string name="z_line">%1$s (लाइन %2$s)</string>
     <string name="z_colon">“:” होना चाहिए</string>
     <string name="z_comma">“,” या “%1$s” होना चाहिए</string>
+    <string name="doc_unreadable">यह फ़ाइल बहुत बड़ी है या पढ़ी नहीं जा सकती।</string>
 </resources>

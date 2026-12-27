@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.57.3]
+
+- Fixed: file dates, date headings and "time ago" text followed the phone's language instead of the app's.
+- Fixed: rename date options kept the old language after switching.
+- Fixed: the unreadable Markdown message is translated.
+
 ## [1.57.2]
 
 - Fixed: Hindi wording for moves that changed nothing, rename and move counts, the next video countdown and several labels that shared one word.

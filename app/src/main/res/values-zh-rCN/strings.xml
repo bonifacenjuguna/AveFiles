@@ -1193,4 +1193,5 @@
     <string name="z_line">%1$s（第 %2$s 行）</string>
     <string name="z_colon">应为 “:”</string>
     <string name="z_comma">应为 “,” 或 “%1$s”</string>
+    <string name="doc_unreadable">此文件过大或无法读取。</string>
 </resources>

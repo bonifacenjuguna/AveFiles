@@ -47,6 +47,29 @@ object Words {
         return Triple(tag, exact, filled)
     }
 
+    /** Dates follow the app's language. The phone's region is kept when the language is the same. */
+    fun locale(): java.util.Locale {
+        val chosen = java.util.Locale.forLanguageTag(AppLanguage.tag(app))
+        val phone = AppLanguage.phone()
+        return if (phone.language == chosen.language) phone else chosen
+    }
+
+    fun date(time: Long, style: Int = java.text.DateFormat.MEDIUM): String =
+        java.text.DateFormat.getDateInstance(style, locale()).format(java.util.Date(time))
+
+    /** "5 minutes ago" in the app's language; older than a week shows the date. */
+    fun ago(time: Long): String {
+        val minutes = (System.currentTimeMillis() - time) / 60_000
+        if (minutes < 0 || minutes >= 7 * 24 * 60) return date(time)
+        val (amount, unit) = when {
+            minutes < 60 -> minutes to android.icu.text.RelativeDateTimeFormatter.RelativeUnit.MINUTES
+            minutes < 24 * 60 -> minutes / 60 to android.icu.text.RelativeDateTimeFormatter.RelativeUnit.HOURS
+            else -> minutes / (24 * 60) to android.icu.text.RelativeDateTimeFormatter.RelativeUnit.DAYS
+        }
+        return android.icu.text.RelativeDateTimeFormatter.getInstance(android.icu.util.ULocale.forLocale(locale()))
+            .format(amount.toDouble(), android.icu.text.RelativeDateTimeFormatter.Direction.LAST, unit)
+    }
+
     fun count(@androidx.annotation.PluralsRes id: Int, n: Int): String =
         app.createConfigurationContext(AppLanguage.override(AppLanguage.tag(app))).resources.getQuantityString(id, n, n)
 }

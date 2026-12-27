@@ -6,8 +6,6 @@ import android.text.format.DateUtils
 import app.avefiles.core.Headings
 import app.avefiles.core.SizeBands
 import app.avefiles.core.SortOrder
-import java.text.DateFormat
-import java.util.Date
 
 /** The heading a file sits under for the chosen order. */
 fun sortHeading(
@@ -20,6 +18,6 @@ fun sortHeading(
     SortOrder.NEWEST, SortOrder.OLDEST -> when {
         DateUtils.isToday(modified) -> today
         DateUtils.isToday(modified + DateUtils.DAY_IN_MILLIS) -> yesterday
-        else -> DateFormat.getDateInstance(DateFormat.LONG).format(Date(modified))
+        else -> app.avefiles.Words.date(modified, java.text.DateFormat.LONG)
     }
 }
