@@ -27,8 +27,8 @@ class StorageWidget : AppWidgetProvider() {
         fun size(bytes: Long) = Formatter.formatFileSize(context, bytes)
         val flags = PendingIntent.FLAG_IMMUTABLE or PendingIntent.FLAG_UPDATE_CURRENT
         val views = RemoteViews(context.packageName, R.layout.widget_storage).apply {
-            setTextViewText(R.id.widget_free, "${size(stats.availableBytes)} free")
-            setTextViewText(R.id.widget_used, "${size(used)} used of ${size(total)}")
+            setTextViewText(R.id.widget_free, com.aveonix.app.Words.of(com.aveonix.app.R.string.z_free, size(stats.availableBytes)))
+            setTextViewText(R.id.widget_used, com.aveonix.app.Words.of(com.aveonix.app.R.string.z_used, size(used), size(total)))
             setProgressBar(R.id.widget_bar, 1000, (used * 1000 / total).toInt(), false)
             setOnClickPendingIntent(R.id.widget_root, PendingIntent.getActivity(
                 context, 0, Intent(context, MainActivity::class.java).setAction("com.aveonix.app.SHORTCUT.storage"), flags))

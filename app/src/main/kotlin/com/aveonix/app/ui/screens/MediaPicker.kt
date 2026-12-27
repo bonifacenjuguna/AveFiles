@@ -50,7 +50,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
-                    Text(if (chosen.isEmpty()) stringResource(R.string.s_136_add_to_video) else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
+                    Text(if (chosen.isEmpty()) stringResource(R.string.s_136_add_to_video) else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge)
                 }
                 Row(Modifier.fillMaxWidth()) {
                     for ((label, value) in listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_videos) to false, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_photos) to true)) Text(

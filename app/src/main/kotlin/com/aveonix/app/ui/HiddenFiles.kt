@@ -104,7 +104,7 @@ fun HiddenFiles(model: AveonixViewModel, close: () -> Unit) {
                                     color = muted, maxLines = 1, overflow = TextOverflow.Ellipsis,
                                 )
                                 Text(
-                                    "${Formatter.formatFileSize(context, secret.bytes)} · hidden ${DateUtils.getRelativeTimeSpanString(secret.entry.at)}",
+                                    com.aveonix.app.Words.of(com.aveonix.app.R.string.z_hidden, Formatter.formatFileSize(context, secret.bytes), DateUtils.getRelativeTimeSpanString(secret.entry.at)),
                                     style = MaterialTheme.typography.bodySmall, color = muted,
                                 )
                             }

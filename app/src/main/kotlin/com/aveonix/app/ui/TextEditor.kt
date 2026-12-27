@@ -175,7 +175,7 @@ fun TextEditor(model: AveonixViewModel, session: TextSession, close: () -> Unit)
                     if (json) MenuRow(stringResource(R.string.s_34_check_and_format_json), Glyphs.Code, pick {
                         TextEdit.formatJson(text).fold(
                             { session.change(TextFieldValue(it), group = false); say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_7_valid_json_formatted)) },
-                            { say(it.message ?: com.aveonix.app.Words.of(com.aveonix.app.R.string.m_8_not_valid_json)) },
+                            { say(it.message?.let(com.aveonix.app::coreWords) ?: com.aveonix.app.Words.of(com.aveonix.app.R.string.m_8_not_valid_json)) },
                         )
                     })
                 }

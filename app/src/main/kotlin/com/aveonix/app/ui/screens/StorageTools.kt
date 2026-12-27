@@ -63,7 +63,7 @@ fun FolderSizesPage(model: AveonixViewModel) {
             if (trail.isNotEmpty()) IconAct({ trail = trail.dropLast(1) }, label = stringResource(R.string.s_143_up))
             Column(Modifier.weight(1f)) {
                 Text(bytes(shown.size), style = MaterialTheme.typography.headlineSmall)
-                Text("${if (trail.isEmpty()) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_177_all_files) else shown.file.name} · ${shown.files} files", maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurfaceVariant)
+                Text("${if (trail.isEmpty()) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_177_all_files) else shown.file.name} · ${com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, shown.files)}", maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurfaceVariant)
             }
             IconAct({ again++ }, label = stringResource(R.string.s_48_refresh))
             IconAct({ model.showInFolder(File(shown.file, ".")) }, label = stringResource(R.string.s_144_open_folder))
@@ -80,7 +80,7 @@ fun FolderSizesPage(model: AveonixViewModel) {
                         Icon(Glyphs.of(if (folder) FileKind.FOLDER else FileKinds.of(child.file.name)), null)
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                             Text(child.file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                            Text("${bytes(child.size)} · ${(share * 100).toInt()}%" + if (folder) " · ${child.files} files" else "", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            Text("${bytes(child.size)} · ${(share * 100).toInt()}%" + if (folder) " · " + com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, child.files) else "", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             Box(Modifier.padding(top = 4.dp).fillMaxWidth(share.coerceIn(0.01f, 1f)).height(3.dp).clip(CircleShape).background(colors.primary))
                         }
                         IconAct({ model.askDelete(setOf(child.file.path)) }, label = stringResource(R.string.s_11_delete))
@@ -146,7 +146,7 @@ fun OrganisePage(model: AveonixViewModel) {
                     Row(Modifier.fillMaxWidth().clickable { open = if (open == name) null else name }.heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(Glyphs.Folder, null)
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-                            Text(name)
+                            Text(com.aveonix.app.coreWords(name))
                             Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, files.size) + " · " + bytes(files.sumOf { it.length() }), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                         }
                         Switch(name !in skipped, { skipped = if (it) skipped - name else skipped + name }, enabled = !busy)
@@ -164,7 +164,7 @@ fun OrganisePage(model: AveonixViewModel) {
             run {
                 val moved = Organise.move(downloads, chosen)
                 if (moved.isNotEmpty()) { saveMoves(context, moved); last = moved }
-                com.aveonix.app.Words.of(com.aveonix.app.R.string.m_180_moved, moved.size) + if (moved.size < count) ", ${count - moved.size} failed" else ""
+                com.aveonix.app.Words.of(com.aveonix.app.R.string.m_180_moved, moved.size) + if (moved.size < count) com.aveonix.app.Words.of(com.aveonix.app.R.string.z_failed, count - moved.size) else ""
             }
         }, Modifier.fillMaxWidth().padding(vertical = 12.dp).height(52.dp), enabled = count > 0 && !busy) { Text(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.move_files, count)) }
     }

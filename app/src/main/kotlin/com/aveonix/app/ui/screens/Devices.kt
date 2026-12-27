@@ -50,7 +50,7 @@ fun WatchStorage(model: AveonixViewModel) {
         val added = now.filter { n -> before.none { it.path == n.path } }
         val gone = before.filter { b -> now.none { it.path == b.path } }
         before = now
-        notice = gone.firstOrNull()?.let { "${title(it)} disconnected" } ?: added.firstOrNull()?.let { com.aveonix.app.Words.of(com.aveonix.app.R.string.m_17_connected_to, title(it)) }
+        notice = gone.firstOrNull()?.let { com.aveonix.app.Words.of(com.aveonix.app.R.string.z_disc, title(it)) } ?: added.firstOrNull()?.let { com.aveonix.app.Words.of(com.aveonix.app.R.string.m_17_connected_to, title(it)) }
     }
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 }
@@ -68,7 +68,7 @@ internal fun DeviceCards(model: AveonixViewModel) {
                 Column(Modifier.weight(1f)) {
                     Text(title(volume), style = MaterialTheme.typography.titleSmall)
                     Text(
-                        notice ?: "${Formatter.formatFileSize(context, volume.free)} free of ${Formatter.formatFileSize(context, volume.total)}",
+                        notice ?: com.aveonix.app.Words.of(com.aveonix.app.R.string.z_freeof, Formatter.formatFileSize(context, volume.free), Formatter.formatFileSize(context, volume.total)),
                         style = MaterialTheme.typography.bodySmall, color = if (notice != null) colors.primary else colors.onSurfaceVariant,
                     )
                 }

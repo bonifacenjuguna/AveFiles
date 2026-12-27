@@ -170,7 +170,7 @@ private fun Home(model: AveonixViewModel, lock: () -> Unit, open: (Shelf) -> Uni
                             model.vault.damaged -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_136_the_vault_list_cannot_be_read)
                             files.isEmpty() -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_137_nothing_hidden_yet)
                             files.size == 1 -> "1 file, encrypted"
-                            else -> "${files.size} files, encrypted"
+                            else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.z_enc, com.aveonix.app.Words.count(com.aveonix.app.R.plurals.file_count, files.size))
                         },
                         color = if (model.vault.damaged) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
                     )
@@ -245,7 +245,7 @@ private fun ShelfPage(
     }
 
     Column(Modifier.fillMaxSize()) {
-        if (selecting) VaultBar("${chosen.size} selected", { chosenIds = emptySet() }) {
+        if (selecting) VaultBar(com.aveonix.app.Words.count(com.aveonix.app.R.plurals.selected_count, chosen.size), { chosenIds = emptySet() }) {
             com.aveonix.app.ui.WordButton({ chosenIds = shown.map { it.id }.toSet() }, Glyphs.SelectAll, stringResource(R.string.s_19_select_all), words = false)
         } else VaultBar(shelf.title, back, "${shown.size} · ${Formatter.formatShortFileSize(context, shown.sumOf { it.size })}") {
             com.aveonix.app.ui.WordButton({ search = if (search == null) "" else null }, Glyphs.Search, stringResource(R.string.s_43_search))

@@ -69,7 +69,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                         try {
                             savePdf(context, source, pdf) { at = it; isActive }?.let(made::add)
                         } catch (e: Exception) {
-                            failed += "PDF: ${e.message ?: "could not be saved"}"
+                            failed += "PDF: ${e.message ?: com.aveonix.app.Words.of(com.aveonix.app.R.string.z_nosave)}"
                         } catch (_: OutOfMemoryError) {
                             failed += com.aveonix.app.Words.of(com.aveonix.app.R.string.pdf_memory)
                         }
@@ -128,7 +128,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                         style = MaterialTheme.typography.headlineSmall,
                     )
                     if (done.made.isNotEmpty()) {
-                        Text("${size(done.before)} before · ${size(after)} now", color = colors.onSurfaceVariant)
+                        Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_before, size(done.before), size(after)), color = colors.onSurfaceVariant)
                         Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_123_in_originals_are_unchanged, done.made.first().parent), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodySmall)
                     }
                     done.failed.forEach { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_124_couldn_u2019t_do, it), color = colors.error) }
@@ -166,7 +166,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                         value = withContext(Dispatchers.IO) { files.map { it.name to hiddenDetails(it) } }
                     }
                     val located = found?.count { "location" in it.second } ?: 0
-                    Text(if (found == null) stringResource(R.string.s_67_looking_u2026) else if (located > 0) "$located with a location" else stringResource(R.string.s_68_no_locations_found))
+                    Text(if (found == null) stringResource(R.string.s_67_looking_u2026) else if (located > 0) com.aveonix.app.Words.of(com.aveonix.app.R.string.z_located, located) else stringResource(R.string.s_68_no_locations_found))
                     found?.take(30)?.forEach { (name, details) ->
                         Text("$name: ${details.joinToString().ifEmpty { "nothing obvious" }}", maxLines = 2, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }

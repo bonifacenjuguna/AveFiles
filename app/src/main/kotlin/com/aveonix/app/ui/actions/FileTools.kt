@@ -101,14 +101,14 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
                     val (text, ink) = when (item.state) {
                         RenameState.READY -> item.to.name to colors.primary
                         RenameState.SAME -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_116_no_change) to colors.onSurfaceVariant
-                        RenameState.TAKEN -> "${item.to.name} · name already used" to colors.error
-                        RenameState.INVALID -> "Name not allowed. Avoid / \\ : * ? \" < > |" to colors.error
+                        RenameState.TAKEN -> com.aveonix.app.Words.of(com.aveonix.app.R.string.z_used_name, item.to.name) to colors.error
+                        RenameState.INVALID -> com.aveonix.app.Words.of(com.aveonix.app.R.string.z_badname) to colors.error
                     }
                     Text(text, color = ink, maxLines = 2, overflow = TextOverflow.Ellipsis)
                 }
             }
         }
-        if (blocked > 0) Text("$blocked will be skipped. Nothing gets overwritten.", color = colors.error, style = MaterialTheme.typography.bodySmall)
+        if (blocked > 0) Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_skip, blocked), color = colors.error, style = MaterialTheme.typography.bodySmall)
         Button({ model.batchRename(rule) }, Modifier.fillMaxWidth().padding(top = 8.dp).height(52.dp), enabled = ready > 0) {
             Text(if (ready == 1) stringResource(R.string.s_60_rename_1_item) else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.rename_items_2, ready))
         }
@@ -165,7 +165,7 @@ fun CompareSheet(model: AveonixViewModel, paths: List<String>) {
             if (found != null) {
                 val hash = if (i == 0) found.hashA else found.hashB
                 Text(
-                    "SHA-256 ${hash.take(16)}\u2026  Tap to copy",
+                    com.aveonix.app.Words.of(com.aveonix.app.R.string.z_sha, hash.take(16)),
                     Modifier.fillMaxWidth().clickable {
                         context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("SHA-256", hash))
                     }.padding(vertical = 8.dp),

@@ -376,7 +376,7 @@ private fun VideoEditor(model: AveonixViewModel, path: String, close: () -> Unit
             editor.change(editor.project.copy(clips = editor.project.clips + added))
             editor.select(clip = added.first().id)
         }
-        if (added.size < all.size) message = "${all.size - added.size} could not be read"
+        if (added.size < all.size) message = com.aveonix.app.Words.of(com.aveonix.app.R.string.z_noread, all.size - added.size)
     }
     // Waits until any saved draft has been answered, so it is not overwritten.
     LaunchedEffect(ready, draft) {

@@ -153,7 +153,7 @@ fun CollectionPage(model: AveonixViewModel) {
                             style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.primary,
                         )
                         if (!selecting && entries.isNotEmpty()) Text(
-                            "${entries.size} items · ${Formatter.formatFileSize(context, entries.sumOf { it.size })}",
+                            "${com.aveonix.app.Words.count(com.aveonix.app.R.plurals.item_count, entries.size)} · ${Formatter.formatFileSize(context, entries.sumOf { it.size })}",
                             style = MaterialTheme.typography.bodySmall,
                         )
                     }

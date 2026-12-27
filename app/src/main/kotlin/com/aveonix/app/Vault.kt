@@ -146,7 +146,7 @@ class VaultController(
         scope.launch {
             val ok = withContext(Dispatchers.IO) { runCatching { open.delete(chosen.map { it.id }.toSet()) }.isSuccess }
             reload()
-            finished(if (ok) "${count(chosen.size)} deleted for good" else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_88_could_not_delete), emptyList())
+            finished(if (ok) com.aveonix.app.Words.of(com.aveonix.app.R.string.z_gone, count(chosen.size)) else com.aveonix.app.Words.of(com.aveonix.app.R.string.m_88_could_not_delete), emptyList())
         }
     }
 
@@ -180,7 +180,7 @@ class VaultController(
             }
             job = null
             reload()
-            finished(describe("moved out", outcome), outcome.touched)
+            finished(describe(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_out), outcome), outcome.touched)
             importWaiting()
         }
     }
@@ -210,7 +210,7 @@ class VaultController(
             val outcome = withContext(Dispatchers.IO) { bringIn(open, paths) }
             job = null
             reload()
-            finished(describe("moved into the vault", outcome), outcome.touched)
+            finished(describe(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_in), outcome), outcome.touched)
             importWaiting()
         }
     }
@@ -289,8 +289,8 @@ class VaultController(
 
     private fun describe(verb: String, o: Outcome): String = buildString {
         append(if (o.done == 0 && o.failed == 0) com.aveonix.app.Words.of(com.aveonix.app.R.string.m_91_nothing_was, verb) else "${count(o.done)} $verb")
-        if (o.failed > 0) append(if (o.full) ". Not enough space for ${count(o.failed)}" else ". ${count(o.failed)} could not be moved")
-        if (o.kept > 0) append(". ${count(o.kept)}: the original could not be removed")
-        if (cancel.get()) append(". Stopped")
+        if (o.failed > 0) append(if (o.full) com.aveonix.app.Words.of(com.aveonix.app.R.string.z_space, count(o.failed)) else com.aveonix.app.Words.of(com.aveonix.app.R.string.z_nomove, count(o.failed)))
+        if (o.kept > 0) append(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_kept, count(o.kept)))
+        if (cancel.get()) append(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_stopped))
     }
 }

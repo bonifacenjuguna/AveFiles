@@ -231,7 +231,7 @@ private fun Duplicates(model: AveonixViewModel) {
             Results(model, stringResource(R.string.no_duplicates)) { roots, cancelled ->
                 Care.duplicates(roots, cancelled).flatMap { group ->
                     group.copies.mapIndexed { i, copy ->
-                        val heading = "Keeping " + File(group.original.path).name
+                        val heading = com.aveonix.app.Words.of(com.aveonix.app.R.string.z_keeping, File(group.original.path).name)
                         Found(copy, if (i == 0) heading else null, original.format(group.original.path), true)
                     }
                 }

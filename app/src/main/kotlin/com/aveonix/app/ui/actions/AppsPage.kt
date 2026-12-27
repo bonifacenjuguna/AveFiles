@@ -129,7 +129,7 @@ private fun copyApk(context: Context, row: Row1, keep: Boolean): File? {
 
 // Installed apps have no file type, so those two orders are left out.
 private val appSorts = SortOrder.entries.filter { it != SortOrder.TYPE_AZ && it != SortOrder.TYPE_ZA }
-private const val RECENTLY_INSTALLED = "Installed (newest first)"
+private val RECENTLY_INSTALLED: String get() = com.aveonix.app.Words.of(com.aveonix.app.R.string.z_recent)
 
 private fun isInstalled(context: Context, id: String) =
     runCatching { context.packageManager.getPackageInfo(id, 0) }.isSuccess
@@ -223,7 +223,7 @@ fun AppsPage(model: AveonixViewModel) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 com.aveonix.app.ui.WordButton({ if (picked.isEmpty()) model.collection = null else picked = emptySet() }, if (picked.isEmpty()) Glyphs.Back else Glyphs.Close, stringResource(R.string.s_0_back))
                 Text(
-                    if (picked.isEmpty()) stringResource(R.string.s_42_apps) else "${picked.size} selected",
+                    if (picked.isEmpty()) stringResource(R.string.s_42_apps) else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.selected_count, picked.size),
                     Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.titleLarge,
                 )
                 if (picked.isEmpty()) {
@@ -236,8 +236,8 @@ fun AppsPage(model: AveonixViewModel) {
                         if (!apk) Item(if (showSystem) stringResource(R.string.s_44_hide_system_files) else stringResource(R.string.s_45_show_system_files), close) { systemAt = 1 - systemAt }
                         Item(stringResource(R.string.s_19_select_all), close) { picked = visible.map { it.id }.toSet() }
                         if (apk) {
-                            Item(stringResource(R.string.s_46_select_installed), close) { picked = visible.filter { it.status == "Installed" }.map { it.id }.toSet() }
-                            Item(stringResource(R.string.s_47_select_older_versions), close) { picked = visible.filter { it.status == "Older than installed" }.map { it.id }.toSet() }
+                            Item(stringResource(R.string.s_46_select_installed), close) { picked = visible.filter { it.status == com.aveonix.app.Words.of(com.aveonix.app.R.string.w_installed) }.map { it.id }.toSet() }
+                            Item(stringResource(R.string.s_47_select_older_versions), close) { picked = visible.filter { it.status == com.aveonix.app.Words.of(com.aveonix.app.R.string.m_53_older_than_installed) }.map { it.id }.toSet() }
                         }
                         Item(stringResource(R.string.s_48_refresh), close) { resumed++ }
                     }
@@ -287,7 +287,7 @@ fun AppsPage(model: AveonixViewModel) {
                     }
                     item {
                         Text(
-                            "${rows.size} items" + if (page == 0 && !model.usageAllowed) "" else " · ${Formatter.formatFileSize(context, rows.sumOf { it.bytes })}",
+                            com.aveonix.app.Words.count(com.aveonix.app.R.plurals.item_count, rows.size) + if (page == 0 && !model.usageAllowed) "" else " · ${Formatter.formatFileSize(context, rows.sumOf { it.bytes })}",
                             Modifier.padding(16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }

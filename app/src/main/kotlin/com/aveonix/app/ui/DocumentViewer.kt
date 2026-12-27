@@ -201,7 +201,7 @@ private fun Other(path: String, onTap: () -> Unit) {
             Icon(Glyphs.of(FileKinds.of(file.name)), null, Modifier.size(72.dp))
             Text(file.name, Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
             Text(
-                "${Formatter.formatFileSize(LocalContext.current, file.length())} · No preview for this kind of file. Use \u22EE for Open with.",
+                com.aveonix.app.Words.of(com.aveonix.app.R.string.z_nopreview, Formatter.formatFileSize(LocalContext.current, file.length())),
                 Modifier.padding(top = 8.dp), textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }

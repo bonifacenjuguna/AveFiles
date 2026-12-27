@@ -134,7 +134,7 @@ private fun BusyPill(busy: Busy, paused: Boolean, onPause: () -> Unit, onCancel:
 @Composable
 private fun noticeText(notice: Notice): String = when (notice) {
     is Notice.Text -> stringResource(notice.message)
-    is Notice.Plain -> notice.message
+    is Notice.Plain -> com.aveonix.app.coreWords(notice.message)
     is Notice.Undo -> notice.message
     is Notice.Finished -> {
         val report = notice.report

@@ -88,10 +88,10 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
             }
         }
     }
-    if (studio == "photo") Studio("photo", stringResource(R.string.s_148_photo_studio), listOf("Compress" to "compress", "Convert" to "export"), { studio = "" }) {
+    if (studio == "photo") Studio("photo", stringResource(R.string.s_148_photo_studio), listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_compress) to "compress", com.aveonix.app.Words.of(com.aveonix.app.R.string.z_convert) to "export"), { studio = "" }) {
         if (it == null) picking = true else editing = model.entry(File(it))
     }
-    if (studio == "audio") Studio("audio", stringResource(R.string.s_149_audio_studio), listOf("Compress" to "compress", "Convert" to "export", "Ringtone" to "ringtone"), { studio = "" }) {
+    if (studio == "audio") Studio("audio", stringResource(R.string.s_149_audio_studio), listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.z_compress) to "compress", com.aveonix.app.Words.of(com.aveonix.app.R.string.z_convert) to "export", com.aveonix.app.Words.of(com.aveonix.app.R.string.z_ring) to "ringtone"), { studio = "" }) {
         if (it == null) choosingSong = true else model.audioEdit = it
     }
     if (studio == "video") Studio("video", stringResource(R.string.s_150_video_studio), emptyList(), { studio = "" }) {
@@ -137,7 +137,7 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     com.aveonix.app.ui.WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
-                    Text(if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
+                    Text(if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else com.aveonix.app.Words.count(com.aveonix.app.R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge)
                 }
                 if (paths?.isEmpty() == true) Text(stringResource(R.string.ui_no_photos_found), Modifier.padding(16.dp))
                 val grid = rememberLazyGridState()

@@ -306,7 +306,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                             val rest = now.copy(clips = now.clips - piece)
                             val wide = piece.to - piece.from
                             val start = (time - wide / 2).coerceIn(0, (rest.duration - wide).coerceAtLeast(0))
-                            val layer = Title(editor.newId(), "▶ Layer", true, start, start + wide, x = 0.72f, y = 0.28f, size = 0.4f, image = piece.path, from = piece.from, volume = piece.volume)
+                            val layer = Title(editor.newId(), com.aveonix.app.Words.of(com.aveonix.app.R.string.z_layer), true, start, start + wide, x = 0.72f, y = 0.28f, size = 0.4f, image = piece.path, from = piece.from, volume = piece.volume)
                             editor.change(rest.copy(titles = rest.titles + layer))
                             editor.select(title = layer.id)
                         } else if (moved) editor.reorder(id, to)
@@ -419,7 +419,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
             val row = (if (t.voice) 148 else 118).dp.toPx()
             val on = t.id == editor.track
             drawRoundRect(if (on) Blue else if (t.voice) Color(0xFF9A4D12) else Color(0xFF1F6F54), Offset(left, row), Size(wide, 26.dp.toPx()), CornerRadius(7.dp.toPx()))
-            label((if (t.voice) "Voice" else "Music: " + File(t.path).nameWithoutExtension) + if (t.loop) "  (loop)" else "", maxOf(left, 0f) + 8.dp.toPx(), row + 17.dp.toPx(), true)
+            label((if (t.voice) com.aveonix.app.Words.of(com.aveonix.app.R.string.z_voice) else com.aveonix.app.Words.of(com.aveonix.app.R.string.z_music, File(t.path).nameWithoutExtension)) + if (t.loop) com.aveonix.app.Words.of(com.aveonix.app.R.string.z_loop) else "", maxOf(left, 0f) + 8.dp.toPx(), row + 17.dp.toPx(), true)
             if (on) for (edge in listOf(left, left + wide)) drawRoundRect(Color.White, Offset(edge - 4.dp.toPx(), row), Size(8.dp.toPx(), 26.dp.toPx()), CornerRadius(4.dp.toPx()))
         }
         // A diamond on each cut opens its transition.

@@ -13,8 +13,8 @@ fun sortHeading(
     today: String, yesterday: String, folder: Boolean = false,
 ): String = when (order) {
     SortOrder.NAME_AZ, SortOrder.NAME_ZA -> Headings.letter(name)
-    SortOrder.TYPE_AZ, SortOrder.TYPE_ZA -> Headings.type(extension, folder)
-    SortOrder.LARGEST, SortOrder.SMALLEST -> if (folder) "" else SizeBands.label(size)
+    SortOrder.TYPE_AZ, SortOrder.TYPE_ZA -> com.aveonix.app.coreWords(Headings.type(extension, folder))
+    SortOrder.LARGEST, SortOrder.SMALLEST -> if (folder) "" else com.aveonix.app.coreWords(SizeBands.label(size))
     SortOrder.NEWEST, SortOrder.OLDEST -> when {
         DateUtils.isToday(modified) -> today
         DateUtils.isToday(modified + DateUtils.DAY_IN_MILLIS) -> yesterday

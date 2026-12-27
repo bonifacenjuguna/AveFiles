@@ -53,7 +53,7 @@ fun DetailsSheet(model: AveonixViewModel) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 20.dp), Arrangement.spacedBy(8.dp)) {
                 val colors = MaterialTheme.colorScheme
                 Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 2)
-                val size = if (file.isDirectory) "${file.list()?.size ?: 0} items" else Formatter.formatFileSize(context, file.length())
+                val size = if (file.isDirectory) com.aveonix.app.Words.count(com.aveonix.app.R.plurals.item_count, file.list()?.size ?: 0) else Formatter.formatFileSize(context, file.length())
                 val date = DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))
                 listOf(
                     R.string.info_size to size,

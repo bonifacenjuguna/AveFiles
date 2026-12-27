@@ -51,8 +51,8 @@ fun hiddenDetails(file: File): List<String> = runCatching {
     val exif = ExifInterface(file.path)
     listOfNotNull(
         "location".takeIf { exif.getAttribute(ExifInterface.TAG_GPS_LATITUDE) != null },
-        exif.getAttribute(ExifInterface.TAG_MODEL)?.let { "camera $it" },
-        exif.getAttribute(ExifInterface.TAG_DATETIME)?.let { "date taken" },
+        exif.getAttribute(ExifInterface.TAG_MODEL)?.let { com.aveonix.app.Words.of(com.aveonix.app.R.string.z_camera, it) },
+        exif.getAttribute(ExifInterface.TAG_DATETIME)?.let { com.aveonix.app.Words.of(com.aveonix.app.R.string.z_taken) },
     )
 }.getOrDefault(emptyList())
 
