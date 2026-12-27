@@ -46,6 +46,7 @@ Check each of these before releasing a new one.
 | A count of one met a plural word, like "1 arquivo excluídos" | Where a value is dropped into a sentence, use "Label: value" or a plural resource | No |
 | One word served two labels of different gender or meaning | Search `R.string.<name>` to see every place before translating a short word | No |
 | Rare file names stayed English: PDF (locked) and (unlocked) copies, saved frames, unnamed shares and ZIPs, recovered items | Search for names built from variables and `?:` fallbacks, including in `core` | Partly |
+| A percent sign before a space, like "100% se", was read as a format code and failed lint | Add `formatted="false"` to that string | Yes |
 | Punctuation was copied from English | Use the language's own full stop and quotes | No |
 | A mark from another template style, like "{0}", showed on screen | Join text only the way the English string does | Yes |
 | A space the English keeps at the end of a piece was dropped | Keep the double quotes and the space | Yes |

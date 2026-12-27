@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.61.1]
+
+- Fixed: a Spanish volume note broke Android lint, which stopped the CI and Release builds.
+- Changed: clearer Spanish for connected drives, the vault’s empty page, device language, custom choices, settings and the video timeline hint.
+- Added: a translation check for percent signs that read as format codes.
+- Lint and the APK build have not been run on this change.
+
 ## [1.61.0]
 
 - Added: Spanish (Español), in Settings under Language. Phones set to any Spanish use it on Device default.

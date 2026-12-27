@@ -81,6 +81,13 @@ def plain(v):
     v = v[1:-1] if len(v) > 1 and v[0] == v[-1] == '"' else v.strip()
     return v.replace("\\'", "'").replace('\\"', '"')
 
+# A percent sign, a space and a letter reads as a format code, and Android lint stops the build.
+for path in sorted(root.glob("res/values*/strings.xml")):
+    for e in ET.parse(path).getroot().iter():
+        if e.get("formatted") != "false" and re.search(r"(?<!%)% [-#+ 0,(<]*[\d.]*[bhscdoxefgaBHSCXEGAtT](?![^\W\d_]{9})", "".join(e.text or "")):
+            failed = True
+            print(f"{path.parent.name}: percent sign read as a format code, add formatted=\"false\": {e.text}")
+
 # Leftovers from another template style, and edge spaces that the English keeps on purpose.
 english_raw = values(root / "res/values/strings.xml")
 for path in sorted(root.glob("res/values-*/strings.xml")):

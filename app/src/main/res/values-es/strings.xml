@@ -299,7 +299,7 @@
     <string name="lock_state_off">Desactivado</string>
     <string name="lock_how_note">Huella o rostro, o el PIN, patrón o contraseña de tu teléfono.</string>
     <string name="lock_need_phone">Configura un bloqueo de pantalla en tu teléfono para usar el bloqueo de app.</string>
-    <string name="lock_open_settings">Abrir ajustes del teléfono</string>
+    <string name="lock_open_settings">Abrir configuración del teléfono</string>
     <string name="lock_after">Bloquear después de salir</string>
     <string name="lock_at_once">Al instante</string>
     <string name="lock_one">1 min</string>
@@ -365,7 +365,7 @@
     <string name="set_as_allow">Permítelo y vuelve a elegir «Usar como»</string>
     <string name="mini_window">Miniventana</string>
     <string name="language">Idioma</string>
-    <string name="language_device">El del dispositivo</string>
+    <string name="language_device">Idioma del dispositivo</string>
     <string name="language_device_match">Tu teléfono: %1$s</string>
     <string name="language_device_other">Tu teléfono: %1$s. Aún no está disponible, así que AveFiles usa inglés (Reino Unido).</string>
     <string name="language_all">Idiomas</string>
@@ -417,7 +417,7 @@
     <string name="ui_your_files_stay_yours">Tus archivos siguen siendo tuyos.</string>
     <string name="ui_privacy">Privacidad</string>
     <string name="ui_your_access">Tus permisos</string>
-    <string name="ui_these_open_androids_settings_android_may">Estos abren los ajustes de Android. Android puede reiniciar AveFiles tras un cambio.</string>
+    <string name="ui_these_open_androids_settings_android_may">Estos abren la configuración de Android. Android puede reiniciar AveFiles tras un cambio.</string>
     <string name="ui_privacy_policy">Política de privacidad</string>
     <string name="ui_your_files_are_waiting">Tus archivos te esperan</string>
     <string name="ui_stop_working">¿Detener la tarea?</string>
@@ -514,7 +514,7 @@
     <string name="vt_mirror">Espejo</string>
     <string name="vt_reset_framing">Restablecer encuadre</string>
     <string name="vt_save_picture">Guardar imagen</string>
-    <string name="vt_hold_a_clip_to_reorder_pull_its_ends_to">Mantén un clip para moverlo · tira de sus extremos para acortarlo · ◇ añade una transición</string>
+    <string name="vt_hold_a_clip_to_reorder_pull_its_ends_to">Mantén pulsado un clip para moverlo · tira de sus extremos para acortarlo · ◇ añade una transición</string>
     <string name="vt_add_a_second_clip_to_use_transitions">Añade un segundo clip para usar transiciones</string>
     <string name="vt_use_on_every_cut">Usar en todos los cortes</string>
     <string name="vt_speed_on_all_clips">Velocidad en todos los clips</string>
@@ -523,7 +523,7 @@
     <string name="vt_volume_on_all_clips">Volumen en todos los clips</string>
     <string name="vt_mute_all">Silenciar todo</string>
     <string name="vt_detach_sound">Separar sonido</string>
-    <string name="vt_above_100_is_heard_in_the_saved_video">Por encima del 100% se oye en el video guardado</string>
+    <string name="vt_above_100_is_heard_in_the_saved_video" formatted="false">El volumen por encima del 100% se oye en el video guardado</string>
     <string name="vt_add_music">Añadir música</string>
     <string name="vt_remove">Quitar</string>
     <string name="vt_tap_a_sound_on_the_timeline_to_trim_move">Toca un sonido en la línea de tiempo para acortarlo, moverlo o fundirlo</string>
@@ -674,7 +674,7 @@
     <string name="s_51_search_apps">Buscar apps</string>
     <string name="s_52_turn_on">Activar</string>
     <string name="s_53_close">Cerrar</string>
-    <string name="s_54_custom">A medida</string>
+    <string name="s_54_custom">Personalizado</string>
     <string name="s_55_reset">Restablecer</string>
     <string name="s_56_new_name_empty_keeps_each_name">Nombre nuevo (vacío conserva cada nombre)</string>
     <string name="s_57_find">Buscar</string>
@@ -700,7 +700,7 @@
     <string name="s_77_grid">Cuadrícula</string>
     <string name="s_78_add_files">Añadir archivos</string>
     <string name="s_79_no_matches">Sin coincidencias</string>
-    <string name="s_80_files_you_move_in_appear_here">Los archivos que guardes aquí aparecerán aquí.</string>
+    <string name="s_80_files_you_move_in_appear_here">Aquí aparecerán los archivos que guardes.</string>
     <string name="s_81_try_another_name">Prueba con otro nombre.</string>
     <string name="s_82_open">Abrir</string>
     <string name="s_83_move_out">Sacar</string>
@@ -798,7 +798,7 @@
     <string name="m_14_could_not_save_this_song">No se pudo guardar esta canción</string>
     <string name="m_15_saved_as">Se guardó como %1$s</string>
     <string name="m_16_could_not_read_that_picture">No se pudo leer esa imagen</string>
-    <string name="m_17_connected_to">Conexión con %1$s</string>
+    <string name="m_17_connected_to">Se conectó: %1$s</string>
     <string name="m_18_saved_smaller_to_fit_this_phon">Se guardó más pequeña para caber en la memoria del teléfono</string>
     <string name="m_19_pick_one_photo_or_many">Elige una o varias fotos</string>
     <string name="m_20_choose_a_size_format_and_quali">Elige tamaño, formato y calidad</string>
@@ -836,7 +836,7 @@
     <string name="m_52_not_installed">No instalada</string>
     <string name="m_53_older_than_installed">Más antigua que la instalada</string>
     <string name="m_54_options_for">Opciones de %1$s</string>
-    <string name="m_55_app_settings">Ajustes de la app</string>
+    <string name="m_55_app_settings">Configuración de la app</string>
     <string name="m_56_share_apk">Compartir APK</string>
     <string name="m_57_save_apk">Guardar APK</string>
     <string name="m_58_could_not_save">No se pudo guardar</string>

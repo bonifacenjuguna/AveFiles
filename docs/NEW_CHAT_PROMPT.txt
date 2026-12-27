@@ -1,6 +1,6 @@
-1.61.0 (Spanish, plus Chinese, Portuguese and icon fixes) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Spanish layout, long words under icons and wording; Portuguese; Bengali layout and digits; Hindi and Chinese; language switching).
+1.61.1 (Spanish, plus the lint fix) is delivered, not yet compiled or tried on a phone. Lint reports only its first error in the log, and the APK step has not run since the failure. Next: fix whatever CI and the phone check find (Spanish layout, long words under icons and wording; Portuguese; Bengali layout and digits; Hindi and Chinese; language switching).
 
-Current version: 1.61.0
+Current version: 1.61.1
 
 ## Translation rule (applies to every change)
 
