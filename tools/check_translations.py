@@ -25,9 +25,12 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
 # Names and brands that are meant to stay as they are. Add here only on purpose.
 SAME_AS_ENGLISH = {"app_name", "ui_avefiles", "s_158_pip", "lic_markdown", "w_abc", "m_60_play_store", "ed_nightcore"}
 # Words one language writes the same way as English.
-SAME_IN = {"pt": set("""place_downloads apps playlists zoom lock_one lock_five vt_volume vt_original ed_original ed_mono ed_auto s_42_apps s_109_volume s_156_keyframe w_apps w_fade w_pop w_zoom w_polaroid w_neon w_original w_mono w_noir w_volume w_auto c_days z_c5 z_p0 z_p2 z_p4 z_p5 z_p6 z_p7 z_p8 z_p9 language_bengali""".split())}
+SAME_IN = {"pt": set("""place_downloads apps playlists zoom lock_one lock_five vt_volume vt_original ed_original ed_mono ed_auto s_42_apps s_109_volume s_156_keyframe w_apps w_fade w_pop w_zoom w_polaroid w_neon w_original w_mono w_noir w_volume w_auto c_days z_c5 z_p0 z_p2 z_p4 z_p5 z_p6 z_p7 z_p8 z_p9 language_bengali""".split()),
+    "es": set("""apps lock_one lock_five zoom vt_original ed_original ed_mono ed_auto ed_karaoke s_42_apps w_apps w_audio w_pop w_zoom w_polaroid w_original w_mono w_noir w_sans w_serif w_abc w_auto w_sepia z_c2 z_c5 z_p0 z_p4 z_p6 z_p7 z_p8 z_p9 z_p2 only_audio only_videos details info language_hindi ui_info vt_sticker ed_video s_85_info w_videos w_info w_sticker z_c1 lic_g_video""".split())}
 # Plural forms each language must have. Add a language here before translating it.
 FORMS = {code: {"one", "other"} for code in ("bn", "hi", "es", "pt", "it", "fr", "de", "tr", "sw")}
+# CLDR also gives these a form for large round numbers; lint asks for it.
+FORMS |= {code: {"one", "many", "other"} for code in ("es", "pt")}
 FORMS |= {code: {"other"} for code in ("zh", "id", "th", "vi")}
 FORMS["ru"] = {"one", "few", "many", "other"}
 
@@ -77,6 +80,21 @@ def values(path):
 def plain(v):
     v = v[1:-1] if len(v) > 1 and v[0] == v[-1] == '"' else v.strip()
     return v.replace("\\'", "'").replace('\\"', '"')
+
+# Leftovers from another template style, and edge spaces that the English keeps on purpose.
+english_raw = values(root / "res/values/strings.xml")
+for path in sorted(root.glob("res/values-*/strings.xml")):
+    name = path.parent.name
+    if name.startswith("values-en"):
+        continue
+    for key, v in values(path).items():
+        source = english_raw.get(key, "")
+        if re.search(r"\{\d*\}|\$\{", v) and not re.search(r"\{\d*\}|\$\{", source):
+            failed = True
+            print(f"{name}: template leftover in {key}: {v}")
+        if source[:1] == source[-1:] == '"' and source[-2:-1] == " " and not plain(v).endswith((" ", "：", "，", "。")):
+            failed = True
+            print(f"{name}: {key} lost its trailing space")
 
 def rules(file, name):
     """The (words looked for, icon) lines of an icon chooser in Kotlin."""

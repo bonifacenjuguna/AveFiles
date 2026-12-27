@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.61.0]
+
+- Added: Spanish (Español), in Settings under Language. Phones set to any Spanish use it on Device default.
+- Fixed: a Chinese note in Similar photos showed "{0}" before the file name.
+- Fixed: the photo editor's Fit button had the wrong icon in every language but English.
+- Fixed: a Portuguese message about unfinished items ended with ".)".
+- Added: translation checks for leftover template marks and lost trailing spaces.
+- Not yet compiled or tested on a phone. The Spanish wording has not been reviewed by a native speaker.
+
 ## [1.60.3]
 
 - Fixed: the storage widget redraws when the phone's language changes.

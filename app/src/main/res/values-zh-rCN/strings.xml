@@ -908,7 +908,7 @@
     <string name="m_158_similar_photos">相似照片</string>
     <string name="m_159_blurrier">"更模糊 · "</string>
     <string name="m_160_lower_resolution">"分辨率更低 · "</string>
-    <string name="m_161_keeping">保留 {0}</string>
+    <string name="m_161_keeping">"保留 "</string>
     <string name="m_162_zips_already_fully_extracted">已完全解压的压缩包</string>
     <string name="m_163_empty_files">空文件</string>
     <string name="m_164_whatsapp_media_you_sent">您发送过的 WhatsApp 媒体</string>

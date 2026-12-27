@@ -47,9 +47,14 @@ Check each of these before releasing a new one.
 | One word served two labels of different gender or meaning | Search `R.string.<name>` to see every place before translating a short word | No |
 | Rare file names stayed English: PDF (locked) and (unlocked) copies, saved frames, unnamed shares and ZIPs, recovered items | Search for names built from variables and `?:` fallbacks, including in `core` | Partly |
 | Punctuation was copied from English | Use the language's own full stop and quotes | No |
+| A mark from another template style, like "{0}", showed on screen | Join text only the way the English string does | Yes |
+| A space the English keeps at the end of a piece was dropped | Keep the double quotes and the space | Yes |
+| A literal percent sign stopped a label matching its icon | `Words.english` reads `%%` as `%` | No |
+| A sentence with a full stop was put inside brackets | Write "Label: value" instead | No |
+| Two different words became one, like Files and Archives ("archivos"), or Fit and Adjust ("ajustar") | Choose a second word before starting | No |
 
 When adding Indonesian: Android may report the phone's language as `in`, not `id`. Compare it with `Locale("id").language`, not the text `"id"`.
 
 # Planned languages
 
-Spanish, Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.
+Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

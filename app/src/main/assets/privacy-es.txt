@@ -1,0 +1,29 @@
+En vigor desde el 26 de diciembre de 2026
+
+AveFiles es un gestor de archivos. Funciona en tu teléfono y no tiene permiso de internet. No recopilamos, recibimos, vendemos ni compartimos tus datos.
+
+## Qué lee AveFiles y por qué
+Archivos y carpetas: para mostrarlos, abrirlos, buscarlos, copiarlos, moverlos, renombrarlos, eliminarlos y editarlos, y para encontrar duplicados y archivos sin usar.
+Lista de apps instaladas: para mostrar tus apps y archivos de apps, y para compartirlas, instalarlas o desinstalarlas cuando lo pidas.
+Tamaño de las apps (solo si permites el acceso al uso): para mostrar cuánto espacio ocupa cada app.
+
+## Qué guarda AveFiles en tu teléfono
+Tu configuración, los archivos que marcas con Me gusta, las listas, el historial de búsqueda, de reproducción y de escucha, los borradores del editor, un índice de archivos y vistas previas temporales.
+Los archivos de la caja fuerte, cifrados, en el almacenamiento privado de la app.
+Los archivos eliminados pueden quedarse en una carpeta de papelera de tu almacenamiento hasta que se quiten.
+
+## Qué sale de tu teléfono
+AveFiles no envía nada. Un archivo sale de la app solo cuando tú lo compartes o lo abres con otra app. Entonces se aplica la política de privacidad de esa app.
+La copia de seguridad de Android está desactivada para AveFiles.
+
+## Qué no usa AveFiles
+Ni internet, cámara, micrófono, ubicación o contactos. Sin anuncios, analíticas ni rastreo.
+El desbloqueo con huella o rostro lo gestiona Android. AveFiles nunca recibe tu huella ni tu rostro.
+
+## Tus opciones
+Activa o desactiva el acceso cuando quieras en Acerca de, en el apartado Tus permisos.
+Borra los datos de la app o desinstala AveFiles para quitar lo que guardó. Esto también elimina la caja fuerte, así que saca antes tus archivos. Los que ya están en tu almacenamiento, incluida la carpeta de la papelera, se quedan.
+
+## Cambios y contacto
+Si esta política cambia, cambia la fecha de arriba. Si AveFiles llegara a recopilar datos, esta política lo dirá primero.
+Preguntas: usa el correo de contacto del desarrollador que aparece en la página de AveFiles en Google Play.

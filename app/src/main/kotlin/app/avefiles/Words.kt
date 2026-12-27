@@ -37,7 +37,8 @@ object Words {
         while (true) {
             val text = try { here.getString(id) } catch (_: android.content.res.Resources.NotFoundException) { break }
             val plain = source.getString(id)
-            val parts = text.split(slot)
+            // A template writes a literal percent twice; the filled label has it once.
+            val parts = text.split(slot).map { it.replace("%%", "%") }
             if (parts.size == 1) same.getOrPut(text) { mutableListOf() }.add(plain)
             else if (parts.any { it.isNotBlank() }) filled.add(Regex(parts.joinToString(".+") { Regex.escape(it) }) to plain)
             id++

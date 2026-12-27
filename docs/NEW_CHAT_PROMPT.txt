@@ -1,6 +1,6 @@
-1.60.3 (widget language fix) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Portuguese layout and wording; Bengali layout and digits; Hindi and Chinese; language switching).
+1.61.0 (Spanish, plus Chinese, Portuguese and icon fixes) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Spanish layout, long words under icons and wording; Portuguese; Bengali layout and digits; Hindi and Chinese; language switching).
 
-Current version: 1.60.3
+Current version: 1.61.0
 
 ## Translation rule (applies to every change)
 

@@ -56,7 +56,7 @@
     <plurals name="done_move"><item quantity="one">%d item movido</item><item quantity="many">%d itens movidos</item><item quantity="other">%d itens movidos</item></plurals>
     <plurals name="done_delete"><item quantity="one">%d item removido</item><item quantity="many">%d itens removidos</item><item quantity="other">%d itens removidos</item></plurals>
     <string name="done_kept_both">%1$s. Os nomes já existiam, então ambos foram mantidos.</string>
-    <string name="done_some_failed">%1$s. Itens não concluídos: %2$d (%3$s)</string>
+    <string name="done_some_failed">%1$s. Itens não concluídos: %2$d. Motivo: %3$s</string>
     <string name="done_cancelled">Interrompido. Os itens concluídos permanecem; os demais não foram alterados.</string>
     <string name="done_nothing">Já está nesta pasta.</string>
     <string name="problem_name_empty">Digite um nome.</string>

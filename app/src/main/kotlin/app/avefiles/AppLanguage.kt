@@ -16,9 +16,9 @@ object AppLanguage {
     const val HINDI = "hi-IN"
     const val BENGALI = "bn"
     const val PORTUGUESE_BRAZIL = "pt-BR"
+    const val SPANISH = "es"
 
     // Planned. The language screen lists these, but they cannot be chosen until their strings exist.
-    const val SPANISH = "es"
     const val INDONESIAN = "id"
     const val SWAHILI = "sw"
     const val TURKISH = "tr"
@@ -55,6 +55,7 @@ object AppLanguage {
         if (phone.language == "bn") return BENGALI
         // Brazilian is the only Portuguese so far, so every Portuguese phone gets it.
         if (phone.language == "pt") return PORTUGUESE_BRAZIL
+        if (phone.language == "es") return SPANISH
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH
     }
 
