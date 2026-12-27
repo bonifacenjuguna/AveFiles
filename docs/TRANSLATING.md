@@ -64,12 +64,21 @@ Check each of these before releasing a new one.
 | Speeds like "1.5x" and "0,25" ignored the decimal mark | Use `Words.number` | Partly (speed and ± buttons) |
 | A button that shows a shorter word found it by English, and two translations matched | Keep those labels different from every other string | Yes |
 | A counter word followed a size, like Chinese "12 MB items selected" | See what is shown above or before a sentence, not only the string | No |
+| Russian "one" also covers 21 and 31, so a form without the number was wrong | Keep `%d` or `%1$s` in every form | No |
+| A count joined to an English verb, like "5 files moved out", needs agreement | Word the piece so it works without a verb ending | No |
+| "for %1$s" needs a different case of the count after it | Put the count after a colon | No |
+| Size units typed into Kotlin stayed Latin (KB, MB) | Add the units in `core/Format.kt` and `Studio.kt` | No |
+| "They" in the Trash message could refer to one item | Word it without a pronoun | No |
 | Dates used Traditional characters on a Traditional Chinese phone | `Words.locale()` keeps the phone's region only when the script matches too | No |
 
 ## Words used in Indonesian
 
 Vault: Brankas · Trash: Sampah · Archive: Arsip · File: file · Folder: folder · Memory card: kartu memori · Play: Putar · Rotate: Rotasi · Delete: Hapus · Remove: Singkirkan · Clear: Bersihkan · Move out: Keluarkan · Trim: Pangkas · Split: Pisahkan · Repeat: Pengulangan · Redo: Lakukan lagi
 
+## Words used in Russian
+
+Vault: Сейф · Trash: Корзина · Archive: Архив · File: файл · Folder: папка · Memory card: карта памяти · Play: Воспроизвести · Rotate: Повернуть · Delete: Удалить · Remove: Убрать · Clear: Очистить · Erase: Стереть · Move out: Вынести · Trim: Обрезка · Split: Разделить · Undo: Отменить · Redo: Повторить · Cancel: Отмена
+
 # Planned languages
 
-Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.
+Swahili, Turkish, Vietnamese, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

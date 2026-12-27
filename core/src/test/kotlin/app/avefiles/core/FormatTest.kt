@@ -18,4 +18,10 @@ class FormatTest {
     @Test fun neverPrints1024OfASmallerUnit() {
         assertEquals("1 MB", size(1024L * 1024 - 1))
     }
+
+    @Test fun russianUnits() {
+        val russian = Locale.forLanguageTag("ru")
+        assertEquals("512 Б", Format.size(512, russian))
+        assertEquals("1,5 КБ", Format.size(1536, russian))
+    }
 }

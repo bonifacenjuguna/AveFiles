@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.63.0]
+
+- Added: Russian (Русский), in Settings under Language. Phones set to Russian use it on Device default.
+- Added: Russian privacy page.
+- Fixed: in Russian, sizes in file lists and the studios use КБ, МБ and ГБ.
+- Not yet compiled or tested on a phone. The Russian wording has not been reviewed by a native speaker.
+
 ## [1.62.1]
 
 - Fixed: Hindi messages that were wrong for one item or for the gender of the word (renamed, put back, moved, saved, deleted, hidden), and "Free" on Home.
