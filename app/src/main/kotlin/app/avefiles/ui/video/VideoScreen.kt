@@ -360,7 +360,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                 if (bar == 1) LevelBar(volume / loud.most, VolumeBlue, Glyphs.Volume, Modifier.align(Alignment.CenterEnd).padding(end = 4.dp), volume.roundToInt())
                 if (bar == 2) LevelBar(light, BrightnessYellow, Glyphs.Sun, Modifier.align(Alignment.CenterStart).padding(start = 4.dp))
                 if (jump != 0) Badge(
-                    if (jump > 0) "+${jump}s" else "${jump}s",
+                    app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, if (jump > 0) "+$jump" else "$jump"),
                     Modifier.align(if (jump > 0) Alignment.CenterEnd else Alignment.CenterStart).padding(32.dp),
                 )
                 if (abs(swipe) > 0.18f) Badge(

@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.63.1]
+
+- Fixed: Russian Hz, kHz, dB, kbps, bytes and seconds showed in Latin letters.
+- Fixed: the skip and timeline seconds use the unit of the language in Bengali, Hindi, Indonesian and Chinese.
+- Fixed: the Russian "Next in" countdown had no unit.
+- Fixed: Russian PDF margin, detail and max side choices agree with their headings.
+- Added: translation checks for units typed into Kotlin and plural forms that lose their number.
+- Not yet compiled or tested on a phone.
+
 ## [1.63.0]
 
 - Added: Russian (Русский), in Settings under Language. Phones set to Russian use it on Device default.

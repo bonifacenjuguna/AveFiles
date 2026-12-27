@@ -239,7 +239,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         Hold.TRACK_START, Hold.TRACK_END, Hold.TRACK -> now.tracks.firstOrNull { it.id == track?.id }?.let { if (hold == Hold.TRACK) it.start else it.end(now.duration) - it.start }
                         else -> null
                     }
-                    tip = length?.let { last to "%.1fs".format(app.avefiles.Words.locale(), it / 1000f) }
+                    tip = length?.let { last to app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, "%.1f".format(app.avefiles.Words.locale(), it / 1000f)) }
                     // A layer carried up onto the strip goes back to being a clip.
                     if (hold == Hold.TITLE && (title?.from ?: -1L) >= 0) {
                         val above = lastY < 80.dp.toPx()
@@ -483,7 +483,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     canvas.restore()
                 }
                 drawRoundRect(Color.White, Offset(left, up), Size(wide, high), round, style = Stroke(2.dp.toPx()))
-                label(if (dropping) Words.of(R.string.m_185_drop_as_layer) else "%.1fs".format(app.avefiles.Words.locale(), moving.duration / 1000f), left + 6.dp.toPx(), up + high - 6.dp.toPx(), true)
+                label(if (dropping) Words.of(R.string.m_185_drop_as_layer) else app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, "%.1f".format(app.avefiles.Words.locale(), moving.duration / 1000f)), left + 6.dp.toPx(), up + high - 6.dp.toPx(), true)
             }
         }
         tip?.let { (at, value) ->

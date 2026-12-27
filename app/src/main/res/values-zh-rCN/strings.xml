@@ -1244,4 +1244,10 @@
     <string name="tag_photo">照片</string>
     <string name="tag_reversed">已倒放</string>
     <string name="tag_muted">已静音</string>
+    <string name="z_unit_seconds">%1$s 秒</string>
+    <string name="z_unit_hz">%1$s Hz</string>
+    <string name="z_unit_khz">%1$s kHz</string>
+    <string name="z_unit_db">%1$s dB</string>
+    <string name="z_unit_kbps">%1$s kbps</string>
+    <string name="z_unit_bytes">%1$s B</string>
 </resources>

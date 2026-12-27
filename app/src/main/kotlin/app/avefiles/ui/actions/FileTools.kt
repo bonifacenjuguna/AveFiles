@@ -161,7 +161,7 @@ fun CompareSheet(model: AveFilesViewModel, paths: List<String>) {
                     Text(file.name, maxLines = 2, overflow = TextOverflow.MiddleEllipsis)
                     Text(file.parent.orEmpty(), maxLines = 1, overflow = TextOverflow.StartEllipsis, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     Text(
-                        "${Formatter.formatFileSize(context, file.length())} (${"%,d".format(app.avefiles.Words.locale(), file.length())} B) · ${DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))}",
+                        "${Formatter.formatFileSize(context, file.length())} (${app.avefiles.Words.of(app.avefiles.R.string.z_unit_bytes, "%,d".format(app.avefiles.Words.locale(), file.length()))}) · ${DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))}",
                         style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
                     )
                 }

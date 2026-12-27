@@ -1264,4 +1264,10 @@
     <string name="tag_photo">ছবি</string>
     <string name="tag_reversed">উল্টো</string>
     <string name="tag_muted">মিউট</string>
+    <string name="z_unit_seconds">%1$s সে</string>
+    <string name="z_unit_hz">%1$s Hz</string>
+    <string name="z_unit_khz">%1$s kHz</string>
+    <string name="z_unit_db">%1$s dB</string>
+    <string name="z_unit_kbps">%1$s kbps</string>
+    <string name="z_unit_bytes">%1$s B</string>
 </resources>

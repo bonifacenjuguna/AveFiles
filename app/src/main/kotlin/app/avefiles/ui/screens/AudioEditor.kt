@@ -301,7 +301,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                 Chips { listOfNotNull("m4a", "mp3".takeIf { Mp3.ready }, "flac", "wav").forEach { FilterChip(type == it, { type = it }, { Text(it.uppercase()) }) } }
                 val seconds = (end - start) / 1000f / fx.speed
                 if (type == "m4a" || type == "mp3") {
-                    Chips { listOf(64, 96, 128, 192, 256, 320).forEach { FilterChip(kbps == it, { kbps = it }, { Text("$it kbps") }) } }
+                    Chips { listOf(64, 96, 128, 192, 256, 320).forEach { FilterChip(kbps == it, { kbps = it }, { Text(app.avefiles.Words.of(app.avefiles.R.string.z_unit_kbps, it.toString())) }) } }
                     Text(Words.of(R.string.x_about_mb, "%.1f".format(app.avefiles.Words.locale(), seconds * kbps / 8000)))
                     OutlinedTextField(title, { title = it }, label = { Text(stringResource(R.string.ui_title)) }, singleLine = true)
                     OutlinedTextField(artist, { artist = it }, label = { Text(stringResource(R.string.ui_artist)) }, singleLine = true)

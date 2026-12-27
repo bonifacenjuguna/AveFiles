@@ -217,7 +217,7 @@
     <string name="display">Экран</string>
     <string name="resumed_at">Продолжено с %1$s</string>
     <string name="start_over">Начать сначала</string>
-    <string name="next_in">Следующее через %1$d</string>
+    <string name="next_in">Следующее через %1$d с</string>
     <string name="replay">Ещё раз</string>
     <string name="play_next_now">Играть следующим</string>
     <string name="more_label">Ещё</string>
@@ -999,15 +999,15 @@
     <string name="w_format">Формат</string>
     <string name="w_keep">Оставить</string>
     <string name="w_scale">Масштабирование</string>
-    <string name="w_any">Любой</string>
+    <string name="w_any">Любая</string>
     <string name="w_page">Страница</string>
     <string name="w_letter">Letter (США)</string>
-    <string name="w_margin">Поля</string>
+    <string name="w_margin">Отступ</string>
     <string name="w_none">Нет</string>
     <string name="w_small">Малый</string>
     <string name="w_wide">Широкий</string>
-    <string name="w_detail">Детализация</string>
-    <string name="w_sharp">Резкость</string>
+    <string name="w_detail">Уровень детализации</string>
+    <string name="w_sharp">Чёткий</string>
     <string name="w_full">Полный</string>
     <string name="w_off">Выкл.</string>
     <string name="w_before">До</string>
@@ -1315,4 +1315,10 @@
     <string name="tag_photo">фото</string>
     <string name="tag_reversed">задом наперёд</string>
     <string name="tag_muted">без звука</string>
+    <string name="z_unit_seconds">%1$s с</string>
+    <string name="z_unit_hz">%1$s Гц</string>
+    <string name="z_unit_khz">%1$s кГц</string>
+    <string name="z_unit_db">%1$s дБ</string>
+    <string name="z_unit_kbps">%1$s кбит/с</string>
+    <string name="z_unit_bytes">%1$s Б</string>
 </resources>

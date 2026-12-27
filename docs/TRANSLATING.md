@@ -64,10 +64,12 @@ Check each of these before releasing a new one.
 | Speeds like "1.5x" and "0,25" ignored the decimal mark | Use `Words.number` | Partly (speed and ± buttons) |
 | A button that shows a shorter word found it by English, and two translations matched | Keep those labels different from every other string | Yes |
 | A counter word followed a size, like Chinese "12 MB items selected" | See what is shown above or before a sentence, not only the string | No |
-| Russian "one" also covers 21 and 31, so a form without the number was wrong | Keep `%d` or `%1$s` in every form | No |
+| Russian "one" also covers 21 and 31, so a form without the number was wrong | Keep `%d` or `%1$s` in every form | Yes |
 | A count joined to an English verb, like "5 files moved out", needs agreement | Word the piece so it works without a verb ending | No |
 | "for %1$s" needs a different case of the count after it | Put the count after a colon | No |
 | Size units typed into Kotlin stayed Latin (KB, MB) | Add the units in `core/Format.kt` and `Studio.kt` | No |
+| Units after a value, like "Hz", "dB" or "s", were typed into Kotlin | Use the `z_unit_` strings | Yes |
+| A countdown had no unit, though the other languages added one | Compare each number-bearing string with the finished languages | No |
 | "They" in the Trash message could refer to one item | Word it without a pronoun | No |
 | Dates used Traditional characters on a Traditional Chinese phone | `Words.locale()` keeps the phone's region only when the script matches too | No |
 

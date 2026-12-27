@@ -288,8 +288,8 @@ fun SoundControls(model: AveFilesViewModel, withSpeed: Boolean = true, padding: 
             sound.levels.forEachIndexed { i, level ->
                 val hz = sound.frequencies[i]
                 Band(
-                    if (hz >= 1000) "${java.text.NumberFormat.getInstance(app.avefiles.Words.locale()).format(hz / 1000.0)} kHz" else "$hz Hz",
-                    "${if (level > 0) "+" else ""}${level / 100} dB",
+                    if (hz >= 1000) app.avefiles.Words.of(app.avefiles.R.string.z_unit_khz, java.text.NumberFormat.getInstance(app.avefiles.Words.locale()).format(hz / 1000.0)) else app.avefiles.Words.of(app.avefiles.R.string.z_unit_hz, hz.toString()),
+                    app.avefiles.Words.of(app.avefiles.R.string.z_unit_db, (if (level > 0) "+" else "") + level / 100),
                     level.toFloat(), sound.lowest.toFloat()..sound.highest.toFloat(), sound.on, Modifier.weight(1f),
                 ) { sound.band(i, it.roundToInt()) }
             }
@@ -300,7 +300,7 @@ fun SoundControls(model: AveFilesViewModel, withSpeed: Boolean = true, padding: 
         HorizontalDivider(color = colors.outlineVariant)
         // Never greyed: the booster works with the equaliser off.
         if (sound.hasBoost) {
-            Level(stringResource(R.string.extra_volume), "+${sound.boost / 100} dB", sound.boost.toFloat(), 0f..app.avefiles.MOST_BOOST.toFloat()) { sound.boostTo(it.roundToInt()) }
+            Level(stringResource(R.string.extra_volume), app.avefiles.Words.of(app.avefiles.R.string.z_unit_db, "+" + sound.boost / 100), sound.boost.toFloat(), 0f..app.avefiles.MOST_BOOST.toFloat()) { sound.boostTo(it.roundToInt()) }
             Text(stringResource(R.string.loud_warning), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
         if (withSpeed) {

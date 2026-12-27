@@ -298,7 +298,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                     }
                     if (bar) LevelBar(level / loud.most, colors.primary, Glyphs.Volume, Modifier.align(Alignment.CenterEnd).offset(x = 20.dp), level.roundToInt())
                     if (hint != 0) Text(
-                        if (hint > 0) "+${hint}s" else "${hint}s",
+                        app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, if (hint > 0) "+$hint" else "$hint"),
                         Modifier.align(if (hint > 0) Alignment.TopEnd else Alignment.TopStart).padding(8.dp),
                         style = MaterialTheme.typography.titleLarge,
                     )

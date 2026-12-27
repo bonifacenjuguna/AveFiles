@@ -23,7 +23,8 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
     print(f"{name}: {len(problems)} problem(s)", *problems, sep="\n  ")
 
 # Names and brands that are meant to stay as they are. Add here only on purpose.
-SAME_AS_ENGLISH = {"app_name", "ui_avefiles", "s_158_pip", "lic_markdown", "w_abc", "m_60_play_store", "ed_nightcore"}
+SAME_AS_ENGLISH = {"app_name", "ui_avefiles", "s_158_pip", "lic_markdown", "w_abc", "m_60_play_store", "ed_nightcore",
+                   "z_unit_seconds", "z_unit_hz", "z_unit_khz", "z_unit_db", "z_unit_kbps", "z_unit_bytes"}
 # Words one language writes the same way as English.
 SAME_IN = {"pt": set("""place_downloads apps playlists zoom lock_one lock_five vt_volume vt_original ed_original ed_mono ed_auto s_42_apps s_109_volume s_156_keyframe w_apps w_fade w_pop w_zoom w_polaroid w_neon w_original w_mono w_noir w_volume w_auto c_days z_c5 z_p0 z_p2 z_p4 z_p5 z_p6 z_p7 z_p8 z_p9 language_bengali""".split()),
     "es": set("""apps lock_one lock_five zoom vt_original ed_original ed_mono ed_auto ed_karaoke s_42_apps w_apps w_audio w_pop w_zoom w_polaroid w_original w_mono w_noir w_sans w_serif w_abc w_auto w_sepia z_c2 z_c5 z_p0 z_p4 z_p6 z_p7 z_p8 z_p9 z_p2 only_audio only_videos details info language_hindi ui_info vt_sticker ed_video s_85_info w_videos w_info w_sticker z_c1 lic_g_video""".split()),
@@ -187,6 +188,23 @@ for f in root.glob("kotlin/**/*.kt"):
     for bad in re.findall(r'"\$\{[\w.]*[sS]peed\}[x×]"|Text\("[-+]\d+\.\d+"\)', text):
         failed = True
         print(f"{f.name}: decimal number without the language's mark, use Words.number: {bad}")
+
+# A unit typed after a value, such as "$hz Hz", stays Latin in every language.
+for f in root.glob("kotlin/**/*.kt"):
+    for bad in re.findall(r'(?:\$\{[^}]*\}|\$\w+|%\.\d+f) ?(?:s|Hz|kHz|dB|kbps|B)(?=["\)])', f.read_text(encoding="utf-8")):
+        failed = True
+        print(f"{f.name}: unit typed into Kotlin, use a z_unit_ string: {bad}")
+
+# A plural form that drops the number is wrong where "one" also means 21, as in Russian.
+number = lambda t: sorted(re.findall(r"%(?:\d\$)?[.\d]*[sdf]", t or ""))
+source = {e.get("name"): number(e[-1].text) for e in ET.parse(root / "res/values/strings.xml").getroot() if e.tag == "plurals"}
+for path in sorted(root.glob("res/values*/strings.xml")):
+    for e in ET.parse(path).getroot():
+        if e.tag == "plurals":
+            for item in e:
+                if number(item.text) != source[e.get("name")]:
+                    failed = True
+                    print(f"{path.parent.name}: plural {e.get('name')} ({item.get('quantity')}) lost its number")
 
 # A rough count: quoted text that starts with a capital and has a space in it.
 left = {}

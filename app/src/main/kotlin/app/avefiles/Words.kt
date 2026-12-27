@@ -36,6 +36,8 @@ object Words {
         var id = R.string.app_name and 0xFFFF0000.toInt()
         while (true) {
             val text = try { here.getString(id) } catch (_: android.content.res.Resources.NotFoundException) { break }
+            // Unit templates would match any label that ends the same way.
+            if (here.getResourceEntryName(id).startsWith("z_unit_")) { id++; continue }
             val plain = source.getString(id)
             // A template writes a literal percent twice; the filled label has it once.
             val parts = text.split(slot).map { it.replace("%%", "%") }
