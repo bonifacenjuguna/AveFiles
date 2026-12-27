@@ -332,8 +332,8 @@ class Player private constructor(private val context: Context) {
                         PlaybackState.ACTION_SKIP_TO_NEXT or PlaybackState.ACTION_SKIP_TO_PREVIOUS or
                         PlaybackState.ACTION_SEEK_TO or PlaybackState.ACTION_STOP,
                 )
-                .addCustomAction("shuffle", "Shuffle", if (shuffled) R.drawable.ic_shuffle_on else R.drawable.ic_shuffle)
-                .addCustomAction("repeat", "Repeat", repeatIcon)
+                .addCustomAction("shuffle", com.aveonix.app.Words.of(com.aveonix.app.R.string.w_shuffle), if (shuffled) R.drawable.ic_shuffle_on else R.drawable.ic_shuffle)
+                .addCustomAction("repeat", com.aveonix.app.Words.of(com.aveonix.app.R.string.w_repeat), repeatIcon)
                 .setState(if (playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED, position.toLong(), if (playing) speed else 0f)
                 .build(),
         )

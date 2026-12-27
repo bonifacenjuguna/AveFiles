@@ -104,11 +104,11 @@ private fun loadApks(context: Context, files: List<FileEntry>): List<Row1> = fil
     val mine = info?.let { PackageInfoCompat.getLongVersionCode(it) }
     val have = found?.second
     val status = when {
-        mine == null -> "Unreadable"
+        mine == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_unreadable)
         have == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_52_not_installed)
-        mine > have -> "Update"
+        mine > have -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_update)
         mine < have -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_53_older_than_installed)
-        else -> "Installed"
+        else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_installed)
     }
     Row1(
         file.path, file.name, "$status · ${Formatter.formatFileSize(context, file.size)}",
@@ -257,7 +257,7 @@ fun AppsPage(model: AveonixViewModel) {
                 )
             }
             PrimaryTabRow(pager.currentPage) {
-                listOf("Installed", "APK files").forEachIndexed { i, label ->
+                listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_installed), "APK files").forEachIndexed { i, label ->
                     Tab(pager.currentPage == i, { scope.launch { pager.animateScrollToPage(i) } }, text = { Text(label) })
                 }
             }
@@ -297,7 +297,7 @@ fun AppsPage(model: AveonixViewModel) {
                     val groups = com.aveonix.core.Headings.runs(rows) { row ->
                         if (unknown) "" else com.aveonix.app.ui.sortHeading(
                             sorting ?: SortOrder.NEWEST, row.name, row.name.substringAfterLast('.', ""),
-                            if (sorting == null) row.installed else row.updated, row.bytes, "Today", "Yesterday",
+                            if (sorting == null) row.installed else row.updated, row.bytes, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_today), com.aveonix.app.Words.of(com.aveonix.app.R.string.w_yesterday),
                         )
                     }
                     groups.forEachIndexed { at, (heading, group) ->
@@ -340,12 +340,12 @@ fun AppsPage(model: AveonixViewModel) {
             row.name, row.note,
             { row.logo?.let { Image(it.asImageBitmap(), null, Modifier.size(44.dp)) } },
             listOfNotNull(
-                Act("Open", Glyphs.OpenOut) {
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_open), Glyphs.OpenOut) {
                     context.packageManager.getLaunchIntentForPackage(row.id)?.let { context.startActivity(it) }
                         ?: say(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_10_this_app_has_no_screen_to_open))
                 },
                 Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_55_app_settings), Glyphs.Sliders) { AppStats.openInfo(context, row.id) },
-                Act("Details", Glyphs.Info) { details = row },
+                Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_details), Glyphs.Info) { details = row },
                 Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_56_share_apk), Glyphs.Share) { share(listOf(row)) },
                 Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_57_save_apk), Glyphs.Save) {
                     scope.launch {
@@ -353,7 +353,7 @@ fun AppsPage(model: AveonixViewModel) {
                         say(when {
                             saved == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_58_could_not_save)
                             row.split -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_59_saved_the_base_apk_only_this_a)
-                            else -> "Saved to Download/Aveonix"
+                            else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_saved_to_download_aveonix)
                         })
                     }
                 },
@@ -363,7 +363,7 @@ fun AppsPage(model: AveonixViewModel) {
                 Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_61_copy_package_name), Glyphs.Clipboard) {
                     context.getSystemService(ClipboardManager::class.java).setPrimaryClip(ClipData.newPlainText("package", row.id))
                 },
-                if (row.system) null else Act("Uninstall", Glyphs.Trash) { queue = listOf(row.id) },
+                if (row.system) null else Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_uninstall), Glyphs.Trash) { queue = listOf(row.id) },
             ),
         ) { card = null }
     }

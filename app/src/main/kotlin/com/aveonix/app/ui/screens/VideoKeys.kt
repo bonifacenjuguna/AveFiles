@@ -5,7 +5,9 @@ import org.json.JSONObject
 import kotlin.math.abs
 
 /** How the picture travels from one keyframe to the next. */
-internal enum class Ease(val label: String) { SMOOTH("Smooth"), LINEAR("Steady"), IN("Speed up"), OUT("Slow down"), HOLD("Jump") }
+internal enum class Ease(val labelId: Int) { SMOOTH(com.aveonix.app.R.string.w_smooth), LINEAR(com.aveonix.app.R.string.w_steady), IN(com.aveonix.app.R.string.w_speed_up), OUT(com.aveonix.app.R.string.w_slow_down), HOLD(com.aveonix.app.R.string.w_jump);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
+}
 
 /** One pose at a moment. A clip uses x, y and size for pan and zoom. */
 internal data class Key(val at: Long, val x: Float, val y: Float, val size: Float, val angle: Float = 0f, val alpha: Float = 1f, val ease: Ease = Ease.SMOOTH)

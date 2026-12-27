@@ -67,10 +67,11 @@ private val Quiet = Color(0xFF1C1C20)
 private val Panel = Color(0xFF101013)
 private val Grey = Color(0xFF8A8A92)
 
-private enum class Tool(val label: String, val icon: ImageVector) {
-    CROP("Crop", Glyphs.Crop), ADJUST("Adjust", Glyphs.Sliders), FILTERS("Filters", Glyphs.Wand),
-    CUTOUT("Cut out", Glyphs.Scissors), DRAW("Draw", Glyphs.Brush), TEXT("Text", Glyphs.Type), STICKER("Sticker", Glyphs.Sticker),
-    FRAME("Frame", Glyphs.Frame), EXPORT("Export", Glyphs.Save),
+private enum class Tool(val labelId: Int, val icon: ImageVector) {
+    CROP(com.aveonix.app.R.string.w_crop, Glyphs.Crop), ADJUST(com.aveonix.app.R.string.w_adjust, Glyphs.Sliders), FILTERS(com.aveonix.app.R.string.w_filters, Glyphs.Wand),
+    CUTOUT(com.aveonix.app.R.string.w_cut_out, Glyphs.Scissors), DRAW(com.aveonix.app.R.string.w_draw, Glyphs.Brush), TEXT(com.aveonix.app.R.string.w_text, Glyphs.Type), STICKER(com.aveonix.app.R.string.w_sticker, Glyphs.Sticker),
+    FRAME(com.aveonix.app.R.string.w_frame, Glyphs.Frame), EXPORT(com.aveonix.app.R.string.w_export, Glyphs.Save);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
 private enum class Grip { REMOVE, TURN, STRETCH }
@@ -194,7 +195,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
     var nextId by remember { mutableStateOf(1L) }
     var zoom by remember { mutableStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
-    var format by remember { mutableStateOf("Auto") }
+    var format by remember { mutableStateOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto)) }
     var quality by remember { mutableStateOf(95f) }
     var comparing by remember { mutableStateOf(false) }
     // The id of the text being typed: 0 is a new text, -1 is the frame caption.
@@ -674,7 +675,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                     }
                     Pills {
                         listOf(
-                            "Free" to null, "Original" to picture?.let { it.width.toFloat() / it.height }, "1:1" to 1f, "4:5" to 0.8f,
+                            com.aveonix.app.Words.of(com.aveonix.app.R.string.w_free) to null, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_original) to picture?.let { it.width.toFloat() / it.height }, "1:1" to 1f, "4:5" to 0.8f,
                             "3:4" to 0.75f, "4:3" to 4f / 3, "3:2" to 1.5f, "16:9" to 16f / 9, "9:16" to 9f / 16,
                         ).forEach { (name, value) ->
                             Pill(name, ratio == value) {
@@ -840,7 +841,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                         val tall = ((h + space.top + space.bottom) * edit.scale / 100).roundToInt()
                         Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_73_saves_as, wide, tall), color = Color.White)
                     }
-                    Pills { listOf("Auto", "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
+                    Pills { listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto), "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
                     Pills { listOf(100, 75, 50, 25).forEach { Pill("$it%", edit.scale == it) { change(edit.copy(scale = it)) } } }
                     Slide(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_74_quality, quality.roundToInt()), quality, 40f..100f, {}) { quality = it }
                 }
@@ -918,7 +919,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
         dismissButton = { com.aveonix.app.ui.IconAct({ exporting = false }, label = stringResource(R.string.s_22_cancel)) },
         text = {
             Column {
-                Pills { listOf("Auto", "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
+                Pills { listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_auto), "JPG", "PNG", "WEBP").forEach { Pill(it, format == it) { format = it } } }
                 Pills { listOf(100, 75, 50, 25).forEach { Pill("$it%", edit.scale == it) { edit = edit.copy(scale = it) } } }
                 Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_74_quality, quality.roundToInt()))
                 RulerBar(quality, { quality = it }, valueRange = 40f..100f)

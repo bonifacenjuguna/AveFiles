@@ -21,7 +21,7 @@ import com.aveonix.app.ui.icons.Glyphs
 internal val Glow = Brush.horizontalGradient(listOf(Color(0xFF7C5CFF), Color(0xFF3B82F6), Color(0xFF22D3EE)))
 
 @Composable
-internal fun ExportButton(enabled: Boolean, label: String = "Export", tap: () -> Unit) {
+internal fun ExportButton(enabled: Boolean, label: String = com.aveonix.app.Words.of(com.aveonix.app.R.string.w_export), tap: () -> Unit) {
     Row(
         Modifier.padding(end = 8.dp).alpha(if (enabled) 1f else 0.4f).clip(CircleShape).background(Glow)
             .clickable(enabled = enabled, onClick = tap)

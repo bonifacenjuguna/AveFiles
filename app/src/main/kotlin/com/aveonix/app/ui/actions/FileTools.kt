@@ -53,7 +53,7 @@ internal fun <T> Picks(label: String, options: List<Pair<T, String>>, chosen: T,
 internal fun Field(value: String, label: String, modifier: Modifier = Modifier.fillMaxWidth(), change: (String) -> Unit) =
     OutlinedTextField(value, change, modifier, singleLine = true, label = { Text(label) }, shape = CircleShape)
 
-private val places = listOf(Place.OFF to "Off", Place.BEFORE to "Before", Place.AFTER to "After")
+private val places = listOf(Place.OFF to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_off), Place.BEFORE to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_before), Place.AFTER to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_after))
 
 @Composable
 fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
@@ -84,12 +84,12 @@ fun RenameSheet(model: AveonixViewModel, paths: List<String>) {
                     Text(stringResource(R.string.ui_match_capitals), Modifier.weight(1f))
                     Switch(rule.matchCase, { rule = rule.copy(matchCase = it) })
                 }
-                Picks("Letters", listOf(LetterCase.KEEP to "Keep", LetterCase.LOWER to "abc", LetterCase.UPPER to "ABC", LetterCase.TITLE to "Abc"), rule.case) { rule = rule.copy(case = it) }
-                Picks("Date", places, rule.date) { rule = rule.copy(date = it) }
-                if (rule.date != Place.OFF) Picks("Format", listOf("yyyy-MM-dd" to "Y-M-D", "dd-MM-yyyy" to "D-M-Y", "yyyyMMdd_HHmm" to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_115_with_time)), rule.datePattern) { rule = rule.copy(datePattern = it) }
-                Picks("Number", places, rule.number) { rule = rule.copy(number = it) }
+                Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_letters), listOf(LetterCase.KEEP to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_keep), LetterCase.LOWER to "abc", LetterCase.UPPER to "ABC", LetterCase.TITLE to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_abc)), rule.case) { rule = rule.copy(case = it) }
+                Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_date), places, rule.date) { rule = rule.copy(date = it) }
+                if (rule.date != Place.OFF) Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_format), listOf("yyyy-MM-dd" to "Y-M-D", "dd-MM-yyyy" to "D-M-Y", "yyyyMMdd_HHmm" to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_115_with_time)), rule.datePattern) { rule = rule.copy(datePattern = it) }
+                Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_number), places, rule.number) { rule = rule.copy(number = it) }
                 if (rule.number != Place.OFF) {
-                    Picks("Digits", listOf(1 to "1", 2 to "01", 3 to "001", 4 to "0001"), rule.digits) { rule = rule.copy(digits = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_digits), listOf(1 to "1", 2 to "01", 3 to "001", 4 to "0001"), rule.digits) { rule = rule.copy(digits = it) }
                     Field(start, stringResource(R.string.s_59_start_at)) { v -> start = v.filter(Char::isDigit).take(6); rule = rule.copy(start = start.toIntOrNull() ?: 1) }
                     Text(stringResource(R.string.ui_numbers_follow_the_order_below), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
@@ -137,15 +137,15 @@ fun CompareSheet(model: AveonixViewModel, paths: List<String>) {
             when {
                 failed -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_118_couldn_u2019t_read_a_file)
                 found == null -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_119_comparing_u2026, (progress * 100).toInt())
-                found.same -> "Identical"
-                else -> "Different"
+                found.same -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_identical)
+                else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_different)
             },
             style = MaterialTheme.typography.headlineSmall,
         )
         if (found == null && !failed) LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(vertical = 8.dp))
         if (found != null) Text(
             if (found.same) stringResource(R.string.s_61_every_byte_matches_even_if_nam)
-            else "First difference at byte ${"%,d".format(found.firstDifference!! + 1)}. ${"%,d".format(found.differing)} positions differ.",
+            else com.aveonix.app.Words.of(com.aveonix.app.R.string.x_differs, "%,d".format(found.firstDifference!! + 1), "%,d".format(found.differing)),
             color = colors.onSurfaceVariant,
         )
         files.forEachIndexed { i, file ->

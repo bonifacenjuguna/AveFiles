@@ -83,15 +83,15 @@ fun FileCard(model: AveonixViewModel) {
     fun open() {
         if (!openWithAnotherApp(context, model.entry(file))) model.show(R.string.no_app_for_file)
     }
-    val first = if (apk) listOf(Act("Install", Glyphs.Download) { open() })
+    val first = if (apk) listOf(Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_install), Glyphs.Download) { open() })
     else listOf(
         Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_108_view_contents), Glyphs.Eye) { if (zip) model.archive = path else model.show(R.string.zip_only) },
         Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_109_extract_here), Glyphs.Extract) { if (zip) model.extract(path) else model.show(R.string.zip_only) },
         Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_97_open_with), Glyphs.OpenOut) { open() },
     )
     val rest = listOf(
-        Act("Info", Glyphs.Info) { model.details = path },
-        Act("Share", Glyphs.Share) { shareFiles(context, listOf(path)) },
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_info), Glyphs.Info) { model.details = path },
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_share), Glyphs.Share) { shareFiles(context, listOf(path)) },
         Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_110_show_in_folder), Glyphs.Browse) {
             val root = model.volumes.firstOrNull { path.startsWith(it.path) }
             if (root != null) {
@@ -102,7 +102,7 @@ fun FileCard(model: AveonixViewModel) {
         },
         Act(stringResource(R.string.move_to_vault), Glyphs.Lock) { model.moveToVault(listOf(path)) },
         Act(stringResource(R.string.hide), Glyphs.Lock) { close(); model.hideFiles(listOf(path)) },
-        Act("Delete", Glyphs.Trash) { model.askDelete(setOf(path)) },
+        Act(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_delete), Glyphs.Trash) { model.askDelete(setOf(path)) },
     )
     ActionCard(
         file.name, Formatter.formatFileSize(context, file.length()),

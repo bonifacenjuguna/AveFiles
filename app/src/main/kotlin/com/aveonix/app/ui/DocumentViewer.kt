@@ -54,10 +54,11 @@ import java.util.zip.ZipFile
 
 fun canViewDocument(name: String) = FileKinds.extensionOf(name).let { it == "pdf" || it == "cbz" || it == "md" || it == "markdown" || it in DocText.extensions }
 
-private enum class Tone(val label: String, val paper: String, val ink: String, val tint: FloatArray?) {
-    DAY("Day", "#ffffff", "#16161a", null),
-    SEPIA("Sepia", "#f4ecd8", "#3b2f20", floatArrayOf(0.96f, 0f, 0f, 0f, 0f, 0f, 0.92f, 0f, 0f, 0f, 0f, 0f, 0.83f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)),
-    NIGHT("Night", "#121216", "#d8d8de", floatArrayOf(-0.85f, 0f, 0f, 0f, 235f, 0f, -0.85f, 0f, 0f, 235f, 0f, 0f, -0.85f, 0f, 235f, 0f, 0f, 0f, 1f, 0f)),
+private enum class Tone(val labelId: Int, val paper: String, val ink: String, val tint: FloatArray?) {
+    DAY(com.aveonix.app.R.string.w_day, "#ffffff", "#16161a", null),
+    SEPIA(com.aveonix.app.R.string.w_sepia, "#f4ecd8", "#3b2f20", floatArrayOf(0.96f, 0f, 0f, 0f, 0f, 0f, 0.92f, 0f, 0f, 0f, 0f, 0f, 0.83f, 0f, 0f, 0f, 0f, 0f, 1f, 0f)),
+    NIGHT(com.aveonix.app.R.string.w_night, "#121216", "#d8d8de", floatArrayOf(-0.85f, 0f, 0f, 0f, 235f, 0f, -0.85f, 0f, 0f, 235f, 0f, 0f, -0.85f, 0f, 235f, 0f, 0f, 0f, 1f, 0f));
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
 /** The page number and the file's own menu entry, set by whichever page is showing. */

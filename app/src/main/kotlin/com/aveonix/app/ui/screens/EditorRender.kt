@@ -24,36 +24,43 @@ internal val WholePicture = Rect(0f, 0f, 1f, 1f)
 private const val BLACK = -16777216
 private const val WHITE = -1
 
-internal enum class Param(val label: String, val low: Float, val high: Float) {
-    EXPOSURE("Exposure", -1f, 1f), BRIGHTNESS("Brightness", -0.4f, 0.4f), CONTRAST("Contrast", -0.5f, 0.5f),
-    SATURATION("Saturation", -1f, 1f), WARMTH("Warmth", -0.3f, 0.3f), TINT("Tint", -0.3f, 0.3f),
-    HUE("Hue", -1f, 1f), FADE("Fade", 0f, 0.4f), VIGNETTE("Vignette", 0f, 1f), GRAIN("Grain", 0f, 1f),
+internal enum class Param(val labelId: Int, val low: Float, val high: Float) {
+    EXPOSURE(com.aveonix.app.R.string.w_exposure, -1f, 1f), BRIGHTNESS(com.aveonix.app.R.string.w_brightness, -0.4f, 0.4f), CONTRAST(com.aveonix.app.R.string.w_contrast, -0.5f, 0.5f),
+    SATURATION(com.aveonix.app.R.string.w_saturation, -1f, 1f), WARMTH(com.aveonix.app.R.string.w_warmth, -0.3f, 0.3f), TINT(com.aveonix.app.R.string.w_tint, -0.3f, 0.3f),
+    HUE(com.aveonix.app.R.string.w_hue, -1f, 1f), FADE(com.aveonix.app.R.string.w_fade, 0f, 0.4f), VIGNETTE(com.aveonix.app.R.string.w_vignette, 0f, 1f), GRAIN(com.aveonix.app.R.string.w_grain, 0f, 1f);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
-internal enum class Look(val label: String, val sat: Float, val r: Float, val g: Float, val b: Float, val lift: Float = 0f) {
-    NONE("Original", 1f, 1f, 1f, 1f), VIVID("Vivid", 1.45f, 1.05f, 1.05f, 1.05f, -8f), PUNCH("Punch", 1.3f, 1.18f, 1.18f, 1.18f, -24f),
-    WARM("Warm", 1.05f, 1.12f, 1.02f, 0.86f), COOL("Cool", 1f, 0.88f, 1f, 1.14f), GOLDEN("Golden", 1.15f, 1.18f, 1.06f, 0.8f),
-    SUNSET("Sunset", 1.2f, 1.22f, 0.94f, 0.82f, 6f), ROSE("Rose", 1f, 1.14f, 0.96f, 1.04f, 4f), TEAL("Teal", 1.1f, 0.86f, 1.06f, 1.08f),
-    FOREST("Forest", 0.9f, 0.92f, 1.08f, 0.9f), DREAM("Dream", 0.92f, 0.96f, 0.94f, 1.02f, 26f), FILM("Film", 0.82f, 1.02f, 0.98f, 0.9f, 18f),
-    FADED("Faded", 0.8f, 0.82f, 0.82f, 0.82f, 36f), MONO("Mono", 0f, 1f, 1f, 1f), SILVER("Silver", 0f, 0.95f, 0.97f, 1.02f, 20f),
-    NOIR("Noir", 0f, 1.35f, 1.35f, 1.35f, -42f), SEPIA("Sepia", 0f, 1.15f, 0.98f, 0.76f, 6f), NIGHT("Night", 0.7f, 0.72f, 0.8f, 1.02f),
+internal enum class Look(val labelId: Int, val sat: Float, val r: Float, val g: Float, val b: Float, val lift: Float = 0f) {
+    NONE(com.aveonix.app.R.string.w_original, 1f, 1f, 1f, 1f), VIVID(com.aveonix.app.R.string.w_vivid, 1.45f, 1.05f, 1.05f, 1.05f, -8f), PUNCH(com.aveonix.app.R.string.w_punch, 1.3f, 1.18f, 1.18f, 1.18f, -24f),
+    WARM(com.aveonix.app.R.string.w_warm, 1.05f, 1.12f, 1.02f, 0.86f), COOL(com.aveonix.app.R.string.w_cool, 1f, 0.88f, 1f, 1.14f), GOLDEN(com.aveonix.app.R.string.w_golden, 1.15f, 1.18f, 1.06f, 0.8f),
+    SUNSET(com.aveonix.app.R.string.w_sunset, 1.2f, 1.22f, 0.94f, 0.82f, 6f), ROSE(com.aveonix.app.R.string.w_rose, 1f, 1.14f, 0.96f, 1.04f, 4f), TEAL(com.aveonix.app.R.string.w_teal, 1.1f, 0.86f, 1.06f, 1.08f),
+    FOREST(com.aveonix.app.R.string.w_forest, 0.9f, 0.92f, 1.08f, 0.9f), DREAM(com.aveonix.app.R.string.w_dream, 0.92f, 0.96f, 0.94f, 1.02f, 26f), FILM(com.aveonix.app.R.string.w_film, 0.82f, 1.02f, 0.98f, 0.9f, 18f),
+    FADED(com.aveonix.app.R.string.w_faded, 0.8f, 0.82f, 0.82f, 0.82f, 36f), MONO(com.aveonix.app.R.string.w_mono, 0f, 1f, 1f, 1f), SILVER(com.aveonix.app.R.string.w_silver, 0f, 0.95f, 0.97f, 1.02f, 20f),
+    NOIR(com.aveonix.app.R.string.w_noir, 0f, 1.35f, 1.35f, 1.35f, -42f), SEPIA(com.aveonix.app.R.string.w_sepia, 0f, 1.15f, 0.98f, 0.76f, 6f), NIGHT(com.aveonix.app.R.string.w_night, 0.7f, 0.72f, 0.8f, 1.02f);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
-internal enum class Pen(val label: String) {
-    BRUSH("Brush"), MARKER("Highlighter"), NEON("Neon"), DASH("Dashed"), ARROW("Arrow"), LINE("Line"),
-    BOX("Box"), OVAL("Oval"), FILL("Solid box"), BLUR("Pixelate"), ERASER("Eraser"),
+internal enum class Pen(val labelId: Int) {
+    BRUSH(com.aveonix.app.R.string.w_brush), MARKER(com.aveonix.app.R.string.w_highlighter), NEON(com.aveonix.app.R.string.w_neon), DASH(com.aveonix.app.R.string.w_dashed), ARROW(com.aveonix.app.R.string.w_arrow), LINE(com.aveonix.app.R.string.w_line),
+    BOX(com.aveonix.app.R.string.w_box), OVAL(com.aveonix.app.R.string.w_oval), FILL(com.aveonix.app.R.string.w_solid_box), BLUR(com.aveonix.app.R.string.w_pixelate), ERASER(com.aveonix.app.R.string.w_eraser);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
-internal enum class TextStyle(val label: String) { SHADOW("Shadow"), PLAIN("Plain"), OUTLINE("Outline"), LABEL("Label"), NEON("Neon") }
-
-internal enum class TextFont(val label: String, val family: String) {
-    SANS("Sans", "sans-serif"), SERIF("Serif", "serif"), SCRIPT("Script", "cursive"),
-    NARROW("Narrow", "sans-serif-condensed"), CODE("Code", "monospace"),
+internal enum class TextStyle(val labelId: Int) { SHADOW(com.aveonix.app.R.string.w_shadow), PLAIN(com.aveonix.app.R.string.w_plain), OUTLINE(com.aveonix.app.R.string.w_outline), LABEL(com.aveonix.app.R.string.w_label), NEON(com.aveonix.app.R.string.w_neon);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
-internal enum class FrameStyle(val label: String) {
-    NONE("None"), SOLID("Border"), ROUNDED("Rounded"), POLAROID("Polaroid"), DOUBLE("Gallery"),
-    LINE("Inset"), FILM("Film"), BLUR("Blur square"),
+internal enum class TextFont(val labelId: Int, val family: String) {
+    SANS(com.aveonix.app.R.string.w_sans, "sans-serif"), SERIF(com.aveonix.app.R.string.w_serif, "serif"), SCRIPT(com.aveonix.app.R.string.w_script, "cursive"),
+    NARROW(com.aveonix.app.R.string.w_narrow, "sans-serif-condensed"), CODE(com.aveonix.app.R.string.w_code, "monospace");
+    val label: String get() = com.aveonix.app.Words.of(labelId)
+}
+
+internal enum class FrameStyle(val labelId: Int) {
+    NONE(com.aveonix.app.R.string.w_none), SOLID(com.aveonix.app.R.string.w_border), ROUNDED(com.aveonix.app.R.string.w_rounded), POLAROID(com.aveonix.app.R.string.w_polaroid), DOUBLE(com.aveonix.app.R.string.w_gallery),
+    LINE(com.aveonix.app.R.string.w_inset), FILM(com.aveonix.app.R.string.w_film), BLUR(com.aveonix.app.R.string.w_blur_square);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
 /** Points and sizes are fractions of the upright picture, so preview and saved file match. */

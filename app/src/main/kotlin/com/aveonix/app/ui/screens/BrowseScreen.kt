@@ -161,11 +161,11 @@ fun BrowseScreen(model: AveonixViewModel, backEnabled: Boolean) {
                         val title = when {
                             volume == null -> folderName(model, stack.current.path)
                             volume.usb -> "OTG"
-                            volume.removable -> "External"
-                            else -> "Internal"
+                            volume.removable -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_external)
+                            else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_internal)
                         }
                         val counts = summary(model, stack.current.path)
-                        val below = if (volume == null) counts else listOfNotNull("Storage", counts).joinToString(" · ")
+                        val below = if (volume == null) counts else listOfNotNull(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_storage), counts).joinToString(" · ")
                         Text(title, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
                         below?.let {
                             Text(it, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
@@ -317,7 +317,7 @@ private fun SelectionHeader(model: AveonixViewModel) {
                     }
                 }
                 if (count == 2 && model.selection.all { java.io.File(it).isFile }) {
-                    DropdownMenuItem({ Text(stringResource(R.string.ui_compare)) }, { more = false; model.compare(model.selection) }, leadingIcon = { com.aveonix.app.ui.iconFor("Compare")?.let { Icon(it, null) } })
+                    DropdownMenuItem({ Text(stringResource(R.string.ui_compare)) }, { more = false; model.compare(model.selection) }, leadingIcon = { com.aveonix.app.ui.iconFor(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_compare))?.let { Icon(it, null) } })
                 }
                 DropdownMenuItem({ Text(stringResource(R.string.hide)) }, { more = false; model.hideFiles(model.selection.toList()) }, leadingIcon = { com.aveonix.app.ui.iconFor(stringResource(R.string.hide))?.let { Icon(it, null) } })
                 DropdownMenuItem({ Text(stringResource(R.string.move_to_vault)) }, { more = false; model.moveToVault(model.selection.toList()) }, leadingIcon = { com.aveonix.app.ui.iconFor(stringResource(R.string.move_to_vault))?.let { Icon(it, null) } })

@@ -7,12 +7,15 @@ import org.json.JSONArray
 import org.json.JSONObject
 
 /** How a clip arrives from the one before it. */
-internal enum class Cross(val label: String) {
-    NONE("Cut"), DISSOLVE("Dissolve"), BLACK("Fade black"), WHITE("Flash"), SLIDE("Slide"),
-    UP("Push up"), WIPE("Wipe"), CIRCLE("Circle"), ZOOM("Zoom"), SPIN("Spin"),
+internal enum class Cross(val labelId: Int) {
+    NONE(com.aveonix.app.R.string.w_cut), DISSOLVE(com.aveonix.app.R.string.w_dissolve), BLACK(com.aveonix.app.R.string.w_fade_black), WHITE(com.aveonix.app.R.string.w_flash), SLIDE(com.aveonix.app.R.string.w_slide),
+    UP(com.aveonix.app.R.string.w_push_up), WIPE(com.aveonix.app.R.string.w_wipe), CIRCLE(com.aveonix.app.R.string.w_circle), ZOOM(com.aveonix.app.R.string.w_zoom), SPIN(com.aveonix.app.R.string.w_spin);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
 }
 
-internal enum class Anim(val label: String) { NONE("Still"), FADE("Fade"), POP("Pop"), RISE("Rise"), TYPE("Typewriter"), PULSE("Pulse") }
+internal enum class Anim(val labelId: Int) { NONE(com.aveonix.app.R.string.w_still), FADE(com.aveonix.app.R.string.w_fade), POP(com.aveonix.app.R.string.w_pop), RISE(com.aveonix.app.R.string.w_rise), TYPE(com.aveonix.app.R.string.w_typewriter), PULSE(com.aveonix.app.R.string.w_pulse);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
+}
 
 /** One piece of the timeline. Times are milliseconds of the file in [path]. */
 internal data class Clip(

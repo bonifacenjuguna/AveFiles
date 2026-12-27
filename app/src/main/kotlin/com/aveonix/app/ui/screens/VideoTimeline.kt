@@ -242,7 +242,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         val above = lastY < 80.dp.toPx()
                         if (above != dropping) haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                         dropping = above
-                        if (above) tip = last to "Join"
+                        if (above) tip = last to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_join)
                     }
                 }
                 // Resting a dragged thing near either side scrolls on.

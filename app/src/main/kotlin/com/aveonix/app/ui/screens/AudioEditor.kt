@@ -249,7 +249,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
         scope.launch {
             var full = false
             val saved = withContext(Dispatchers.IO) {
-                val clean = name.replace('/', '_').ifBlank { "Untitled" }
+                val clean = name.replace('/', '_').ifBlank { com.aveonix.app.Words.of(com.aveonix.app.R.string.w_untitled) }
                 val folder = file.parentFile!!
                 val seconds = (end - start) / 1000.0 / fx.speed
                 val perSecond = if (type == "m4a" || type == "mp3") kbps * 125 else 176_400
@@ -298,7 +298,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
                 val seconds = (end - start) / 1000f / fx.speed
                 if (type == "m4a" || type == "mp3") {
                     Chips { listOf(64, 96, 128, 192, 256, 320).forEach { FilterChip(kbps == it, { kbps = it }, { Text("$it kbps") }) } }
-                    Text("About ${"%.1f".format(seconds * kbps / 8000)} MB")
+                    Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.x_about_mb, "%.1f".format(seconds * kbps / 8000)))
                     OutlinedTextField(title, { title = it }, label = { Text(stringResource(R.string.ui_title)) }, singleLine = true)
                     OutlinedTextField(artist, { artist = it }, label = { Text(stringResource(R.string.ui_artist)) }, singleLine = true)
                     OutlinedTextField(album, { album = it }, label = { Text(stringResource(R.string.ui_album)) }, singleLine = true)
@@ -373,7 +373,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
                 val head = at.toFloat() / total * size.width
                 drawLine(Color(0xFFFFD60A), Offset(head, 0f), Offset(head, size.height), 2.dp.toPx())
             }
-            Text("Keeping ${clock(end - start)} of ${clock(total)} · saves as ${clock(((end - start) / fx.speed).toLong())}", Modifier.padding(top = 8.dp), color = Grey)
+            Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.x_keeping, clock(end - start), clock(total), clock(((end - start) / fx.speed).toLong())), Modifier.padding(top = 8.dp), color = Grey)
             Box(
                 Modifier.padding(vertical = 12.dp).size(54.dp).clip(CircleShape).background(Accent).clickable(enabled = progress == null) { toggle() },
                 Alignment.Center,
@@ -444,7 +444,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             }
         }
         Row(Modifier.fillMaxWidth().padding(vertical = 6.dp), Arrangement.SpaceEvenly) {
-            listOf("Trim" to Glyphs.Scissors, "Presets" to Glyphs.Wand, "Volume" to Glyphs.Volume, "Tune" to Glyphs.Sliders, "Effects" to Glyphs.Sparkles)
+            listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_trim) to Glyphs.Scissors, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_presets) to Glyphs.Wand, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_volume) to Glyphs.Volume, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_tune) to Glyphs.Sliders, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_effects) to Glyphs.Sparkles)
                 .forEachIndexed { i, (name, icon) ->
                     val ink = if (tab == i) Accent else Color.White
                     Column(Modifier.clickable { tab = i }.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {

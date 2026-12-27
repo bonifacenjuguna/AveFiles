@@ -350,7 +350,7 @@ private fun Reclaim(model: AveonixViewModel) {
         val used = mutableSetOf<String>()
         listOf(
             com.aveonix.app.Words.of(com.aveonix.app.R.string.m_173_extra_copies) to copies,
-            "Leftovers" to temporary,
+            com.aveonix.app.Words.of(com.aveonix.app.R.string.w_leftovers) to temporary,
             com.aveonix.app.Words.of(com.aveonix.app.R.string.m_174_extracted_zips) to zips,
             com.aveonix.app.Words.of(com.aveonix.app.R.string.m_175_installers_you_no_longer_need) to installers,
         ).flatMap { (title, items) ->

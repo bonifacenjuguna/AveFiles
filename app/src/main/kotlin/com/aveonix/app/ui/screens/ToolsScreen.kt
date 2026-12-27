@@ -49,18 +49,18 @@ fun ToolsScreen(model: AveonixViewModel, onMenu: () -> Unit) {
         model.storagePage = page
     }
     val tools = listOf(
-        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_182_photo_editor), Glyphs.PhotoStudio) { studio = "photo" },
-        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_183_video_editor), Glyphs.VideoStudio) { studio = "video" },
-        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
-        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
-        ToolEntry("Create", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
-        ToolEntry("Storage", stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
-        ToolEntry("Storage", stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
-        ToolEntry("Storage", stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
-        ToolEntry("Storage", stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
-        ToolEntry("Storage", stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
-        ToolEntry("Privacy", stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
-        ToolEntry("Privacy", com.aveonix.app.Words.of(com.aveonix.app.R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_create), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_182_photo_editor), Glyphs.PhotoStudio) { studio = "photo" },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_create), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_183_video_editor), Glyphs.VideoStudio) { studio = "video" },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_create), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_create), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_create), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_storage), stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_storage), stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_storage), stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
+        ToolEntry(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_privacy), com.aveonix.app.Words.of(com.aveonix.app.R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { it.name.contains(query.trim(), ignoreCase = true) }
     if (hidden) {
         HiddenFiles(model) { hidden = false }

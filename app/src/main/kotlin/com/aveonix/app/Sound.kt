@@ -69,7 +69,7 @@ class Sound(context: Context, session: Int) {
     fun flat() {
         levels = List(count) { 0 }
         bass = 0
-        chosen = presets.indexOf("Flat")
+        chosen = presets.indexOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_flat))
         apply()
     }
 

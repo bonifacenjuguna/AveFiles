@@ -124,7 +124,7 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                 done != null -> {
                     val after = done.made.sumOf { it.length() }
                     Text(
-                        when { done.stopped -> "Stopped"; done.made.isEmpty() -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_122_nothing_was_saved); else -> "Saved ${done.made.size} ${if (done.made.size == 1) "file" else "files"}" },
+                        when { done.stopped -> com.aveonix.app.Words.of(com.aveonix.app.R.string.w_stopped); done.made.isEmpty() -> com.aveonix.app.Words.of(com.aveonix.app.R.string.m_122_nothing_was_saved); else -> com.aveonix.app.Words.of(com.aveonix.app.R.string.x_saved_files, done.made.size) },
                         style = MaterialTheme.typography.headlineSmall,
                     )
                     if (done.made.isNotEmpty()) {
@@ -134,9 +134,9 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                     done.failed.forEach { Text(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_124_couldn_u2019t_do, it), color = colors.error) }
                 }
                 tool == ImageTool.RESIZE -> {
-                    Picks("Format", listOf(PictureFormat.KEEP to "Keep", PictureFormat.JPG to "JPG", PictureFormat.PNG to "PNG", PictureFormat.WEBP to "WebP"), rule.format) { rule = rule.copy(format = it) }
-                    Picks("Scale", listOf(100 to "100%", 75 to "75%", 50 to "50%", 25 to "25%"), rule.percent) { rule = rule.copy(percent = it) }
-                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_125_max_side), listOf(0 to "Any", 3840 to "3840", 1920 to "1920", 1280 to "1280", 800 to "800"), rule.longest) { rule = rule.copy(longest = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_format), listOf(PictureFormat.KEEP to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_keep), PictureFormat.JPG to "JPG", PictureFormat.PNG to "PNG", PictureFormat.WEBP to "WebP"), rule.format) { rule = rule.copy(format = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_scale), listOf(100 to "100%", 75 to "75%", 50 to "50%", 25 to "25%"), rule.percent) { rule = rule.copy(percent = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.m_125_max_side), listOf(0 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_any), 3840 to "3840", 1920 to "1920", 1280 to "1280", 800 to "800"), rule.longest) { rule = rule.copy(longest = it) }
                     if (rule.format != PictureFormat.PNG) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.ui_quality), Modifier.width(76.dp))
                         SeekBar(rule.quality.toFloat(), { rule = rule.copy(quality = it.roundToInt()) }, Modifier.weight(1f), 30f..100f)
@@ -157,9 +157,9 @@ fun ImageSheet(model: AveonixViewModel, tool: ImageTool, paths: List<String>) {
                 }
                 tool == ImageTool.PDF -> {
                     Field(pdf.name, stringResource(R.string.s_66_file_name)) { pdf = pdf.copy(name = it) }
-                    Picks("Page", listOf(PagePaper.A4 to "A4", PagePaper.LETTER to "Letter", PagePaper.PICTURE to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_130_fit_picture)), pdf.paper) { pdf = pdf.copy(paper = it) }
-                    Picks("Margin", listOf(0 to "None", 18 to "Small", 54 to "Wide"), pdf.margin) { pdf = pdf.copy(margin = it) }
-                    Picks("Detail", listOf(1240 to "Small", 2480 to "Sharp", 0 to "Full"), pdf.longest) { pdf = pdf.copy(longest = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_page), listOf(PagePaper.A4 to "A4", PagePaper.LETTER to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_letter), PagePaper.PICTURE to com.aveonix.app.Words.of(com.aveonix.app.R.string.m_130_fit_picture)), pdf.paper) { pdf = pdf.copy(paper = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_margin), listOf(0 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_none), 18 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_small), 54 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_wide)), pdf.margin) { pdf = pdf.copy(margin = it) }
+                    Picks(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_detail), listOf(1240 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_small), 2480 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_sharp), 0 to com.aveonix.app.Words.of(com.aveonix.app.R.string.w_full)), pdf.longest) { pdf = pdf.copy(longest = it) }
                 }
                 else -> {
                     val found by produceState<List<Pair<String, List<String>>>?>(null, files) {

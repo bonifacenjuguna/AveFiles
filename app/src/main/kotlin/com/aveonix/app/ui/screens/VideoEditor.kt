@@ -323,7 +323,7 @@ private fun VideoEditor(model: AveonixViewModel, path: String, close: () -> Unit
                     message = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_31_this_phone_could_not_save_that)
                 } else {
                     val saved = withContext(Dispatchers.IO) {
-                        SafeSave.publish(folder, "${name.replace('/', '_').ifBlank { "Untitled" }}.mp4", journal) { part ->
+                        SafeSave.publish(folder, "${name.replace('/', '_').ifBlank { com.aveonix.app.Words.of(com.aveonix.app.R.string.w_untitled) }}.mp4", journal) { part ->
                             temp.inputStream().use { from -> part.outputStream().use { from.copyTo(it) } }
                             // Taken from the export, so the cover has the text and filters too.
                             runCatching {
@@ -397,7 +397,7 @@ private fun VideoEditor(model: AveonixViewModel, path: String, close: () -> Unit
             if (file == null) message = com.aveonix.app.Words.of(com.aveonix.app.R.string.m_34_that_picture_cannot_be_read) else {
                 val p = editor.project
                 val start = editor.playhead.coerceAtMost((p.duration - 1000).coerceAtLeast(0))
-                val t = Title(editor.newId(), "Photo", true, start, minOf(p.duration, start + 3000), size = 0.2f, image = file.path)
+                val t = Title(editor.newId(), com.aveonix.app.Words.of(com.aveonix.app.R.string.w_photo), true, start, minOf(p.duration, start + 3000), size = 0.2f, image = file.path)
                 editor.change(p.copy(titles = p.titles + t))
                 editor.select(title = t.id)
             }

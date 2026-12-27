@@ -57,7 +57,7 @@ fun DetailsSheet(model: AveonixViewModel) {
                 val date = DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))
                 listOf(
                     R.string.info_size to size,
-                    R.string.info_type to if (file.isDirectory) "Folder" else file.extension.uppercase(),
+                    R.string.info_type to if (file.isDirectory) com.aveonix.app.Words.of(com.aveonix.app.R.string.w_folder) else file.extension.uppercase(),
                     R.string.info_changed to date,
                     R.string.info_location to file.parent.orEmpty(),
                 ).forEach { (label, value) ->

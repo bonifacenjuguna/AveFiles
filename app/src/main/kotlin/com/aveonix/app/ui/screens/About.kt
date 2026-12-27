@@ -106,7 +106,7 @@ private fun AccessSwitches() {
     Column(Modifier.padding(start = 24.dp, end = 24.dp, top = 20.dp, bottom = 24.dp)) {
         Text(stringResource(R.string.ui_your_access), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
         listOf(
-            Triple("Files", files) {
+            Triple(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_files), files) {
                 if (StorageAccess.usesSettingsScreen) StorageAccess.openAllFilesSettings(context)
                 else StorageAccess.openAppDetails(context)
             },

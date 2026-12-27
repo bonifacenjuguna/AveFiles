@@ -53,7 +53,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                     Text(if (chosen.isEmpty()) stringResource(R.string.s_136_add_to_video) else "${chosen.size} selected", style = MaterialTheme.typography.titleLarge)
                 }
                 Row(Modifier.fillMaxWidth()) {
-                    for ((label, value) in listOf("Videos" to false, "Photos" to true)) Text(
+                    for ((label, value) in listOf(com.aveonix.app.Words.of(com.aveonix.app.R.string.w_videos) to false, com.aveonix.app.Words.of(com.aveonix.app.R.string.w_photos) to true)) Text(
                         label, Modifier.weight(1f).clickable { photos = value }.padding(14.dp),
                         color = if (photos == value) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
                         style = MaterialTheme.typography.titleMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center,

@@ -49,17 +49,20 @@ import com.aveonix.core.VaultSecret
 import com.aveonix.core.VaultItem
 import java.util.Date
 
-internal enum class Shelf(val title: String, val kind: FileKind) {
-    PHOTOS("Photos", FileKind.IMAGE),
-    VIDEOS("Videos", FileKind.VIDEO),
-    AUDIO("Audio", FileKind.AUDIO),
-    DOCUMENTS("Documents", FileKind.DOCUMENT),
-    APPS("Apps", FileKind.APP),
-    ARCHIVES("Archives", FileKind.ARCHIVE),
-    OTHER("Other", FileKind.OTHER),
+internal enum class Shelf(val titleId: Int, val kind: FileKind) {
+    PHOTOS(com.aveonix.app.R.string.w_photos, FileKind.IMAGE),
+    VIDEOS(com.aveonix.app.R.string.w_videos, FileKind.VIDEO),
+    AUDIO(com.aveonix.app.R.string.w_audio, FileKind.AUDIO),
+    DOCUMENTS(com.aveonix.app.R.string.w_documents, FileKind.DOCUMENT),
+    APPS(com.aveonix.app.R.string.w_apps, FileKind.APP),
+    ARCHIVES(com.aveonix.app.R.string.w_archives, FileKind.ARCHIVE),
+    OTHER(com.aveonix.app.R.string.w_other, FileKind.OTHER);
+    val title: String get() = com.aveonix.app.Words.of(titleId)
 }
 
-private enum class Order(val label: String) { NEWEST("Newest first"), OLDEST("Oldest first"), NAME("Name"), LARGEST("Largest first") }
+private enum class Order(val labelId: Int) { NEWEST(com.aveonix.app.R.string.w_newest_first), OLDEST(com.aveonix.app.R.string.w_oldest_first), NAME(com.aveonix.app.R.string.w_name), LARGEST(com.aveonix.app.R.string.w_largest_first);
+    val label: String get() = com.aveonix.app.Words.of(labelId)
+}
 
 /** Everything behind the password: categories, their files, adding and viewing. */
 @Composable
