@@ -48,6 +48,8 @@ Check each of these before releasing a new one.
 | Rare file names stayed English: PDF (locked) and (unlocked) copies, saved frames, unnamed shares and ZIPs, recovered items | Search for names built from variables and `?:` fallbacks, including in `core` | Partly |
 | Punctuation was copied from English | Use the language's own full stop and quotes | No |
 
+When adding Indonesian: Android may report the phone's language as `in`, not `id`. Compare it with `Locale("id").language`, not the text `"id"`.
+
 # Planned languages
 
 Spanish, Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

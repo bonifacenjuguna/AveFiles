@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.60.3]
+
+- Fixed: the storage widget redraws when the phone's language changes.
+- Not yet compiled or tested on a phone.
+
 ## [1.60.2]
 
 - Fixed: file names in rare cases follow the app language: locked and unlocked PDF copies, saved video frames, shared files and ZIPs with no name, and recovered items.

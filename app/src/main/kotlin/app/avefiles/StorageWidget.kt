@@ -18,7 +18,7 @@ import android.widget.RemoteViews
 class StorageWidget : AppWidgetProvider() {
     override fun onReceive(context: Context, intent: Intent) {
         super.onReceive(context, intent)
-        if (intent.action != REFRESH) return
+        if (intent.action != REFRESH && intent.action != Intent.ACTION_LOCALE_CHANGED) return
         val manager = AppWidgetManager.getInstance(context)
         onUpdate(context, manager, manager.getAppWidgetIds(ComponentName(context, StorageWidget::class.java)))
     }
