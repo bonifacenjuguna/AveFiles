@@ -1,5 +1,6 @@
 package app.avefiles.ui
 
+import androidx.compose.material3.LocalContentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.defaultMinSize
@@ -102,4 +103,4 @@ internal fun BarIcon(icon: ImageVector, label: String, tint: Color = Color.Unspe
 
 @Composable
 internal fun MenuRow(label: String, icon: ImageVector, act: () -> Unit) =
-    DropdownMenuItem({ Text(label) }, act, leadingIcon = { Icon(icon, null) })
+    DropdownMenuItem({ Text(label) }, act, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })

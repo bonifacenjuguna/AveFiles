@@ -348,8 +348,6 @@
     <string name="cancelled">已取消</string>
     <string name="cancelled_nothing">已取消，未保存任何内容</string>
     <string name="page_colour">页面颜色：%1$s</string>
-    <string name="favourite_add">收藏</string>
-    <string name="favourite_remove">取消收藏</string>
     <string name="language_english_us">英语（美国）</string>
     <string name="language_search">搜索语言</string>
     <string name="language_none">未找到语言</string>

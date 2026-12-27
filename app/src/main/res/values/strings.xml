@@ -369,8 +369,6 @@
     <string name="cancelled">Cancelled</string>
     <string name="cancelled_nothing">Cancelled, nothing was saved</string>
     <string name="page_colour">Page colour: %1$s</string>
-    <string name="favourite_add">Favourite</string>
-    <string name="favourite_remove">Remove favourite</string>
     <string name="language_english_us">English (United States)</string>
     <string name="language_search">Search languages</string>
     <string name="language_none">No languages found</string>

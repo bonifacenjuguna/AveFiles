@@ -221,7 +221,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                     Control(Glyphs.Back, R.string.back_label) { back() }
                     Control(Glyphs.Resize, R.string.minimize, words = false) { shrink() }
                     Spacer(Modifier.weight(1f))
-                    CompositionLocalProvider(LocalContentColor provides if (path in model.favorites) Color(0xFF3B82F6) else ink) {
+                    CompositionLocalProvider(LocalContentColor provides if (path in model.favorites) Glyphs.LikedBlue else ink) {
                         Control(if (path in model.favorites) Glyphs.StarFilled else Glyphs.Star, if (path in model.favorites) R.string.starred else R.string.favorite, words = false) { model.toggleFavorite(path) }
                     }
                     Box {

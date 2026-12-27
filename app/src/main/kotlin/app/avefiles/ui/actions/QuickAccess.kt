@@ -71,7 +71,7 @@ fun DetailsSheet(model: AveFilesViewModel) {
                 }
                 val liked = path in model.favorites
                 FilledTonalButton({ model.toggleFavorite(path) }, Modifier.fillMaxWidth()) {
-                    Icon(if (liked) Glyphs.StarFilled else Glyphs.Star, null, Modifier.size(18.dp), tint = if (liked) Color(0xFF3B82F6) else colors.onSurface)
+                    Icon(if (liked) Glyphs.StarFilled else Glyphs.Star, null, Modifier.size(22.dp), tint = if (liked) Glyphs.LikedBlue else colors.onSurface)
                     Text(stringResource(if (liked) R.string.starred else R.string.favorite), Modifier.padding(start = 8.dp))
                 }
             }

@@ -1,5 +1,6 @@
 package app.avefiles.ui.video
 
+import androidx.compose.material3.LocalContentColor
 import app.avefiles.PlayerActivity
 import app.avefiles.SUBTITLE_TYPES
 import app.avefiles.ui.IconAct
@@ -131,7 +132,7 @@ private fun Scroll(content: @Composable ColumnScope.() -> Unit) =
 @Composable
 private fun Choice(label: String, chosen: Boolean, icon: ImageVector? = null, click: () -> Unit) {
     Row(Modifier.fillMaxWidth().clickable(onClick = click).heightIn(min = 40.dp), verticalAlignment = Alignment.CenterVertically) {
-        if (icon != null) Icon(icon, null, Modifier.padding(end = 12.dp).size(20.dp))
+        if (icon != null) Icon(icon, null, Modifier.padding(end = 12.dp).size(20.dp), tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current)
         Text(label, Modifier.weight(1f), color = if (chosen) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface, maxLines = 2, overflow = TextOverflow.Ellipsis)
         if (chosen) Icon(Glyphs.Check, null, tint = MaterialTheme.colorScheme.primary)
     }

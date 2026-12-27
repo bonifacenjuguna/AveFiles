@@ -132,7 +132,7 @@ fun DocumentViewer(model: AveFilesViewModel) {
                                     if (!openWithAnotherApp(context, model.entry(file))) model.show(R.string.no_app_for_file)
                                 })
                                 val liked = path in model.favorites
-                                MenuRow(stringResource(if (liked) R.string.favourite_remove else R.string.favourite_add), if (liked) Glyphs.StarFilled else Glyphs.Star, pick { model.toggleFavorite(path) })
+                                MenuRow(stringResource(if (liked) R.string.starred else R.string.favorite), if (liked) Glyphs.StarFilled else Glyphs.Star, pick { model.toggleFavorite(path) })
                                 if (paged) MenuRow(if (swipe) stringResource(R.string.s_5_scroll_pages) else stringResource(R.string.s_6_swipe_pages), if (swipe) Glyphs.Rows else Glyphs.Chevron, pick {
                                     swipe = !swipe
                                     saved.edit().putBoolean("swipe", swipe).apply()

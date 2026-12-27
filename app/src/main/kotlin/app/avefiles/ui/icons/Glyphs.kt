@@ -1,6 +1,7 @@
 package app.avefiles.ui.icons
 
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.PathFillType
 import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
@@ -17,8 +18,16 @@ object Glyphs {
     val Menu = glyph("menu", "M4 5h16M4 12h16M4 19h16")
     val Back = glyph("back", "M0 0m15 18-6-6 6-6")
     val Chevron = glyph("chevron", "M0 0m9 18 6-6-6-6")
-    val Star = glyph("like", "M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88ZM7 10v12")
-    val StarFilled = glyph("liked", "M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2a3.13 3.13 0 0 1 3 3.88ZM7 10v12", solid = true)
+    /** The like hand: a rounded cuff with a button and four soft fingers. Drawn for AveFiles, not from Lucide. */
+    private const val CUFF = "M2.1 13.1a2.65 2.65 0 0 1 5.3 0v5.8a2.65 2.65 0 0 1-5.3 0z"
+    private const val HAND = "M9.8 12.5C9.8 11.8 10.1 11.4 10.6 11C11.6 10.1 12.1 8.600 12.500 6.600C12.900 4.900 12.700 2.400 14.700 2.400C16.600 2.400 17.600 4.100 17.400 6.100C17.300 7.300 17 8.300 16.700 9.300H20C21.300 9.300 22.200 9.900 22.200 10.850C22.200 11.600 21.800 12.100 21.200 12.350C21.700 12.600 22 13.200 22 13.900C22 14.600 21.600 15.150 21 15.400C21.400 15.700 21.600 16.200 21.600 16.900C21.600 17.600 21.200 18.200 20.500 18.450C20.800 18.700 20.900 19.100 20.900 19.600C20.900 20.750 19.900 21.550 18.400 21.550H13.600C12.400 21.550 11.400 21.300 10.600 20.750C10.100 20.400 9.800 20 9.800 19.400Z"
+    private const val CREASES = "M17.6 12.35h3.6M17.6 15.4h3.4M17.6 18.45h2.9"
+    private const val BUTTON = "M3.7 18.3a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0z"
+    /** Cut out of the filled hand, so the creases and button stay visible under any tint. */
+    private const val CUTOUTS = "M16.95 11.8h2.5a0.55 0.55 0 0 1 0 1.1h-2.5a0.55 0.55 0 0 1 0 -1.1zM16.95 14.85h2.4a0.55 0.55 0 0 1 0 1.1h-2.4a0.55 0.55 0 0 1 0 -1.1zM16.95 17.9h2a0.55 0.55 0 0 1 0 1.1h-2a0.55 0.55 0 0 1 0 -1.1zM3.6 18.3a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0z"
+    val Star = like("like", solid = false)
+    val StarFilled = like("liked", solid = true)
+    val LikedBlue = Color(0xFF3B82F6)
     val Trash = glyph("trash", "M10 11v6M14 11v6M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M3 6h18M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2")
     val Lock = glyph("lock", "M5 11h14a2 2 0 0 1 2 2v7a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-7a2 2 0 0 1 2 -2zM7 11V7a5 5 0 0 1 10 0v4")
 
@@ -127,6 +136,25 @@ object Glyphs {
         FileKind.ARCHIVE -> Archive
         FileKind.APP -> App
         FileKind.OTHER -> Other
+    }
+
+    private fun like(name: String, solid: Boolean): ImageVector {
+        val ink = SolidColor(Color.Black)
+        val icon = ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        fun line(path: String, width: Float) = icon.addPath(
+            pathData = addPathNodes(path),
+            stroke = ink,
+            strokeLineWidth = width,
+            strokeLineCap = StrokeCap.Round,
+            strokeLineJoin = StrokeJoin.Round,
+        )
+        if (solid) icon.addPath(pathData = addPathNodes(CUFF + HAND + CUTOUTS), pathFillType = PathFillType.EvenOdd, fill = ink)
+        line(CUFF + HAND, 1.7f)
+        if (!solid) {
+            line(CREASES, 1.4f)
+            icon.addPath(pathData = addPathNodes(BUTTON), fill = ink)
+        }
+        return icon.build()
     }
 
     private fun glyph(name: String, path: String, solid: Boolean = false): ImageVector =

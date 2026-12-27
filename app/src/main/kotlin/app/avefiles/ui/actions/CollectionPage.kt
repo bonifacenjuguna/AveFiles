@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import androidx.compose.material3.LocalContentColor
 import app.avefiles.data.isPhoto
 import app.avefiles.ui.selectedSize
 import app.avefiles.ui.sortHeading
@@ -211,7 +212,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                             DropdownMenu(more, { more = false }) {
                                 @Composable
                                 fun item(label: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, act: () -> Unit) =
-                                    DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null) })
+                                    DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
                                 val liked = chosen.isNotEmpty() && chosen.all { it.path in model.favorites }
                                 item(if (liked) R.string.starred else R.string.favorite_short, if (liked) Glyphs.StarFilled else Glyphs.Star) {
                                     chosen.filter { it.path !in model.favorites }.forEach { model.toggleFavorite(it.path) }
@@ -229,7 +230,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                 if (chosen.size > 1) item(R.string.batch_rename, Glyphs.Rename) { model.renaming = chosen.map { it.path }.sorted() }
                                 if (chosen.isNotEmpty() && chosen.all { isPhoto(it.path) }) {
                                     listOf(Triple(Words.of(R.string.m_111_resize_convert), Glyphs.Resize, ImageTool.RESIZE), Triple(Words.of(R.string.m_112_make_pdf), Glyphs.Document, ImageTool.PDF), Triple(Words.of(R.string.m_113_remove_details), Glyphs.Wand, ImageTool.CLEAN)).forEach { (label, icon, tool) ->
-                                        DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, chosen.map { it.path }) }, leadingIcon = { Icon(icon, null) })
+                                        DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, chosen.map { it.path }) }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
                                     }
                                 }
                                 if (chosen.size == 2) DropdownMenuItem({ Text(stringResource(R.string.ui_compare)) }, { more = false; model.compare(chosen.map { it.path }) }, leadingIcon = { Icon(Glyphs.Copy, null) })
@@ -382,7 +383,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                             DropdownMenu(more, { more = false }) {
                                                 @Composable
                                                 fun item(label: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, act: () -> Unit) =
-                                                    DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null) })
+                                                    DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
                                                 item(R.string.open_label, Glyphs.PlayLine) { open(entry) }
                                                 item(R.string.info, Glyphs.Info) { model.details = entry.path }
                                                 if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.setAs = entry.path }

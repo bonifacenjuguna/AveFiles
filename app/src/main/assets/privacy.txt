@@ -8,7 +8,7 @@ List of installed apps: to show your apps and app files, and to share, install o
 App sizes (only if you allow usage access): to show how much space each app uses.
 
 ## What AveFiles saves on your phone
-Your settings, favorites, playlists, search history, watch and listening history, editor drafts, a file index and temporary previews.
+Your settings, liked files, playlists, search history, watch and listening history, editor drafts, a file index and temporary previews.
 Vault files, encrypted, in the app’s private storage.
 Deleted files may be kept in a trash folder on your storage until they are removed.
 

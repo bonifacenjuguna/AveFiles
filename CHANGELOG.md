@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.56.2]
+
+- Changed: new rounder Like and Liked hand with a cuff button, everywhere it appears, including the launcher shortcut.
+- Changed: Liked is blue in every menu, and documents now say Like and Liked like the rest of the app.
+
 ## [1.56.1]
 
 - Fixed: package references after the rename now use imports, so local names cannot shadow them.

@@ -145,7 +145,7 @@ fun Preview(model: AveFilesViewModel, fromPage: Boolean = false) {
                     Press(
                         if (liked) Glyphs.StarFilled else Glyphs.Star,
                         if (liked) R.string.starred else R.string.favorite,
-                        if (liked) Color(0xFF3B82F6) else Color.White,
+                        if (liked) Glyphs.LikedBlue else Color.White,
                     ) { model.toggleFavorite(entry.path) }
                     Box {
                         Press(Glyphs.More, R.string.info) { playing = false; menu = true }
