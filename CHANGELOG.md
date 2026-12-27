@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.60.1]
+
+- Fixed: Portuguese messages that could read wrongly for one item or for a feminine word (deleted, skipped, restored, saved, connected, hidden).
+- Fixed: the PDF margin and detail choices agree in gender, and two "Keep going" buttons no longer say "processing".
+- Not yet compiled or tested on a phone.
+
 ## [1.60.0]
 
 - Added: Portuguese, Brazil (Português), in Settings under Language. Phones set to any Portuguese use it on Device default.

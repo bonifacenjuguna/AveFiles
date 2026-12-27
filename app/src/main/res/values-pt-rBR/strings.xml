@@ -56,7 +56,7 @@
     <plurals name="done_move"><item quantity="one">%d item movido</item><item quantity="many">%d itens movidos</item><item quantity="other">%d itens movidos</item></plurals>
     <plurals name="done_delete"><item quantity="one">%d item removido</item><item quantity="many">%d itens removidos</item><item quantity="other">%d itens removidos</item></plurals>
     <string name="done_kept_both">%1$s. Os nomes já existiam, então ambos foram mantidos.</string>
-    <string name="done_some_failed">%1$s. %2$d não puderam ser concluídos: %3$s</string>
+    <string name="done_some_failed">%1$s. Itens não concluídos: %2$d (%3$s)</string>
     <string name="done_cancelled">Interrompido. Os itens concluídos permanecem; os demais não foram alterados.</string>
     <string name="done_nothing">Já está nesta pasta.</string>
     <string name="problem_name_empty">Digite um nome.</string>
@@ -231,15 +231,15 @@
     <string name="trash_group_today">Em até um dia</string>
     <string name="trash_group_week">Em até uma semana</string>
     <string name="trash_group_later">Mais tarde</string>
-    <string name="trash_on_date">Será excluído %1$s</string>
+    <string name="trash_on_date">Exclusão em %1$s</string>
     <string name="trash_select">Selecionar</string>
     <string name="trash_select_all">Tudo</string>
     <string name="trash_forever">Excluir para sempre</string>
     <string name="trash_keep">Reiniciar contagem</string>
     <string name="trash_cancel_note">Não é possível desfazer.</string>
-    <string name="trash_freed">%1$s liberados</string>
+    <string name="trash_freed">Espaço liberado: %1$s</string>
     <string name="trash_back">Restaurado</string>
-    <string name="trash_partial">%1$d não puderam ser processados</string>
+    <string name="trash_partial">Itens não processados: %1$d</string>
     <string name="trash_clearing">Limpando</string>
     <string name="trash_from">De %1$s</string>
     <plurals name="trash_items"><item quantity="one">%d item</item><item quantity="many">%d itens</item><item quantity="other">%d itens</item></plurals>
@@ -509,7 +509,7 @@
     <string name="vt_speed_value">Velocidade %1$.2f×</string>
     <string name="vt_between">Entre os clipes %1$d e %2$d</string>
     <string name="ed_stop">Parar</string>
-    <string name="ed_keep_going">Continuar processando</string>
+    <string name="ed_keep_going">Prosseguir</string>
     <string name="ed_save">Salvar</string>
     <string name="ed_cancel">Cancelar</string>
     <string name="ed_choose_cover">Escolher capa</string>
@@ -695,7 +695,7 @@
     <string name="s_132_to_front">Trazer para frente</string>
     <string name="s_133_size">Tamanho</string>
     <string name="s_134_write_caption">Escrever legenda</string>
-    <string name="s_135_keep_going">Continuar processando</string>
+    <string name="s_135_keep_going">Prosseguir</string>
     <string name="s_136_add_to_video">Adicionar ao vídeo</string>
     <string name="s_137_choose_at_least_one_video">Escolha pelo menos um vídeo</string>
     <string name="s_138_measuring">Medindo…</string>
@@ -726,7 +726,7 @@
     <string name="m_2_could_not_save_the_copy">Não foi possível salvar a cópia</string>
     <string name="m_3_this_file_changed_elsewhere_sa">Este arquivo foi alterado em outro lugar. Salve uma cópia.</string>
     <string name="m_4_could_not_save_the_original_is">Não foi possível salvar. O original não mudou.</string>
-    <string name="m_5_saved">%1$s salvo</string>
+    <string name="m_5_saved">Salvo: %1$s</string>
     <string name="m_6_saved">Salvo</string>
     <string name="m_7_valid_json_formatted">JSON válido, formatado</string>
     <string name="m_8_not_valid_json">JSON inválido</string>
@@ -738,7 +738,7 @@
     <string name="m_14_could_not_save_this_song">Não foi possível salvar esta música</string>
     <string name="m_15_saved_as">Salvo como %1$s</string>
     <string name="m_16_could_not_read_that_picture">Não foi possível ler essa imagem</string>
-    <string name="m_17_connected_to">%1$s conectado</string>
+    <string name="m_17_connected_to">Conectado: %1$s</string>
     <string name="m_18_saved_smaller_to_fit_this_phon">Salvo em tamanho menor para caber na memória deste celular</string>
     <string name="m_19_pick_one_photo_or_many">Escolha uma ou várias fotos</string>
     <string name="m_20_choose_a_size_format_and_quali">Escolha tamanho, formato e qualidade</string>
@@ -828,7 +828,7 @@
     <string name="m_104_size_largest_first">Tamanho (maiores primeiro)</string>
     <string name="m_105_size_smallest_first">Tamanho (menores primeiro)</string>
     <string name="m_106_sort_by">Ordenar por</string>
-    <string name="m_107_saved_of_to_the_avefiles_folder">%1$s de %2$s salvos na pasta AveFiles em Pictures, Movies, Music, Documents ou Download</string>
+    <string name="m_107_saved_of_to_the_avefiles_folder">Salvos na pasta AveFiles em Pictures, Movies, Music, Documents ou Download: %1$s de %2$s</string>
     <string name="m_108_view_contents">Ver conteúdo</string>
     <string name="m_109_extract_here">Extrair aqui</string>
     <string name="m_110_show_in_folder">Mostrar na pasta</string>
@@ -896,7 +896,7 @@
     <string name="m_175_installers_you_no_longer_need">Instaladores de que você não precisa mais</string>
     <string name="m_176_measuring_u2026_files">Medindo\u2026 %1$s arquivos</string>
     <string name="m_177_all_files">Todos os arquivos</string>
-    <string name="m_179_put_back_of">%1$s de %2$s restaurados</string>
+    <string name="m_179_put_back_of">Itens restaurados: %1$s de %2$s</string>
     <string name="m_180_moved">Itens movidos: %1$s</string>
     <string name="m_182_photo_editor">Editor de fotos</string>
     <string name="m_183_video_editor">Editor de vídeo</string>
@@ -929,10 +929,10 @@
     <string name="w_letter">Carta</string>
     <string name="w_margin">Margem</string>
     <string name="w_none">Nenhuma</string>
-    <string name="w_small">Pequeno</string>
+    <string name="w_small">Pequena</string>
     <string name="w_wide">Larga</string>
-    <string name="w_detail">Detalhamento</string>
-    <string name="w_sharp">Nítido</string>
+    <string name="w_detail">Definição</string>
+    <string name="w_sharp">Nítida</string>
     <string name="w_full">Total</string>
     <string name="w_off">Desativado</string>
     <string name="w_before">Antes</string>
@@ -1062,7 +1062,7 @@
     <string name="x_saved_files">Arquivos salvos: %1$s</string>
     <string name="apk_files">Arquivos APK</string>
     <string name="otg_drive">Unidade OTG</string>
-    <string name="pdf_memory">PDF: memória insuficiente, tente o tamanho Pequeno</string>
+    <string name="pdf_memory">PDF: memória insuficiente, tente a definição Pequena</string>
     <string name="c_sort_by">ORDENAR POR</string>
     <string name="c_shared">Compartilhado com o AveFiles: %1$s</string>
     <string name="c_pictures">Imagens: %1$s</string>
@@ -1076,7 +1076,7 @@
     <plurals name="move_files"><item quantity="one">Mover %1$s arquivo</item><item quantity="many">Mover %1$s arquivos</item><item quantity="other">Mover %1$s arquivos</item></plurals>
     <string name="z_free">%1$s livres</string>
     <string name="z_used">%1$s usados de %2$s</string>
-    <string name="z_gone">%1$s excluídos permanentemente</string>
+    <string name="z_gone">Exclusão permanente: %1$s</string>
     <string name="z_out">para fora do cofre</string>
     <string name="z_in">para o cofre</string>
     <string name="z_space">. Não há espaço para %1$s</string>
@@ -1085,19 +1085,19 @@
     <string name="z_stopped">. Interrompido</string>
     <string name="z_used_name">%1$s · nome já usado</string>
     <string name="z_badname">Nome não permitido. Evite / \\ : * ? \" &lt; &gt; |</string>
-    <string name="z_skip">%1$s serão pulados. Nada será substituído.</string>
+    <string name="z_skip">Itens que serão pulados: %1$s. Nada será substituído.</string>
     <string name="z_sha">"SHA-256 %1$s…  Toque para copiar"</string>
     <string name="z_before">%1$s antes · %2$s agora</string>
     <string name="z_located">%1$s com localização</string>
     <string name="z_nosave">não foi possível salvar</string>
-    <string name="z_disc">%1$s desconectado</string>
+    <string name="z_disc">Desconectado: %1$s</string>
     <string name="z_freeof">%1$s livres de %2$s</string>
-    <string name="z_noread">Não foi possível ler %1$s</string>
+    <string name="z_noread">Não foi possível ler: %1$s</string>
     <string name="z_compress">Compactar</string>
     <string name="z_convert">Converter</string>
     <string name="z_ring">Toque de chamada</string>
     <string name="z_failed">, falhas: %1$s</string>
-    <string name="z_enc">%1$s, criptografado</string>
+    <string name="z_enc">%1$s, com criptografia</string>
     <string name="z_c0">Imagens</string>
     <string name="z_c1">Vídeos</string>
     <string name="z_c2">Áudio</string>
@@ -1132,7 +1132,7 @@
     <string name="z_c31">Valor ausente</string>
     <string name="z_c32">Caractere inesperado</string>
     <string name="z_nopreview">%1$s · Sem prévia para este tipo de arquivo. Use ⋮ para Abrir com.</string>
-    <string name="z_hidden">%1$s · ocultado %2$s</string>
+    <string name="z_hidden">%1$s · ocultado: %2$s</string>
     <string name="z_camera">câmera %1$s</string>
     <string name="z_taken">data da foto</string>
     <string name="z_keeping">Mantendo %1$s</string>
@@ -1172,7 +1172,7 @@
     <string name="language_swahili">Suaíli (Kiswahili)</string>
     <string name="language_coming_soon">Em breve</string>
     <string name="language_coming_soon_note">Previsto para uma atualização futura.</string>
-    <string name="language_soon">Breve</string>
+    <string name="language_soon">Em breve</string>
     <string name="language_device_soon">Seu celular: %1$s. Em breve; por enquanto o AveFiles usa inglês (Reino Unido).</string>
     <string name="language_turkish">Turco (Türkçe)</string>
     <string name="language_vietnamese">Vietnamita (Tiếng Việt)</string>
