@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Only the words that are spelled differently in British English. -->
+<resources>
+    <string name="open_source">Open source licences</string>
+    <string name="organise">Organise Downloads</string>
+    <string name="licence_hide">Hide licence</string>
+    <string name="licence_read">Read %1$s licence</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="cancelled_nothing">Cancelled, nothing was saved</string>
+    <string name="page_colour">Page colour: %1$s</string>
+    <string name="favourite_add">Favourite</string>
+    <string name="favourite_remove">Remove favourite</string>
+</resources>
