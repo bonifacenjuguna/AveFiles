@@ -1,6 +1,6 @@
-1.59.2 (translation audit) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Bengali layout, wording and digits; Hindi and Chinese; language switching).
+1.60.0 (Portuguese, Brazil) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Portuguese layout and wording; Bengali layout and digits; Hindi and Chinese; language switching).
 
-Current version: 1.59.2
+Current version: 1.60.0
 
 ## Translation rule (applies to every change)
 

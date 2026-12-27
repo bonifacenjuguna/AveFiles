@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.60.0]
+
+- Added: Portuguese, Brazil (Português), in Settings under Language. Phones set to any Portuguese use it on Device default.
+- Not yet compiled or tested on a phone. The wording has not been reviewed by a native speaker.
+
 ## [1.59.2]
 
 - Fixed: words added to saved file names (copy, edited, new, clean, picture) and the default PDF name follow the app language.

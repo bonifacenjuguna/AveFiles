@@ -42,8 +42,9 @@ Check each of these before releasing a new one.
 | Letter spacing broke Hindi and Bengali script | Check the Home "used" label and other spaced labels | No |
 | Long words were cut off under icons | Check narrow buttons on a phone | No |
 | Privacy and licences pages stayed English | Add `privacy-<lang>.txt` and the `lic_…` strings | Privacy: yes |
+| Sentences built from pieces broke grammar, like "3 items moved" | Read the Kotlin that joins them, and word the pieces so they fit any number and gender | No |
 | Punctuation was copied from English | Use the language's own full stop and quotes | No |
 
 # Planned languages
 
-Spanish, Portuguese (Brazil), Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.
+Spanish, Indonesian, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

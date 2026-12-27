@@ -24,6 +24,8 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
 
 # Names and brands that are meant to stay as they are. Add here only on purpose.
 SAME_AS_ENGLISH = {"app_name", "ui_avefiles", "s_158_pip", "lic_markdown", "w_abc", "m_60_play_store", "ed_nightcore"}
+# Words one language writes the same way as English.
+SAME_IN = {"pt": set("""place_downloads apps playlists zoom lock_one lock_five vt_volume vt_original ed_original ed_mono ed_auto s_42_apps s_109_volume s_156_keyframe w_apps w_fade w_pop w_zoom w_polaroid w_neon w_original w_mono w_noir w_volume w_auto c_days z_c5 z_p0 z_p2 z_p4 z_p5 z_p6 z_p7 z_p8 z_p9 language_bengali""".split())}
 # Plural forms each language must have. Add a language here before translating it.
 FORMS = {code: {"one", "other"} for code in ("bn", "hi", "es", "pt", "it", "fr", "de", "tr", "sw")}
 FORMS |= {code: {"other"} for code in ("zh", "id", "th", "vi")}
@@ -43,7 +45,7 @@ for path in sorted(root.glob("res/values-*/strings.xml")):
             gone = FORMS.get(lang, {"other"}) - {i.get("quantity") for i in e}
             if gone:
                 problems.append(f"plural {key} lacks: {', '.join(sorted(gone))}")
-        elif key not in SAME_AS_ENGLISH and "".join(e.itertext()) == english_tree.get(key) and re.search("[A-Za-z]{2}", english_tree[key]):
+        elif key not in SAME_AS_ENGLISH | SAME_IN.get(lang, set()) and "".join(e.itertext()) == english_tree.get(key) and re.search("[A-Za-z]{2}", english_tree[key]):
             problems.append(f"still English: {key}")
     if problems:
         failed = True

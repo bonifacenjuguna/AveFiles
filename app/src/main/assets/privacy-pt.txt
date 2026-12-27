@@ -1,0 +1,29 @@
+Em vigor desde 26 de dezembro de 2026
+
+O AveFiles é um gerenciador de arquivos. Ele funciona no seu celular e não tem permissão de internet. Não coletamos, recebemos, vendemos nem compartilhamos seus dados.
+
+## O que o AveFiles lê, e por quê
+Arquivos e pastas: para mostrar, abrir, pesquisar, copiar, mover, renomear, excluir e editar, e para encontrar duplicados e arquivos sem uso.
+Lista de apps instalados: para mostrar seus apps e arquivos de apps, e para compartilhar, instalar ou desinstalar quando você pedir.
+Tamanho dos apps (somente se você permitir o acesso ao uso): para mostrar quanto espaço cada app ocupa.
+
+## O que o AveFiles salva no seu celular
+Suas configurações, arquivos curtidos, playlists, histórico de pesquisa, histórico do que você assistiu e ouviu, rascunhos do editor, um índice de arquivos e prévias temporárias.
+Arquivos do cofre, criptografados, no armazenamento privado do app.
+Arquivos excluídos podem ficar em uma pasta de lixeira no seu armazenamento até serem removidos.
+
+## O que sai do seu celular
+O AveFiles não envia nada. Um arquivo só sai do app quando você o compartilha ou abre com outro app. Nesse caso, vale a política de privacidade desse app.
+O backup do Android está desativado para o AveFiles.
+
+## O que o AveFiles não usa
+Nada de internet, câmera, microfone, localização ou contatos. Sem anúncios, análise de dados ou rastreamento.
+O desbloqueio por impressão digital ou rosto é feito pelo Android. O AveFiles nunca recebe sua impressão digital nem seu rosto.
+
+## Suas escolhas
+Ative ou desative o acesso quando quiser em Sobre, na seção Seu acesso.
+Limpe os dados do app ou desinstale o AveFiles para remover o que ele salvou. Isso também exclui o cofre, então tire seus arquivos dele antes. Os arquivos que já estão no seu armazenamento, incluindo a pasta da lixeira, permanecem.
+
+## Alterações e contato
+Se esta política mudar, a data acima muda. Se o AveFiles um dia começar a coletar dados, esta política avisará antes.
+Dúvidas: use o e-mail de contato do desenvolvedor na página do AveFiles no Google Play.

@@ -15,10 +15,10 @@ object AppLanguage {
     const val CHINESE_SIMPLIFIED = "zh-CN"
     const val HINDI = "hi-IN"
     const val BENGALI = "bn"
+    const val PORTUGUESE_BRAZIL = "pt-BR"
 
     // Planned. The language screen lists these, but they cannot be chosen until their strings exist.
     const val SPANISH = "es"
-    const val PORTUGUESE_BRAZIL = "pt-BR"
     const val INDONESIAN = "id"
     const val SWAHILI = "sw"
     const val TURKISH = "tr"
@@ -53,6 +53,8 @@ object AppLanguage {
         if (simplifiedChinese(phone)) return CHINESE_SIMPLIFIED
         if (phone.language == "hi") return HINDI
         if (phone.language == "bn") return BENGALI
+        // Brazilian is the only Portuguese so far, so every Portuguese phone gets it.
+        if (phone.language == "pt") return PORTUGUESE_BRAZIL
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH
     }
 
