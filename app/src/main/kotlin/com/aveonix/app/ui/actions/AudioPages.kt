@@ -247,7 +247,7 @@ private fun Songs(model: AveonixViewModel, paths: List<String>, list: String?) {
                         fun item(label: Int, icon: ImageVector, act: () -> Unit) =
                             DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null) })
                         item(R.string.play_next, Glyphs.NextLine) { model.player.playNext(listOf(song)) }
-                        item(R.string.add_to_playlist, Glyphs.Plus) { model.audioPage = AudioPage.AddTo(listOf(song.path)) }
+                        item(R.string.add_to_playlist, Glyphs.Playlist) { model.audioPage = AudioPage.AddTo(listOf(song.path)) }
                         item(R.string.edit_audio, Glyphs.Scissors) { model.audioEdit = song.path }
                         if (list != null) {
                             item(R.string.move_up, Glyphs.Sort) { library.moveUp(list, song.path) }

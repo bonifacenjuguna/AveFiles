@@ -1,5 +1,6 @@
 package com.aveonix.app
 
+import android.content.Context
 import android.net.Uri
 import androidx.core.content.IntentCompat
 import android.content.Intent
@@ -14,6 +15,14 @@ import androidx.activity.enableEdgeToEdge
 import com.aveonix.app.ui.AveonixApp
 
 open class MainActivity : ComponentActivity() {
+    private var language = ""
+
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        language = AppLanguage.tag(newBase)
+        applyOverrideConfiguration(AppLanguage.override(language))
+    }
+
     private val model: AveonixViewModel by viewModels()
 
     override fun onDestroy() {
@@ -28,6 +37,7 @@ open class MainActivity : ComponentActivity() {
     /** The window in use drives the player, unless another window already has a video open. */
     override fun onResume() {
         super.onResume()
+        if (language != AppLanguage.tag(this)) recreate()
         val owner = PlayerActivity.shared
         if (owner == null || owner === model || owner.video.current == null) claimPlayer()
     }

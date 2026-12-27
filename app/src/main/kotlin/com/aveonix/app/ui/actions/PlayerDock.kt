@@ -223,9 +223,9 @@ private fun FullPlayer(model: AveonixViewModel, shrink: () -> Unit, back: () -> 
                             fun item(label: Int, icon: ImageVector, act: () -> Unit) =
                                 DropdownMenuItem({ Text(stringResource(label)) }, { menu = false; act() }, leadingIcon = { Icon(icon, null) })
                             fun page(to: AudioPage) { shrink(); model.audioPage = to }
-                            item(R.string.add_to_playlist, Glyphs.Plus) { page(AudioPage.AddTo(listOf(path))) }
-                            item(R.string.playlists, Glyphs.Rows) { page(AudioPage.Playlists) }
-                            item(R.string.history, Glyphs.Info) { page(AudioPage.History) }
+                            item(R.string.add_to_playlist, Glyphs.Playlist) { page(AudioPage.AddTo(listOf(path))) }
+                            item(R.string.playlists, Glyphs.Playlist) { page(AudioPage.Playlists) }
+                            item(R.string.history, Glyphs.History) { page(AudioPage.History) }
                             item(R.string.equalizer, Glyphs.Gear) { model.audioPage = AudioPage.Equalizer }
                             item(R.string.edit_audio, Glyphs.Scissors) { shrink(); model.audioEdit = path }
                             item(R.string.share, Glyphs.Share) { com.aveonix.app.data.shareFiles(context, listOf(path)) }

@@ -1,5 +1,7 @@
 package com.aveonix.app.ui.screens
 
+import com.aveonix.app.R
+import androidx.compose.ui.res.stringResource
 import com.aveonix.app.ui.RulerBar
 import com.aveonix.app.ui.fastScroll
 import androidx.compose.foundation.lazy.rememberLazyListState
@@ -70,6 +72,8 @@ fun AudioEditorWindow(model: AveonixViewModel, path: String) {
 @Composable
 private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, busy: (Boolean) -> Unit) {
     val context = LocalContext.current
+    val cancelled = stringResource(R.string.cancelled)
+    val cancelledNothing = stringResource(R.string.cancelled_nothing)
     val scope = rememberCoroutineScope()
     var length by remember { mutableStateOf<Long?>(null) }
     var broken by remember { mutableStateOf(false) }
@@ -225,7 +229,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             progress = null
             busy(false)
             val media = made?.let { runCatching { MediaPlayer().apply { setDataSource(it.path); prepare() } }.getOrNull() }
-            if (media == null) message = if (cancel.get()) "Cancelled" else "Could not preview" else begin(media, 0L)
+            if (media == null) message = if (cancel.get()) cancelled else "Could not preview" else begin(media, 0L)
         }
     }
     fun set(next: Fx) { if (progress == null) { stop(); fx = next; at = start } }
@@ -262,7 +266,7 @@ private fun AudioEditor(model: AveonixViewModel, file: File, close: () -> Unit, 
             }
             progress = null
             busy(false)
-            if (saved == null) message = if (full) "Not enough free space" else if (cancel.get()) "Cancelled, nothing was saved" else "Could not save this song" else {
+            if (saved == null) message = if (full) "Not enough free space" else if (cancel.get()) cancelledNothing else "Could not save this song" else {
                 drafts.edit().remove(file.path).apply()
                 addRecent(context, "audio", saved.path)
                 MediaScannerConnection.scanFile(context, arrayOf(saved.path), null, null)

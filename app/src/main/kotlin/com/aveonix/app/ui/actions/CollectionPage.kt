@@ -205,7 +205,7 @@ fun CollectionPage(model: AveonixViewModel) {
                                 }
                                 if (music.isNotEmpty()) {
                                     item(R.string.play, Glyphs.Play) { model.clearSelection(); model.player.play(music, 0) }
-                                    item(R.string.add_to_playlist, Glyphs.Rows) { model.clearSelection(); model.audioPage = AudioPage.AddTo(music.map { it.path }) }
+                                    item(R.string.add_to_playlist, Glyphs.Playlist) { model.clearSelection(); model.audioPage = AudioPage.AddTo(music.map { it.path }) }
                                     item(R.string.play_next, Glyphs.Plus) { model.clearSelection(); model.player.playNext(music) }
                                     item(R.string.shuffle, Glyphs.Shuffle) { model.clearSelection(); model.player.play(music.shuffled(), 0) }
                                 }
@@ -247,6 +247,8 @@ fun CollectionPage(model: AveonixViewModel) {
                     }
                 }
                 val films = entries.filter { it.kind == FileKind.VIDEO }
+                // Downloads is a folder of files, not something to play through.
+                val downloads = title == R.string.place_downloads
                 // Pages holding several types get one row of filters instead of stacked play buttons.
                 val mixed = search || (present.any { it.kind == FileKind.AUDIO } && present.any { it.kind == FileKind.VIDEO })
                 if (mixed && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -257,12 +259,12 @@ fun CollectionPage(model: AveonixViewModel) {
                         com.aveonix.app.ui.Pick(kind == type, stringResource(label), Glyphs.of(type)) { kind = if (kind == type) null else type; folder = null }
                     }
                 }
-                if (!mixed && songs.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!mixed && !downloads && songs.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button({ model.player.play(songs, 0) }) { Text(stringResource(R.string.play_all)) }
                     OutlinedButton({ model.audioPage = AudioPage.Playlists }) { Text(stringResource(R.string.playlists)) }
                     OutlinedButton({ model.audioPage = AudioPage.History }) { Text(stringResource(R.string.history)) }
                 }
-                if (!mixed && films.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (!mixed && !downloads && films.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button({ model.video.open(films, 0) }) { Text(stringResource(R.string.play_all)) }
                     OutlinedButton({ model.video.open(films.shuffled(), 0) }) { Text(stringResource(R.string.shuffle)) }
                     OutlinedButton({ model.audioPage = AudioPage.Watching }) { Text(stringResource(R.string.continue_watching)) }

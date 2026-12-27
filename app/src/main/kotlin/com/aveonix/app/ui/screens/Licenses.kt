@@ -1,5 +1,7 @@
 package com.aveonix.app.ui.screens
 
+import com.aveonix.app.R
+import androidx.compose.ui.res.stringResource
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -19,18 +21,25 @@ import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.aveonix.app.ui.icons.Glyphs
 
-private class Credit(val name: String, val use: String, val owner: String, val licence: String)
+/** Every outside work in the app. A new one gets a line here, in an existing category or a new one. */
+private class Credit(val group: String, val name: String, val use: String, val owner: String, val licence: String)
 
 private val credits = listOf(
-    Credit("Jetpack Compose and AndroidX", "Screens and app foundations", "The Android Open Source Project", "Apache-2.0"),
-    Credit("Kotlin and coroutines", "The language and background work", "JetBrains s.r.o. and contributors", "Apache-2.0"),
-    Credit("AndroidX Media3", "Video editor preview and export", "The Android Open Source Project", "Apache-2.0"),
-    Credit("PdfBox-Android", "PDF handling. Includes Apache PDFBox, FontBox, Adobe CMaps and Liberation fonts (SIL OFL 1.1)", "Tom Roush, The Apache Software Foundation", "Apache-2.0"),
-    Credit("Bouncy Castle", "Cryptography used by PdfBox-Android", "Copyright (c) 2000-2023 The Legion of the Bouncy Castle Inc.", "MIT"),
-    Credit("commonmark-java", "Markdown", "Copyright (c) 2015, Atlassian Pty Ltd", "BSD-2"),
-    Credit("Lucide", "Icons", "Copyright (c) Lucide Contributors", "ISC"),
-    Credit("Feather", "Icons that Lucide grew from", "Copyright (c) 2013-2022 Cole Bemis", "MIT"),
-) + if (Mp3.ready) listOf(Credit("LAME 3.100", "MP3 encoding, as a separate library. Source: lame.sourceforge.io", "The LAME Project", "LGPL-2")) else emptyList()
+    Credit("App foundations", "Jetpack Compose and AndroidX", "Screens and app foundations", "The Android Open Source Project", "Apache-2.0"),
+    Credit("App foundations", "Kotlin and coroutines", "The language and background work", "JetBrains s.r.o. and contributors", "Apache-2.0"),
+    Credit("App foundations", "Guava", "Shared tools used by Media3", "Copyright (C) The Guava Authors", "Apache-2.0"),
+    Credit("App foundations", "JSpecify", "Code annotations used by the libraries", "Copyright The JSpecify Authors", "Apache-2.0"),
+    Credit("Video", "AndroidX Media3", "Video editor preview and export", "The Android Open Source Project", "Apache-2.0"),
+    Credit("Documents", "PdfBox-Android", "PDF handling, built on Apache PDFBox and FontBox", "Tom Roush, The Apache Software Foundation", "Apache-2.0"),
+    Credit("Documents", "Bouncy Castle", "Cryptography used by PdfBox-Android", "Copyright (c) 2000-2023 The Legion of the Bouncy Castle Inc.", "MIT"),
+    Credit("Documents", "commonmark-java", "Markdown", "Copyright (c) 2015, Atlassian Pty Ltd", "BSD-2"),
+    Credit("Documents", "autolink-java", "Links in Markdown", "Copyright (c) 2015 Robin Stocker", "MIT"),
+    Credit("Fonts and text data", "Liberation fonts", "Stand-in fonts for PDF files", "Copyright (c) 2010 Google Corporation. Copyright (c) 2012 Red Hat, Inc.", "OFL-1.1"),
+    Credit("Fonts and text data", "Adobe CMaps, glyph list and font metrics", "Reading text in PDF files", "Copyright Adobe Systems Incorporated", "BSD-3"),
+    Credit("Fonts and text data", "Unicode data", "Text direction and scripts in PDF files", "Copyright (c) Unicode, Inc.", "Unicode"),
+    Credit("Icons", "Lucide", "Icons", "Copyright (c) Lucide Contributors", "ISC"),
+    Credit("Icons", "Feather", "Icons that Lucide grew from", "Copyright (c) 2013-2022 Cole Bemis", "MIT"),
+) + if (Mp3.ready) listOf(Credit("Sound", "LAME 3.100", "MP3 encoding, as a separate library. Source: lame.sourceforge.io", "The LAME Project", "LGPL-2")) else emptyList()
 
 @Composable
 internal fun Licenses(close: () -> Unit) {
@@ -46,15 +55,8 @@ internal fun Licenses(close: () -> Unit) {
                         Text("Aveonix stands on the work of these people. Thank you.", color = MaterialTheme.colorScheme.primary)
                     }
                 }
-                listOf(
-                    "App foundations" to listOf("Jetpack Compose and AndroidX", "Kotlin and coroutines"),
-                    "Video" to listOf("AndroidX Media3"),
-                    "Documents" to listOf("PdfBox-Android", "Bouncy Castle", "commonmark-java"),
-                    "Icons" to listOf("Lucide", "Feather"),
-                    "Sound" to listOf("LAME 3.100"),
-                ).forEach { (group, names) ->
-                    val members = credits.filter { it.name in names }
-                    if (members.isNotEmpty()) item {
+                credits.groupBy { it.group }.forEach { (group, members) ->
+                    item {
                         Text(group, Modifier.padding(start = 20.dp, top = 18.dp, bottom = 4.dp), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
                         HorizontalDivider(Modifier.padding(horizontal = 20.dp))
                     }
@@ -63,12 +65,12 @@ internal fun Licenses(close: () -> Unit) {
                     Column(Modifier.clickable { shown = if (open) "" else c.name }.padding(horizontal = 20.dp, vertical = 10.dp)) {
                         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(14.dp), Alignment.CenterVertically) {
                             Box(Modifier.size(40.dp).clip(CircleShape).background(MaterialTheme.colorScheme.primaryContainer), Alignment.Center) {
-                                Icon(when (group) { "Documents" -> Glyphs.Document; "Icons" -> Glyphs.Brush; "Sound" -> Glyphs.Audio; "Video" -> Glyphs.Video; else -> Glyphs.Grid }, null, Modifier.size(20.dp))
+                                Icon(when (group) { "Documents" -> Glyphs.Document; "Fonts and text data" -> Glyphs.Code; "Icons" -> Glyphs.Brush; "Sound" -> Glyphs.Audio; "Video" -> Glyphs.Video; else -> Glyphs.Grid }, null, Modifier.size(20.dp))
                             }
                             Column(Modifier.weight(1f)) {
                                 Text(c.name, style = MaterialTheme.typography.titleMedium)
                                 Text(c.use, style = MaterialTheme.typography.bodySmall)
-                                Text(if (open) "Hide licence" else "Read ${c.licence} licence", color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
+                                Text(if (open) stringResource(R.string.licence_hide) else stringResource(R.string.licence_read, c.licence), color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.labelMedium)
                             }
                             Icon(Glyphs.Chevron, null, Modifier.rotate(if (open) -90f else 90f))
                         }

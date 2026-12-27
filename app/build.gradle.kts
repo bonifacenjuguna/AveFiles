@@ -15,8 +15,8 @@ android {
         applicationId = "com.aveonix.app"
         minSdk = 26
         targetSdk = 36
-        versionCode = 68
-        versionName = "1.52.0"
+        versionCode = 70
+        versionName = "1.54.0"
         if (file("src/main/cpp/lame").exists()) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
@@ -45,7 +45,14 @@ android {
         buildConfig = true
     }
 
+    // Both languages are installed, so switching works for Play downloads too.
+    bundle {
+        language { enableSplit = false }
+    }
+
     lint {
+        // The en-GB and en-US folders hold only the words that differ.
+        disable += "MissingTranslation"
         abortOnError = true
         checkDependencies = true
         // New library releases should not fail an unrelated build; Dependabot reports them.

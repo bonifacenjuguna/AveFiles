@@ -1,5 +1,6 @@
 package com.aveonix.app
 
+import android.content.Context
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -21,6 +22,11 @@ import com.aveonix.app.ui.video.VideoScreen
  * the player, and the rest of the app stays in Recents.
  */
 class PlayerActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyOverrideConfiguration(AppLanguage.override(AppLanguage.tag(newBase)))
+    }
+
     private var handedOver = false
     private var inPictureInPicture by mutableStateOf(false)
 

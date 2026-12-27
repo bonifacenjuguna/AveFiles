@@ -15,3 +15,11 @@ Every delivery includes:
 - No cards (Home's existing cards are the only exception), no gradients, no emoji as icons.
 - Change only the pages that were asked for.
 - The full list is in docs/PRODUCT.md, "Design rules".
+
+## Credits (always)
+
+Anything from outside that ships in the app (library, including what a library brings with it, font, icon, sound, image, data or copied code) is credited in the same change:
+
+1. A line in `ui/screens/Licenses.kt`, in its category, or a new category if none fits.
+2. Its licence text in `app/src/main/assets/licenses/`.
+3. A note in `docs/THIRD_PARTY.md`.

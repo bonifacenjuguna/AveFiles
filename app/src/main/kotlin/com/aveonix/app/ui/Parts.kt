@@ -150,6 +150,7 @@ fun iconFor(label: String): ImageVector? {
         has("details", "info") -> Glyphs.Info
         has("vault") -> Glyphs.Lock
         has("hide", "hidden") -> Glyphs.EyeOff
+        has("playlist") -> Glyphs.Playlist
         has("list") -> Glyphs.Rows
         has("grid") -> Glyphs.Grid
         has("audio") -> Glyphs.Audio

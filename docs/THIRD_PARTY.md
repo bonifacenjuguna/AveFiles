@@ -57,3 +57,11 @@ BSD 2-Clause License. Renders Markdown.
 ## AndroidX Media3 1.8.0
 
 Apache License 2.0. Video editor preview and export.
+
+## Also shipped
+
+- autolink-java (MIT), used by commonmark's autolink extension.
+- Guava and JSpecify (Apache 2.0), used by Media3.
+- Bouncy Castle (MIT), Liberation fonts (SIL OFL 1.1), Adobe CMaps, glyph list and font metrics (BSD 3-Clause) and Unicode data (Unicode licence), all through PdfBox-Android.
+
+Full licence texts are in app/src/main/assets/licenses.

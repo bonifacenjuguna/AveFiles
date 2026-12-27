@@ -1,5 +1,6 @@
 package com.aveonix.app
 
+import android.content.Context
 import android.content.ClipData
 import android.content.Intent
 import android.os.Bundle
@@ -13,6 +14,11 @@ import com.aveonix.app.ui.theme.AveonixTheme
 import java.io.File
 
 class PickActivity : ComponentActivity() {
+    override fun attachBaseContext(newBase: Context) {
+        super.attachBaseContext(newBase)
+        applyOverrideConfiguration(AppLanguage.override(AppLanguage.tag(newBase)))
+    }
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         // Never a way around the app lock.

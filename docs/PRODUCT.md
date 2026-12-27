@@ -224,6 +224,8 @@ Design direction: Gallery (your files are the design) plus Deck (layered sheets 
 - Controls float and get out of the way.
 - Big moments for opening and moving; instant response for scrolling.
 - Real thumbnails first.
+- The app’s text is **English (United Kingdom)**: colour, organise, licence.
+- Queue, playlist and audio track each keep their own icon.
 - **No cards.** No boxed, tinted or rounded blocks around rows or sections; use flat rows, spacing and thin dividers. The only exception is the existing Home page cards.
 - **No gradients.** Tool icons are plain black and white circles.
 - **No emoji as icons.** Use the app's own vector glyphs.
@@ -545,3 +547,18 @@ Aveonix is not merely a place to find files. It is where users manage, access an
 - Advanced features should be introduced progressively rather than all at once.
 - The architecture should be modular and maintainable without being unnecessarily complicated.
 - The application should prioritize stability, usability, performance and a polished Android experience.
+
+## Credits (always)
+
+Anything from outside that ships in the app (library, including what a library brings with it, font, icon, sound, image, data or copied code) is credited in the same change:
+
+1. A line in `ui/screens/Licenses.kt`, in its category, or a new category if none fits.
+2. Its licence text in `app/src/main/assets/licenses/`.
+3. A note in `docs/THIRD_PARTY.md`.
+
+## Languages
+
+- The base text is English (United Kingdom). Screen text lives in resources, never typed into the code, so that it can be translated.
+- Every language offered must really change the app. No placeholders.
+- The list is alphabetical, with a search field above it. Device default is the default.
+- A word spelled differently goes in both `values-en-rGB` and `values-en-rUS`.

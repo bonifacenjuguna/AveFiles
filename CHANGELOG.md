@@ -62,6 +62,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Editor history can be cleared one item at a time or all at once.
 - Not yet compiled or tested on a phone.
 
+## [1.54.0]
+
+- English (United States) added. Choosing it changes the app to American spelling.
+- Device default uses American English on phones set to it, otherwise British.
+- Language page has a search field and lists languages alphabetically.
+
+## [1.53.0]
+
+- Downloads no longer shows Play all, Playlists or History.
+- Playlists have their own icon everywhere; audio tracks use a music note; History has a clock.
+- Settings has a Language page: Device default (selected on a new install) or English (United Kingdom), with its flag.
+- Open source licences lists everything the app ships, including autolink-java, Guava, JSpecify, fonts and PDF text data.
+
 ## [1.52.0]
 
 - The video player's lock also holds the screen rotation.

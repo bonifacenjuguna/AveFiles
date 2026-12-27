@@ -74,7 +74,7 @@ internal fun WordButton(
     val bare = !words || icon in listOf(Glyphs.Back, Glyphs.Close, Glyphs.Menu, Glyphs.More, Glyphs.Search, Glyphs.Undo, Glyphs.Redo,
         Glyphs.Play, Glyphs.Pause, Glyphs.Next, Glyphs.Previous)
     val word = when {
-        label.startsWith("Page colour") -> "Colour"
+        label.startsWith("Page colo") -> label.substringAfter("Page ").substringBefore(':').replaceFirstChar { it.uppercase() }
         label.startsWith("Go to the ") -> label.removePrefix("Go to the ").replaceFirstChar { it.uppercase() }
         label == "Find and replace" -> "Find"
         label == "Replace this match" -> "Replace"

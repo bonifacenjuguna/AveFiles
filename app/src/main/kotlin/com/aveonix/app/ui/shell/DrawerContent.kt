@@ -45,6 +45,11 @@ fun DrawerContent(model: AveonixViewModel, progress: () -> Float, onClose: () ->
     var about by rememberSaveable { mutableStateOf(false) }
     var licences by rememberSaveable { mutableStateOf(false) }
     if (licences) com.aveonix.app.ui.screens.Licenses { licences = false }
+    var language by rememberSaveable { mutableStateOf(false) }
+    val choice = com.aveonix.app.AppLanguage.choice(context)
+    if (language) com.aveonix.app.ui.screens.LanguagePage(
+        choice, { tag -> (context as? android.app.Activity)?.let { com.aveonix.app.AppLanguage.choose(it, tag) } },
+    ) { language = false }
     var appLock by rememberSaveable { mutableStateOf(false) }
     val trashBytes by produceState<Long?>(null, model.volumes, model.revision, model.trash) {
         value = withContext(Dispatchers.IO) {
@@ -63,6 +68,11 @@ fun DrawerContent(model: AveonixViewModel, progress: () -> Float, onClose: () ->
         Line(Glyphs.Gear, R.string.settings, null) { settings = !settings }
         AnimatedVisibility(settings) {
             Column(Modifier.padding(horizontal = 8.dp)) {
+                Row(Modifier.fillMaxWidth().clickable { language = true }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Icon(Glyphs.Globe, null, Modifier.padding(end = 12.dp).size(22.dp), tint = colors.primary)
+                    Text(stringResource(R.string.language), Modifier.weight(1f))
+                    Text(com.aveonix.app.ui.screens.languageLabel(choice), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+                }
                 Toggle(R.string.drawer_reduce_motion, model.reduceMotion) { model.chooseReduceMotion(it) }
                 Toggle(R.string.show_hidden, model.showHidden) { model.chooseShowHidden(it) }
                 // Deliberately found only here, and only once a vault exists.

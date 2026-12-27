@@ -1,5 +1,6 @@
 package com.aveonix.app.ui
 
+import androidx.compose.ui.res.stringResource
 import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.pager.HorizontalPager
@@ -115,7 +116,7 @@ fun DocumentViewer(model: AveonixViewModel) {
                         }
                         if (editable) BarIcon(Glyphs.Edit, "Edit") { edit() }
                         if (paged || markdown) {
-                            BarIcon(if (tone == Tone.NIGHT) Glyphs.Moon else if (tone == Tone.SEPIA) Glyphs.Light else Glyphs.Sun, "Page colour: ${tone.label}") {
+                            BarIcon(if (tone == Tone.NIGHT) Glyphs.Moon else if (tone == Tone.SEPIA) Glyphs.Light else Glyphs.Sun, stringResource(R.string.page_colour, tone.label)) {
                                 tone = Tone.entries[(tone.ordinal + 1) % 3]
                                 saved.edit().putInt("tone", tone.ordinal).apply()
                             }
@@ -128,7 +129,7 @@ fun DocumentViewer(model: AveonixViewModel) {
                                     if (!openWithAnotherApp(context, model.entry(file))) model.show(R.string.no_app_for_file)
                                 })
                                 val liked = path in model.favorites
-                                MenuRow(if (liked) "Remove favourite" else "Favourite", if (liked) Glyphs.StarFilled else Glyphs.Star, pick { model.toggleFavorite(path) })
+                                MenuRow(stringResource(if (liked) R.string.favourite_remove else R.string.favourite_add), if (liked) Glyphs.StarFilled else Glyphs.Star, pick { model.toggleFavorite(path) })
                                 if (paged) MenuRow(if (swipe) "Scroll pages" else "Swipe pages", if (swipe) Glyphs.Rows else Glyphs.Chevron, pick {
                                     swipe = !swipe
                                     saved.edit().putBoolean("swipe", swipe).apply()

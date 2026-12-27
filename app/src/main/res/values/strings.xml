@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:locale="en-GB">
     <string name="app_name">Aveonix</string>
 
     <string name="tab_browse">Browse</string>
@@ -358,4 +358,20 @@
     <string name="alarm_set">Alarm sound set</string>
     <string name="set_as_allow">Allow this, then choose Set as again</string>
     <string name="mini_window">Mini window</string>
+    <string name="language">Language</string>
+    <string name="language_device">Device default</string>
+    <string name="language_device_match">Your phone: %1$s</string>
+    <string name="language_device_other">Your phone: %1$s. Not available yet, so Aveonix uses English (United Kingdom).</string>
+    <string name="language_all">Languages</string>
+    <string name="language_english_gb">English (United Kingdom)</string>
+    <string name="licence_hide">Hide licence</string>
+    <string name="licence_read">Read %1$s licence</string>
+    <string name="cancelled">Cancelled</string>
+    <string name="cancelled_nothing">Cancelled, nothing was saved</string>
+    <string name="page_colour">Page colour: %1$s</string>
+    <string name="favourite_add">Favourite</string>
+    <string name="favourite_remove">Remove favourite</string>
+    <string name="language_english_us">English (United States)</string>
+    <string name="language_search">Search languages</string>
+    <string name="language_none">No languages found</string>
 </resources>
