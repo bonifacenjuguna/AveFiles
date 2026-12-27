@@ -1215,4 +1215,20 @@
     <string name="z_colon">Expected :</string>
     <string name="z_comma">Expected , or %1$s</string>
     <string name="doc_unreadable">This file is too large or can’t be read.</string>
+    <string name="language_spanish">Spanish (Español)</string>
+    <string name="language_portuguese_brazil">Portuguese, Brazil (Português)</string>
+    <string name="language_indonesian">Indonesian (Bahasa Indonesia)</string>
+    <string name="language_bengali">Bengali (বাংলা)</string>
+    <string name="language_swahili">Swahili (Kiswahili)</string>
+    <string name="language_coming_soon">Coming soon</string>
+    <string name="language_coming_soon_note">Planned for a later update.</string>
+    <string name="language_soon">Soon</string>
+    <string name="language_device_soon">Your phone: %1$s. Coming soon, so for now AveFiles uses English (United Kingdom).</string>
+    <string name="language_turkish">Turkish (Türkçe)</string>
+    <string name="language_vietnamese">Vietnamese (Tiếng Việt)</string>
+    <string name="language_russian">Russian (Русский)</string>
+    <string name="language_italian">Italian (Italiano)</string>
+    <string name="language_german">German (Deutsch)</string>
+    <string name="language_french">French (Français)</string>
+    <string name="language_thai">Thai (ไทย)</string>
 </resources>

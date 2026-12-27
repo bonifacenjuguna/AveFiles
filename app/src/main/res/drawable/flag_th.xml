@@ -1,0 +1,8 @@
+<!-- The flag of Thailand, drawn for AveFiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="16dp"
+    android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#A51931" android:pathData="M0,0h60v30h-60z" />
+    <path android:fillColor="#F4F5F8" android:pathData="M0,5h60v20h-60z" />
+    <path android:fillColor="#2D2A4A" android:pathData="M0,10h60v10h-60z" />
+</vector>

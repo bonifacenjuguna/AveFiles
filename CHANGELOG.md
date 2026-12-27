@@ -4,6 +4,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.58.0]
+
+- Added: a Coming soon panel in Settings under Language, listing Spanish, Portuguese (Brazil), Indonesian, Bengali, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai. They cannot be chosen yet.
+
 ## [1.57.3]
 
 - Fixed: file dates, date headings and "time ago" text followed the phone's language instead of the app's.

@@ -11,6 +11,9 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.ui.semantics.disabled
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +60,22 @@ private val languages = listOf(
     Language(AppLanguage.HINDI, R.string.language_hindi, R.drawable.flag_in),
 )
 
+// To release one: add its strings, move its line into [languages] and map it in AppLanguage.tag.
+private val planned = listOf(
+    Language(AppLanguage.SPANISH, R.string.language_spanish, R.drawable.flag_es),
+    Language(AppLanguage.PORTUGUESE_BRAZIL, R.string.language_portuguese_brazil, R.drawable.flag_br),
+    Language(AppLanguage.INDONESIAN, R.string.language_indonesian, R.drawable.flag_id),
+    Language(AppLanguage.BENGALI, R.string.language_bengali, R.drawable.flag_bd),
+    Language(AppLanguage.SWAHILI, R.string.language_swahili, R.drawable.flag_tz),
+    Language(AppLanguage.TURKISH, R.string.language_turkish, R.drawable.flag_tr),
+    Language(AppLanguage.VIETNAMESE, R.string.language_vietnamese, R.drawable.flag_vn),
+    Language(AppLanguage.RUSSIAN, R.string.language_russian, R.drawable.flag_ru),
+    Language(AppLanguage.ITALIAN, R.string.language_italian, R.drawable.flag_it),
+    Language(AppLanguage.GERMAN, R.string.language_german, R.drawable.flag_de),
+    Language(AppLanguage.FRENCH, R.string.language_french, R.drawable.flag_fr),
+    Language(AppLanguage.THAI, R.string.language_thai, R.drawable.flag_th),
+)
+
 /** The words for the current choice, as shown in Settings. */
 @Composable
 internal fun languageLabel(choice: String): String =
@@ -73,6 +92,13 @@ internal fun LanguagePage(choice: String, choose: (String) -> Unit, close: () ->
     val shown = languages.map { it to stringResource(it.label) }
         .filter { it.second.contains(query.trim(), ignoreCase = true) }
         .sortedWith { one, other -> collator.compare(one.second, other.second) }
+    val soon = planned.map { it to stringResource(it.label) }
+        .filter { it.second.contains(query.trim(), ignoreCase = true) }
+        .sortedWith { one, other -> collator.compare(one.second, other.second) }
+    val awaited = planned.any {
+        val locale = Locale.forLanguageTag(it.tag)
+        locale.language == phone.language && (locale.country.isEmpty() || locale.country == phone.country)
+    }
     val colors = MaterialTheme.colorScheme
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
@@ -81,7 +107,10 @@ internal fun LanguagePage(choice: String, choose: (String) -> Unit, close: () ->
                 Column(Modifier.verticalScroll(rememberScrollState()).selectableGroup()) {
                     Choice(
                         stringResource(R.string.language_device),
-                        stringResource(if (known) R.string.language_device_match else R.string.language_device_other, name),
+                        stringResource(
+                            if (known) R.string.language_device_match else if (awaited) R.string.language_device_soon else R.string.language_device_other,
+                            name,
+                        ),
                         choice == AppLanguage.DEVICE, { choose(AppLanguage.DEVICE) },
                     ) { Icon(Glyphs.Globe, null, tint = colors.primary) }
                     HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = 8.dp))
@@ -90,7 +119,7 @@ internal fun LanguagePage(choice: String, choose: (String) -> Unit, close: () ->
                         placeholder = { Text(stringResource(R.string.language_search)) }, leadingIcon = { Icon(Glyphs.Search, null) },
                         singleLine = true, shape = CircleShape,
                     )
-                    Text(
+                    if (shown.isNotEmpty()) Text(
                         stringResource(R.string.language_all), Modifier.padding(horizontal = 20.dp, vertical = 8.dp),
                         style = MaterialTheme.typography.titleSmall, color = colors.primary,
                     )
@@ -99,8 +128,39 @@ internal fun LanguagePage(choice: String, choose: (String) -> Unit, close: () ->
                             Image(painterResource(language.flag), null, Modifier.size(32.dp, 16.dp).clip(RoundedCornerShape(2.dp)))
                         }
                     }
-                    if (shown.isEmpty()) Text(stringResource(R.string.language_none), Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
+                    if (soon.isNotEmpty()) ComingSoon(soon)
+                    if (shown.isEmpty() && soon.isEmpty()) Text(stringResource(R.string.language_none), Modifier.padding(horizontal = 20.dp, vertical = 12.dp))
                 }
+            }
+        }
+    }
+}
+
+/** Languages on the way, set apart in their own panel. Nothing here can be tapped. */
+@Composable
+private fun ComingSoon(items: List<Pair<Language, String>>) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier.fillMaxWidth().padding(16.dp).clip(RoundedCornerShape(20.dp))
+            .background(colors.surfaceContainerLow).padding(vertical = 12.dp),
+    ) {
+        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) {
+            Text(stringResource(R.string.language_coming_soon), style = MaterialTheme.typography.titleMedium, color = colors.primary)
+            Text(stringResource(R.string.language_coming_soon_note), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+        }
+        items.forEach { (language, label) ->
+            Row(
+                Modifier.fillMaxWidth().heightIn(min = 56.dp).semantics(mergeDescendants = true) { disabled() }
+                    .padding(horizontal = 16.dp, vertical = 8.dp),
+                Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
+            ) {
+                Image(painterResource(language.flag), null, Modifier.size(32.dp, 16.dp).clip(RoundedCornerShape(2.dp)), alpha = 0.75f)
+                Text(label, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+                Text(
+                    stringResource(R.string.language_soon),
+                    Modifier.clip(CircleShape).background(colors.secondaryContainer).padding(horizontal = 10.dp, vertical = 4.dp),
+                    style = MaterialTheme.typography.labelSmall, color = colors.onSecondaryContainer,
+                )
             }
         }
     }

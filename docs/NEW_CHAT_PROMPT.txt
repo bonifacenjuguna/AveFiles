@@ -1,6 +1,6 @@
 1.57.1 (Hindi leftovers and icons) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI and the phone check find (Hindi layout and wording, Chinese, language switching). Then the new features, starting with swipe clean-up. Follow docs/HANDOFF.md and the design rules in docs/PRODUCT.md.
 
-Current version: 1.57.3
+Current version: 1.58.0
 
 ## Translation rule (applies to every change)
 

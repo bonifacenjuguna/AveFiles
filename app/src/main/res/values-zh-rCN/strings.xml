@@ -1194,4 +1194,20 @@
     <string name="z_colon">应为 “:”</string>
     <string name="z_comma">应为 “,” 或 “%1$s”</string>
     <string name="doc_unreadable">此文件过大或无法读取。</string>
+    <string name="language_spanish">西班牙语（Español）</string>
+    <string name="language_portuguese_brazil">葡萄牙语，巴西（Português）</string>
+    <string name="language_indonesian">印度尼西亚语（Bahasa Indonesia）</string>
+    <string name="language_bengali">孟加拉语（বাংলা）</string>
+    <string name="language_swahili">斯瓦希里语（Kiswahili）</string>
+    <string name="language_coming_soon">即将推出</string>
+    <string name="language_coming_soon_note">将在后续更新中提供。</string>
+    <string name="language_soon">敬请期待</string>
+    <string name="language_device_soon">你的手机：%1$s。该语言即将推出，目前 AveFiles 使用英语（英国）。</string>
+    <string name="language_turkish">土耳其语（Türkçe）</string>
+    <string name="language_vietnamese">越南语（Tiếng Việt）</string>
+    <string name="language_russian">俄语（Русский）</string>
+    <string name="language_italian">意大利语（Italiano）</string>
+    <string name="language_german">德语（Deutsch）</string>
+    <string name="language_french">法语（Français）</string>
+    <string name="language_thai">泰语（ไทย）</string>
 </resources>

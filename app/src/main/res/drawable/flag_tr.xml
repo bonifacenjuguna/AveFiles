@@ -1,0 +1,9 @@
+<!-- The flag of Turkey, drawn for AveFiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="16dp"
+    android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#E30A17" android:pathData="M0,0h60v30h-60z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M13.75,15a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0z" />
+    <path android:fillColor="#E30A17" android:pathData="M17.1,15a6,6 0 1,0 12,0a6,6 0 1,0 -12,0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M27.85,15.00L30.44,14.16L30.44,11.43L32.04,13.64L34.63,12.80L33.03,15.00L34.63,17.20L32.04,16.36L30.44,18.57L30.44,15.84z" />
+</vector>

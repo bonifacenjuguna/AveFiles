@@ -1,0 +1,9 @@
+<!-- The flag of Brazil, drawn for AveFiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="16dp"
+    android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#009C3B" android:pathData="M0,0h60v30h-60z" />
+    <path android:fillColor="#FFDF00" android:pathData="M5,15L30,3L55,15L30,27z" />
+    <path android:fillColor="#002776" android:pathData="M22,15a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z" />
+    <path android:fillColor="#FFFFFF" android:pathData="M22.4,12.6C27.5,11.800000000000001 34,13.5 37.700000000000003,17L37.3,18.1C33.5,14.8 27.3,13.2 22.1,13.9z" />
+</vector>

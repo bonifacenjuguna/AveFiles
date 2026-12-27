@@ -1225,4 +1225,20 @@
     <string name="z_colon">“:” होना चाहिए</string>
     <string name="z_comma">“,” या “%1$s” होना चाहिए</string>
     <string name="doc_unreadable">यह फ़ाइल बहुत बड़ी है या पढ़ी नहीं जा सकती।</string>
+    <string name="language_spanish">स्पेनिश (Español)</string>
+    <string name="language_portuguese_brazil">पुर्तगाली, ब्राज़ील (Português)</string>
+    <string name="language_indonesian">इंडोनेशियाई (Bahasa Indonesia)</string>
+    <string name="language_bengali">बांग्ला (বাংলা)</string>
+    <string name="language_swahili">स्वाहिली (Kiswahili)</string>
+    <string name="language_coming_soon">जल्द आ रही हैं</string>
+    <string name="language_coming_soon_note">आगे के किसी अपडेट में आएँगी।</string>
+    <string name="language_soon">जल्द</string>
+    <string name="language_device_soon">आपका फ़ोन: %1$s। यह भाषा जल्द आएगी, तब तक AveFiles अंग्रेज़ी (यूनाइटेड किंगडम) इस्तेमाल करता है।</string>
+    <string name="language_turkish">तुर्की (Türkçe)</string>
+    <string name="language_vietnamese">वियतनामी (Tiếng Việt)</string>
+    <string name="language_russian">रूसी (Русский)</string>
+    <string name="language_italian">इतालवी (Italiano)</string>
+    <string name="language_german">जर्मन (Deutsch)</string>
+    <string name="language_french">फ़्रेंच (Français)</string>
+    <string name="language_thai">थाई (ไทย)</string>
 </resources>

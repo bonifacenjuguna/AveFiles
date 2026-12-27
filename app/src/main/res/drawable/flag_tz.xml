@@ -1,0 +1,9 @@
+<!-- The flag of Tanzania, drawn for AveFiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="16dp"
+    android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#1EB53A" android:pathData="M0,0H60L0,30z" />
+    <path android:fillColor="#00A3DD" android:pathData="M60,0V30H0z" />
+    <path android:fillColor="#FCD116" android:pathData="M0,30V19L41,0H60V11L19,30z" />
+    <path android:fillColor="#000000" android:pathData="M0,30V22L47,0H60V8L13,30z" />
+</vector>

@@ -15,6 +15,20 @@ object AppLanguage {
     const val CHINESE_SIMPLIFIED = "zh-CN"
     const val HINDI = "hi-IN"
 
+    // Planned. The language screen lists these, but they cannot be chosen until their strings exist.
+    const val SPANISH = "es"
+    const val PORTUGUESE_BRAZIL = "pt-BR"
+    const val INDONESIAN = "id"
+    const val BENGALI = "bn"
+    const val SWAHILI = "sw"
+    const val TURKISH = "tr"
+    const val VIETNAMESE = "vi"
+    const val RUSSIAN = "ru"
+    const val ITALIAN = "it"
+    const val GERMAN = "de"
+    const val FRENCH = "fr"
+    const val THAI = "th"
+
     private fun preferences(context: Context) = context.getSharedPreferences("language", Context.MODE_PRIVATE)
 
     fun choice(context: Context): String = preferences(context).getString("choice", DEVICE) ?: DEVICE

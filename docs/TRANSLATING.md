@@ -12,3 +12,7 @@ Right-to-left languages also need a layout check.
 Never type visible text into Kotlin. Add it to `values/strings.xml` and use `stringResource` or `pluralStringResource`.
 
 Outside composables, use `Words.of(R.string.name, args)`.
+
+# Planned languages
+
+Spanish, Portuguese (Brazil), Indonesian, Bengali, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

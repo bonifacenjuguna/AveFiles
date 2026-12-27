@@ -1,0 +1,7 @@
+<!-- The flag of Vietnam, drawn for AveFiles. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="32dp" android:height="16dp"
+    android:viewportWidth="60" android:viewportHeight="30">
+    <path android:fillColor="#DA251D" android:pathData="M0,0h60v30h-60z" />
+    <path android:fillColor="#FFFF00" android:pathData="M30.00,6.00L32.02,12.22L38.56,12.22L33.27,16.06L35.29,22.28L30.00,18.44L24.71,22.28L26.73,16.06L21.44,12.22L27.98,12.22z" />
+</vector>
