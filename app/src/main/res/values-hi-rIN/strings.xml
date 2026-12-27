@@ -1266,4 +1266,9 @@
     <string name="name_new">नई</string>
     <string name="name_clean">साफ़</string>
     <string name="name_picture">तस्वीर</string>
+    <string name="name_frame">फ़्रेम</string>
+    <string name="name_shared">शेयर</string>
+    <string name="name_extracted">निकाला गया</string>
+    <string name="name_locked">लॉक</string>
+    <string name="name_unlocked">अनलॉक</string>
 </resources>

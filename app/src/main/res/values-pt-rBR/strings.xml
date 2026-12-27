@@ -1206,4 +1206,9 @@
     <string name="name_new">novo</string>
     <string name="name_clean">limpo</string>
     <string name="name_picture">imagem</string>
+    <string name="name_frame">quadro</string>
+    <string name="name_shared">compartilhado</string>
+    <string name="name_extracted">Extraído</string>
+    <string name="name_locked">bloqueado</string>
+    <string name="name_unlocked">desbloqueado</string>
 </resources>

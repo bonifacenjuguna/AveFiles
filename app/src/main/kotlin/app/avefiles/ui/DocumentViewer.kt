@@ -311,10 +311,10 @@ private fun Pdf(model: AveFilesViewModel, path: String, swipe: Boolean, tone: To
     }
     DisposableEffect(password) {
         state.action = if (password.isEmpty()) Words.of(R.string.m_46_set_password) to { asking = !asking }
-        else Words.of(R.string.m_47_save_without_password) to { copy(null, "unlocked") }
+        else Words.of(R.string.m_47_save_without_password) to { copy(null, app.avefiles.Words.of(app.avefiles.R.string.name_unlocked)) }
         onDispose { state.action = null }
     }
-    if (asking) PasswordField(stringResource(R.string.s_16_new_password_for_a_copy), stringResource(R.string.s_17_lock)) { asking = false; copy(it, "locked") }
+    if (asking) PasswordField(stringResource(R.string.s_16_new_password_for_a_copy), stringResource(R.string.s_17_lock)) { asking = false; copy(it, app.avefiles.Words.of(app.avefiles.R.string.name_locked)) }
     Pages(pdf.pageCount, path, swipe, tone, state, onTap) { index ->
         synchronized(lock) {
             if (closed) return@synchronized null

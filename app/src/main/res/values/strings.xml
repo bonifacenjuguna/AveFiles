@@ -1256,4 +1256,9 @@
     <string name="name_new">new</string>
     <string name="name_clean">clean</string>
     <string name="name_picture">picture</string>
+    <string name="name_frame">frame</string>
+    <string name="name_shared">shared</string>
+    <string name="name_extracted">Extracted</string>
+    <string name="name_locked">locked</string>
+    <string name="name_unlocked">unlocked</string>
 </resources>

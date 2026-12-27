@@ -79,7 +79,7 @@ private fun save(context: Context, uri: Uri): Boolean {
         require(uri.scheme == "content")
         val given = context.contentResolver.query(uri, arrayOf(OpenableColumns.DISPLAY_NAME), null, null, null)
             ?.use { if (it.moveToFirst()) it.getString(0) else null }
-        val name = File(given ?: uri.lastPathSegment ?: "shared").name.trimStart('.').ifBlank { "shared" }
+        val name = File(given ?: uri.lastPathSegment ?: app.avefiles.Words.of(app.avefiles.R.string.name_shared)).name.trimStart('.').ifBlank { app.avefiles.Words.of(app.avefiles.R.string.name_shared) }
         val place = when (FileKinds.of(name)) {
             FileKind.IMAGE -> Environment.DIRECTORY_PICTURES
             FileKind.VIDEO -> Environment.DIRECTORY_MOVIES

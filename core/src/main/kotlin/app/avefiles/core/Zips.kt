@@ -15,13 +15,13 @@ object Zips {
      * Unpacks into a new folder beside the archive and never overwrites. A failed or
      * cancelled run removes that folder, so no half-written files remain.
      */
-    fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit): List<File> {
+    fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit, unnamed: String = "Extracted"): List<File> {
         val parent = zip.absoluteFile.parentFile ?: throw IOException("No parent folder")
         ZipFile(zip).use { file ->
             val entries = file.entries().asSequence().toList()
             val total = entries.sumOf { it.size.coerceAtLeast(0L) }.coerceAtLeast(1L)
             if (total > parent.usableSpace) throw IOException("Not enough space")
-            val target = FileNames.free(parent, zip.name.substringBeforeLast('.').ifEmpty { "Extracted" }, true)
+            val target = FileNames.free(parent, zip.name.substringBeforeLast('.').ifEmpty { unnamed }, true)
             if (!target.mkdirs()) throw IOException("Cannot create folder")
             val root = target.canonicalPath + File.separator
             val made = mutableListOf<File>()

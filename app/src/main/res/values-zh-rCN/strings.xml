@@ -1235,4 +1235,9 @@
     <string name="name_new">新</string>
     <string name="name_clean">已清理</string>
     <string name="name_picture">画面</string>
+    <string name="name_frame">截图</string>
+    <string name="name_shared">分享</string>
+    <string name="name_extracted">已解压</string>
+    <string name="name_locked">已加锁</string>
+    <string name="name_unlocked">已解锁</string>
 </resources>

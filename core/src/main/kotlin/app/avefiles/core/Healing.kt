@@ -60,10 +60,10 @@ object Recovery {
      * A half copy is removed, because its source was never touched. A half rename is the only
      * copy there is, so it is given a visible name and never deleted.
      */
-    fun repair(leftover: File): Boolean {
+    fun repair(leftover: File, recovered: String = "Recovered item"): Boolean {
         val parent = leftover.parentFile ?: return false
         return if (leftover.name.startsWith(FileOps.PART)) leftover.deleteRecursively()
-        else leftover.renameTo(FileNames.free(parent, "Recovered item", leftover.isDirectory))
+        else leftover.renameTo(FileNames.free(parent, recovered, leftover.isDirectory))
     }
 }
 

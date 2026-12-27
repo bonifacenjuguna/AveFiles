@@ -283,7 +283,7 @@ private fun saveFrame(context: Context, picture: Bitmap): Boolean = runCatching 
     @Suppress("DEPRECATION")
     val folder = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "AveFiles")
     folder.mkdirs()
-    val file = File(folder, "frame_${System.currentTimeMillis()}.jpg")
+    val file = File(folder, "${app.avefiles.Words.of(app.avefiles.R.string.name_frame)}_${System.currentTimeMillis()}.jpg")
     file.outputStream().use { check(picture.compress(Bitmap.CompressFormat.JPEG, 95, it)) }
     MediaScannerConnection.scanFile(context, arrayOf(file.path), null, null)
 }.isSuccess

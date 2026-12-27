@@ -1255,4 +1255,9 @@
     <string name="name_new">নতুন</string>
     <string name="name_clean">পরিষ্কার</string>
     <string name="name_picture">ছবি</string>
+    <string name="name_frame">ফ্রেম</string>
+    <string name="name_shared">শেয়ার</string>
+    <string name="name_extracted">এক্সট্র্যাক্ট</string>
+    <string name="name_locked">লক করা</string>
+    <string name="name_unlocked">আনলক করা</string>
 </resources>

@@ -65,6 +65,12 @@ for f in root.glob("kotlin/**/*.kt"):
         failed = True
         print(f"{f.name}: English in a file name: {bad}")
 
+# English used as a stand-in name, or passed along as a file name label.
+for f in root.glob("kotlin/**/*.kt"):
+    for bad in re.findall(r'if(?:Blank|Empty) \{ "[A-Za-z]{3,}"|\bcopy\([^)\n]*, "[a-z]+"\)', f.read_text(encoding="utf-8")):
+        failed = True
+        print(f"{f.name}: English fallback or file label: {bad}")
+
 def values(path):
     return {e.get("name"): "".join(e.itertext()) for e in ET.parse(path).getroot() if e.tag == "string"}
 

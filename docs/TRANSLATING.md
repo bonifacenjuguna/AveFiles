@@ -45,6 +45,7 @@ Check each of these before releasing a new one.
 | Sentences built from pieces broke grammar, like "3 items moved" | Read the Kotlin that joins them, and word the pieces so they fit any number and gender | No |
 | A count of one met a plural word, like "1 arquivo excluídos" | Where a value is dropped into a sentence, use "Label: value" or a plural resource | No |
 | One word served two labels of different gender or meaning | Search `R.string.<name>` to see every place before translating a short word | No |
+| Rare file names stayed English: PDF (locked) and (unlocked) copies, saved frames, unnamed shares and ZIPs, recovered items | Search for names built from variables and `?:` fallbacks, including in `core` | Partly |
 | Punctuation was copied from English | Use the language's own full stop and quotes | No |
 
 # Planned languages

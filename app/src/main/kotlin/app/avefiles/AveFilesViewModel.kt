@@ -115,7 +115,7 @@ class AveFilesViewModel(
         val folders = journal.interrupted().filter { File(it).isDirectory }
         val broken = folders.flatMap { Recovery.leftovers(File(it)) }
         viewModelScope.launch {
-            val repaired = withContext(Dispatchers.IO) { broken.count { Recovery.repair(it) } }
+            val repaired = withContext(Dispatchers.IO) { broken.count { Recovery.repair(it, app.avefiles.Words.of(app.avefiles.R.string.z_c11)) } }
             folders.filter { Recovery.leftovers(File(it)).isEmpty() }.forEach(journal::forget)
             if (repaired > 0) show(R.string.repaired)
         }
@@ -794,7 +794,7 @@ class AveFilesViewModel(
                     Zips.extract(File(path), {
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { busy = Busy(OpKind.COPY, it) })
+                    }, { busy = Busy(OpKind.COPY, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted))
                 }
             }
             busy = null
