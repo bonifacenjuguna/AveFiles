@@ -1191,4 +1191,12 @@
     <string name="z_music">Music: %1$s</string>
     <string name="z_loop">  (loop)</string>
     <string name="z_recent">Installed (newest first)</string>
+    <string name="photo_location">location</string>
+    <string name="photo_nothing">nothing obvious</string>
+    <string name="short_colour">Colour</string>
+    <string name="short_replace">Replace</string>
+    <string name="short_bigger">Bigger</string>
+    <string name="short_the_start">The start</string>
+    <string name="short_the_end">The end</string>
+    <string name="z_c33">Expected a quoted name</string>
 </resources>

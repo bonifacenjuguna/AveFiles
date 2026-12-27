@@ -654,7 +654,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
                     Choices(listOf(0 to stringResource(R.string.ed_auto), 1 to stringResource(R.string.ed_this_frame), 2 to stringResource(R.string.ed_import)), if (coverImage != null) 2 else if (coverAt != null) 1 else 0) {
                         if (it == 2) pickingCover = true else { coverImage = null; coverAt = if (it == 1) editor.playhead else null }
                     }
-                    Text("$w × $h · about ${"%.0f".format(project.duration / 1000f * (bitrate + 128_000) / 8e6f)} MB · MP4")
+                    Text("$w × $h · ${Words.of(R.string.x_about_mb, "%.0f".format(project.duration / 1000f * (bitrate + 128_000) / 8e6f))} · MP4")
                 }
             },
         )

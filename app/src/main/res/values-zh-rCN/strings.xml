@@ -1170,4 +1170,12 @@
     <string name="z_music">音乐：%1$s</string>
     <string name="z_loop">（循环）</string>
     <string name="z_recent">安装时间（最新优先）</string>
+    <string name="photo_location">位置</string>
+    <string name="photo_nothing">未发现明显信息</string>
+    <string name="short_colour">颜色</string>
+    <string name="short_replace">替换</string>
+    <string name="short_bigger">放大</string>
+    <string name="short_the_start">开头</string>
+    <string name="short_the_end">结尾</string>
+    <string name="z_c33">此处应为带引号的名称</string>
 </resources>

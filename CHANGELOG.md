@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.57.1]
+
+- Fixed: missing or wrong icons on buttons and chips in Hindi and Simplified Chinese.
+- Fixed: long button words, photo details, video size, failed rename count, widget name and track language names now follow the app language.
+
 ## [1.57.0]
 
 - Added: Hindi, in Settings under Language. Phones set to Hindi use it on Device default.

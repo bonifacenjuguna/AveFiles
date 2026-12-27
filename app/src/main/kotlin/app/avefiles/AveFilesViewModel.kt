@@ -543,7 +543,7 @@ class AveFilesViewModel(
             preferences.favorites = favorites
             changed(OpReport(touched = touched))
             val failed = moves.size - done.size
-            val text = (if (undoable) Words.of(R.string.m_84_renamed, done.size) else Words.of(R.string.m_85_put_back, done.size)) + if (failed > 0) ", $failed failed" else ""
+            val text = (if (undoable) Words.of(R.string.m_84_renamed, done.size) else Words.of(R.string.m_85_put_back, done.size)) + if (failed > 0) Words.of(R.string.z_failed, failed.toString()) else ""
             notice = if (undoable && done.isNotEmpty()) Notice.Undo(text) { rename(done.map { (from, to) -> to to from }, undoable = false) }
             else Notice.Plain(text)
         }

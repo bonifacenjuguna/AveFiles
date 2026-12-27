@@ -172,7 +172,8 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
                     val located = found?.count { "location" in it.second } ?: 0
                     Text(if (found == null) stringResource(R.string.s_67_looking_u2026) else if (located > 0) Words.of(R.string.z_located, located) else stringResource(R.string.s_68_no_locations_found))
                     found?.take(30)?.forEach { (name, details) ->
-                        Text("$name: ${details.joinToString().ifEmpty { "nothing obvious" }}", maxLines = 2, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        val shownDetails = details.joinToString { if (it == "location") Words.of(R.string.photo_location) else it }
+                        Text("$name: ${shownDetails.ifEmpty { Words.of(R.string.photo_nothing) }}", maxLines = 2, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                     }
                     Text(stringResource(R.string.ui_jpg_png_and_webp_picture_quality_is_unto), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }

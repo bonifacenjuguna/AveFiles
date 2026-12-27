@@ -64,7 +64,7 @@
     <string name="folder_summary">%1$s · %2$s</string>
     <string name="undo">पहले जैसा करें</string>
     <string name="restored">वापस लाया गया</string>
-    <string name="pause">रोकें</string>
+    <string name="pause">पॉज़ करें</string>
     <string name="resume">फिर शुरू करें</string>
     <string name="clash_title">कुछ नाम यहाँ पहले से हैं</string>
     <string name="clash_body">दोनों रखने पर नई कॉपी में एक संख्या जुड़ती है। छोड़ने पर वे आइटम जहाँ हैं वहीं रहते हैं।</string>
@@ -204,7 +204,7 @@
     <string name="edit_saved">नई तस्वीर के रूप में सेव किया गया</string>
     <string name="edit_failed">तस्वीर सेव नहीं हो सकी</string>
     <string name="edit_discard">आपके बदलाव हटा दें?</string>
-    <string name="edit_discard_yes">हटाएँ</string>
+    <string name="edit_discard_yes">त्यागें</string>
     <string name="edit_keep">बदलाव जारी रखें</string>
     <string name="delete_forever_body">ट्रैश बंद है। ये हमेशा के लिए मिट जाएँगी और वापस नहीं लाई जा सकतीं।</string>
     <string name="trash_settings">ट्रैश सेटिंग</string>
@@ -499,7 +499,7 @@
     <string name="ed_cancel">रद्द करें</string>
     <string name="ed_choose_cover">कवर चुनें</string>
     <string name="ed_close">बंद करें</string>
-    <string name="ed_pause">रोकें</string>
+    <string name="ed_pause">पॉज़ करें</string>
     <string name="ed_play">चलाएँ</string>
     <string name="ed_cut_silence">खामोशी काटें</string>
     <string name="ed_loudest_30s">सबसे तेज़ 30 से॰</string>
@@ -585,7 +585,7 @@
     <string name="s_37_replace_this_match">इस मिलान को बदलें</string>
     <string name="s_38_replace_all">सब बदलें</string>
     <string name="s_39_go">जाएँ</string>
-    <string name="s_40_discard">हटाएँ</string>
+    <string name="s_40_discard">त्यागें</string>
     <string name="s_41_keep_editing">बदलाव जारी रखें</string>
     <string name="s_42_apps">ऐप्स</string>
     <string name="s_43_search">खोजें</string>
@@ -641,7 +641,7 @@
     <string name="s_93_choose_files">फ़ाइलें चुनें</string>
     <string name="s_94_no_preview_for_this_kind_of_fi">इस तरह की फ़ाइल का प्रीव्यू नहीं है। खोलने के लिए इसे बाहर निकालें।</string>
     <string name="s_95_this_file_could_not_be_opened">यह फ़ाइल खोली नहीं जा सकी।</string>
-    <string name="s_96_pause">रोकें</string>
+    <string name="s_96_pause">पॉज़ करें</string>
     <string name="s_97_play">चलाएँ</string>
     <string name="s_98_allowed">अनुमति है</string>
     <string name="s_99_not_allowed">अनुमति नहीं है</string>
@@ -657,7 +657,7 @@
     <string name="s_109_volume">वॉल्यूम</string>
     <string name="s_110_echo">गूँज</string>
     <string name="s_111_card">कार्ड</string>
-    <string name="s_112_free">खाली</string>
+    <string name="s_112_free">मुक्त</string>
     <string name="s_113_continue">जारी रखें</string>
     <string name="s_114_start_over">शुरू से करें</string>
     <string name="s_115_hold_to_see_the_original">मूल देखने के लिए दबाए रखें</string>
@@ -668,8 +668,8 @@
     <string name="s_120_strength">तीव्रता</string>
     <string name="s_121_remove_background">बैकग्राउंड हटाएँ</string>
     <string name="s_122_rub_it_out_by_hand">हाथ से रगड़कर हटाएँ</string>
-    <string name="s_123_erase">मिटाएँ</string>
-    <string name="s_124_bring_back">वापस लाएँ</string>
+    <string name="s_123_erase">इरेज़ करें</string>
+    <string name="s_124_bring_back">लौटाएँ</string>
     <string name="s_125_keep_original">मूल रखें</string>
     <string name="s_126_brush_size">ब्रश का आकार</string>
     <string name="s_127_see_through">आर-पार दिखना</string>
@@ -1201,4 +1201,12 @@
         <item quantity="one">%1$s फ़ाइल ले जाएँ</item>
         <item quantity="other">%1$s फ़ाइलें ले जाएँ</item>
     </plurals>
+    <string name="photo_location">जगह</string>
+    <string name="photo_nothing">कुछ खास नहीं</string>
+    <string name="short_colour">रंग</string>
+    <string name="short_replace">बदलें</string>
+    <string name="short_bigger">बड़ा</string>
+    <string name="short_the_start">शुरुआत</string>
+    <string name="short_the_end">अंत</string>
+    <string name="z_c33">कोट में नाम होना चाहिए</string>
 </resources>
