@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.64.0]
+
+- Added: Turkish (Türkçe), in Settings under Language. Phones set to Turkish use it on Device default.
+- Added: Turkish privacy page.
+- Added: Turkish alphabet order, İ and ı in headings and batch rename.
+- Not yet compiled or tested on a phone.
+
 ## [1.63.3]
 
 - Fixed: the "Fit picture" page size read as a command in Russian, Hindi, Bengali and Portuguese.

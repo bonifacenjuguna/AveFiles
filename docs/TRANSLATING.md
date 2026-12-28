@@ -83,4 +83,4 @@ Vault: Сейф · Trash: Корзина · Archive: Архив · File: фай�
 
 # Planned languages
 
-Swahili, Turkish, Vietnamese, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.
+Swahili, Vietnamese, Italian, German, French and Thai have a tag, flag and name already. To release one, add its `values-*` strings and plurals, move its line from `planned` to `languages` in `ui/screens/Language.kt`, and map it in `AppLanguage.tag`.

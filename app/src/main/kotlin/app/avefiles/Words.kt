@@ -90,5 +90,11 @@ class AveFilesApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Words.app = this
+        AppLanguage.applyLetters(this)
+    }
+
+    override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {
+        super.onConfigurationChanged(newConfig)
+        AppLanguage.applyLetters(this)
     }
 }

@@ -271,13 +271,13 @@ private fun ShelfPage(
         search?.let { typed ->
             OutlinedTextField(
                 typed, { search = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp).autoFocus(),
-                singleLine = true, shape = CircleShape, placeholder = { Text(Words.of(R.string.m_138_search, shelf.title.lowercase())) },
+                singleLine = true, shape = CircleShape, placeholder = { Text(Words.of(R.string.m_138_search, shelf.title.lowercase(Words.locale()))) },
             )
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
             if (shown.isEmpty()) {
                 Column(Modifier.align(Alignment.Center).padding(32.dp), Arrangement.spacedBy(14.dp), Alignment.CenterHorizontally) {
-                    Hero(Glyphs.of(shelf.kind), if (search == null) Words.of(R.string.m_139_no_yet, shelf.title.lowercase()) else stringResource(R.string.s_79_no_matches), if (search == null) stringResource(R.string.s_80_files_you_move_in_appear_here) else stringResource(R.string.s_81_try_another_name))
+                    Hero(Glyphs.of(shelf.kind), if (search == null) Words.of(R.string.m_139_no_yet, shelf.title.lowercase(Words.locale())) else stringResource(R.string.s_79_no_matches), if (search == null) stringResource(R.string.s_80_files_you_move_in_appear_here) else stringResource(R.string.s_81_try_another_name))
                     if (search == null) FilledTonalButton(add) { Text(stringResource(R.string.ui_add_files)) }
                 }
             } else if (grid) {

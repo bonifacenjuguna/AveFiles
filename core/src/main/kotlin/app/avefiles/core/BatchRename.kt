@@ -32,9 +32,9 @@ object BatchRename {
         if (rule.find.isNotEmpty()) stem = stem.replace(rule.find, rule.replace, ignoreCase = !rule.matchCase)
         stem = when (rule.case) {
             LetterCase.KEEP -> stem
-            LetterCase.LOWER -> stem.lowercase()
-            LetterCase.UPPER -> stem.uppercase()
-            LetterCase.TITLE -> stem.split(' ').joinToString(" ") { word -> word.lowercase().replaceFirstChar { it.uppercase() } }
+            LetterCase.LOWER -> stem.lowercase(Letters.casing)
+            LetterCase.UPPER -> stem.uppercase(Letters.casing)
+            LetterCase.TITLE -> stem.split(' ').joinToString(" ") { word -> word.lowercase(Letters.casing).replaceFirstChar { it.toString().uppercase(Letters.casing) } }
         }
         fun add(part: String, place: Place) {
             stem = when {

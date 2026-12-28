@@ -232,7 +232,7 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
                 editor.live(clip.copy(values = if (it == 0f) clip.values - param else clip.values + (param to it)))
             }
             Pills { Param.entries.filter { it != Param.VIGNETTE && it != Param.GRAIN }.forEach { Pill(it.label, param == it, it in clip.values) { param = it } } }
-            Pills { Pill(Words.of(R.string.m_68_clear, param.label.lowercase()), icon = Glyphs.Close) { editor.change(clip.copy(values = clip.values - param)) } }
+            Pills { Pill(Words.of(R.string.m_68_clear, param.label.lowercase(Words.locale())), icon = Glyphs.Close) { editor.change(clip.copy(values = clip.values - param)) } }
         }
         Sheet.EFFECTS -> {
             Drag(editor, stringResource(R.string.vt_vignette), project.vignette, 0f..1f) { editor.project = editor.project.copy(vignette = it) }

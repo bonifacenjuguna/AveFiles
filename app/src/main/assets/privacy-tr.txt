@@ -1,0 +1,30 @@
+26 Aralık 2026 tarihinden itibaren geçerlidir
+Bu bir çeviridir. İngilizce metinden farklı olduğu yerde İngilizce metin geçerlidir.
+
+AveFiles bir dosya yöneticisidir. Telefonunuzda çalışır ve internet izni yoktur. Verilerinizi toplamayız, almayız, satmayız ve paylaşmayız.
+
+## AveFiles neyi, neden okur
+Dosyalar ve klasörler: göstermek, açmak, aramak, kopyalamak, taşımak, yeniden adlandırmak, silmek ve düzenlemek; ayrıca kopya ve kullanılmayan dosyaları bulmak için.
+Yüklü uygulamaların listesi: uygulamalarınızı ve kurulum dosyalarını göstermek; siz istediğinizde paylaşmak, yüklemek veya kaldırmak için.
+Uygulama boyutları (yalnızca kullanım erişimine izin verirseniz): her uygulamanın ne kadar yer kapladığını göstermek için.
+
+## AveFiles telefonunuzda neyi saklar
+Ayarlarınız, beğendiğiniz dosyalar, oynatma listeleri, arama geçmişi, izleme ve dinleme geçmişi, düzenleyici taslakları, bir dosya dizini ve geçici önizlemeler.
+Kasa dosyaları, uygulamanın özel depolama alanında şifrelenmiş olarak.
+Silinen dosyalar, kaldırılana kadar depolamanızdaki bir çöp klasöründe tutulabilir.
+
+## Telefonunuzdan ne çıkar
+AveFiles hiçbir şey göndermez. Bir dosya uygulamadan yalnızca onu paylaştığınızda veya başka bir uygulamayla açtığınızda çıkar. O durumda o uygulamanın gizlilik politikası geçerlidir.
+AveFiles için Android yedeklemesi kapalıdır.
+
+## AveFiles neleri kullanmaz
+İnternet, kamera, mikrofon, konum veya kişiler kullanılmaz. Reklam, analiz aracı ve takip yoktur.
+Parmak izi veya yüz ile kilit açmayı Android yürütür. AveFiles parmak izinizi veya yüzünüzü asla almaz.
+
+## Seçenekleriniz
+Erişimi “Hakkında ve gizlilik” bölümündeki “Verdiğiniz izinler” kısmından istediğiniz zaman açıp kapatabilirsiniz.
+Uygulamanın sakladıklarını kaldırmak için verilerini temizleyin veya AveFiles’ı kaldırın. Bu işlem kasayı da siler; önce dosyalarınızı dışarı taşıyın. Çöp klasörü dahil, depolamanızda zaten bulunan dosyalar kalır.
+
+## Değişiklikler ve iletişim
+Bu politika değişirse yukarıdaki tarih de değişir. AveFiles bir gün veri toplamaya başlarsa önce bu politika bunu belirtir.
+Sorularınız için Google Play’deki AveFiles sayfasında yer alan geliştirici e-postasını kullanın.

@@ -20,9 +20,10 @@ object AppLanguage {
     const val INDONESIAN = "id"
     const val RUSSIAN = "ru"
 
+    const val TURKISH = "tr"
+
     // Planned. The language screen lists these, but they cannot be chosen until their strings exist.
     const val SWAHILI = "sw"
-    const val TURKISH = "tr"
     const val VIETNAMESE = "vi"
     const val ITALIAN = "it"
     const val GERMAN = "de"
@@ -38,9 +39,15 @@ object AppLanguage {
     fun choose(activity: Activity, tag: String) {
         if (tag == choice(activity)) return
         preferences(activity).edit().putString("choice", tag).apply()
+        applyLetters(activity)
         // The home screen widget is drawn outside the app, so it is told to redraw.
         activity.sendBroadcast(android.content.Intent(activity, StorageWidget::class.java).setAction("app.avefiles.WIDGET_REFRESH"))
         activity.recreate()
+    }
+
+    /** Turkish has its own alphabet and two letters i, which sorting and headings must follow. */
+    fun applyLetters(context: Context) {
+        app.avefiles.core.Letters.turkish = tag(context) == TURKISH
     }
 
     fun phone(): Locale = Resources.getSystem().configuration.locales[0]
@@ -57,6 +64,7 @@ object AppLanguage {
         if (phone.language == "pt") return PORTUGUESE_BRAZIL
         if (phone.language == "es") return SPANISH
         if (phone.language == "ru") return RUSSIAN
+        if (phone.language == "tr") return TURKISH
         // Android 14 and older call Indonesian "in", newer versions "id". This gives whichever is in use.
         if (assetCode(phone) == INDONESIAN) return INDONESIAN
         return if (phone.language == "en" && phone.country == "US") AMERICAN else BRITISH

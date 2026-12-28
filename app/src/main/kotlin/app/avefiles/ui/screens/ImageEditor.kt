@@ -696,7 +696,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
                     Pills { Param.entries.forEach { Pill(it.label, param == it, edit.value(it) != 0f) { param = it } } }
                     Pills {
                         Pill(stringResource(R.string.s_119_auto_enhance), icon = Glyphs.Sparkles) { picture?.let { change(edit.copy(values = edit.values + autoValues(it))) } }
-                        Pill(Words.of(R.string.m_68_clear, param.label.lowercase()), icon = Glyphs.Close) { change(edit.copy(values = edit.values - param)) }
+                        Pill(Words.of(R.string.m_68_clear, param.label.lowercase(Words.locale())), icon = Glyphs.Close) { change(edit.copy(values = edit.values - param)) }
                     }
                 }
                 Tool.FILTERS -> {

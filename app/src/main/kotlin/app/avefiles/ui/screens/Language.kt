@@ -63,12 +63,12 @@ private val languages = listOf(
     Language(AppLanguage.SPANISH, R.string.language_spanish, R.drawable.flag_es),
     Language(AppLanguage.INDONESIAN, R.string.language_indonesian, R.drawable.flag_id),
     Language(AppLanguage.RUSSIAN, R.string.language_russian, R.drawable.flag_ru),
+    Language(AppLanguage.TURKISH, R.string.language_turkish, R.drawable.flag_tr),
 )
 
 // To release one: add its strings, move its line into [languages] and map it in AppLanguage.tag.
 private val planned = listOf(
     Language(AppLanguage.SWAHILI, R.string.language_swahili, R.drawable.flag_tz),
-    Language(AppLanguage.TURKISH, R.string.language_turkish, R.drawable.flag_tr),
     Language(AppLanguage.VIETNAMESE, R.string.language_vietnamese, R.drawable.flag_vn),
     Language(AppLanguage.ITALIAN, R.string.language_italian, R.drawable.flag_it),
     Language(AppLanguage.GERMAN, R.string.language_german, R.drawable.flag_de),

@@ -4,6 +4,14 @@ import java.text.Normalizer
 
 /** Unicode numbers put ё, á and ñ after the whole alphabet. This puts them where readers expect them. */
 object Letters {
+    /** Set by the app when its language is Turkish. */
+    @Volatile var turkish = false
+
+    private const val OWN_IN_TURKISH = "çğöşü"
+
+    /** The language whose rules change the case of a letter. */
+    val casing: java.util.Locale get() = if (turkish) java.util.Locale.forLanguageTag("tr") else java.util.Locale.ROOT
+
     /** The letter without its accent: á is a, ё is е. Other scripts, and й, are left alone. */
     private fun base(c: Char): Char = when {
         c == 'ё' -> 'е'
@@ -19,8 +27,10 @@ object Letters {
 
     /** Where a character sorts. Accented letters sit with their base; ё and ñ are letters after е and n. */
     fun rank(c: Char): Int {
-        val small = c.lowercaseChar()
-        val own = small == 'ё' || small == 'ñ'
+        val small = if (turkish && c == 'I') 'ı' else c.lowercaseChar()
+        // Dotless ı comes just before i, after h.
+        if (turkish && small == 'ı') return 'i'.code * 2 - 1
+        val own = small == 'ё' || small == 'ñ' || (turkish && small in OWN_IN_TURKISH)
         val plain = when (small) {
             'ё' -> 'е'
             'ñ' -> 'n'
@@ -37,5 +47,9 @@ object Letters {
     }
 
     /** The heading letter: Á is listed under A, while Ñ and Ё keep their own. */
-    fun heading(c: Char): Char = c.uppercaseChar().let { if (it == 'Ñ' || it == 'Ё') it else base(it) }
+    fun heading(c: Char): Char {
+        val big = if (turkish && c == 'i') 'İ' else c.uppercaseChar()
+        val own = big == 'Ñ' || big == 'Ё' || (turkish && (big == 'İ' || big.lowercaseChar() in OWN_IN_TURKISH))
+        return if (own) big else base(big)
+    }
 }
