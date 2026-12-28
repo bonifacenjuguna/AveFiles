@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.71.1.
-1.71.1 (flat video editor play button, plain file name on delete sheets) is delivered. The Export button keeps its gradient on purpose; CI passed on 1.70.0. Nothing is phone-checked yet: phone-check the lists in docs/QUALITY.md.
+Read docs/HANDOFF.md first. Current version: 1.72.0.
+1.72.0 (white Export button, one centred level pill in both players) is delivered; CI passed on 1.70.0. Nothing is phone-checked yet: phone-check the lists in docs/QUALITY.md.
 Then, only when the owner says go: backup and restore (settings, favourites, playlists, tags, saved searches, folder rules; preview, then merge or replace; list files not found), then storage history (sizes by category on app open, weekly and monthly change, biggest new files, link to clean up).
 Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
 

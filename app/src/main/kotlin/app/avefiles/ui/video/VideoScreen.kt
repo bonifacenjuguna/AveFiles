@@ -60,9 +60,7 @@ import app.avefiles.Frame
 import app.avefiles.PlayerActivity
 import app.avefiles.R
 import app.avefiles.VideoSession
-import app.avefiles.ui.actions.BrightnessYellow
-import app.avefiles.ui.actions.LevelBar
-import app.avefiles.ui.actions.VolumeBlue
+import app.avefiles.ui.actions.LevelPill
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.theme.Motion
@@ -170,12 +168,13 @@ fun VideoScreen(model: AveFilesViewModel) {
         }
     }
 
-    // Volume and brightness bars.
+    // Volume and brightness share one pill.
     val audio = remember { context.getSystemService(AudioManager::class.java) }
     val loud = remember { Loudness(audio, model.player.sound) }
     var volume by remember { mutableFloatStateOf(0f) }
     var light by remember { mutableFloatStateOf(0f) }
     var bar by remember { mutableIntStateOf(0) } // 1 volume, 2 brightness
+    var lamp by remember { mutableStateOf(false) } // What the pill shows, kept while it fades out.
     var barTick by remember { mutableIntStateOf(0) }
     LaunchedEffect(barTick) { delay(900); bar = 0 }
     var jump by remember { mutableIntStateOf(0) }
@@ -327,6 +326,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                             },
                             vertical = { change, left ->
                                 if (!locked) {
+                                    jump = 0
                                     if (left) {
                                         val window = activity?.window
                                         if (window != null) {
@@ -335,12 +335,14 @@ fun VideoScreen(model: AveFilesViewModel) {
                                             light = (light + change * 1.3f).coerceIn(0.01f, 1f)
                                             window.attributes = window.attributes.also { it.screenBrightness = light }
                                             bar = 2
+                                            lamp = true
                                         }
                                     } else {
                                         if (bar != 1) volume = loud.now()
                                         volume = (volume + change * 240f).coerceIn(0f, loud.most)
                                         loud.set(volume)
                                         bar = 1
+                                        lamp = false
                                     }
                                     barTick++
                                 }
@@ -357,8 +359,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                     ),
                 )
 
-                if (bar == 1) LevelBar(volume / loud.most, VolumeBlue, Glyphs.Volume, Modifier.align(Alignment.CenterEnd).padding(end = 4.dp), volume.roundToInt())
-                if (bar == 2) LevelBar(light, BrightnessYellow, Glyphs.Sun, Modifier.align(Alignment.CenterStart).padding(start = 4.dp))
+                LevelPill(bar != 0, if (lamp) light * 100f else volume, loud.most, lamp, Modifier.align(Alignment.Center))
                 if (jump != 0) Badge(
                     app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, if (jump > 0) "+$jump" else "$jump"),
                     Modifier.align(if (jump > 0) Alignment.CenterEnd else Alignment.CenterStart).padding(32.dp),
@@ -375,7 +376,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                 ) { Text("${app.avefiles.Words.percent((video.zoom * 100).roundToInt())}  ${stringResource(R.string.reset)}", color = Color.White) }
 
                 VideoControls(
-                    model, visible = controls && panel == Panel.NONE, locked = locked, orientation = orientation,
+                    model, visible = controls && panel == Panel.NONE && bar == 0, locked = locked, orientation = orientation,
                     onLock = { locked = it; controls = true },
                     onRotate = { orientation = if (orientation == 1) 2 else 1; touched++ },
                     onPanel = { panel = it; controls = true },

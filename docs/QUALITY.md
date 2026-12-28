@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.72.0
+
+- [ ] Video: left drag shows yellow light, right drag blue volume, same spot; switch quickly between them
+- [ ] Volume turns green above 100% and back; controls hide while dragging and return
+- [ ] Audio: both sides change volume; light theme and pale artwork
+- [ ] Export in photo, audio and video editors, enabled and greyed; Cancel during audio export
+
 ## Phone checklist for 1.71.1
 
 - [ ] Video editor play and pause are clear; long file name on a delete sheet

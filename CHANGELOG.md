@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.72.0]
+
+- Changed: Export is solid white with black text, with no gradient.
+- Changed: light and volume share one pill in the middle of the players. The audio player uses blue, then green above 100%.
+- Not yet compiled or tested on a phone.
+
 ## [1.71.1]
 
 - Changed: the video editor play button is flat and solid, like the player's.

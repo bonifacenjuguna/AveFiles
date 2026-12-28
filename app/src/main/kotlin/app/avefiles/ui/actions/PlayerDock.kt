@@ -259,6 +259,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                         onSide = { player.skip(if (it) 1 else -1) },
                         onVertical = { change, _ ->
                             if (!bar) level = loud.now()
+                            hint = 0
                             level = (level + change * 260f).coerceIn(0f, loud.most)
                             loud.set(level)
                             bar = true
@@ -297,7 +298,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             Cover(player, Modifier.squareFit(0.8f).clip(RoundedCornerShape(28.dp)), art)
                         }
                     }
-                    if (bar) LevelBar(level / loud.most, colors.primary, Glyphs.Volume, Modifier.align(Alignment.CenterEnd).offset(x = 20.dp), level.roundToInt())
+                    LevelPill(bar, level, loud.most, false, Modifier.align(Alignment.Center))
                     if (hint != 0) Text(
                         app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, if (hint > 0) "+$hint" else "$hint"),
                         Modifier.align(if (hint > 0) Alignment.TopEnd else Alignment.TopStart).padding(8.dp),
