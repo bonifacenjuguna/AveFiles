@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.65.1
+
+- [ ] A PDF rule moves a file; undo puts it back
+- [ ] A moved picture shows in the gallery
+- [ ] Check on open lists files and moves nothing until the tick
+- [ ] Back works from editor, folder list and preview
+
 ## Phone checklist for 1.32 (vault; use copies of files first)
 
 - [ ] The old password still opens the vault

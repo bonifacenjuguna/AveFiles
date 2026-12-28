@@ -2,6 +2,13 @@ package app.avefiles.ui.screens
 
 import android.content.Context
 import android.os.Environment
+import android.media.MediaScannerConnection
+import androidx.activity.compose.BackHandler
+import androidx.compose.animation.AnimatedContent
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.animation.togetherWith
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -13,6 +20,14 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.rotate
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -66,78 +81,126 @@ private val templates = listOf(
     Rule(0, "", to = "Download/Installers", types = "apk", olderDays = 7),
 )
 
+private val kinds = listOf(
+    Glyphs.Image to "jpg,jpeg,png,webp,heic,gif", Glyphs.Video to "mp4,mkv,webm,mov", Glyphs.Audio to "mp3,m4a,flac,ogg,wav",
+    Glyphs.Document to "pdf,doc,docx,xls,xlsx,ppt,pptx,txt", Glyphs.Archive to "zip,rar,7z", Glyphs.App to "apk",
+)
+
+private fun iconFor(rule: Rule) =
+    kinds.firstOrNull { rule.types.substringBefore(',').trim().lowercase() in it.second.split(',') }?.first ?: Glyphs.Folder
+
 @Composable
-private fun Window(title: String, close: () -> Unit, actions: @Composable RowScope.() -> Unit, body: @Composable ColumnScope.() -> Unit) {
-    Dialog(close, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Surface(Modifier.fillMaxSize()) {
-            Column(Modifier.systemBarsPadding().imePadding()) {
-                Row(Modifier.padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-                    IconButton(close) { Icon(Glyphs.Close, Words.of(R.string.fr_close)) }
-                    Text(title, Modifier.weight(1f), style = MaterialTheme.typography.titleLarge)
-                    actions()
-                }
-                body()
-            }
-        }
+private fun Circle(icon: ImageVector, label: String, on: Boolean = true, enabled: Boolean = true, size: Int = 56, click: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Box(Modifier.size(size.dp).clip(CircleShape).background(if (on && enabled) colors.onBackground else colors.surfaceVariant)
+        .clickable(enabled = enabled, onClick = click), Alignment.Center) {
+        Icon(icon, label, tint = if (on && enabled) colors.background else colors.onSurfaceVariant)
     }
+}
+
+/** A page with the app's header, flat content and its actions within thumb reach. */
+@Composable
+private fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = 96, actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
+    Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
+        ScreenHeader(title, back, subtitle, back = true)
+        Column(Modifier.weight(1f).fillMaxWidth(), content = body)
+        Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp, 8.dp, 16.dp, below.dp),
+            Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), content = actions)
+    }
+}
+
+/** Tells galleries and players where the files are now. */
+private fun rescan(context: Context, moved: List<Pair<File, File>>) {
+    if (moved.isNotEmpty()) MediaScannerConnection.scanFile(context, moved.flatMap { listOf(it.first.path, it.second.path) }.toTypedArray(), null, null)
 }
 
 @Composable
 fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
-    val store = RuleStore(LocalContext.current)
+    val context = LocalContext.current
+    val store = remember { RuleStore(context) }
+    val scope = rememberCoroutineScope()
     var rules by remember { mutableStateOf(store.rules()) }
     var editing by remember { mutableStateOf<Rule?>(null) }
-    var review by remember { mutableStateOf<List<Planned>?>(null) }
+    var reviewing by remember { mutableStateOf(false) }
     var last by remember { mutableStateOf(store.last()) }
     var onOpen by remember { mutableStateOf(store.onOpen) }
-    var note by remember { mutableStateOf("") }
+    var note by remember { mutableStateOf<String?>(null) }
+    var tick by remember { mutableIntStateOf(0) }
+    val plan by produceState(emptyList<Planned>(), rules, tick) { value = withContext(Dispatchers.IO) { FolderRules.plan(root, rules) } }
     fun keep(next: List<Rule>) { rules = next; store.save(next) }
+    BackHandler { when { editing != null -> editing = null; reviewing -> reviewing = false; else -> close() } }
 
-    Window(Words.of(R.string.fr_title), close, {
-        if (last.isNotEmpty()) IconButton({
-            note = Words.of(R.string.fr_restored).format(FolderRules.undo(last), last.size)
-            last = emptyList(); store.remember(last); model.refresh()
-        }) { Icon(Glyphs.Undo, Words.of(R.string.fr_undo)) }
-        IconButton({
-            val plan = FolderRules.plan(root, rules)
-            if (plan.isEmpty()) note = Words.of(R.string.fr_none) else review = plan
-        }) { Icon(Glyphs.Play, Words.of(R.string.fr_run)) }
-        IconButton({ editing = Rule(System.currentTimeMillis(), "") }) { Icon(Glyphs.Plus, Words.of(R.string.fr_new)) }
-    }) {
-        ListItem({ Text(Words.of(R.string.fr_open)) }, supportingContent = { Text(Words.of(R.string.fr_open_sub)) },
-            trailingContent = { Switch(onOpen, { onOpen = it; store.onOpen = it }) })
-        if (note.isNotEmpty()) Text(note, Modifier.padding(horizontal = 16.dp), color = MaterialTheme.colorScheme.primary)
-        LazyColumn(Modifier.weight(1f)) {
-            val waiting = FolderRules.plan(root, rules).groupingBy { it.rule.id }.eachCount()
-            items(rules, key = { it.id }) { rule ->
-                val at = rules.indexOf(rule)
-                ListItem(
-                    { Text(rule.name) }, Modifier.clickable { editing = rule },
-                    supportingContent = { Text(Words.of(R.string.fr_route).format(rule.from, rule.to) + " · " + Words.of(R.string.fr_waiting).format(waiting[rule.id] ?: 0)) },
-                    leadingContent = { Switch(rule.on, { on -> keep(rules.map { if (it.id == rule.id) it.copy(on = on) else it }) }) },
-                    trailingContent = {
-                        if (at > 0) IconButton({ keep(rules.toMutableList().also { it.add(at - 1, it.removeAt(at)) }) }) {
-                            Icon(Glyphs.Sort, Words.of(R.string.fr_up))
-                        }
-                    },
-                )
+    var held by remember { mutableStateOf<Rule?>(null) }
+    editing?.let { held = it }
+    val page = if (editing != null) 1 else if (reviewing) 2 else 0
+    AnimatedContent(page, transitionSpec = {
+        val way = if (targetState > initialState) 1 else -1
+        slideInHorizontally { it * way } togetherWith slideOutHorizontally { -it * way }
+    }, label = "rules") { shown ->
+        when (shown) {
+            1 -> held?.let { rule ->
+                RuleEditor(rule, rules.any { it.id == rule.id }, { editing = null },
+                    delete = { keep(rules.filter { it.id != rule.id }); editing = null },
+                    save = { saved ->
+                        keep(if (rules.any { it.id == saved.id }) rules.map { if (it.id == saved.id) saved else it } else rules + saved)
+                        editing = null
+                    })
             }
-            item { Text(Words.of(R.string.fr_templates), Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp), color = MaterialTheme.colorScheme.primary) }
-            items(templates) { t ->
-                ListItem({ Text(Words.of(R.string.fr_route).format(t.types.substringBefore(',').uppercase(), t.to)) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis(), name = Words.of(R.string.fr_route).format(t.types.substringBefore(',').uppercase(), t.to)) },
-                    leadingContent = { Icon(Glyphs.Folder, null) })
+            2 -> Review(plan, { reviewing = false }) { moved ->
+                reviewing = false; last = store.last(); tick++
+                note = Words.of(R.string.fr_moved).format(moved); model.refresh()
+            }
+            else -> Page(Words.of(R.string.fr_title), close, note ?: Words.of(R.string.fr_match).format(plan.size), actions = {
+                if (last.isNotEmpty()) Circle(Glyphs.Undo, Words.of(R.string.fr_undo), on = false) {
+                    val moves = last
+                    last = emptyList()
+                    scope.launch {
+                        val back = withContext(Dispatchers.IO + NonCancellable) {
+                            FolderRules.undo(moves).also { store.remember(moves - it.toSet()); rescan(context, it) }
+                        }
+                        last = store.last(); tick++
+                        note = Words.of(R.string.fr_restored).format(back.size, moves.size); model.refresh()
+                    }
+                }
+                Circle(Glyphs.Play, Words.of(R.string.fr_run), enabled = plan.isNotEmpty()) { reviewing = true }
+                Circle(Glyphs.Plus, Words.of(R.string.fr_new)) { editing = Rule(System.currentTimeMillis(), "") }
+            }) {
+                val waiting = plan.groupingBy { it.rule.id }.eachCount()
+                LazyColumn {
+                    items(rules, key = { it.id }) { rule ->
+                        val at = rules.indexOf(rule)
+                        ListItem(
+                            { Text(rule.name) }, Modifier.animateItem().clickable { editing = rule },
+                            supportingContent = {
+                                Text(Words.of(R.string.fr_route).format(rule.from, rule.to) + " · " + Words.of(R.string.fr_waiting).format(waiting[rule.id] ?: 0))
+                            },
+                            leadingContent = { Circle(iconFor(rule), rule.name, on = rule.on, size = 44) { editing = rule } },
+                            trailingContent = {
+                                Row(verticalAlignment = Alignment.CenterVertically) {
+                                    if (at > 0) IconButton({ keep(rules.toMutableList().also { it.add(at - 1, it.removeAt(at)) }) }) {
+                                        Icon(Glyphs.Back, Words.of(R.string.fr_up), Modifier.rotate(90f))
+                                    }
+                                    Switch(rule.on, { on -> keep(rules.map { if (it.id == rule.id) it.copy(on = on) else it }) })
+                                }
+                            },
+                        )
+                        HorizontalDivider()
+                    }
+                    item {
+                        ListItem({ Text(Words.of(R.string.fr_open)) }, supportingContent = { Text(Words.of(R.string.fr_open_sub)) },
+                            trailingContent = { Switch(onOpen, { onOpen = it; store.onOpen = it }) })
+                        Text(Words.of(R.string.fr_templates), Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp),
+                            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                    }
+                    items(templates) { t ->
+                        val name = Words.of(R.string.fr_route).format(t.types.substringBefore(',').uppercase(), t.to)
+                        ListItem({ Text(name) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis(), name = name) },
+                            leadingContent = { Icon(iconFor(t), null) })
+                    }
+                }
             }
         }
     }
-    editing?.let { rule ->
-        RuleEditor(rule, rules.any { it.id == rule.id }, { editing = null },
-            delete = { keep(rules.filter { it.id != rule.id }); editing = null },
-            save = { saved ->
-                keep(if (rules.any { it.id == saved.id }) rules.map { if (it.id == saved.id) saved else it } else rules + saved)
-                editing = null
-            })
-    }
-    review?.let { plan -> Review(plan, { review = null }) { done -> review = null; last = done; note = Words.of(R.string.fr_moved).format(done.size); model.refresh() } }
 }
 
 @Composable
@@ -147,9 +210,11 @@ private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: 
     val from = FolderRules.inside(root, rule.from)
     val to = FolderRules.inside(root, rule.to)
     val valid = rule.name.isNotBlank() && from != null && to != null && from != to
-    Window(if (exists) Words.of(R.string.fr_edit) else Words.of(R.string.fr_new), close, {
-        if (exists) IconButton(delete) { Icon(Glyphs.Trash, Words.of(R.string.fr_delete)) }
-        IconButton({ save(rule) }, enabled = valid) { Icon(Glyphs.Check, Words.of(R.string.fr_save)) }
+    var armed by remember { mutableStateOf(false) }
+    BackHandler(enabled = browsing.isNotEmpty()) { browsing = "" }
+    if (browsing.isEmpty()) Page(Words.of(if (exists) R.string.fr_edit else R.string.fr_new), close, actions = {
+        if (exists) Circle(Glyphs.Trash, Words.of(R.string.fr_delete), on = armed) { if (armed) delete() else armed = true }
+        Circle(Glyphs.Check, Words.of(R.string.fr_save), enabled = valid) { save(rule) }
     }) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             @Composable fun field(label: String, value: String, browse: String? = null, change: (String) -> Unit) =
@@ -158,6 +223,16 @@ private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: 
             field(Words.of(R.string.fr_name), rule.name) { rule = rule.copy(name = it) }
             field(Words.of(R.string.fr_from), rule.from, "from") { rule = rule.copy(from = it) }
             field(Words.of(R.string.fr_to), rule.to, "to") { rule = rule.copy(to = it) }
+            Row(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
+                kinds.forEach { (icon, types) ->
+                    val all = types.split(',')
+                    val have = rule.types.split(',').map { it.trim() }.filter { it.isNotEmpty() }
+                    val on = have.containsAll(all)
+                    Circle(icon, types, on = on, size = 44) {
+                        rule = rule.copy(types = (if (on) have - all.toSet() else (have + all).distinct()).joinToString(","))
+                    }
+                }
+            }
             field(Words.of(R.string.fr_types), rule.types) { rule = rule.copy(types = it) }
             field(Words.of(R.string.fr_contains), rule.contains) { rule = rule.copy(contains = it) }
             field(Words.of(R.string.fr_size), rule.minMb.takeIf { it > 0 }?.toString().orEmpty()) { rule = rule.copy(minMb = it.toIntOrNull() ?: 0) }
@@ -165,18 +240,18 @@ private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: 
             Text(if (valid) Words.of(R.string.fr_match).format(FolderRules.plan(root, listOf(rule.copy(on = true))).size) else Words.of(R.string.fr_invalid))
         }
     }
-    if (browsing.isNotEmpty()) {
+    else {
         var path by remember { mutableStateOf("") }
-        val here = File(root, path)
-        Window(path.ifEmpty { Words.of(R.string.fr_phone) }, { browsing = "" }, {
-            if (path.isNotEmpty()) IconButton({
+        BackHandler(enabled = path.isNotEmpty()) { path = path.substringBeforeLast('/', "") }
+        val folders = remember(path) { File(root, path).listFiles().orEmpty().filter { it.isDirectory && !it.isHidden }.sortedBy { it.name.lowercase() } }
+        Page(path.ifEmpty { Words.of(R.string.fr_phone) }, { if (path.isEmpty()) browsing = "" else path = path.substringBeforeLast('/', "") }, actions = {
+            Circle(Glyphs.Check, Words.of(R.string.fr_choose), enabled = path.isNotEmpty()) {
                 rule = if (browsing == "from") rule.copy(from = path) else rule.copy(to = path)
                 browsing = ""
-            }) { Icon(Glyphs.Check, Words.of(R.string.fr_choose)) }
+            }
         }) {
             LazyColumn {
-                if (path.isNotEmpty()) item { ListItem({ Text("..") }, Modifier.clickable { path = path.substringBeforeLast('/', "") }) }
-                items(here.listFiles().orEmpty().filter { it.isDirectory && !it.isHidden }.sortedBy { it.name.lowercase() }) { folder ->
+                items(folders) { folder ->
                     ListItem({ Text(folder.name) }, Modifier.clickable { path = folder.relativeTo(root).path },
                         leadingContent = { Icon(Glyphs.Folder, null) })
                 }
@@ -186,25 +261,38 @@ private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: 
 }
 
 @Composable
-private fun Review(plan: List<Planned>, close: () -> Unit, done: (List<Pair<File, File>>) -> Unit) {
-    val store = RuleStore(LocalContext.current)
+private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, done: (Int) -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
     var skipped by remember { mutableStateOf(emptySet<String>()) }
-    val chosen = plan.filter { it.file.path !in skipped }
-    Window(Words.of(R.string.fr_count).format(chosen.size, plan.size), close, {
-        IconButton({
-            val moved = FolderRules.run(chosen)
-            if (moved.isNotEmpty()) store.remember(moved)
-            done(moved)
-        }, enabled = chosen.isNotEmpty()) { Icon(Glyphs.Check, Words.of(R.string.fr_move)) }
+    var busy by remember { mutableStateOf(false) }
+    val shown = remember { plan }
+    val chosen = shown.filter { it.file.path !in skipped }
+    BackHandler(enabled = busy) {}
+    Page(Words.of(R.string.fr_count).format(chosen.size, shown.size), { if (!busy) close() }, below = below, actions = {
+        Circle(Glyphs.Check, Words.of(R.string.fr_move), enabled = chosen.isNotEmpty() && !busy) {
+            busy = true
+            scope.launch {
+                val moved = withContext(Dispatchers.IO + NonCancellable) {
+                    FolderRules.run(chosen).also { if (it.isNotEmpty()) RuleStore(context).remember(it); rescan(context, it) }
+                }
+                done(moved.size)
+            }
+        }
     }) {
+        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
         LazyColumn {
-            items(plan, key = { it.file.path }) { move ->
+            items(shown, key = { it.file.path }) { move ->
                 val path = move.file.path
                 val clash = File(move.folder, move.file.name).exists()
-                fun flip() { skipped = if (path in skipped) skipped - path else skipped + path }
+                fun flip() { if (!busy) skipped = if (path in skipped) skipped - path else skipped + path }
                 ListItem({ Text(move.file.name) }, Modifier.clickable { flip() },
-                    supportingContent = { Text("${move.rule.name} · ${move.rule.to}" + if (clash) " · " + Words.of(R.string.fr_clash) else "") },
+                    supportingContent = {
+                        Text(Format.size(move.file.length()) + " · " + move.rule.to + if (clash) " · " + Words.of(R.string.fr_clash) else "")
+                    },
+                    leadingContent = { Icon(iconFor(move.rule), null) },
                     trailingContent = { Checkbox(path !in skipped, { flip() }) })
+                HorizontalDivider()
             }
         }
     }
@@ -213,12 +301,15 @@ private fun Review(plan: List<Planned>, close: () -> Unit, done: (List<Pair<File
 /** Once per launch: offer what the rules would move. Nothing moves without a tap. */
 @Composable
 fun RulesOnOpen(model: AveFilesViewModel) {
-    val store = RuleStore(LocalContext.current)
+    val context = LocalContext.current
     var checked by rememberSaveable { mutableStateOf(false) }
     var plan by remember { mutableStateOf(emptyList<Planned>()) }
     LaunchedEffect(Unit) {
-        if (!checked && store.onOpen) plan = FolderRules.plan(root, store.rules())
+        val store = RuleStore(context)
+        if (!checked && store.onOpen) plan = withContext(Dispatchers.IO) { FolderRules.plan(root, store.rules()) }
         checked = true
     }
-    if (plan.isNotEmpty()) Review(plan, { plan = emptyList() }) { plan = emptyList(); model.refresh() }
+    if (plan.isNotEmpty()) Dialog({ plan = emptyList() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Surface(Modifier.fillMaxSize()) { Review(plan, { plan = emptyList() }, below = 16) { plan = emptyList(); model.refresh() } }
+    }
 }

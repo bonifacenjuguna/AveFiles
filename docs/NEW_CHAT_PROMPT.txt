@@ -1,6 +1,6 @@
-1.65.0 (Folder rules) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
+1.65.1 (Folder rules, reworked) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
 
-Current version: 1.65.0
+Current version: 1.65.1
 
 ## Translation rule (applies to every change)
 

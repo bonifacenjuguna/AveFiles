@@ -68,6 +68,10 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
+    if (rulesOpen) {
+        FolderRulesScreen(model) { rulesOpen = false }
+        return
+    }
     if (hidden) {
         HiddenFiles(model) { hidden = false }
         return
@@ -106,7 +110,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     if (studio == "resize") Studio("resize", stringResource(R.string.s_151_resize_convert), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.RESIZE }
     if (studio == "pdf") Studio("pdf", stringResource(R.string.s_152_images_to_pdf), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.PDF }
     if (studio == "clean") Studio("clean", stringResource(R.string.s_153_remove_details), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.CLEAN }
-    if (rulesOpen) FolderRulesScreen(model) { rulesOpen = false }
     if (choosingVideo) MediaPicker({ choosingVideo = false }, needsVideo = true) { all ->
         choosingVideo = false
         val first = all.first { !isPicture(it) }

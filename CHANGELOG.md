@@ -2,11 +2,18 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow the roadmap.
 
-## 1.65.0
-
-- Folder rules in Tools: templates, filters, rule order, preview, undo, check on open.
-
 ## [Unreleased]
+
+## [1.65.1]
+
+- Fixed: the changelog heading that stopped CI.
+- Folder rules redesigned: in-app page, round actions, kind buttons, two-tap delete.
+- Moves run off the main thread and galleries are told the new paths.
+- Not yet compiled or tested on a phone.
+
+## [1.65.0]
+
+- Folder rules under Tools, with templates, preview and undo.
 
 ## [1.64.2]
 
