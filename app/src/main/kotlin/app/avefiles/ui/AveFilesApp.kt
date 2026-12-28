@@ -89,6 +89,7 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                         LaunchedEffect(model.shortcut, model.volumes) { model.runShortcut() }
                         Incoming(model)
                         if (!model.lock.locked) ShareIn(model)
+                        if (!model.lock.locked) app.avefiles.ui.screens.RulesOnOpen(model)
                     }
                     if (granted == false && (!model.skippedAccess || model.askingAccess)) {
                         BackHandler(enabled = model.askingAccess) { model.askingAccess = false }

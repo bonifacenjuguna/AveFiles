@@ -1303,4 +1303,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s min</string>
+    <string name="fr_title">Reglas de carpetas</string>
+    <string name="fr_close">Cerrar</string>
+    <string name="fr_undo">Deshacer la última ejecución</string>
+    <string name="fr_run">Previsualizar y ejecutar</string>
+    <string name="fr_new">Nueva regla</string>
+    <string name="fr_edit">Editar regla</string>
+    <string name="fr_restored">Devueltos %1$d de %2$d</string>
+    <string name="fr_none">No hay nada que mover ahora</string>
+    <string name="fr_open">Revisar al abrir Aveonix</string>
+    <string name="fr_open_sub">Muestra qué se moverá antes de hacerlo</string>
+    <string name="fr_route">%1$s a %2$s</string>
+    <string name="fr_waiting">Pendientes: %1$d</string>
+    <string name="fr_up">Subir regla</string>
+    <string name="fr_templates">Empezar con una plantilla</string>
+    <string name="fr_moved">Archivos movidos: %1$d</string>
+    <string name="fr_delete">Eliminar regla</string>
+    <string name="fr_save">Guardar</string>
+    <string name="fr_name">Nombre de la regla</string>
+    <string name="fr_from">Carpeta de origen</string>
+    <string name="fr_to">Mover a</string>
+    <string name="fr_types">Tipos, p. ej. pdf, docx (vacío = todos)</string>
+    <string name="fr_contains">El nombre contiene (opcional)</string>
+    <string name="fr_size">Mínimo de MB</string>
+    <string name="fr_days">Más antiguos que (días)</string>
+    <string name="fr_match">Coinciden ahora: %1$d</string>
+    <string name="fr_invalid">Pon un nombre y dos carpetas distintas</string>
+    <string name="fr_browse">Examinar</string>
+    <string name="fr_phone">Almacenamiento del teléfono</string>
+    <string name="fr_choose">Elegir esta carpeta</string>
+    <string name="fr_count">Se moverán %1$d de %2$d</string>
+    <string name="fr_move">Mover archivos</string>
+    <string name="fr_clash">Nombre en uso, se conservan ambos</string>
 </resources>

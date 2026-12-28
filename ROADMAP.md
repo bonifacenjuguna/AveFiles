@@ -1,6 +1,6 @@
 # AveFiles Roadmap
 
-Current version: 1.64.2
+Current version: 1.65.0
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
@@ -213,7 +213,7 @@ Reuse `ui/actions/MediaGestures.kt`: blue volume bar on the right, yellow bright
 - [ ] Google Drive, Dropbox, OneDrive
 
 ### 18. Smart tools
-- [ ] Folder rules
+- [x] Folder rules (1.65.0)
 - [ ] Search inside files
 
 ### 19. Beyond

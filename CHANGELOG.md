@@ -2,6 +2,10 @@
 
 Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow the roadmap.
 
+## 1.65.0
+
+- Folder rules in Tools: templates, filters, rule order, preview, undo, check on open.
+
 ## [Unreleased]
 
 ## [1.64.2]

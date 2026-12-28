@@ -1269,4 +1269,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s mnt</string>
+    <string name="fr_title">Aturan folder</string>
+    <string name="fr_close">Tutup</string>
+    <string name="fr_undo">Urungkan proses terakhir</string>
+    <string name="fr_run">Pratinjau dan jalankan</string>
+    <string name="fr_new">Aturan baru</string>
+    <string name="fr_edit">Edit aturan</string>
+    <string name="fr_restored">Dikembalikan %1$d dari %2$d</string>
+    <string name="fr_none">Tidak ada yang perlu dipindah</string>
+    <string name="fr_open">Periksa saat Aveonix dibuka</string>
+    <string name="fr_open_sub">Tampilkan dulu sebelum memindah</string>
+    <string name="fr_route">%1$s ke %2$s</string>
+    <string name="fr_waiting">%1$d menunggu</string>
+    <string name="fr_up">Naikkan aturan</string>
+    <string name="fr_templates">Mulai dari templat</string>
+    <string name="fr_moved">File dipindah: %1$d</string>
+    <string name="fr_delete">Hapus aturan</string>
+    <string name="fr_save">Simpan</string>
+    <string name="fr_name">Nama aturan</string>
+    <string name="fr_from">Dari folder</string>
+    <string name="fr_to">Pindahkan ke</string>
+    <string name="fr_types">Jenis file, mis. pdf, docx (kosong = semua)</string>
+    <string name="fr_contains">Nama berisi (opsional)</string>
+    <string name="fr_size">Minimal MB</string>
+    <string name="fr_days">Lebih lama dari (hari)</string>
+    <string name="fr_match">Cocok saat ini: %1$d</string>
+    <string name="fr_invalid">Isi nama dan dua folder berbeda</string>
+    <string name="fr_browse">Telusuri</string>
+    <string name="fr_phone">Penyimpanan ponsel</string>
+    <string name="fr_choose">Pilih folder ini</string>
+    <string name="fr_count">%1$d dari %2$d akan dipindah</string>
+    <string name="fr_move">Pindahkan file</string>
+    <string name="fr_clash">Nama sudah ada, keduanya disimpan</string>
 </resources>

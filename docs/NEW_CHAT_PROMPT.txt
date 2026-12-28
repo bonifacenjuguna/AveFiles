@@ -1,6 +1,6 @@
-1.64.2 (every fix checked against every language) is delivered, not yet compiled or tried on a phone. 1.61.1 and later have not had a full lint and APK run. Next: fix whatever CI finds first, then whatever the phone check finds. Phone checks still open for Spanish, Portuguese, Indonesian, Bengali, Hindi, Chinese and Russian (Russian words are long): long words under icons, the widget, app icon shortcuts after a phone language change, and Chinese dates on a Traditional Chinese phone with Simplified chosen.
+1.65.0 (Folder rules) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
 
-Current version: 1.64.2
+Current version: 1.65.0
 
 ## Translation rule (applies to every change)
 

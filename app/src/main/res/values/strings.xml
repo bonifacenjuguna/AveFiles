@@ -1273,4 +1273,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$sm</string>
+    <string name="fr_title">Folder rules</string>
+    <string name="fr_close">Close</string>
+    <string name="fr_undo">Undo last run</string>
+    <string name="fr_run">Preview and run</string>
+    <string name="fr_new">New rule</string>
+    <string name="fr_edit">Edit rule</string>
+    <string name="fr_restored">Put back %1$d of %2$d</string>
+    <string name="fr_none">Nothing to move right now</string>
+    <string name="fr_open">Check when Aveonix opens</string>
+    <string name="fr_open_sub">Shows what will move before anything does</string>
+    <string name="fr_route">%1$s to %2$s</string>
+    <string name="fr_waiting">%1$d waiting</string>
+    <string name="fr_up">Move rule up</string>
+    <string name="fr_templates">Start from a template</string>
+    <string name="fr_moved">Files moved: %1$d</string>
+    <string name="fr_delete">Delete rule</string>
+    <string name="fr_save">Save</string>
+    <string name="fr_name">Rule name</string>
+    <string name="fr_from">From folder</string>
+    <string name="fr_to">Move to</string>
+    <string name="fr_types">File types, e.g. pdf, docx (empty = all)</string>
+    <string name="fr_contains">Name contains (optional)</string>
+    <string name="fr_size">At least this many MB</string>
+    <string name="fr_days">Older than this many days</string>
+    <string name="fr_match">Files matching now: %1$d</string>
+    <string name="fr_invalid">Give a name and two different folders</string>
+    <string name="fr_browse">Browse</string>
+    <string name="fr_phone">Phone storage</string>
+    <string name="fr_choose">Choose this folder</string>
+    <string name="fr_count">%1$d of %2$d will move</string>
+    <string name="fr_move">Move files</string>
+    <string name="fr_clash">Name taken, keeps both</string>
 </resources>

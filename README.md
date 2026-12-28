@@ -9,7 +9,7 @@ A private Android file manager with built-in media tools.
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Privacy](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 
-Current version: 1.64.2
+Current version: 1.65.0
 
 [Features](#features) · [Install](#install) · [Build](#build) · [Privacy](#privacy) · [Roadmap](ROADMAP.md)
 
@@ -19,16 +19,18 @@ Current version: 1.64.2
 
 | | |
 |---|---|
-| **Files** | Browse, copy, move, rename, batch rename, compare, search, trash with undo |
-| **Storage** | Folder sizes, clean-up, duplicates, organise Downloads, home screen widget |
-| **Vault** | Password-protected space for private files |
+| **Files** | Browse, copy, move, batch rename, compare, search, open ZIPs, trash with undo |
+| **Folder rules** | Sort files by type, name, size or age, with preview and undo |
+| **Storage** | Folder sizes, clean-up, duplicates, organise Downloads, apps, home screen widget |
+| **Privacy** | Vault, app lock, hidden files, remove hidden photo details |
+| **Viewers** | Pictures, documents, Markdown and web pages |
 | **Players** | Audio with playlists and equalizer, video with subtitles |
-| **Studios** | Photo, audio and video editors |
-| **Tools** | Resize and convert pictures, make PDFs, remove hidden photo details, text editor |
+| **Editors** | Photo, audio, video and text |
+| **Tools** | Resize and convert pictures, make PDFs |
 
 ## Languages
 
-English (United Kingdom) · English (United States) · 简体中文 · हिन्दी · বাংলা · Português (Brasil) · Español · Bahasa Indonesia · Русский
+English (United Kingdom) · English (United States) · 简体中文 · हिन्दी · বাংলা · Português (Brasil) · Español · Bahasa Indonesia · Русский · Türkçe
 
 Want to add one? See the [translation guide](docs/TRANSLATING.md).
 
@@ -56,6 +58,7 @@ You need JDK 17 and the Android SDK. See [setup](docs/SETUP.md).
 | `core/` | Plain Kotlin logic and tests |
 | `app/` | Android app in Jetpack Compose |
 | `docs/` | Product, architecture, setup, quality and hand-off |
+| `tools/` | Translation checks |
 | `.github/` | CI, releases and dependency updates |
 
 ## Privacy

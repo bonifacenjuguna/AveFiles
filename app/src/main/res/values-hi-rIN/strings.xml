@@ -1283,4 +1283,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s मि॰</string>
+    <string name="fr_title">फ़ोल्डर नियम</string>
+    <string name="fr_close">बंद करें</string>
+    <string name="fr_undo">पिछली बार का काम पलटें</string>
+    <string name="fr_run">देखें और चलाएँ</string>
+    <string name="fr_new">नया नियम</string>
+    <string name="fr_edit">नियम बदलें</string>
+    <string name="fr_restored">%2$d में से %1$d वापस रखीं</string>
+    <string name="fr_none">अभी ले जाने को कुछ नहीं</string>
+    <string name="fr_open">Aveonix खुलने पर जाँचें</string>
+    <string name="fr_open_sub">ले जाने से पहले दिखाता है</string>
+    <string name="fr_route">%1$s से %2$s</string>
+    <string name="fr_waiting">%1$d बाकी</string>
+    <string name="fr_up">नियम ऊपर करें</string>
+    <string name="fr_templates">टेम्पलेट से शुरू करें</string>
+    <string name="fr_moved">ले जाई गई फ़ाइलें: %1$d</string>
+    <string name="fr_delete">नियम हटाएँ</string>
+    <string name="fr_save">सहेजें</string>
+    <string name="fr_name">नियम का नाम</string>
+    <string name="fr_from">किस फ़ोल्डर से</string>
+    <string name="fr_to">कहाँ ले जाएँ</string>
+    <string name="fr_types">फ़ाइल प्रकार, जैसे pdf, docx (खाली = सभी)</string>
+    <string name="fr_contains">नाम में हो (वैकल्पिक)</string>
+    <string name="fr_size">कम से कम MB</string>
+    <string name="fr_days">इतने दिन से पुरानी</string>
+    <string name="fr_match">अभी मेल खाती फ़ाइलें: %1$d</string>
+    <string name="fr_invalid">नाम और दो अलग फ़ोल्डर दें</string>
+    <string name="fr_browse">ब्राउज़ करें</string>
+    <string name="fr_phone">फ़ोन स्टोरेज</string>
+    <string name="fr_choose">यह फ़ोल्डर चुनें</string>
+    <string name="fr_count">%2$d में से %1$d जाएँगी</string>
+    <string name="fr_move">फ़ाइलें ले जाएँ</string>
+    <string name="fr_clash">नाम मौजूद है, दोनों रहेंगी</string>
 </resources>

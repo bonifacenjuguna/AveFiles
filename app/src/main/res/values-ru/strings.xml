@@ -1323,4 +1323,36 @@
     <string name="z_unit_bytes">%1$s Б</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s мин</string>
+    <string name="fr_title">Правила папок</string>
+    <string name="fr_close">Закрыть</string>
+    <string name="fr_undo">Отменить последний запуск</string>
+    <string name="fr_run">Просмотр и запуск</string>
+    <string name="fr_new">Новое правило</string>
+    <string name="fr_edit">Изменить правило</string>
+    <string name="fr_restored">Возвращено: %1$d из %2$d</string>
+    <string name="fr_none">Сейчас нечего перемещать</string>
+    <string name="fr_open">Проверять при открытии Aveonix</string>
+    <string name="fr_open_sub">Сначала показывает, что переместится</string>
+    <string name="fr_route">%1$s в %2$s</string>
+    <string name="fr_waiting">Ожидают: %1$d</string>
+    <string name="fr_up">Поднять правило</string>
+    <string name="fr_templates">Начать с шаблона</string>
+    <string name="fr_moved">Перемещено файлов: %1$d</string>
+    <string name="fr_delete">Удалить правило</string>
+    <string name="fr_save">Сохранить</string>
+    <string name="fr_name">Название правила</string>
+    <string name="fr_from">Из папки</string>
+    <string name="fr_to">Переместить в</string>
+    <string name="fr_types">Типы, напр. pdf, docx (пусто = все)</string>
+    <string name="fr_contains">Имя содержит (необязательно)</string>
+    <string name="fr_size">Не меньше, МБ</string>
+    <string name="fr_days">Старше, дней</string>
+    <string name="fr_match">Сейчас подходит: %1$d</string>
+    <string name="fr_invalid">Укажите имя и две разные папки</string>
+    <string name="fr_browse">Обзор</string>
+    <string name="fr_phone">Память телефона</string>
+    <string name="fr_choose">Выбрать эту папку</string>
+    <string name="fr_count">Переместится: %1$d из %2$d</string>
+    <string name="fr_move">Переместить файлы</string>
+    <string name="fr_clash">Имя занято, сохранятся оба</string>
 </resources>

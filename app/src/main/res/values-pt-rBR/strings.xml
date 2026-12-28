@@ -1223,4 +1223,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s min</string>
+    <string name="fr_title">Regras de pastas</string>
+    <string name="fr_close">Fechar</string>
+    <string name="fr_undo">Desfazer última execução</string>
+    <string name="fr_run">Visualizar e executar</string>
+    <string name="fr_new">Nova regra</string>
+    <string name="fr_edit">Editar regra</string>
+    <string name="fr_restored">Devolvidos %1$d de %2$d</string>
+    <string name="fr_none">Nada para mover agora</string>
+    <string name="fr_open">Verificar ao abrir o Aveonix</string>
+    <string name="fr_open_sub">Mostra o que será movido antes</string>
+    <string name="fr_route">%1$s para %2$s</string>
+    <string name="fr_waiting">Pendentes: %1$d</string>
+    <string name="fr_up">Subir regra</string>
+    <string name="fr_templates">Começar com um modelo</string>
+    <string name="fr_moved">Arquivos movidos: %1$d</string>
+    <string name="fr_delete">Excluir regra</string>
+    <string name="fr_save">Salvar</string>
+    <string name="fr_name">Nome da regra</string>
+    <string name="fr_from">Pasta de origem</string>
+    <string name="fr_to">Mover para</string>
+    <string name="fr_types">Tipos, ex.: pdf, docx (vazio = todos)</string>
+    <string name="fr_contains">Nome contém (opcional)</string>
+    <string name="fr_size">Mínimo de MB</string>
+    <string name="fr_days">Mais antigos que (dias)</string>
+    <string name="fr_match">Correspondem agora: %1$d</string>
+    <string name="fr_invalid">Informe um nome e duas pastas diferentes</string>
+    <string name="fr_browse">Procurar</string>
+    <string name="fr_phone">Armazenamento do telefone</string>
+    <string name="fr_choose">Escolher esta pasta</string>
+    <string name="fr_count">%1$d de %2$d serão movidos</string>
+    <string name="fr_move">Mover arquivos</string>
+    <string name="fr_clash">Nome em uso, mantém os dois</string>
 </resources>

@@ -41,6 +41,7 @@ private class ToolEntry(val group: String, val name: String, val icon: ImageVect
 @Composable
 fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var hidden by remember { mutableStateOf(false) }
+    var rulesOpen by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     var pickingFor by remember { mutableStateOf<ImageTool?>(null) }
     var editing by remember { mutableStateOf<FileEntry?>(null) }
@@ -63,6 +64,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
+        ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.fr_title), Glyphs.FolderSize) { rulesOpen = true },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
@@ -104,6 +106,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     if (studio == "resize") Studio("resize", stringResource(R.string.s_151_resize_convert), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.RESIZE }
     if (studio == "pdf") Studio("pdf", stringResource(R.string.s_152_images_to_pdf), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.PDF }
     if (studio == "clean") Studio("clean", stringResource(R.string.s_153_remove_details), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.CLEAN }
+    if (rulesOpen) FolderRulesScreen(model) { rulesOpen = false }
     if (choosingVideo) MediaPicker({ choosingVideo = false }, needsVideo = true) { all ->
         choosingVideo = false
         val first = all.first { !isPicture(it) }

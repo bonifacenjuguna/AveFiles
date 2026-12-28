@@ -1272,4 +1272,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%%%1$s</string>
     <string name="z_unit_minutes">%1$s dk</string>
+    <string name="fr_title">Klasör kuralları</string>
+    <string name="fr_close">Kapat</string>
+    <string name="fr_undo">Son işlemi geri al</string>
+    <string name="fr_run">Önizle ve çalıştır</string>
+    <string name="fr_new">Yeni kural</string>
+    <string name="fr_edit">Kuralı düzenle</string>
+    <string name="fr_restored">%2$d dosyadan %1$d tanesi geri konuldu</string>
+    <string name="fr_none">Şu anda taşınacak bir şey yok</string>
+    <string name="fr_open">Aveonix açılınca denetle</string>
+    <string name="fr_open_sub">Taşımadan önce gösterir</string>
+    <string name="fr_route">%1$s, hedef %2$s</string>
+    <string name="fr_waiting">%1$d bekliyor</string>
+    <string name="fr_up">Kuralı yukarı taşı</string>
+    <string name="fr_templates">Şablondan başla</string>
+    <string name="fr_moved">Taşınan dosya: %1$d</string>
+    <string name="fr_delete">Kuralı sil</string>
+    <string name="fr_save">Kaydet</string>
+    <string name="fr_name">Kural adı</string>
+    <string name="fr_from">Kaynak klasör</string>
+    <string name="fr_to">Şuraya taşı</string>
+    <string name="fr_types">Dosya türleri, örn. pdf, docx (boş = tümü)</string>
+    <string name="fr_contains">Ad şunu içerir (isteğe bağlı)</string>
+    <string name="fr_size">En az MB</string>
+    <string name="fr_days">Şu günden eski</string>
+    <string name="fr_match">Şu an eşleşen: %1$d</string>
+    <string name="fr_invalid">Bir ad ve iki farklı klasör girin</string>
+    <string name="fr_browse">Göz at</string>
+    <string name="fr_phone">Telefon depolaması</string>
+    <string name="fr_choose">Bu klasörü seç</string>
+    <string name="fr_count">%2$d dosyadan %1$d tanesi taşınacak</string>
+    <string name="fr_move">Dosyaları taşı</string>
+    <string name="fr_clash">Ad kullanımda, ikisi de kalır</string>
 </resources>

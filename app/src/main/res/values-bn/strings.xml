@@ -1272,4 +1272,36 @@
     <string name="z_unit_bytes">%1$s B</string>
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s মি</string>
+    <string name="fr_title">ফোল্ডার নিয়ম</string>
+    <string name="fr_close">বন্ধ করুন</string>
+    <string name="fr_undo">শেষ চালনা ফেরান</string>
+    <string name="fr_run">দেখে চালান</string>
+    <string name="fr_new">নতুন নিয়ম</string>
+    <string name="fr_edit">নিয়ম সম্পাদনা</string>
+    <string name="fr_restored">%2$dটির মধ্যে %1$dটি ফেরানো হয়েছে</string>
+    <string name="fr_none">এখন সরানোর কিছু নেই</string>
+    <string name="fr_open">Aveonix খুললে যাচাই করুন</string>
+    <string name="fr_open_sub">সরানোর আগে দেখানো হয়</string>
+    <string name="fr_route">%1$s থেকে %2$s</string>
+    <string name="fr_waiting">%1$dটি অপেক্ষায়</string>
+    <string name="fr_up">নিয়মটি উপরে নিন</string>
+    <string name="fr_templates">টেমপ্লেট থেকে শুরু করুন</string>
+    <string name="fr_moved">সরানো ফাইল: %1$d</string>
+    <string name="fr_delete">নিয়ম মুছুন</string>
+    <string name="fr_save">সংরক্ষণ</string>
+    <string name="fr_name">নিয়মের নাম</string>
+    <string name="fr_from">যে ফোল্ডার থেকে</string>
+    <string name="fr_to">যেখানে সরাবেন</string>
+    <string name="fr_types">ফাইলের ধরন, যেমন pdf, docx (ফাঁকা = সব)</string>
+    <string name="fr_contains">নামে আছে (ঐচ্ছিক)</string>
+    <string name="fr_size">ন্যূনতম MB</string>
+    <string name="fr_days">এত দিনের বেশি পুরনো</string>
+    <string name="fr_match">এখন মিলছে: %1$d</string>
+    <string name="fr_invalid">নাম ও দুটি আলাদা ফোল্ডার দিন</string>
+    <string name="fr_browse">ব্রাউজ করুন</string>
+    <string name="fr_phone">ফোন স্টোরেজ</string>
+    <string name="fr_choose">এই ফোল্ডার বাছুন</string>
+    <string name="fr_count">%2$dটির মধ্যে %1$dটি সরবে</string>
+    <string name="fr_move">ফাইল সরান</string>
+    <string name="fr_clash">নাম আছে, দুটিই থাকবে</string>
 </resources>
