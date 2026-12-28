@@ -1,5 +1,7 @@
 package app.avefiles
 
+import android.app.ActivityManager
+import android.text.format.Formatter
 import android.app.Notification
 import android.app.NotificationChannel
 import android.app.NotificationManager
@@ -107,6 +109,7 @@ class TransferService : Service() {
                 NotificationChannel(CHANNEL, Words.of(R.string.tr_channel), NotificationManager.IMPORTANCE_LOW),
             )
         }
+        getSystemService(NotificationManager::class.java).cancel(DONE_ID)
         val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
         ServiceCompat.startForeground(this, ID, notification(0), type)
         if (worker == null) worker = Thread(::work).also { it.start() }
@@ -178,6 +181,7 @@ class TransferService : Service() {
             TransferStore.record(this, TransferRun.label, sent, bytes, failed.size)
             TransferRun.result = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
             TransferRun.active = false
+            if (!cancelled && !inFront()) announce(sent, bytes, failed.size, lost)
             worker = null
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -190,6 +194,27 @@ class TransferService : Service() {
         stopSelf()
     }
 
+    private fun inFront() = ActivityManager.RunningAppProcessInfo()
+        .also { ActivityManager.getMyMemoryState(it) }
+        .importance == ActivityManager.RunningAppProcessInfo.IMPORTANCE_FOREGROUND
+
+    /** Tells someone who left the app how the run ended. */
+    private fun announce(sent: Int, bytes: Long, failed: Int, lost: Boolean) {
+        val summary = Words.of(R.string.tr_sent, sent, Formatter.formatFileSize(this, bytes)) +
+            if (failed > 0) " · " + Words.of(R.string.tr_failed, failed) else ""
+        val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
+        getSystemService(NotificationManager::class.java).notify(
+            DONE_ID,
+            NotificationCompat.Builder(this, CHANNEL)
+                .setSmallIcon(android.R.drawable.stat_sys_upload_done)
+                .setContentTitle(Words.of(if (lost) R.string.tr_stopped else R.string.tr_finished))
+                .setContentText(summary)
+                .setContentIntent(open)
+                .setAutoCancel(true)
+                .build(),
+        )
+    }
+
     private fun percent() = if (TransferRun.total > 0) (TransferRun.done * 100 / TransferRun.total).toInt() else 0
 
     private fun notification(percent: Int): Notification {
@@ -199,7 +224,9 @@ class TransferService : Service() {
         val pause = PendingIntent.getService(this, 2, Intent(this, TransferService::class.java).setAction(PAUSE), immutable)
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle(Words.of(R.string.tr_copying))
+            .setContentTitle(Words.of(if (TransferRun.paused) R.string.tr_paused else R.string.tr_copying))
+            .setSubText(Words.percent(percent))
+            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
             .setContentText(TransferRun.label)
             .setProgress(100, percent, false)
             .setOngoing(true)
@@ -215,6 +242,7 @@ class TransferService : Service() {
         const val CANCEL = "app.avefiles.CANCEL_TRANSFER"
         const val PAUSE = "app.avefiles.PAUSE_TRANSFER"
         const val ID = 41
+        const val DONE_ID = 42
         const val LONGEST = 6L * 60 * 60 * 1000
     }
 }

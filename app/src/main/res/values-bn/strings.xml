@@ -1435,6 +1435,7 @@
     <string name="tr_copying">কপি হচ্ছে</string>
     <string name="tr_progress">%2$s-এর মধ্যে %1$s</string>
     <string name="tr_pause">বিরতি</string>
+    <string name="tr_paused">বিরতিতে</string>
     <string name="tr_resume">চালিয়ে যান</string>
     <string name="tr_cancel">বাতিল</string>
     <string name="tr_finished">শেষ হয়েছে</string>
@@ -1447,7 +1448,7 @@
     <string name="tr_r_verify">কপি মেলেনি</string>
     <string name="tr_r_write">লেখা যায়নি</string>
     <string name="tr_r_kept">কপি হয়েছে, তবে মূল ফাইল মোছা যায়নি</string>
-    <string name="tr_eject">খোলার আগে Android সেটিংস থেকে ড্রাইভ ইজেক্ট করুন।</string>
+    <string name="tr_eject">ড্রাইভ খুলে নেওয়ার আগে Android সেটিংস থেকে সেটি ইজেক্ট করুন।</string>
     <string name="tr_again">আবার চালান</string>
     <string name="tr_done">ঠিক আছে</string>
     <string name="tr_channel">ফাইল ট্রান্সফার</string>

@@ -1386,6 +1386,7 @@
     <string name="tr_copying">Copiando</string>
     <string name="tr_progress">%1$s de %2$s</string>
     <string name="tr_pause">Pausar</string>
+    <string name="tr_paused">Pausado</string>
     <string name="tr_resume">Continuar</string>
     <string name="tr_cancel">Cancelar</string>
     <string name="tr_finished">Transferência concluída</string>
@@ -1405,7 +1406,7 @@
     <string name="tr_review">Revisar arquivos</string>
     <string name="tr_review_sub">Desmarque os arquivos que quiser deixar de fora</string>
     <string name="tr_retry">Tentar novamente</string>
-    <string name="tr_retry_failed">Tentar falhas novamente</string>
+    <string name="tr_retry_failed">Repetir os que falharam</string>
     <string name="tr_to_drive">Enviar do celular para esta unidade</string>
     <string name="tr_from_here">Transferir daqui</string>
     <string name="tr_suggested">Sugestões</string>
@@ -1414,7 +1415,7 @@
     <string name="tr_fit">Incluir o que couber</string>
     <string name="tr_fit_sub">Mantém os arquivos mais novos que couberem</string>
     <string name="tr_battery">Bateria fraca. Conecte o carregador.</string>
-    <string name="tr_count">%1$d de %2$d arquivos</string>
+    <string name="tr_count">Arquivos: %1$d de %2$d</string>
     <string name="tr_left">Faltam cerca de %1$s</string>
     <string name="tr_speed">%1$s por segundo</string>
     <string name="tr_took">Tempo gasto: %1$s</string>

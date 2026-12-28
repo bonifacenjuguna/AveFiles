@@ -1,9 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.73.1
+Current version: 1.73.2
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
+
+- [x] 1.73.2: Transfer translation review and polish (not compiled or tested)
 
 Milestones name **what** gets built. The app version (in `app/build.gradle.kts`) counts **releases**. They are no longer the same number.
 

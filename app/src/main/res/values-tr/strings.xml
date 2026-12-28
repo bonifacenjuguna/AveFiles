@@ -1415,7 +1415,7 @@
     <string name="tr_folders">Klasörler</string>
     <string name="tr_options">Seçenekler</string>
     <string name="tr_move">Taşı</string>
-    <string name="tr_move_sub">Asıllar yalnızca içerik karşılaştırıldıktan sonra silinir</string>
+    <string name="tr_move_sub">Asıl dosyalar yalnızca içerik karşılaştırıldıktan sonra silinir</string>
     <string name="tr_dates">Yıl ve ay klasörlerine ayır</string>
     <string name="tr_verify">Tam doğrulama</string>
     <string name="tr_verify_sub">Daha yavaş; içeriği karşılaştırır</string>
@@ -1435,6 +1435,7 @@
     <string name="tr_copying">Kopyalanıyor</string>
     <string name="tr_progress">%1$s / %2$s</string>
     <string name="tr_pause">Duraklat</string>
+    <string name="tr_paused">Duraklatıldı</string>
     <string name="tr_resume">Sürdür</string>
     <string name="tr_cancel">İptal</string>
     <string name="tr_finished">Tamamlandı</string>
@@ -1446,8 +1447,8 @@
     <string name="tr_r_space">Alan kalmadı</string>
     <string name="tr_r_verify">Kopya eşleşmedi</string>
     <string name="tr_r_write">Yazılamadı</string>
-    <string name="tr_r_kept">Kopyalandı ama asıl silinemedi</string>
-    <string name="tr_eject">Çıkarmadan önce sürücüyü Android ayarlarından çıkarın.</string>
+    <string name="tr_r_kept">Kopyalandı ama asıl dosya silinemedi</string>
+    <string name="tr_eject">Fiziksel olarak çekmeden önce sürücüyü Android ayarlarından çıkarın.</string>
     <string name="tr_again">Yeniden çalıştır</string>
     <string name="tr_done">Bitti</string>
     <string name="tr_channel">Dosya aktarımları</string>

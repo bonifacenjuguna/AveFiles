@@ -1415,6 +1415,7 @@
     <string name="tr_copying">正在复制</string>
     <string name="tr_progress">%1$s / %2$s</string>
     <string name="tr_pause">暂停</string>
+    <string name="tr_paused">已暂停</string>
     <string name="tr_resume">继续</string>
     <string name="tr_cancel">取消</string>
     <string name="tr_finished">已完成</string>

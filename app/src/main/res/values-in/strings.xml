@@ -1395,7 +1395,7 @@
     <string name="tr_free">%1$s kosong</string>
     <string name="tr_more">Lainnya</string>
     <string name="tr_routines">Rutinitas</string>
-    <string name="tr_remove">Hapus</string>
+    <string name="tr_remove">Singkirkan</string>
     <string name="tr_free_up">Kosongkan ponsel</string>
     <string name="tr_free_up_sub">Pindahkan file di atas 100 MB dan video lebih dari 90 hari</string>
     <string name="tr_history">Riwayat drive</string>
@@ -1432,6 +1432,7 @@
     <string name="tr_copying">Menyalin</string>
     <string name="tr_progress">%1$s dari %2$s</string>
     <string name="tr_pause">Jeda</string>
+    <string name="tr_paused">Dijeda</string>
     <string name="tr_resume">Lanjutkan</string>
     <string name="tr_cancel">Batal</string>
     <string name="tr_finished">Sudah rampung</string>
@@ -1457,10 +1458,10 @@
     <string name="tr_suggested">Saran</string>
     <string name="tr_new_media">Foto dan video baru: %1$d</string>
     <string name="tr_new_music">Musik baru: %1$d</string>
-    <string name="tr_fit">Muat yang bisa</string>
-    <string name="tr_fit_sub">Menyimpan file terbaru yang muat</string>
+    <string name="tr_fit">Kirim yang muat</string>
+    <string name="tr_fit_sub">Mengutamakan file terbaru yang muat</string>
     <string name="tr_battery">Baterai lemah. Sambungkan pengisi daya.</string>
-    <string name="tr_count">%1$d dari %2$d file</string>
+    <string name="tr_count">File: %1$d dari %2$d</string>
     <string name="tr_left">Sisa sekitar %1$s</string>
     <string name="tr_speed">%1$s per detik</string>
     <string name="tr_took">Waktu: %1$s</string>

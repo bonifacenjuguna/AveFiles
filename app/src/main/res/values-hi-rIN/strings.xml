@@ -1402,7 +1402,7 @@
     <string name="sm_recent">पिछले एक दिन में बदली गईं: %1$d</string>
     <string name="tr_title">ट्रांसफ़र</string>
     <string name="tr_from">कहाँ से</string>
-    <string name="tr_to">कहाँ तक</string>
+    <string name="tr_to">कहाँ</string>
     <string name="tr_swap">अदला-बदली</string>
     <string name="tr_phone">फ़ोन</string>
     <string name="tr_none">मेमोरी कार्ड या OTG ड्राइव जोड़ें</string>
@@ -1446,6 +1446,7 @@
     <string name="tr_copying">कॉपी हो रही है</string>
     <string name="tr_progress">%2$s में से %1$s</string>
     <string name="tr_pause">ठहराएँ</string>
+    <string name="tr_paused">ठहरा हुआ</string>
     <string name="tr_resume">जारी रखें</string>
     <string name="tr_cancel">रद्द करें</string>
     <string name="tr_finished">पूरा हुआ</string>

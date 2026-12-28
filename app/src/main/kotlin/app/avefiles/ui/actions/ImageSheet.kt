@@ -139,7 +139,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
                 }
                 tool == ImageTool.RESIZE -> {
                     Picks(Words.of(R.string.w_format), listOf(PictureFormat.KEEP to Words.of(R.string.w_keep), PictureFormat.JPG to "JPG", PictureFormat.PNG to "PNG", PictureFormat.WEBP to "WebP"), rule.format) { rule = rule.copy(format = it) }
-                    Picks(Words.of(R.string.w_scale), listOf(100 to "100%", 75 to "75%", 50 to "50%", 25 to "25%"), rule.percent) { rule = rule.copy(percent = it) }
+                    Picks(Words.of(R.string.w_scale), listOf(100, 75, 50, 25).map { it to app.avefiles.Words.percent(it) }, rule.percent) { rule = rule.copy(percent = it) }
                     Picks(Words.of(R.string.m_125_max_side), listOf(0 to Words.of(R.string.w_any), 3840 to "3840", 1920 to "1920", 1280 to "1280", 800 to "800"), rule.longest) { rule = rule.copy(longest = it) }
                     if (rule.format != PictureFormat.PNG) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.ui_quality), Modifier.width(76.dp))

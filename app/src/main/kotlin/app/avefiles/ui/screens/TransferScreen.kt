@@ -1,5 +1,9 @@
 package app.avefiles.ui.screens
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import android.Manifest
 import android.os.BatteryManager
 import android.os.Build
@@ -77,15 +81,17 @@ private fun build(spec: TransferSpec, cancelled: () -> Boolean): List<TransferLe
 }
 
 @Composable
-private fun Line(title: String, detail: String? = null, ticked: Boolean = false, onClick: (() -> Unit)? = null, end: @Composable () -> Unit = {}) {
+private fun Line(title: String, detail: String? = null, ticked: Boolean = false, onClick: (() -> Unit)? = null, used: Float? = null, end: @Composable () -> Unit = {}) {
     val colors = MaterialTheme.colorScheme
     Row(
         Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 8.dp),
         Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
     ) {
         Column(Modifier.weight(1f)) {
-            Text(title, style = MaterialTheme.typography.bodyLarge)
-            if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            // Tabular figures keep changing numbers from shifting sideways.
+            Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"))
+            if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"), color = colors.onSurfaceVariant)
+            if (used != null) LinearProgressIndicator({ used }, Modifier.fillMaxWidth().padding(top = 8.dp).height(3.dp))
         }
         if (ticked) Icon(Glyphs.Check, null, tint = colors.primary)
         end()
@@ -104,6 +110,19 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
     val context = LocalContext.current
     fun size(bytes: Long) = Formatter.formatFileSize(context, bytes)
     val volumes = model.volumes
+    val haptics = LocalHapticFeedback.current
+    val view = LocalView.current
+    // The screen stays on only while progress is being watched.
+    DisposableEffect(TransferRun.active, TransferRun.paused) {
+        view.keepScreenOn = TransferRun.active && !TransferRun.paused
+        onDispose { view.keepScreenOn = false }
+    }
+    // One tap on the wrist when a run seen here ends, not when an old result is reopened.
+    var watched by remember { mutableStateOf(false) }
+    LaunchedEffect(TransferRun.active) {
+        if (TransferRun.active) watched = true
+        else if (watched) { watched = false; haptics.performHapticFeedback(HapticFeedbackType.LongPress) }
+    }
     val phone = volumes.firstOrNull { !it.removable }
     val drives = volumes.filter { it.removable }
     var page by remember { mutableStateOf(if (preset.from.isEmpty()) Page.HOME else Page.CHOOSE) }
@@ -172,9 +191,10 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
         if (TransferRun.active) {
             val part = if (TransferRun.total > 0) TransferRun.done.toFloat() / TransferRun.total else 0f
             Column(scroll) {
-                Head(Words.of(R.string.tr_copying))
-                Text("${(part * 100).toInt()}%", Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.displayLarge)
-                LinearProgressIndicator({ part }, Modifier.fillMaxWidth().padding(20.dp).height(3.dp))
+                val smooth by animateFloatAsState(part, label = "transfer")
+                Head(Words.of(if (TransferRun.paused) R.string.tr_paused else R.string.tr_copying))
+                Text(Words.percent((part * 100).toInt()), Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum"))
+                LinearProgressIndicator({ smooth }, Modifier.fillMaxWidth().padding(20.dp).height(3.dp))
                 Line(TransferRun.name, Words.of(R.string.tr_progress, size(TransferRun.done), size(TransferRun.total)))
                 Line(Words.of(R.string.tr_count, TransferRun.count, TransferRun.files))
                 val speed = TransferRun.speed
@@ -192,7 +212,7 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
                 Head(Words.of(if (result.cancelled) R.string.tr_stopped else R.string.tr_finished))
                 if (result.lost) Line(Words.of(R.string.tr_lost))
                 Line(Words.of(R.string.tr_sent, result.sent, size(result.bytes)))
-                Line(Words.of(R.string.tr_failed, result.failed.size))
+                if (result.failed.isNotEmpty()) Line(Words.of(R.string.tr_failed, result.failed.size))
                 Line(Words.of(R.string.tr_took, DateUtils.formatElapsedTime(TransferRun.seconds)))
                 result.failed.take(50).forEach { (path, reason) ->
                     val why = when (reason) {
@@ -254,12 +274,12 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
             Column(scroll) {
                 if (drives.isEmpty()) Line(Words.of(R.string.tr_none))
                 Head(Words.of(R.string.tr_from))
-                from?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), onClick = { fromPath = next(it, null) }) }
-                TextButton({ val old = from?.path.orEmpty(); fromPath = to?.path.orEmpty(); toPath = old }, Modifier.align(Alignment.CenterHorizontally), enabled = drives.isNotEmpty()) {
+                from?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), used = it.usedFraction, onClick = { fromPath = next(it, null) }) }
+                TextButton({ haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); val old = from?.path.orEmpty(); fromPath = to?.path.orEmpty(); toPath = old }, Modifier.align(Alignment.CenterHorizontally), enabled = drives.isNotEmpty()) {
                     Text(Words.of(R.string.tr_swap))
                 }
                 Head(Words.of(R.string.tr_to))
-                to?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), onClick = { toPath = next(it, from) }) }
+                to?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), used = it.usedFraction, onClick = { toPath = next(it, from) }) }
                 if (suggested.isNotEmpty()) Head(Words.of(R.string.tr_suggested))
                 suggested.forEach { (count, idea) ->
                     val text = if (FileKind.AUDIO.name in idea.kinds) R.string.tr_new_music else R.string.tr_new_media

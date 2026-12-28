@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.2]
+
+- Added: a notification when a transfer ends while the app is in the background.
+- Added: used-space bars for From and To, a smooth progress bar, steady digits, a paused state, percent in the notification, haptics, and the screen stays on while progress is shown.
+- Changed: "Failed: 0" is no longer shown.
+- Fixed: wording in Hindi, Bengali, Turkish, Indonesian and Portuguese; "1 of 1 files"; percentages that ignored the language.
+- Not yet compiled or tested on a phone.
+
 ## [1.73.1]
 
 - Added: review the files before a transfer or sync and untick any of them.

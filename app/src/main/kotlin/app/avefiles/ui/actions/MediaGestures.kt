@@ -86,7 +86,7 @@ fun LevelPill(visible: Boolean, level: Float, most: Float, light: Boolean, modif
         // A fixed width, so the pill stays put while the reading grows from 9% to 200%.
         Column(Modifier.width(88.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
-                "$percent%", color = Color.White, maxLines = 1, softWrap = false,
+                app.avefiles.Words.percent(percent), color = Color.White, maxLines = 1, softWrap = false,
                 style = MaterialTheme.typography.titleLarge.copy(
                     fontWeight = FontWeight.Black, fontStyle = FontStyle.Italic, fontFeatureSettings = "tnum",
                     shadow = Shadow(if (boosted) BoostGreen else Color.Black, blurRadius = 16f),

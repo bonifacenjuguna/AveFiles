@@ -1466,6 +1466,7 @@
     <string name="tr_copying">Copiando</string>
     <string name="tr_progress">%1$s de %2$s</string>
     <string name="tr_pause">Pausar</string>
+    <string name="tr_paused">En pausa</string>
     <string name="tr_resume">Continuar</string>
     <string name="tr_cancel">Cancelar</string>
     <string name="tr_finished">Terminado</string>
@@ -1494,7 +1495,7 @@
     <string name="tr_fit">Incluir lo que quepa</string>
     <string name="tr_fit_sub">Conserva los archivos más recientes que quepan</string>
     <string name="tr_battery">Batería baja. Conecta el cargador.</string>
-    <string name="tr_count">%1$d de %2$d archivos</string>
+    <string name="tr_count">Archivos: %1$d de %2$d</string>
     <string name="tr_left">Quedan unos %1$s</string>
     <string name="tr_speed">%1$s por segundo</string>
     <string name="tr_took">Tiempo empleado: %1$s</string>

@@ -1486,6 +1486,7 @@
     <string name="tr_copying">Копирование</string>
     <string name="tr_progress">%1$s из %2$s</string>
     <string name="tr_pause">Пауза</string>
+    <string name="tr_paused">Приостановлено</string>
     <string name="tr_resume">Продолжить</string>
     <string name="tr_cancel">Отмена</string>
     <string name="tr_finished">Завершено</string>
@@ -1514,7 +1515,7 @@
     <string name="tr_fit">Взять то, что поместится</string>
     <string name="tr_fit_sub">Оставляет самые новые файлы, которые помещаются</string>
     <string name="tr_battery">Низкий заряд. Подключите зарядное устройство.</string>
-    <string name="tr_count">%1$d из %2$d файлов</string>
+    <string name="tr_count">Файлы: %1$d из %2$d</string>
     <string name="tr_left">Осталось около %1$s</string>
     <string name="tr_speed">%1$s в секунду</string>
     <string name="tr_took">Затрачено: %1$s</string>

@@ -1436,6 +1436,7 @@
     <string name="tr_copying">Copying</string>
     <string name="tr_progress">%1$s of %2$s</string>
     <string name="tr_pause">Pause</string>
+    <string name="tr_paused">Paused</string>
     <string name="tr_resume">Continue</string>
     <string name="tr_cancel">Cancel</string>
     <string name="tr_finished">Finished</string>
@@ -1464,7 +1465,7 @@
     <string name="tr_fit">Fit what I can</string>
     <string name="tr_fit_sub">Keeps the newest files that fit</string>
     <string name="tr_battery">Battery is low. Connect the charger.</string>
-    <string name="tr_count">%1$d of %2$d files</string>
+    <string name="tr_count">Files: %1$d of %2$d</string>
     <string name="tr_left">About %1$s left</string>
     <string name="tr_speed">%1$s per second</string>
     <string name="tr_took">Time taken: %1$s</string>
