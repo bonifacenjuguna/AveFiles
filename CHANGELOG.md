@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.71.1]
+
+- Changed: the video editor play button is flat and solid, like the player's.
+- Changed: the file name on delete sheets is plain text.
+- Not yet compiled or tested on a phone.
+
 ## [1.71.0]
 
 - Added: delete sheets say when a folder is empty, how many files are inside and how many changed in the last day.

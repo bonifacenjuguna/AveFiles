@@ -9,6 +9,10 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.71.1
+
+- [ ] Video editor play and pause are clear; long file name on a delete sheet
+
 ## Phone checklist for 1.71.0
 
 - [ ] Delete sheet in black and light themes: empty folder, full folder, new file

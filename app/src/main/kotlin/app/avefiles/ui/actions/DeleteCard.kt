@@ -54,7 +54,7 @@ fun DeleteSummary(title: String, paths: List<String>, note: String, warning: Boo
         val first = File(paths.firstOrNull().orEmpty()).name
         val rest = if (paths.size > 1) " " + stringResource(R.string.and_more, paths.size - 1) else ""
         Row(
-            Modifier.background(colors.onSurface.copy(alpha = 0.07f), CircleShape).padding(horizontal = 12.dp, vertical = 6.dp),
+            Modifier.padding(horizontal = 12.dp),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Text(first, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.MiddleEllipsis, style = MaterialTheme.typography.labelMedium)

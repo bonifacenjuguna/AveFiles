@@ -537,8 +537,8 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
             Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                 Text("${stamp(editor.playhead)}\n${stamp(project.duration)}", Modifier.weight(1f).padding(start = 8.dp), color = Grey, style = MaterialTheme.typography.labelSmall)
                 WordButton({ editor.scrub(0) }, Glyphs.Previous, stringResource(R.string.ed_go_to_the_start), tint = Color.White)
-                Box(Modifier.size(42.dp).clip(CircleShape).background(Glow).clickable { editor.playing = !editor.playing }, Alignment.Center) {
-                    Icon(if (editor.playing) Glyphs.Pause else Glyphs.Play, if (editor.playing) stringResource(R.string.ed_pause) else stringResource(R.string.ed_play), Modifier.size(20.dp), tint = Color.White)
+                Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White).clickable { editor.playing = !editor.playing }, Alignment.Center) {
+                    Icon(if (editor.playing) Glyphs.Pause else Glyphs.Play, if (editor.playing) stringResource(R.string.ed_pause) else stringResource(R.string.ed_play), Modifier.size(20.dp), tint = Color.Black)
                 }
                 WordButton({ editor.scrub(project.duration) }, Glyphs.NextLine, stringResource(R.string.ed_go_to_the_end), tint = Color.White)
                 Row(Modifier.weight(1f), Arrangement.End) {
