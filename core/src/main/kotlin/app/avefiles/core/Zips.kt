@@ -56,13 +56,18 @@ object Zips {
             if (!target.mkdirs()) throw IOException("Cannot create folder")
             val root = target.canonicalPath + File.separator
             val made = mutableListOf<File>()
+            // "Trip.zip" holding only "Trip/" unpacks to Trip, not Trip/Trip.
+            val top = zip.name.substringBeforeLast('.') + "/"
+            val strip = if (entries.all { it.name.startsWith(top) }) top else ""
             var written = 0L
             var finished = false
             try {
                 val buffer = ByteArray(64 * 1024)
                 for (entry in entries) {
                     if (cancelled()) return emptyList()
-                    val out = File(target, entry.name)
+                    val inside = entry.name.removePrefix(strip)
+                    if (inside.isEmpty()) continue
+                    val out = File(target, inside)
                     // A crafted name such as "../x" must not escape the new folder.
                     if (!(out.canonicalPath + File.separator).startsWith(root)) throw IOException("Unsafe entry")
                     if (entry.isDirectory) {

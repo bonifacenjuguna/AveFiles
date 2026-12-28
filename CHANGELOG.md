@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.67.0]
+
+- Search matches words in any order, including apps.
+- Copies of numbered files count up. ZIPs no longer unpack into a doubled folder.
+- Make ZIP suggests a shared name. Folder rules put useful templates first.
+- Not yet compiled or tested on a phone.
+
 ## [1.66.1]
 
 - Open password ZIPs (AES and ZipCrypto) with a password page.

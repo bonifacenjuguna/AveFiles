@@ -1,6 +1,6 @@
-1.66.1 (Make ZIP and password ZIP opening) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
+1.67.0 (smarter search, naming and extraction) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
 
-Current version: 1.66.1
+Current version: 1.67.0
 
 ## Translation rule (applies to every change)
 

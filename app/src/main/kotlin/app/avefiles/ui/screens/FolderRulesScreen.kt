@@ -135,6 +135,8 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
     var note by remember { mutableStateOf<String?>(null) }
     var tick by remember { mutableIntStateOf(0) }
     val plan by produceState(emptyList<Planned>(), rules, tick) { value = withContext(Dispatchers.IO) { FolderRules.plan(root, rules) } }
+    // Templates that would move something on this phone come first.
+    val ideas by produceState(emptyMap<Rule, Int>(), tick) { value = withContext(Dispatchers.IO) { templates.associateWith { FolderRules.plan(root, listOf(it)).size } } }
     fun keep(next: List<Rule>) { rules = next; store.save(next) }
     BackHandler { when { editing != null -> editing = null; reviewing -> reviewing = false; else -> close() } }
 
@@ -201,9 +203,12 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                         Text(Words.of(R.string.fr_templates), Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp),
                             style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     }
-                    items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }) { t ->
+                    items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }.sortedByDescending { ideas[it] ?: 0 }) { t ->
                         val name = Words.of(R.string.fr_route).format(t.types.substringBefore(',').uppercase(), t.to)
+                        val count = ideas[t] ?: 0
+                        val waitingFor: (@Composable () -> Unit)? = if (count > 0) { { Text(Words.of(R.string.fr_waiting).format(count)) } } else null
                         ListItem({ Text(name) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis(), name = name) },
+                            supportingContent = waitingFor,
                             leadingContent = { Icon(iconFor(t), null) })
                     }
                 }

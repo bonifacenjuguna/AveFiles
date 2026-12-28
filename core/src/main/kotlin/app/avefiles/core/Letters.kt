@@ -23,7 +23,11 @@ object Letters {
     private fun fold(text: String) = buildString(text.length) { text.forEach { append(base(it)) } }
 
     /** A search that ignores case and accents: "елка" finds "Ёлка", "cancion" finds "Canción". */
-    fun contains(name: String, query: String) = fold(name).contains(fold(query), ignoreCase = true)
+    fun contains(name: String, query: String): Boolean {
+        val folded = fold(name)
+        // Every word must be there, in any order: "2024 report" finds "Report final 2024".
+        return fold(query).split(' ').all { folded.contains(it, ignoreCase = true) }
+    }
 
     /** Where a character sorts. Accented letters sit with their base; ё and ñ are letters after е and n. */
     fun rank(c: Char): Int {

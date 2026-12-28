@@ -210,7 +210,7 @@ fun AppsPage(model: AveFilesViewModel) {
 
     fun say(text: String) = Toast.makeText(context, text, Toast.LENGTH_SHORT).show()
     fun shown(rows: List<Row1>, sort: Int, page: Int) = rows
-        .filter { (page == 1 || showSystem || !it.system) && it.name.contains(query.orEmpty().trim(), true) }
+        .filter { (page == 1 || showSystem || !it.system) && app.avefiles.core.Letters.contains(it.name, query.orEmpty().trim()) }
         .filter { page == 0 || File(it.id).exists() }
         .let { list ->
             val order = if (page == 1) SortOrder.entries.getOrNull(sort) else appSorts.getOrNull(sort)

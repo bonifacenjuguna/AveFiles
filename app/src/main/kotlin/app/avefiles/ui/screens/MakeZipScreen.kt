@@ -51,7 +51,11 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
     val scope = rememberCoroutineScope()
     var chosen by remember { mutableStateOf(paths.map(::File)) }
     val first = remember { File(paths.first()) }
-    var name by remember { mutableStateOf(if (paths.size == 1) first.nameWithoutExtension else first.parentFile?.name ?: "Archive") }
+    var name by remember {
+        // Several files that share a start, such as Trip 01 and Trip 02, name the ZIP after it.
+        val shared = paths.map { File(it).nameWithoutExtension }.reduce { a, b -> a.commonPrefixWith(b) }.trimEnd { !it.isLetter() }
+        mutableStateOf(if (paths.size == 1) first.nameWithoutExtension else shared.takeIf { it.length >= 3 } ?: first.parentFile?.name ?: "Archive")
+    }
     val downloads = remember { File(Environment.getExternalStorageDirectory(), "Download") }
     var folder by remember { mutableStateOf(first.parentFile ?: downloads) }
     val prefs = remember { context.getSharedPreferences("avefiles_zip", Context.MODE_PRIVATE) }

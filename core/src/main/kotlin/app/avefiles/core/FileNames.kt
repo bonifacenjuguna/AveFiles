@@ -26,9 +26,12 @@ object FileNames {
     fun free(folder: File, name: String, isFolder: Boolean): File {
         var candidate = File(folder, name)
         val cut = stemLength(name, isFolder)
-        var number = 1
+        // A copy of "photo (1)" becomes "photo (2)", not "photo (1) (1)". Years such as (2019) are left alone.
+        val numbered = Regex(" \\((\\d{1,2})\\)$").find(name.substring(0, cut))
+        val stem = name.substring(0, numbered?.range?.first ?: cut)
+        var number = numbered?.let { it.groupValues[1].toInt() + 1 } ?: 1
         while (candidate.exists()) {
-            candidate = File(folder, "${name.substring(0, cut)} ($number)${name.substring(cut)}")
+            candidate = File(folder, "$stem ($number)${name.substring(cut)}")
             number++
         }
         return candidate
