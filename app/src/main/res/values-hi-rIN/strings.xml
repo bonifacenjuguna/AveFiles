@@ -1308,7 +1308,7 @@
     <string name="fr_size">कम से कम MB</string>
     <string name="fr_days">इतने दिन से पुरानी</string>
     <string name="fr_match">अभी मेल खाती फ़ाइलें: %1$d</string>
-    <string name="fr_invalid">नाम और दो अलग फ़ोल्डर दें</string>
+    <string name="fr_invalid">दो अलग फ़ोल्डर चुनें</string>
     <string name="fr_browse">ब्राउज़ करें</string>
     <string name="fr_phone">फ़ोन स्टोरेज</string>
     <string name="fr_choose">यह फ़ोल्डर चुनें</string>
@@ -1346,4 +1346,5 @@
     <string name="zip_wrong">गलत पासवर्ड</string>
     <string name="zip_space">पर्याप्त खाली जगह नहीं</string>
     <string name="zip_exists">नाम मौजूद है। %1$s नाम से सहेजेंगे</string>
+    <string name="zip_default">संग्रह</string>
 </resources>

@@ -1348,7 +1348,7 @@
     <string name="fr_size">Не меньше, МБ</string>
     <string name="fr_days">Старше, дней</string>
     <string name="fr_match">Сейчас подходит: %1$d</string>
-    <string name="fr_invalid">Укажите имя и две разные папки</string>
+    <string name="fr_invalid">Выберите две разные папки</string>
     <string name="fr_browse">Обзор</string>
     <string name="fr_phone">Память телефона</string>
     <string name="fr_choose">Выбрать эту папку</string>
@@ -1386,4 +1386,5 @@
     <string name="zip_wrong">Неверный пароль</string>
     <string name="zip_space">Недостаточно места</string>
     <string name="zip_exists">Имя занято. Сохранится как %1$s</string>
+    <string name="zip_default">Архив</string>
 </resources>

@@ -15,8 +15,8 @@ android {
         applicationId = "app.avefiles"
         minSdk = 26
         targetSdk = 36
-        versionCode = 111
-        versionName = "1.67.0"
+        versionCode = 112
+        versionName = "1.67.1"
         if (file("src/main/cpp/lame").exists()) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 

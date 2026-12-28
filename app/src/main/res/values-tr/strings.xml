@@ -1297,7 +1297,7 @@
     <string name="fr_size">En az MB</string>
     <string name="fr_days">Şu günden eski</string>
     <string name="fr_match">Şu an eşleşen: %1$d</string>
-    <string name="fr_invalid">Bir ad ve iki farklı klasör girin</string>
+    <string name="fr_invalid">İki farklı klasör seçin</string>
     <string name="fr_browse">Göz at</string>
     <string name="fr_phone">Telefon depolaması</string>
     <string name="fr_choose">Bu klasörü seç</string>
@@ -1335,4 +1335,5 @@
     <string name="zip_wrong">Yanlış parola</string>
     <string name="zip_space">Yeterli boş alan yok</string>
     <string name="zip_exists">Ad kullanımda. %1$s olarak kaydedilecek</string>
+    <string name="zip_default">Arşiv</string>
 </resources>

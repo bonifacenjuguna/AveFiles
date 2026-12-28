@@ -54,7 +54,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
     var name by remember {
         // Several files that share a start, such as Trip 01 and Trip 02, name the ZIP after it.
         val shared = paths.map { File(it).nameWithoutExtension }.reduce { a, b -> a.commonPrefixWith(b) }.trimEnd { !it.isLetter() }
-        mutableStateOf(if (paths.size == 1) first.nameWithoutExtension else shared.takeIf { it.length >= 3 } ?: first.parentFile?.name ?: "Archive")
+        mutableStateOf(if (paths.size == 1) first.nameWithoutExtension else shared.takeIf { it.length >= 3 } ?: first.parentFile?.name ?: Words.of(R.string.zip_default))
     }
     val downloads = remember { File(Environment.getExternalStorageDirectory(), "Download") }
     var folder by remember { mutableStateOf(first.parentFile ?: downloads) }
@@ -148,7 +148,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                         leadingContent = { Icon(Glyphs.Archive, null) })
                 } else if (job != null) {
                     LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(16.dp))
-                    ListItem({ Text("${(progress * 100).toInt()}%") }, supportingContent = { Text(current, maxLines = 1) })
+                    ListItem({ Text(java.text.NumberFormat.getPercentInstance(Words.locale()).format(progress.toDouble().coerceAtMost(1.0))) }, supportingContent = { Text(current, maxLines = 1) })
                 } else LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     item {
                         OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(Words.of(R.string.zip_name)) }, suffix = { Text(".zip") }, singleLine = true)

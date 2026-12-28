@@ -1297,7 +1297,7 @@
     <string name="fr_size">ন্যূনতম MB</string>
     <string name="fr_days">এত দিনের বেশি পুরনো</string>
     <string name="fr_match">এখন মিলছে: %1$d</string>
-    <string name="fr_invalid">নাম ও দুটি আলাদা ফোল্ডার দিন</string>
+    <string name="fr_invalid">দুটি আলাদা ফোল্ডার বাছুন</string>
     <string name="fr_browse">ব্রাউজ করুন</string>
     <string name="fr_phone">ফোন স্টোরেজ</string>
     <string name="fr_choose">এই ফোল্ডার বাছুন</string>
@@ -1335,4 +1335,5 @@
     <string name="zip_wrong">ভুল পাসওয়ার্ড</string>
     <string name="zip_space">যথেষ্ট খালি জায়গা নেই</string>
     <string name="zip_exists">নামটি আছে। %1$s নামে সংরক্ষণ হবে</string>
+    <string name="zip_default">আর্কাইভ</string>
 </resources>

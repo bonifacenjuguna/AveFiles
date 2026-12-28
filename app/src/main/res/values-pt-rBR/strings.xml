@@ -1248,7 +1248,7 @@
     <string name="fr_size">Mínimo de MB</string>
     <string name="fr_days">Mais antigos que (dias)</string>
     <string name="fr_match">Correspondem agora: %1$d</string>
-    <string name="fr_invalid">Informe um nome e duas pastas diferentes</string>
+    <string name="fr_invalid">Escolha duas pastas diferentes</string>
     <string name="fr_browse">Procurar</string>
     <string name="fr_phone">Armazenamento do telefone</string>
     <string name="fr_choose">Escolher esta pasta</string>
@@ -1286,4 +1286,5 @@
     <string name="zip_wrong">Senha incorreta</string>
     <string name="zip_space">Espaço livre insuficiente</string>
     <string name="zip_exists">Nome em uso. Será salvo como %1$s</string>
+    <string name="zip_default">Arquivo compactado</string>
 </resources>
