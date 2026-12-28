@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.71.0
+
+- [ ] Delete sheet in black and light themes: empty folder, full folder, new file
+- [ ] Hold to delete fills and stays readable; Trash page delete buttons
+- [ ] Open shows the new icon in category menus
+
 ## Phone checklist for 1.70.1
 
 - [ ] Tap a photo, video, PDF and song: opens in AveFiles, Back returns to the same card

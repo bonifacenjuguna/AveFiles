@@ -255,7 +255,7 @@ fun TrashScreen(model: AveFilesViewModel) {
                             Button(
                                 { sheet = null; leaving = list },
                                 Modifier.weight(1.4f).height(54.dp), enabled = model.busy == null,
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.error, contentColor = MaterialTheme.colorScheme.onError),
+                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant, contentColor = MaterialTheme.colorScheme.onSurface),
                             ) { Text(stringResource(R.string.trash_forever), maxLines = 1) }
                         }
                     }
@@ -320,7 +320,7 @@ private fun Danger(text: String, modifier: Modifier, enabled: Boolean, click: ()
     val colors = MaterialTheme.colorScheme
     Button(
         click, modifier.height(52.dp), enabled,
-        colors = ButtonDefaults.buttonColors(containerColor = colors.errorContainer, contentColor = colors.onErrorContainer),
+        colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceVariant, contentColor = colors.onSurface),
     ) {
         Icon(Glyphs.Trash, null, Modifier.size(18.dp))
         Text(text, Modifier.padding(start = 8.dp), maxLines = 1)

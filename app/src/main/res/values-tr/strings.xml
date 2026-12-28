@@ -1386,4 +1386,7 @@
     <string name="sw_finish">Şimdi bitir</string>
     <string name="sw_show_kept">Tutulanları yeniden göster: %1$d</string>
     <string name="sw_freed">Açılan alan</string>
+    <string name="sm_empty">Boş klasör</string>
+    <string name="sm_inside">İçindeki dosya: %1$d</string>
+    <string name="sm_recent">Son bir günde değişen: %1$d</string>
 </resources>

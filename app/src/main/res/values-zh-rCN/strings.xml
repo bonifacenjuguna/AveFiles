@@ -1366,4 +1366,7 @@
     <string name="sw_finish">现在结束</string>
     <string name="sw_show_kept">重新显示已保留文件：%1$d</string>
     <string name="sw_freed">已释放</string>
+    <string name="sm_empty">空文件夹</string>
+    <string name="sm_inside">内含文件：%1$d</string>
+    <string name="sm_recent">最近一天内更改：%1$d</string>
 </resources>

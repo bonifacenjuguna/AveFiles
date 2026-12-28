@@ -26,7 +26,8 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -94,7 +95,10 @@ fun DeleteSheet(model: AveFilesViewModel) {
                         !model.trashOn,
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        FilledTonalButton(model::keepAfterAll, Modifier.weight(1f).height(48.dp)) {
+                        Button(
+                            model::keepAfterAll, Modifier.weight(1f).height(48.dp),
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onSurface, contentColor = MaterialTheme.colorScheme.surface),
+                        ) {
                             Text(stringResource(R.string.action_cancel))
                         }
                         HoldButton(stringResource(R.string.delete_hold), Modifier.weight(1.4f), model::delete)
@@ -117,8 +121,8 @@ fun HoldButton(label: String, modifier: Modifier, onDone: () -> Unit) {
         modifier
             .heightIn(min = 48.dp)
             .clip(CircleShape)
-            .background(colors.errorContainer)
-            .drawBehind { drawRect(colors.error, size = Size(size.width * fill.value, size.height)) }
+            .background(colors.onSurface.copy(alpha = 0.08f))
+            .drawBehind { drawRect(colors.onSurface, size = Size(size.width * fill.value, size.height)) }
             .pointerInput(Unit) {
                 detectTapGestures(
                     onPress = {
@@ -145,6 +149,6 @@ fun HoldButton(label: String, modifier: Modifier, onDone: () -> Unit) {
             },
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = MaterialTheme.typography.titleMedium, color = if (fill.value > 0.5f) colors.onError else colors.onErrorContainer, maxLines = 1)
+        Text(label, style = MaterialTheme.typography.titleMedium, color = if (fill.value > 0.5f) colors.surface else colors.onSurface, maxLines = 1)
     }
 }

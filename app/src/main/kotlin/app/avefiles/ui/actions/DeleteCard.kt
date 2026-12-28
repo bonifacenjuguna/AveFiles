@@ -20,22 +20,34 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
 
+private class Facts(val bytes: Long, val files: Int, val recent: Int, val folders: Boolean)
+
 /** The body of every "are you sure": what goes, how big it is, and what happens to it. */
 @Composable
 fun DeleteSummary(title: String, paths: List<String>, note: String, warning: Boolean) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     // Folders are measured off the main thread.
-    val bytes by produceState<Long?>(null, paths) {
+    // One walk gives the size and what is worth knowing before saying yes.
+    val facts by produceState<Facts?>(null, paths) {
         value = withContext(Dispatchers.IO) {
-            paths.sumOf { path -> File(path).walkTopDown().onEach { ensureActive() }.filter { it.isFile }.sumOf { it.length() } }
+            var bytes = 0L
+            var files = 0
+            var recent = 0
+            val since = System.currentTimeMillis() - 86_400_000L
+            paths.forEach { path ->
+                File(path).walkTopDown().onEach { ensureActive() }.filter { it.isFile }.forEach {
+                    bytes += it.length()
+                    files++
+                    if (it.lastModified() > since) recent++
+                }
+            }
+            Facts(bytes, files, recent, paths.any { File(it).isDirectory })
         }
     }
     Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(6.dp)) {
-        Box(Modifier.size(52.dp).background(colors.error.copy(alpha = 0.18f), CircleShape), Alignment.Center) {
-            Box(Modifier.size(38.dp).background(colors.errorContainer, CircleShape), Alignment.Center) {
-                Icon(Glyphs.Trash, null, Modifier.size(20.dp), tint = colors.onErrorContainer)
-            }
+        Box(Modifier.size(44.dp).background(colors.onSurface.copy(alpha = 0.08f), CircleShape), Alignment.Center) {
+            Icon(Glyphs.Trash, null, Modifier.size(22.dp), tint = colors.onSurface)
         }
         Text(title, style = MaterialTheme.typography.titleMedium, textAlign = TextAlign.Center)
         // One line says what goes; the size sits with it.
@@ -47,9 +59,16 @@ fun DeleteSummary(title: String, paths: List<String>, note: String, warning: Boo
         ) {
             Text(first, Modifier.weight(1f, fill = false), maxLines = 1, overflow = TextOverflow.MiddleEllipsis, style = MaterialTheme.typography.labelMedium)
             Text(
-                rest + "  " + (bytes?.let { Formatter.formatFileSize(context, it) } ?: "…"),
+                rest + "  " + (facts?.let { Formatter.formatFileSize(context, it.bytes) } ?: "…"),
                 maxLines = 1, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant,
             )
+        }
+        facts?.let {
+            if (it.folders) Text(
+                if (it.files == 0) stringResource(R.string.sm_empty) else stringResource(R.string.sm_inside, it.files),
+                style = MaterialTheme.typography.bodySmall, color = colors.onSurface,
+            )
+            if (it.recent > 0) Text(stringResource(R.string.sm_recent, it.recent), style = MaterialTheme.typography.bodySmall, color = colors.onSurface)
         }
         Text(note, style = MaterialTheme.typography.bodySmall, textAlign = TextAlign.Center, color = if (warning) colors.onSurface else colors.onSurfaceVariant)
     }

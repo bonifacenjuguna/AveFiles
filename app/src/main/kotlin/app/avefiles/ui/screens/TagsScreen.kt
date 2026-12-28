@@ -138,7 +138,7 @@ private fun RowMenu(edit: String, onEdit: () -> Unit, delete: String, note: Stri
             DropdownMenuItem(
                 {
                     Column {
-                        Text(if (armed) stringResource(R.string.tg_again) else delete, color = if (armed) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurface)
+                        Text(if (armed) stringResource(R.string.tg_again) else delete, color = MaterialTheme.colorScheme.onSurface)
                         if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                 },

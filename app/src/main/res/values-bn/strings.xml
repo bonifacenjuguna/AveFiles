@@ -1386,4 +1386,7 @@
     <string name="sw_finish">এখন শেষ করুন</string>
     <string name="sw_show_kept">রাখা ফাইল আবার দেখান: %1$d</string>
     <string name="sw_freed">খালি হয়েছে</string>
+    <string name="sm_empty">খালি ফোল্ডার</string>
+    <string name="sm_inside">ভেতরের ফাইল: %1$d</string>
+    <string name="sm_recent">গত এক দিনে বদলেছে: %1$d</string>
 </resources>

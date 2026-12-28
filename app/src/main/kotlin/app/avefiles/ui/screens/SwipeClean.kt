@@ -358,7 +358,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                                 Icon(
                                     if (skipping) Glyphs.Skip else if (x < 0) Glyphs.Trash else Glyphs.Check, null,
                                     Modifier.size(96.dp).graphicsLayer { alpha = strength; scaleX = 0.6f + 0.4f * strength; scaleY = scaleX },
-                                    tint = if (!skipping && x < 0) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
+                                    tint = MaterialTheme.colorScheme.onSurface,
                                 )
                             }
                             Text(file.name, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)

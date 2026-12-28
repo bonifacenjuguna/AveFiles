@@ -1397,4 +1397,7 @@
     <string name="sw_finish">अभी खत्म करें</string>
     <string name="sw_show_kept">रखी गई फ़ाइलें फिर दिखाएँ: %1$d</string>
     <string name="sw_freed">खाली हुआ</string>
+    <string name="sm_empty">खाली फ़ोल्डर</string>
+    <string name="sm_inside">अंदर की फ़ाइलें: %1$d</string>
+    <string name="sm_recent">पिछले एक दिन में बदली गईं: %1$d</string>
 </resources>

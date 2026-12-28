@@ -453,7 +453,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                                 @Composable
                                                 fun item(label: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, act: () -> Unit) =
                                                     DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
-                                                item(R.string.open_label, Glyphs.PlayLine) { open(entry) }
+                                                item(R.string.open_label, Glyphs.Open) { open(entry) }
                                                 item(R.string.info, Glyphs.Info) { model.details = entry.path }
                                                 item(R.string.tg_tags, Glyphs.Tag) { model.tagging = listOf(entry.path) }
                                                 if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.setAs = entry.path }

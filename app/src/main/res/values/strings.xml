@@ -1387,4 +1387,7 @@
     <string name="sw_finish">Finish now</string>
     <string name="sw_show_kept">Show kept files again: %1$d</string>
     <string name="sw_freed">Freed</string>
+    <string name="sm_empty">Empty folder</string>
+    <string name="sm_inside">Files inside: %1$d</string>
+    <string name="sm_recent">Changed in the last day: %1$d</string>
 </resources>

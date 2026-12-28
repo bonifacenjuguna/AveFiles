@@ -1337,4 +1337,7 @@
     <string name="sw_finish">Concluir agora</string>
     <string name="sw_show_kept">Rever arquivos mantidos: %1$d</string>
     <string name="sw_freed">Liberado</string>
+    <string name="sm_empty">Pasta vazia</string>
+    <string name="sm_inside">Arquivos dentro: %1$d</string>
+    <string name="sm_recent">Alterados no último dia: %1$d</string>
 </resources>

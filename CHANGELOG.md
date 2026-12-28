@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.71.0]
+
+- Added: delete sheets say when a folder is empty, how many files are inside and how many changed in the last day.
+- Changed: no red or rings on delete controls; Cancel is the solid button.
+- Changed: Open has its own icon, no longer the Play triangle.
+- Not yet compiled or tested on a phone.
+
 ## [1.70.1]
 
 - Fixed: tapping a file in Swipe clean-up opens it inside AveFiles, not in another app.

@@ -1417,4 +1417,7 @@
     <string name="sw_finish">Terminar ahora</string>
     <string name="sw_show_kept">Volver a ver conservados: %1$d</string>
     <string name="sw_freed">Liberado</string>
+    <string name="sm_empty">Carpeta vacía</string>
+    <string name="sm_inside">Archivos dentro: %1$d</string>
+    <string name="sm_recent">Cambiados en el último día: %1$d</string>
 </resources>

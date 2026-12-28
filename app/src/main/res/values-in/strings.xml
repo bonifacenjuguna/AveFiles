@@ -1383,4 +1383,7 @@
     <string name="sw_finish">Selesai sekarang</string>
     <string name="sw_show_kept">Tampilkan lagi yang disimpan: %1$d</string>
     <string name="sw_freed">Sudah dibebaskan</string>
+    <string name="sm_empty">Folder kosong</string>
+    <string name="sm_inside">File di dalamnya: %1$d</string>
+    <string name="sm_recent">Diubah dalam sehari terakhir: %1$d</string>
 </resources>
