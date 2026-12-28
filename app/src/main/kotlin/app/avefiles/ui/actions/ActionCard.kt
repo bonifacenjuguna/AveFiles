@@ -97,6 +97,7 @@ fun FileCard(model: AveFilesViewModel) {
     val rest = listOf(
         Act(Words.of(R.string.zip_title), Glyphs.Archive) { close(); model.zipping = listOf(path) },
         Act(Words.of(R.string.w_info), Glyphs.Info) { model.details = path },
+        Act(Words.of(R.string.tg_tags), Glyphs.Tag) { model.tagging = listOf(path) },
         Act(Words.of(R.string.w_share), Glyphs.Share) { shareFiles(context, listOf(path)) },
         Act(Words.of(R.string.m_110_show_in_folder), Glyphs.Browse) {
             val root = model.volumes.firstOrNull { path.startsWith(it.path) }

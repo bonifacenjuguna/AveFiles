@@ -1,6 +1,6 @@
 # AveFiles Roadmap
 
-Current version: 1.67.1
+Current version: 1.68.0
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
@@ -10,6 +10,9 @@ Milestones name **what** gets built. The app version (in `app/build.gradle.kts`)
 ## You are here
 
 The core file manager is largely written. A UI redesign followed, and it is the look to keep. Audio is written; 1.18.0 needs CI and a phone test.
+
+## 1.68.0
+- [x] Tags and saved searches (needs CI, phone test and native review)
 
 ## 1.64.2
 - [x] Every fix checked against every language (needs CI, phone test and native review)
@@ -203,8 +206,8 @@ Reuse `ui/actions/MediaGestures.kt`: blue volume bar on the right, yellow bright
 - [ ] APK and app manager
 
 ### 15. Organisation
-- [ ] Tags
-- [ ] Saved searches
+- [x] Tags (needs phone test)
+- [x] Saved searches (needs phone test)
 
 ### 16. Network
 - [ ] SMB, FTP, SFTP

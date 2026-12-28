@@ -1,6 +1,6 @@
-1.67.1 (translation check of new features) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
+1.68.0 (tags and saved searches) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds and phone-check the 1.68.0 list in docs/QUALITY.md. Then, only when the owner says go: 1.68.1 backup and restore (settings, favourites, playlists, tags and saved searches from data/TagStore.kt, folder rules; preview, then merge or replace; list files not found), then 1.68.2 storage history (record sizes by category on app open, weekly and monthly change, biggest new files, link to clean up). Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
 
-Current version: 1.67.1
+Current version: 1.68.0
 
 ## Translation rule (applies to every change)
 

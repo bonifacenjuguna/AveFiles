@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.core.SavedSearch
 import app.avefiles.data.upright
 
 import androidx.compose.ui.graphics.Color
@@ -133,6 +134,7 @@ fun GridCell(entry: FileEntry, selected: Boolean, modifier: Modifier, onClick: (
     Column(modifier.padding(3.dp).combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
         Box(contentAlignment = Alignment.Center) {
             Thumb(entry, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(if (selected) 40.dp else 10.dp)))
+            app.avefiles.ui.TagDots(entry.path, Modifier.align(Alignment.TopStart))
             if (selected) Box(Modifier.matchParentSize().background(SelectionWash, RoundedCornerShape(40.dp))) {
                 SelectMark(true, Modifier.align(Alignment.TopEnd))
             }
@@ -149,6 +151,13 @@ fun FindBar(model: AveFilesViewModel) {
             model.query, model::search, Modifier.fillMaxWidth().autoFocus(), singleLine = true,
             shape = androidx.compose.foundation.shape.CircleShape,
             placeholder = { Text(stringResource(R.string.search_hint)) },
+            trailingIcon = model.query.trim().takeIf { it.isNotEmpty() }?.let { text ->
+                {
+                    IconButton({ model.savingSearch = SavedSearch(0, text, query = text, folder = model.stack?.current?.path.orEmpty()) }) {
+                        Icon(Glyphs.Save, stringResource(R.string.tg_save))
+                    }
+                }
+            },
         )
     }
 }

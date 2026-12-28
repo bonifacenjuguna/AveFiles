@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.TagLine
 import app.avefiles.AveFilesViewModel
 import app.avefiles.ui.screens.DeviceTag
 import app.avefiles.core.FolderSizes
@@ -112,6 +113,7 @@ fun EntryRow(
             if (playing) NowPlayingName(entry.name, Modifier.fillMaxWidth())
             else Text(entry.name, maxLines = 2, overflow = TextOverflow.Ellipsis)
             DeviceTag(entry.path)
+            TagLine(entry.path)
             Text(
                 listOfNotNull(size, details(entry)).joinToString("  ·  "),
                 style = MaterialTheme.typography.bodySmall,

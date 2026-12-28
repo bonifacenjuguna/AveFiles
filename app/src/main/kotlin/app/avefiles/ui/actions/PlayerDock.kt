@@ -242,6 +242,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             item(R.string.move_to_vault, Glyphs.Lock) { shrink(); model.moveToVault(listOf(path)) }
                             item(R.string.delete_label, Glyphs.Trash) { model.clearSelection(); model.toggle(path); model.askDelete() }
                             item(R.string.info, Glyphs.Info) { model.details = path }
+                            item(R.string.tg_tags, Glyphs.Tag) { model.tagging = listOf(path) }
                             if (FileKinds.of(path) == FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = path }
                             item(R.string.stop_label, Glyphs.Close) { player.stop() }
                         }

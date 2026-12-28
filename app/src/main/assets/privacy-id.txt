@@ -12,6 +12,7 @@ Ukuran aplikasi (hanya jika Anda mengizinkan akses penggunaan): untuk menunjukka
 Setelan, file yang disukai, playlist, riwayat pencarian, riwayat tontonan dan pemutaran, draf editor, indeks file, dan pratinjau sementara.
 File brankas, terenkripsi, di penyimpanan pribadi aplikasi.
 File yang dihapus mungkin disimpan di folder Sampah di penyimpanan Anda sampai benar-benar dihapus.
+Juga tag dan pencarian tersimpan.
 
 ## Apa yang keluar dari ponsel Anda
 AveFiles tidak mengirim apa pun. File hanya keluar dari aplikasi saat Anda membagikannya atau membukanya dengan aplikasi lain. Setelah itu berlaku kebijakan privasi aplikasi tersebut.

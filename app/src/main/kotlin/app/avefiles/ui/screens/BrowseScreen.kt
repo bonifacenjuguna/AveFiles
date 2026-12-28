@@ -330,6 +330,7 @@ private fun SelectionHeader(model: AveFilesViewModel) {
                 if (count == 2 && model.selection.all { java.io.File(it).isFile }) {
                     DropdownMenuItem({ Text(stringResource(R.string.ui_compare)) }, { more = false; model.compare(model.selection) }, leadingIcon = { iconFor(Words.of(R.string.w_compare))?.let { Icon(it, null) } })
                 }
+                DropdownMenuItem({ Text(stringResource(R.string.tg_tags)) }, { more = false; model.tagging = model.selection.sorted() }, leadingIcon = { Icon(Glyphs.Tag, null) })
                 DropdownMenuItem({ Text(stringResource(R.string.hide)) }, { more = false; model.hideFiles(model.selection.toList()) }, leadingIcon = { iconFor(stringResource(R.string.hide))?.let { Icon(it, null) } })
                 DropdownMenuItem({ Text(stringResource(R.string.move_to_vault)) }, { more = false; model.moveToVault(model.selection.toList()) }, leadingIcon = { iconFor(stringResource(R.string.move_to_vault))?.let { Icon(it, null) } })
             }

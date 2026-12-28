@@ -12,6 +12,7 @@ Uygulama boyutları (yalnızca kullanım erişimine izin verirseniz): her uygula
 Ayarlarınız, beğendiğiniz dosyalar, oynatma listeleri, arama geçmişi, izleme ve dinleme geçmişi, düzenleyici taslakları, bir dosya dizini ve geçici önizlemeler.
 Kasa dosyaları, uygulamanın özel depolama alanında şifrelenmiş olarak.
 Silinen dosyalar, kaldırılana kadar depolamanızdaki bir çöp klasöründe tutulabilir.
+Etiketler ve kayıtlı aramalar da saklanır.
 
 ## Telefonunuzdan ne çıkar
 AveFiles hiçbir şey göndermez. Bir dosya uygulamadan yalnızca onu paylaştığınızda veya başka bir uygulamayla açtığınızda çıkar. O durumda o uygulamanın gizlilik politikası geçerlidir.

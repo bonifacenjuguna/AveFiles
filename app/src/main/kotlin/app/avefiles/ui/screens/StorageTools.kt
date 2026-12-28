@@ -135,7 +135,9 @@ fun OrganisePage(model: AveFilesViewModel) {
             Text(Words.count(R.plurals.last_moved, last.size), Modifier.weight(1f))
             IconAct({
                 run {
-                    val back = Organise.undo(last)
+                    val returned = mutableListOf<Pair<String, String>>()
+                    val back = Organise.undo(last) { from, to -> returned += from.path to to.path }
+                    model.follow(returned)
                     val text = Words.of(R.string.m_179_put_back_of, back, last.size)
                     saveMoves(context, emptyList())
                     last = emptyList()
@@ -166,6 +168,7 @@ fun OrganisePage(model: AveFilesViewModel) {
         Button({
             run {
                 val moved = Organise.move(downloads, chosen)
+                model.follow(moved.map { it.first.path to it.second.path })
                 if (moved.isNotEmpty()) { saveMoves(context, moved); last = moved }
                 Words.of(R.string.m_180_moved, moved.size) + if (moved.size < count) Words.of(R.string.z_failed, count - moved.size) else ""
             }

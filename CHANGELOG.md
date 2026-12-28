@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.68.0]
+
+- Added: coloured tags for files and folders, from the selection menu, file menus, viewers, players and Details.
+- Added: Tags and searches page, in the side menu and under Tools.
+- Added: saved searches from Search and from the folder search bar.
+- Added: search filters for tags and time changed; a word such as .pdf finds that file type.
+- Tags follow rename, move, Trash, restore, Hide, folder rules and Organise. Favourites now also follow moves and folder rules.
+- Copies start without tags. Changes made by other apps are not followed, and moving into the vault removes tags.
+- Not yet compiled or tested on a phone.
+
 ## [1.67.1]
 
 - Rule names made by the app, the default ZIP name, sizes and percentages follow the chosen language.

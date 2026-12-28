@@ -70,6 +70,7 @@ fun DrawerContent(model: AveFilesViewModel, progress: () -> Float, onClose: () -
         Text(stringResource(R.string.app_name), Modifier.padding(8.dp), style = MaterialTheme.typography.titleLarge)
         Spacer(Modifier.height(12.dp))
         Line(Glyphs.Trash, R.string.drawer_trash, trashBytes?.let { Formatter.formatShortFileSize(context, it) }) { onClose(); model.openTrash() }
+        Line(Glyphs.Tag, R.string.tg_title, null) { onClose(); model.openTags() }
         Line(Glyphs.Lock, R.string.lock_app, stringResource(if (model.lock.enabled) R.string.lock_state_on else R.string.lock_state_off)) { appLock = true }
         HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), color = colors.outlineVariant)
         Line(Glyphs.Gear, R.string.settings, null) { settings = !settings }

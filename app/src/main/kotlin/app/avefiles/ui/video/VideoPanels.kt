@@ -269,6 +269,7 @@ private fun More(model: AveFilesViewModel, texture: TextureView?, close: () -> U
     Choice(stringResource(if (path in model.favorites) R.string.starred else R.string.favorite), path in model.favorites, if (path in model.favorites) Glyphs.StarFilled else Glyphs.Star) { model.toggleFavorite(path) }
     Choice(stringResource(R.string.share), false, Glyphs.Share) { shareFiles(context, listOf(path)) }
     Choice(stringResource(R.string.info), false, Glyphs.Info) { model.details = path }
+    Choice(stringResource(R.string.tg_tags), false, Glyphs.Tag) { close(); model.tagging = listOf(path) }
     Choice(stringResource(R.string.move_to_vault), false, Glyphs.Lock) { close(); model.moveToVault(listOf(path)) }
     Choice(stringResource(R.string.delete_label), false, Glyphs.Trash) {
         video.pause()

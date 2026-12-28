@@ -160,6 +160,7 @@ fun Preview(model: AveFilesViewModel, fromPage: Boolean = false) {
                                 if (!openWithAnotherApp(context, entry)) model.show(R.string.no_app_for_file)
                             }, leadingIcon = { Icon(Glyphs.OpenOut, null) })
                             item(R.string.info, Glyphs.Info) { model.details = entry.path }
+                            item(R.string.tg_tags, Glyphs.Tag) { playing = false; model.tagging = listOf(entry.path) }
                             if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { playing = false; model.setAs = entry.path }
                             if (entry.kind == FileKind.VIDEO) item(R.string.open_in_editor, Glyphs.Edit) { val path = entry.path; model.preview = null; model.videoEdit = path }
                             item(R.string.copy_label, Glyphs.Copy) { carry(false) }

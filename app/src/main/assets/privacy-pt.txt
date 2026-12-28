@@ -12,6 +12,7 @@ Tamanho dos apps (somente se você permitir o acesso ao uso): para mostrar quant
 Suas configurações, arquivos curtidos, playlists, histórico de pesquisa, histórico do que você assistiu e ouviu, rascunhos do editor, um índice de arquivos e prévias temporárias.
 Arquivos do cofre, criptografados, no armazenamento privado do app.
 Arquivos excluídos podem ficar em uma pasta de lixeira no seu armazenamento até serem removidos.
+Também as etiquetas e as buscas salvas.
 
 ## O que sai do seu celular
 O AveFiles não envia nada. Um arquivo só sai do app quando você o compartilha ou abre com outro app. Nesse caso, vale a política de privacidade desse app.

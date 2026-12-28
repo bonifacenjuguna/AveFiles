@@ -60,6 +60,7 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
         }
     }
     Box(Modifier.fillMaxSize()) {
+        if (model.tagsOpen) app.avefiles.ui.screens.TagsScreen(model)
         QuickAccess(model)
         AudioPages(model)
         // Music starting while a video floats takes its place.
@@ -83,6 +84,7 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
         }
         EmberBurst(model.burst)
         FileCard(model)
+        TagSheets(model)
         SetAsDialog(model)
         DeleteSheet(model)
         TrashScreen(model)
@@ -189,6 +191,7 @@ fun PlayerOverlay(model: AveFilesViewModel) {
     Box(Modifier.fillMaxSize()) {
         model.busy?.let { BusyPill(it, model.paused, model::togglePause, model::cancelOperation, Modifier.align(Alignment.Center)) }
         DetailsSheet(model)
+        TagSheets(model)
         DeleteSheet(model)
         androidx.activity.compose.BackHandler(enabled = model.confirmingDelete) { model.keepAfterAll() }
         pending?.let { shown ->

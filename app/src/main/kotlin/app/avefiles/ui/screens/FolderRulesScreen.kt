@@ -159,7 +159,7 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                         editing = null
                     })
             }
-            2 -> Review(plan, { reviewing = false }) { moved ->
+            2 -> Review(plan, { reviewing = false }, follow = model::follow) { moved ->
                 reviewing = false; last = store.last(); tick++
                 note = Words.of(R.string.fr_moved).format(moved); model.refresh()
             }
@@ -169,7 +169,9 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                     last = emptyList()
                     scope.launch {
                         val back = withContext(Dispatchers.IO + NonCancellable) {
-                            FolderRules.undo(moves).also { store.remember(moves - it.toSet()); rescan(context, it) }
+                            val returned = mutableListOf<Pair<String, String>>()
+                            FolderRules.undo(moves) { from, to -> returned += from.path to to.path }
+                                .also { store.remember(moves - it.toSet()); rescan(context, it); withContext(Dispatchers.Main) { model.follow(returned) } }
                         }
                         last = store.last(); tick++
                         note = Words.of(R.string.fr_restored).format(back.size, moves.size); model.refresh()
@@ -288,7 +290,7 @@ private fun RuleEditor(start: Rule, rules: List<Rule>, close: () -> Unit, copy: 
 }
 
 @Composable
-private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, done: (Int) -> Unit) {
+private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, follow: (List<Pair<String, String>>) -> Unit, done: (Int) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var skipped by remember { mutableStateOf(emptySet<String>()) }
@@ -315,6 +317,7 @@ private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, done
                 val moved = withContext(Dispatchers.IO + NonCancellable) {
                     FolderRules.run(chosen).also { if (it.isNotEmpty()) RuleStore(context).remember(it); rescan(context, it) }
                 }
+                follow(moved.map { it.first.path to it.second.path })
                 done(moved.size)
             }
         }
@@ -352,6 +355,6 @@ fun RulesOnOpen(model: AveFilesViewModel) {
     }
     val dismiss = { RuleStore(context).seen = plan.map { it.file.path }.toSet(); plan = emptyList() }
     if (plan.isNotEmpty()) Dialog(dismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Surface(Modifier.fillMaxSize()) { Review(plan, dismiss, below = 16) { plan = emptyList(); model.refresh() } }
+        Surface(Modifier.fillMaxSize()) { Review(plan, dismiss, below = 16, follow = model::follow) { plan = emptyList(); model.refresh() } }
     }
 }

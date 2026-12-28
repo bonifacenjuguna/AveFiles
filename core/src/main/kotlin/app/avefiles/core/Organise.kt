@@ -31,8 +31,12 @@ object Organise {
     }
 
     /** Puts files back and removes sorting folders that end up empty. */
-    fun undo(moves: List<Pair<File, File>>): Int {
-        val back = moves.count { (from, to) -> to.isFile && to.renameTo(FileNames.free(from.parentFile!!, from.name, isFolder = false)) }
+    fun undo(moves: List<Pair<File, File>>, restored: (File, File) -> Unit = { _, _ -> }): Int {
+        val back = moves.count { (from, to) ->
+            if (!to.isFile) return@count false
+            val target = FileNames.free(from.parentFile!!, from.name, isFolder = false)
+            to.renameTo(target).also { if (it) restored(to, target) }
+        }
         // delete() refuses a folder that still has anything in it.
         moves.mapNotNull { it.second.parentFile }.distinct().forEach { it.delete() }
         return back

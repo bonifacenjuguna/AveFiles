@@ -139,6 +139,7 @@ fun DocumentViewer(model: AveFilesViewModel) {
                                 if (markdown) MenuRow(if (source) stringResource(R.string.s_7_show_preview) else stringResource(R.string.s_8_show_source), if (source) Glyphs.Eye else Glyphs.Code, pick { source = !source })
                                 state.action?.let { (label, act) -> MenuRow(label, Glyphs.Lock, pick(act)) }
                                 MenuRow(stringResource(R.string.s_9_details), Glyphs.Info, pick { model.details = path })
+                                if (!path.startsWith(context.cacheDir.path)) MenuRow(stringResource(R.string.tg_tags), Glyphs.Tag, pick { model.tagging = listOf(path) })
                                 // A file another app lent us is only a temporary copy here.
                                 if (!path.startsWith(context.cacheDir.path)) {
                                     MenuRow(stringResource(R.string.s_10_move_to_vault), Glyphs.Lock, pick { model.document = null; model.moveToVault(listOf(path)) })

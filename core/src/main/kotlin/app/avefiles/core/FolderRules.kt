@@ -57,8 +57,10 @@ object FolderRules {
         if (file.renameTo(target)) file to target else null
     }
 
-    fun undo(done: List<Pair<File, File>>): List<Pair<File, File>> = done.filter { (from, to) ->
+    fun undo(done: List<Pair<File, File>>, restored: (File, File) -> Unit = { _, _ -> }): List<Pair<File, File>> = done.filter { (from, to) ->
         val home = from.parentFile ?: return@filter false
-        to.isFile && (home.isDirectory || home.mkdirs()) && to.renameTo(FileNames.free(home, from.name, isFolder = false))
+        if (!to.isFile || !(home.isDirectory || home.mkdirs())) return@filter false
+        val target = FileNames.free(home, from.name, isFolder = false)
+        to.renameTo(target).also { if (it) restored(to, target) }
     }
 }

@@ -9,6 +9,19 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.68.0
+
+- [ ] Tag two files and a folder; dots show in the list and grid
+- [ ] A part-ticked box fills on the first tap and clears on the second
+- [ ] Rename and move a tagged folder; files inside keep their tags
+- [ ] Delete, then Undo; also restore from Trash later: tags return
+- [ ] Hide and unhide keeps tags
+- [ ] Run a folder rule and its undo; tags follow
+- [ ] Tags page: open, edit, delete (two taps); Back returns step by step
+- [ ] Save a search from Search and from a folder; run both, close the app, run again
+- [ ] Tag from the picture viewer, document viewer, video player and audio player
+- [ ] Black, dark and light themes, largest font, and one other language
+
 ## Phone checklist for 1.65.1
 
 - [ ] A PDF rule moves a file; undo puts it back

@@ -18,6 +18,9 @@ import app.avefiles.data.AppStats
 import app.avefiles.data.Preferences
 import app.avefiles.ui.actions.AudioPage
 import app.avefiles.data.StorageAccess
+import app.avefiles.data.TagStore
+import app.avefiles.core.SavedSearch
+import app.avefiles.core.TagBook
 import app.avefiles.data.StorageVolumes
 import app.avefiles.data.ThemeMode
 import app.avefiles.data.Volume
@@ -106,8 +109,60 @@ class AveFilesViewModel(
     private val journal = OpJournal(File(application.filesDir, "operations"))
 
     init {
+        TagStore.load(application)
         repairInterrupted()
     }
+
+    /** Files whose tag sheet is open. */
+    var tagging by mutableStateOf<List<String>?>(null)
+    /** The Tags and saved searches page. */
+    var tagsOpen by mutableStateOf(false)
+    /** The tag whose files are listed. */
+    var collectionTag by mutableStateOf<Long?>(null)
+        private set
+    /** A saved search waiting for the search page to take it. */
+    var pendingSearch by mutableStateOf<SavedSearch?>(null)
+    /** A search being named before it is saved. */
+    var savingSearch by mutableStateOf<SavedSearch?>(null)
+
+    fun openTags() {
+        if (needsAccess()) return
+        tagsOpen = true
+    }
+
+    fun openTag(id: Long) {
+        if (needsAccess()) return
+        opening?.cancel()
+        clearSelection()
+        collectionTag = id
+        pageLoading = true
+        collection = R.string.tag_page to emptyList()
+        opening = viewModelScope.launch {
+            val list = withContext(Dispatchers.IO) { TagStore.book.paths(id).map(::File).filter { it.exists() }.map(::entry) }
+            if (collectionTag == id && collection?.first == R.string.tag_page) collection = R.string.tag_page to list
+            pageLoading = false
+        }
+    }
+
+    fun runSearch(search: SavedSearch) {
+        if (needsAccess()) return
+        pendingSearch = search
+        openSearch()
+    }
+
+    /** Favourites and tags follow their files. */
+    fun follow(moves: List<Pair<String, String>>) {
+        if (moves.isEmpty()) return
+        TagStore.moved(moves)
+        val next = favorites.map { TagBook.follow(it, moves) ?: it }.toSet()
+        if (next != favorites) {
+            favorites = next
+            preferences.favorites = next
+        }
+    }
+
+    /** Items sent to the vault; their tags are dropped once they have left. */
+    private val vaultLeaving = mutableSetOf<String>()
 
     /** Cleans up after a copy or rename that Android cut off. */
     private fun repairInterrupted() {
@@ -306,7 +361,9 @@ class AveFilesViewModel(
                     val file = File(path)
                     val files = file.walkTopDown().filter { it.isFile }.map { it.path }.toList()
                     val root = volumes.firstOrNull { path.startsWith(it.path + "/") }
-                    val done = root != null && Hidden.put(file, File(root.path)) != null
+                    val kept = root?.let { Hidden.put(file, File(it.path)) }
+                    kept?.let { TagStore.moved(listOf(path to TagStore.stashed(it.box))) }
+                    val done = kept != null
                     if (!done) failed = true
                     if (done) files else emptyList()
                 }
@@ -318,7 +375,9 @@ class AveFilesViewModel(
 
     fun unhide(entry: Trashed, then: () -> Unit) {
         viewModelScope.launch {
-            val back = withContext(Dispatchers.IO) { Hidden.restore(entry) }
+            val back = withContext(Dispatchers.IO) {
+                Hidden.restore(entry)?.also { TagStore.moved(listOf(TagStore.stashed(entry.box) to it.path)) }
+            }
             if (back == null) show(R.string.hide_failed)
             else changed(OpReport(touched = withContext(Dispatchers.IO) { back.walkTopDown().filter { it.isFile }.map { it.path }.toList() }))
             then()
@@ -537,10 +596,7 @@ class AveFilesViewModel(
                 touched = before + done.flatMap { (_, to) -> to.walkTopDown().map { it.path }.toList() }
                 done
             }
-            // Favourites follow their files.
-            val moved = done.associate { (from, to) -> from.path to to.path }
-            favorites = favorites.map { moved[it] ?: it }.toSet()
-            preferences.favorites = favorites
+            follow(done.map { (from, to) -> from.path to to.path })
             changed(OpReport(touched = touched))
             val failed = moves.size - done.size
             val text = (if (undoable) Words.of(R.string.m_84_renamed, done.size) else Words.of(R.string.m_85_put_back, done.size)) + if (failed > 0) Words.of(R.string.z_failed, failed.toString()) else ""
@@ -609,10 +665,15 @@ class AveFilesViewModel(
             withContext(Dispatchers.IO) {
                 val now = System.currentTimeMillis()
                 val old = allTrash().filter { Trash.expired(it, days, now) }
-                if (old.isNotEmpty()) FileOps.delete(old.map { it.box })
+                if (old.isNotEmpty()) purgeExpired(old)
             }
             if (trash != null) trash = withContext(Dispatchers.IO) { sized() }
         }
+    }
+
+    private fun purgeExpired(old: List<Trashed>) {
+        FileOps.delete(old.map { it.box })
+        TagStore.forget(old.filter { !it.box.exists() }.map { TagStore.stashed(it.box) })
     }
 
     fun openTrash() {
@@ -622,7 +683,7 @@ class AveFilesViewModel(
             trash = withContext(Dispatchers.IO) {
                 val now = System.currentTimeMillis()
                 val (old, kept) = sized().partition { Trash.expired(it, days, now) }
-                if (old.isNotEmpty() && busy == null) FileOps.delete(old.map { it.box })
+                if (old.isNotEmpty() && busy == null) purgeExpired(old)
                 kept
             }
         }
@@ -650,7 +711,9 @@ class AveFilesViewModel(
     fun restore(entries: List<Trashed>) {
         if (busy != null) return
         viewModelScope.launch {
-            val back = withContext(Dispatchers.IO) { entries.mapNotNull { Trash.restore(it) } }
+            val back = withContext(Dispatchers.IO) {
+                entries.mapNotNull { entry -> Trash.restore(entry)?.also { TagStore.moved(listOf(TagStore.stashed(entry.box) to it.path)) } }
+            }
             notice = Notice.Text(if (back.size == entries.size) R.string.restored else R.string.problem_failed)
             if (trash != null) {
                 val gone = entries.filter { !it.box.exists() }
@@ -667,7 +730,9 @@ class AveFilesViewModel(
             val gone = entries.filter { !it.box.exists() }
             trashDone = TrashDone(gone.size, gone.sumOf { it.size }, false, entries.size - gone.size)
         }) { cancelled, progress ->
-            FileOps.delete(entries.map { it.box }, cancelled) { i, n -> progress(i / n.toFloat()) }
+            val report = FileOps.delete(entries.map { it.box }, cancelled) { i, n -> progress(i / n.toFloat()) }
+            TagStore.forget(entries.filter { !it.box.exists() }.map { TagStore.stashed(it.box) })
+            report
         }
     }
 
@@ -676,20 +741,23 @@ class AveFilesViewModel(
             var done = 0
             var failed = 0
             val touched = mutableListOf<String>()
+            val returned = mutableListOf<Pair<String, String>>()
             for ((old, new) in pairs) {
                 val from = File(new)
                 val to = File(old)
                 if (!to.exists() && from.renameTo(to)) {
                     done++
                     touched += listOf(old, new)
+                    returned += new to old
                 } else {
                     val r = journaled(to.parent.orEmpty()) { FileOps.transfer(listOf(from), to.parentFile!!, true, cancelled) }
                     done += r.done
                     failed += r.failed
                     touched += r.touched
+                    returned += r.moved
                 }
             }
-            OpReport(done = done, failed = failed, touched = touched)
+            OpReport(done = done, failed = failed, touched = touched, moved = returned)
         }
     }
 
@@ -758,6 +826,9 @@ class AveFilesViewModel(
 
     val vault = VaultController(application, viewModelScope) { message, touched ->
         touched.filter { it in favorites && !File(it).exists() }.forEach { toggleFavorite(it) }
+        val gone = (vaultLeaving + touched).filter { !File(it).exists() }
+        TagStore.forget(gone)
+        vaultLeaving.removeAll(gone.toSet())
         notice = Notice.Plain(message)
         changed(OpReport(touched = touched))
     }
@@ -775,6 +846,7 @@ class AveFilesViewModel(
         if (player.current?.path?.let(::leaving) == true) player.stop()
         clearSelection()
         vaultPage = VaultPage.OPEN
+        vaultLeaving += paths
         vault.queue(paths)
     }
 
@@ -844,6 +916,7 @@ class AveFilesViewModel(
                 if (cancelled()) break
                 if (!keep) {
                     val report = FileOps.delete(listOf(target), cancelled)
+                    if (!target.exists()) TagStore.forget(listOf(target.path))
                     removed += report.done
                     failed += report.failed
                     touched += report.touched
@@ -854,6 +927,7 @@ class AveFilesViewModel(
                 val root = roots.firstOrNull { target.path.startsWith(it + "/") }
                 val entry = root?.let { Trash.put(target, File(it)) }
                 if (entry == null) failed++ else {
+                    TagStore.moved(listOf(target.path to TagStore.stashed(entry.box)))
                     binned += entry
                     touched += files
                 }
@@ -910,6 +984,7 @@ class AveFilesViewModel(
             }
             when (report.problem) {
                 null -> {
+                    if (current is Editing.Rename && report.done > 0) follow(listOf(current.path to File(File(current.path).parentFile, typed).path))
                     stopEditing()
                     changed(report)
                     // While copying or moving, step into the new folder.
@@ -961,6 +1036,7 @@ class AveFilesViewModel(
                 }
             }
             busy = null
+            follow(report.moved)
             onDone(report)
             val back = undo ?: report.moved.takeIf { undoable && it.isNotEmpty() }?.let { { undoMove(it) } }
             notice = Notice.Finished(kind, report, back.takeIf { report.done > 0 })
@@ -1019,6 +1095,7 @@ class AveFilesViewModel(
         if ((newTab == Tab.BROWSE || newTab == Tab.STORAGE) && needsAccess()) return
         leaveModes()
         storagePage = null
+        tagsOpen = false
         tab = newTab
         saved[KEY_TAB] = newTab.ordinal
     }

@@ -1,5 +1,14 @@
 package app.avefiles.ui.actions
 
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.ui.semantics.Role
+import app.avefiles.data.TagStore
+import app.avefiles.core.SavedSearch
+import app.avefiles.ui.TagLine
+import app.avefiles.ui.TagDots
+import app.avefiles.ui.tagColour
+import app.avefiles.ui.screens.SearchAges
+import app.avefiles.ui.screens.describe
 import androidx.compose.material3.LocalContentColor
 import app.avefiles.data.isPhoto
 import app.avefiles.ui.selectedSize
@@ -107,8 +116,30 @@ fun CollectionPage(model: AveFilesViewModel) {
         val present = checked?.takeIf { it.first === all }?.second ?: all
         val search = title == R.string.find
         var kind by remember(title) { mutableStateOf<FileKind?>(null) }
-        // Search stays on its history until something is typed or a type is picked.
-        val idle = search && query.isBlank() && kind == null
+        val tagPage = title == R.string.tag_page
+        val book = TagStore.book
+        var wanted by remember(title) { mutableStateOf(emptySet<Long>()) }
+        var days by remember(title) { mutableStateOf(0) }
+        var scope by remember(title) { mutableStateOf("") }
+        // A tag deleted since it was picked no longer narrows anything.
+        val tagged = wanted.filter { book.tag(it) != null }.toSet()
+        val asked = SavedSearch(0, "", query.trim(), kind, tagged, scope, days)
+        // A saved search fills the page in one go.
+        LaunchedEffect(model.pendingSearch, title) {
+            val next = model.pendingSearch
+            if (search && next != null) {
+                query = next.query
+                kind = next.kind
+                wanted = next.tags
+                days = next.days
+                scope = next.folder
+                searching = true
+                folder = null
+                model.pendingSearch = null
+            }
+        }
+        // Search stays on its history until something is asked for.
+        val idle = search && asked.empty
         val history = remember { context.getSharedPreferences("search", 0) }
         var past by remember { mutableStateOf(history.getString("past", "").orEmpty().split('\n').filter { it.isNotBlank() }) }
         fun keep(list: List<String>) {
@@ -119,12 +150,19 @@ fun CollectionPage(model: AveFilesViewModel) {
             val text = query.trim()
             if (search && text.isNotEmpty()) keep((listOf(text) + past.filter { !it.equals(text, true) }).take(20))
         }
-        val folders = remember(present) {
-            present.groupingBy { File(it.path).parent.orEmpty() }.eachCount().entries.sortedByDescending { it.value }
+        // A tag's list drops a file as soon as the tag is taken off it.
+        val listed = remember(present, book, tagPage, model.collectionTag) {
+            if (tagPage) present.filter { model.collectionTag in book.idsOf(it.path) } else present
         }
-        val entries = remember(present, folder, query, order, kind, idle) {
-            val kept = if (idle) emptyList() else present.filter {
-                (kind == null || it.kind == kind) && (folder == null || File(it.path).parent == folder) && app.avefiles.core.Letters.contains(it.name, query.trim())
+        val folders = remember(listed) {
+            listed.groupingBy { File(it.path).parent.orEmpty() }.eachCount().entries.sortedByDescending { it.value }
+        }
+        val entries = remember(listed, folder, asked, order, idle, book) {
+            val now = System.currentTimeMillis()
+            val kept = if (idle) emptyList() else listed.filter {
+                (folder == null || File(it.path).parent == folder) &&
+                    if (search) asked.matches(it.path, it.name, it.modified, book.idsOf(it.path), now)
+                    else (kind == null || it.kind == kind) && app.avefiles.core.Letters.contains(it.name, query.trim())
             }
             kept.sortedWith(compareBy<FileEntry> { !it.isFolder }.then(Arrange.files(order)))
         }
@@ -135,7 +173,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                 sortHeading(order, it.name, it.extension, it.modified, it.size, today, yesterday, it.isFolder)
             }
         }
-        val visual = present.isNotEmpty() && present.all { it.kind == FileKind.IMAGE || it.kind == FileKind.VIDEO }
+        val visual = listed.isNotEmpty() && listed.all { it.kind == FileKind.IMAGE || it.kind == FileKind.VIDEO }
         val tiles = layout == 1 || (layout == -1 && (title == R.string.only_images || title == R.string.only_videos))
         val songs = entries.filter { it.kind == FileKind.AUDIO }
         val selecting = model.selection.isNotEmpty()
@@ -159,7 +197,8 @@ fun CollectionPage(model: AveFilesViewModel) {
                     WordButton({ if (selecting) model.clearSelection() else leave() }, if (selecting) Glyphs.Close else Glyphs.Back, stringResource(if (selecting) R.string.action_cancel else R.string.back))
                     Column(Modifier.weight(1f).padding(start = 8.dp)) {
                         Text(
-                            if (selecting) pluralStringResource(R.plurals.selected_count, model.selection.size, model.selection.size) else stringResource(title),
+                            if (selecting) pluralStringResource(R.plurals.selected_count, model.selection.size, model.selection.size)
+                            else model.collectionTag?.takeIf { tagPage }?.let { book.tag(it)?.name } ?: stringResource(title),
                             style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
                         )
                         if (selecting) Text(
@@ -223,6 +262,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                     item(R.string.play_next, Glyphs.Plus) { model.clearSelection(); model.player.playNext(music) }
                                     item(R.string.shuffle, Glyphs.Shuffle) { model.clearSelection(); model.player.play(music.shuffled(), 0) }
                                 }
+                                item(R.string.tg_tags, Glyphs.Tag) { model.tagging = chosen.map { it.path } }
                                 item(R.string.action_select_all, Glyphs.SelectAll) { entries.forEach { if (it.path !in model.selection) model.toggle(it.path) } }
                                 item(R.string.copy_label, Glyphs.Copy) { carry(false) }
                                 item(R.string.move_label, Glyphs.Move) { carry(true) }
@@ -253,7 +293,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                 if (folders.size > 1 && !idle) LazyRow(contentPadding = PaddingValues(start = 12.dp, end = 12.dp, bottom = 8.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                     items(listOf<String?>(null) + folders.map { it.key }) { path ->
                         Column(Modifier.width(60.dp).clickable { folder = path }, horizontalAlignment = Alignment.CenterHorizontally) {
-                            present.firstOrNull { path == null || File(it.path).parent == path }?.let {
+                            listed.firstOrNull { path == null || File(it.path).parent == path }?.let {
                                 Thumb(it, Modifier.size(52.dp).border(if (folder == path) 3.dp else 0.dp, if (folder == path) MaterialTheme.colorScheme.primary else Color.Transparent, RoundedCornerShape(10.dp)).padding(3.dp).clip(RoundedCornerShape(8.dp)))
                             }
                             Text(path?.let { File(it).name } ?: stringResource(R.string.all), maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.labelSmall)
@@ -264,7 +304,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                 // Downloads is a folder of files, not something to play through.
                 val downloads = title == R.string.place_downloads
                 // Pages holding several types get one row of filters instead of stacked play buttons.
-                val mixed = search || (present.any { it.kind == FileKind.AUDIO } && present.any { it.kind == FileKind.VIDEO })
+                val mixed = search || (listed.any { it.kind == FileKind.AUDIO } && listed.any { it.kind == FileKind.VIDEO })
                 if (mixed && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
                         FileKind.IMAGE to R.string.only_images, FileKind.VIDEO to R.string.only_videos, FileKind.AUDIO to R.string.only_audio,
@@ -273,6 +313,34 @@ fun CollectionPage(model: AveFilesViewModel) {
                         Pick(kind == type, stringResource(label), Glyphs.of(type)) { kind = if (kind == type) null else type; folder = null }
                     }
                 }
+                if (search && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    if (!idle) {
+                        val saved = book.saved(asked)
+                        Pick(saved != null, saved?.name ?: stringResource(R.string.tg_save), Glyphs.Save) {
+                            savePast()
+                            model.savingSearch = asked.copy(name = query.trim().ifEmpty { describe(asked) })
+                        }
+                    }
+                    Box {
+                        var ages by remember { mutableStateOf(false) }
+                        Pick(days != 0, stringResource((SearchAges.firstOrNull { it.first == days } ?: SearchAges.first()).second), Glyphs.History) { ages = true }
+                        DropdownMenu(ages, { ages = false }) {
+                            SearchAges.forEach { (value, label) -> DropdownMenuItem({ Text(stringResource(label)) }, { ages = false; days = value }) }
+                        }
+                    }
+                    if (scope.isNotEmpty()) Pick(true, Words.of(R.string.tg_in, File(scope).name), Glyphs.Close) { scope = "" }
+                    book.tags.forEach { tag ->
+                        val on = tag.id in tagged
+                        TagPick(on, tag.name, tag.colour) { wanted = if (on) tagged - tag.id else tagged + tag.id }
+                    }
+                }
+                if (idle && book.searches.isNotEmpty()) {
+                    Text(stringResource(R.string.tg_searches), Modifier.padding(start = 20.dp, top = 8.dp), style = MaterialTheme.typography.titleMedium)
+                    Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        book.searches.forEach { Pick(false, it.name, Glyphs.Search) { model.pendingSearch = it } }
+                    }
+                }
+                if (idle) Text(stringResource(R.string.tg_hint), Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                 if (!mixed && !downloads && songs.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     Button({ model.player.play(songs, 0) }) { Text(stringResource(R.string.play_all)) }
                     OutlinedButton({ model.audioPage = AudioPage.Playlists }) { Text(stringResource(R.string.playlists)) }
@@ -345,6 +413,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                             if (tiles) {
                                 Box(press.aspectRatio(1f).clip(RoundedCornerShape(if (selected) 32.dp else 14.dp))) {
                                     Thumb(entry, Modifier.fillMaxSize())
+                                    TagDots(entry.path, Modifier.align(Alignment.TopStart))
                                     Text(
                                         size,
                                         Modifier.align(Alignment.TopEnd).padding(6.dp)
@@ -367,6 +436,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                         if (entry.path == model.player.current?.path) NowPlayingName(entry.name, Modifier.fillMaxWidth())
                                         else Text(entry.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
                                         DeviceTag(entry.path)
+                                        TagLine(entry.path)
                                         Text(
                                             "$size, ${app.avefiles.Words.ago(entry.modified)}",
                                             style = MaterialTheme.typography.bodySmall,
@@ -385,6 +455,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                                     DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
                                                 item(R.string.open_label, Glyphs.PlayLine) { open(entry) }
                                                 item(R.string.info, Glyphs.Info) { model.details = entry.path }
+                                                item(R.string.tg_tags, Glyphs.Tag) { model.tagging = listOf(entry.path) }
                                                 if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.setAs = entry.path }
                                                 if (FileKinds.of(entry.path) == FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = entry.path }
                                                 if (FileKinds.of(entry.name) == FileKind.AUDIO) item(R.string.edit_audio, Glyphs.Scissors) { model.audioEdit = entry.path }
@@ -404,5 +475,21 @@ fun CollectionPage(model: AveFilesViewModel) {
                 Spacer(Modifier.navigationBarsPadding())
             }
         }
+    }
+}
+
+/** A filter chip that leads with the tag's own colour. */
+@Composable
+private fun TagPick(chosen: Boolean, label: String, colour: Int, click: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(
+        Modifier.padding(vertical = 3.dp).clip(CircleShape)
+            .background(if (chosen) colors.primary else colors.onSurface.copy(alpha = 0.08f))
+            .selectable(chosen, role = Role.Checkbox, onClick = click)
+            .heightIn(min = 36.dp).padding(horizontal = 14.dp),
+        Arrangement.Center, Alignment.CenterVertically,
+    ) {
+        Box(Modifier.padding(end = 8.dp).size(10.dp).background(tagColour(colour), CircleShape))
+        Text(label, color = if (chosen) colors.onPrimary else colors.onSurface, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
     }
 }

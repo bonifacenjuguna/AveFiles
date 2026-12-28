@@ -69,6 +69,16 @@ fun DetailsSheet(model: AveFilesViewModel) {
                         Text(value, Modifier.weight(1f))
                     }
                 }
+                if (!path.startsWith(context.cacheDir.path)) {
+                    val tags = app.avefiles.data.TagStore.book.of(path)
+                    FilledTonalButton({ model.details = null; model.tagging = listOf(path) }, Modifier.fillMaxWidth()) {
+                        Icon(Glyphs.Tag, null, Modifier.size(22.dp))
+                        Text(
+                            tags.joinToString { it.name }.ifEmpty { stringResource(R.string.tg_tags) },
+                            Modifier.padding(start = 8.dp), maxLines = 1, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis,
+                        )
+                    }
+                }
                 val liked = path in model.favorites
                 FilledTonalButton({ model.toggleFavorite(path) }, Modifier.fillMaxWidth()) {
                     Icon(if (liked) Glyphs.StarFilled else Glyphs.Star, null, Modifier.size(22.dp), tint = if (liked) Glyphs.LikedBlue else colors.onSurface)
