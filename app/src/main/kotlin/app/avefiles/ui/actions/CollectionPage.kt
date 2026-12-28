@@ -124,7 +124,7 @@ fun CollectionPage(model: AveFilesViewModel) {
         }
         val entries = remember(present, folder, query, order, kind, idle) {
             val kept = if (idle) emptyList() else present.filter {
-                (kind == null || it.kind == kind) && (folder == null || File(it.path).parent == folder) && it.name.contains(query.trim(), ignoreCase = true)
+                (kind == null || it.kind == kind) && (folder == null || File(it.path).parent == folder) && app.avefiles.core.Letters.contains(it.name, query.trim())
             }
             kept.sortedWith(compareBy<FileEntry> { !it.isFolder }.then(Arrange.files(order)))
         }

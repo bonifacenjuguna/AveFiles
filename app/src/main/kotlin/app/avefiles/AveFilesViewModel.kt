@@ -269,7 +269,7 @@ class AveFilesViewModel(
             found = withContext(Dispatchers.IO) {
                 File(root).walkTopDown().onEnter { !it.name.startsWith('.') }
                     .onEach { ensureActive() }
-                    .filter { it.path != root && !it.name.startsWith('.') && it.name.contains(text.trim(), ignoreCase = true) }
+                    .filter { it.path != root && !it.name.startsWith('.') && app.avefiles.core.Letters.contains(it.name, text.trim()) }
                     .take(200)
                     .map { FileEntry(it.name, it.path, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified(), it.list()?.size) }
                     .toList()
@@ -351,7 +351,7 @@ class AveFilesViewModel(
         viewModelScope.launch {
             val list = withContext(Dispatchers.IO) { favorites.map(::File).filter { it.exists() }.map(::entry) }
             pageLoading = false
-            collection = R.string.drawer_favorites to list.sortedBy { it.name.lowercase() }
+            collection = R.string.drawer_favorites to list.sortedBy { app.avefiles.core.Letters.sortKey(it.name) }
         }
     }
 

@@ -109,7 +109,7 @@ fun TrashScreen(model: AveFilesViewModel) {
                 TrashOrder.SOON -> entries.sortedBy { it.at }
                 TrashOrder.NEW -> entries.sortedByDescending { it.at }
                 TrashOrder.BIG -> entries.sortedByDescending { it.size }
-                TrashOrder.NAME -> entries.sortedBy { it.from.name.lowercase() }
+                TrashOrder.NAME -> entries.sortedBy { app.avefiles.core.Letters.sortKey(it.from.name) }
             }
         }
         // Ending soon is split into batches that can be picked together.

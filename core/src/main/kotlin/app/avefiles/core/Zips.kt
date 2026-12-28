@@ -2,12 +2,28 @@ package app.avefiles.core
 
 import java.io.File
 import java.io.IOException
+import java.nio.charset.Charset
 import java.util.zip.ZipFile
 
 data class ZipItem(val name: String, val size: Long, val isFolder: Boolean)
 
 object Zips {
-    fun list(zip: File): List<ZipItem> = ZipFile(zip).use { file ->
+    /**
+     * Opens a zip whatever its names are written in. Russian Windows stores them as CP866
+     * without saying so, which fails or shows broken letters when read as UTF-8.
+     * Entries marked as UTF-8 are still read as UTF-8.
+     */
+    fun open(zip: File): ZipFile {
+        val utf = runCatching { ZipFile(zip) }
+        val file = utf.getOrNull()
+        if (file != null && runCatching { file.entries().asSequence().none { '\uFFFD' in it.name } }.getOrDefault(false)) return file
+        val old = runCatching { ZipFile(zip, Charset.forName("IBM866")) }.getOrNull()
+            ?: return file ?: throw utf.exceptionOrNull()!!
+        file?.close()
+        return old
+    }
+
+    fun list(zip: File): List<ZipItem> = open(zip).use { file ->
         file.entries().asSequence().map { ZipItem(it.name, it.size.coerceAtLeast(0L), it.isDirectory) }.toList()
     }
 
@@ -17,7 +33,7 @@ object Zips {
      */
     fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit, unnamed: String = "Extracted"): List<File> {
         val parent = zip.absoluteFile.parentFile ?: throw IOException("No parent folder")
-        ZipFile(zip).use { file ->
+        open(zip).use { file ->
             val entries = file.entries().asSequence().toList()
             val total = entries.sumOf { it.size.coerceAtLeast(0L) }.coerceAtLeast(1L)
             if (total > parent.usableSpace) throw IOException("Not enough space")

@@ -73,7 +73,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
     var about by remember { mutableStateOf<File?>(null) }
     changes // Read so the list redraws after a removal.
     val files = context.getSharedPreferences("studio", 0).getStringSet(kind, emptySet()).orEmpty().map { File(it) }.filter { it.exists() }
-        .let { all -> when (order) { 1 -> all.sortedByDescending { it.length() }; 2 -> all.sortedBy { it.name.lowercase() }; else -> all.sortedByDescending { it.lastModified() } } }
+        .let { all -> when (order) { 1 -> all.sortedByDescending { it.length() }; 2 -> all.sortedBy { app.avefiles.core.Letters.sortKey(it.name) }; else -> all.sortedByDescending { it.lastModified() } } }
     // Tools that change many pictures at once keep no history, so they explain themselves instead.
     val steps = when (kind) {
         "resize" -> listOf(Words.of(R.string.m_19_pick_one_photo_or_many), Words.of(R.string.m_20_choose_a_size_format_and_quali), Words.of(R.string.m_21_save_new_copies))

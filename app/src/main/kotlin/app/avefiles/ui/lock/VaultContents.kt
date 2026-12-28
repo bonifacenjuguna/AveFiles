@@ -228,7 +228,7 @@ private fun ShelfPage(
 
     val all = model.vault.items
     val shown = remember(all, order, search) {
-        val mine = all.filter { it.kind == shelf.kind && (search == null || it.name.contains(search.orEmpty(), ignoreCase = true)) }
+        val mine = all.filter { it.kind == shelf.kind && (search == null || app.avefiles.core.Letters.contains(it.name, search.orEmpty())) }
         when (order) {
             Order.NEWEST -> mine.sortedByDescending { it.added }
             Order.OLDEST -> mine.sortedBy { it.added }

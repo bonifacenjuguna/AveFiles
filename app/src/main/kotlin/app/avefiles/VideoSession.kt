@@ -384,10 +384,7 @@ class VideoSession(private val context: Context, private val player: Player) {
         dropEmbedded()
         val parsed = runCatching {
             val bytes = file.readBytes()
-            var text = bytes.toString(Charsets.UTF_8)
-            // Older subtitle files are often not UTF-8.
-            if ('\uFFFD' in text) text = bytes.toString(Charsets.ISO_8859_1)
-            Subtitles.parse(text)
+            Subtitles.parse(Subtitles.decode(bytes))
         }.getOrDefault(emptyList())
         cues = parsed
         subtitleFile = file.takeIf { parsed.isNotEmpty() }

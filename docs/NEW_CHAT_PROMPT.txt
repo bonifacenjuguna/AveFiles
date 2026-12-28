@@ -1,6 +1,6 @@
-1.63.1 (Russian and a deep check of it) is delivered, not yet compiled or tried on a phone. 1.61.1 and later have not had a full lint and APK run. Next: fix whatever CI finds first, then whatever the phone check finds. Phone checks still open for Spanish, Portuguese, Indonesian, Bengali, Hindi, Chinese and Russian (Russian words are long): long words under icons, the widget, app icon shortcuts after a phone language change, and Chinese dates on a Traditional Chinese phone with Simplified chosen.
+1.63.2 (old Russian subtitle and ZIP encodings, ё in search and sorting) is delivered, not yet compiled or tried on a phone. 1.61.1 and later have not had a full lint and APK run. Next: fix whatever CI finds first, then whatever the phone check finds. Phone checks still open for Spanish, Portuguese, Indonesian, Bengali, Hindi, Chinese and Russian (Russian words are long): long words under icons, the widget, app icon shortcuts after a phone language change, and Chinese dates on a Traditional Chinese phone with Simplified chosen.
 
-Current version: 1.63.1
+Current version: 1.63.2
 
 ## Translation rule (applies to every change)
 

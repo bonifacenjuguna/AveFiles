@@ -514,7 +514,7 @@ internal fun Songs(close: () -> Unit, video: Boolean = false, pick: (String) -> 
             }.getOrNull().orEmpty()
         }
     }
-    val shown = paths.orEmpty().filter { File(it).name.contains(query.trim(), ignoreCase = true) }
+    val shown = paths.orEmpty().filter { app.avefiles.core.Letters.contains(File(it).name, query.trim()) }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {

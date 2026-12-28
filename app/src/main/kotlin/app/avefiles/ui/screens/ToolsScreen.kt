@@ -65,7 +65,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
-    ).filter { it.name.contains(query.trim(), ignoreCase = true) }
+    ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
     if (hidden) {
         HiddenFiles(model) { hidden = false }
         return

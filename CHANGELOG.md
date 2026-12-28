@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.63.2]
+
+- Fixed: subtitles saved in Windows-1251 showed as unreadable letters.
+- Fixed: ZIP and CBZ files with CP866 names, as made on Russian Windows, showed broken names or did not open.
+- Fixed: ё sorted after я, and searching "е" did not find "ё".
+- Not yet compiled or tested on a phone.
+
 ## [1.63.1]
 
 - Fixed: Russian Hz, kHz, dB, kbps, bytes and seconds showed in Latin letters.

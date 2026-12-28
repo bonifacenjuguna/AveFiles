@@ -7,6 +7,18 @@ object Subtitles {
     private val time = Regex("""(?:(\d+):)?(\d{1,2}):(\d{2})[,.](\d{1,3})""")
     private val markup = Regex("""<[^>]*>|\{\\[^}]*\}""")
 
+    /** Older files are often not UTF-8: Russian ones use Windows-1251, Western European ones Latin-1. */
+    fun decode(bytes: ByteArray): String {
+        val utf = bytes.toString(Charsets.UTF_8)
+        if ('\uFFFD' !in utf) return utf
+        // Russian words are runs of high bytes; accented Latin letters mostly stand alone.
+        fun high(i: Int) = i in bytes.indices && (bytes[i].toInt() and 0xFF).let { it >= 0xC0 || it == 0xA8 || it == 0xB8 }
+        val letters = bytes.indices.filter(::high)
+        val joined = letters.count { high(it - 1) || high(it + 1) }
+        val cyrillic = joined * 2 > letters.size
+        return String(bytes, if (cyrillic) java.nio.charset.Charset.forName("windows-1251") else Charsets.ISO_8859_1)
+    }
+
     fun parse(source: String): List<Cue> {
         val text = source.removePrefix("\uFEFF")
         val cues = when {

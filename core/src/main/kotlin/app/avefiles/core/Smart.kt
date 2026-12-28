@@ -2,7 +2,6 @@ package app.avefiles.core
 
 import java.io.File
 import java.util.zip.CRC32
-import java.util.zip.ZipFile
 
 /** Judgement calls used by the clean-up tools. */
 object Smart {
@@ -24,7 +23,7 @@ object Smart {
      * in [folder] or beside it. A file changed after unpacking keeps the zip.
      */
     fun extracted(zip: File, folder: File): Boolean = runCatching {
-        ZipFile(zip).use { archive ->
+        Zips.open(zip).use { archive ->
             val files = archive.entries().asSequence().filter { !it.isDirectory }.toList()
             files.isNotEmpty() && files.all { entry ->
                 listOf(folder, folder.parentFile!!).any {

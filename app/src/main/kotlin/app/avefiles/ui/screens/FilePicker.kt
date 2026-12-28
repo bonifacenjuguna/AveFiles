@@ -29,7 +29,7 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
     var chosen by remember { mutableStateOf(listOf<File>()) }
     val files = remember(folder) {
         folder.listFiles()?.filter { !it.isHidden && (it.isDirectory || accept(it)) }
-            ?.sortedWith(compareBy<File>({ !it.isDirectory }, { it.name.lowercase() })).orEmpty()
+            ?.sortedWith(compareBy<File>({ !it.isDirectory }, { app.avefiles.core.Letters.sortKey(it.name) })).orEmpty()
     }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         BackHandler { if (folder == root) close() else folder = folder.parentFile ?: root }

@@ -52,7 +52,6 @@ import app.avefiles.core.FileKinds
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
-import java.util.zip.ZipFile
 
 fun canViewDocument(name: String) = FileKinds.extensionOf(name).let { it == "pdf" || it == "cbz" || it == "md" || it == "markdown" || it in DocText.extensions }
 
@@ -343,7 +342,7 @@ private fun PasswordField(title: String, action: String, done: (String) -> Unit)
 private fun Comic(path: String, swipe: Boolean, tone: Tone, state: ViewerState, onTap: () -> Unit) {
     val names = remember(path) {
         runCatching {
-            ZipFile(File(path)).use { zip ->
+            app.avefiles.core.Zips.open(File(path)).use { zip ->
                 zip.entries().asSequence().map { it.name }
                     .filter { FileKinds.extensionOf(it) in setOf("jpg", "jpeg", "png", "webp", "gif") }.sorted().toList()
             }
@@ -351,7 +350,7 @@ private fun Comic(path: String, swipe: Boolean, tone: Tone, state: ViewerState, 
     }
     if (names.isEmpty()) return Problem()
     Pages(names.size, path, swipe, tone, state, onTap) { index ->
-        ZipFile(File(path)).use { zip ->
+        app.avefiles.core.Zips.open(File(path)).use { zip ->
             fun open() = zip.getInputStream(zip.getEntry(names[index]))
             val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             open().use { BitmapFactory.decodeStream(it, null, options) }
