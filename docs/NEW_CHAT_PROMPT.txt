@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.73.2.
-1.73.2 (Transfer translation review and polish) is delivered but not compiled. First fix any CI errors, then phone-check the 1.73.0 and 1.73.1 lists in docs/QUALITY.md, plus: finished notification after leaving the app, pause state, used-space bars, screen staying on, percentages in Turkish and Bengali.
+Read docs/HANDOFF.md first. Current version: 1.73.3.
+1.73.3 (smart search, folder sizes, transfer fixes) is delivered. First fix any CI errors, then phone-check the 1.73.3 and earlier lists in docs/QUALITY.md.
 Then, only when the owner says go: backup and restore, then storage history.
 Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
 

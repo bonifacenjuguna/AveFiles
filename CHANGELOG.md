@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.3]
+
+- Added: search understands type, size and day, such as "videos 100mb today".
+- Added: folder headers show the size of their files.
+- Fixed: a transfer that hit Android's time limit or an unexpected error could close the app.
+- Not yet tested on a phone.
+
 ## [1.73.2]
 
 - Added: a notification when a transfer ends while the app is in the background.

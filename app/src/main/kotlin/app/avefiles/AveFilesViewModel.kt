@@ -1,7 +1,5 @@
 package app.avefiles
 
-import app.avefiles.R
-import app.avefiles.Words
 import app.avefiles.ui.TextSession
 
 import android.app.Application
@@ -314,6 +312,28 @@ class AveFilesViewModel(
     private var found by mutableStateOf(emptyList<FileEntry>())
     private var searching: Job? = null
 
+    /** Reads kinds, sizes and days out of a search line, in English and in the app's language. */
+    fun smart(line: String): app.avefiles.core.SmartQuery {
+        fun word(id: Int) = Words.of(id).lowercase(app.avefiles.core.Letters.casing)
+        val kinds = mapOf(
+            "images" to FileKind.IMAGE, "photos" to FileKind.IMAGE, "videos" to FileKind.VIDEO,
+            "audio" to FileKind.AUDIO, "music" to FileKind.AUDIO, "documents" to FileKind.DOCUMENT,
+            word(R.string.only_images) to FileKind.IMAGE, word(R.string.only_videos) to FileKind.VIDEO,
+            word(R.string.only_audio) to FileKind.AUDIO, word(R.string.only_docs) to FileKind.DOCUMENT,
+        )
+        val start = java.util.Calendar.getInstance().apply {
+            set(java.util.Calendar.HOUR_OF_DAY, 0); set(java.util.Calendar.MINUTE, 0)
+            set(java.util.Calendar.SECOND, 0); set(java.util.Calendar.MILLISECOND, 0)
+        }
+        val today = start.timeInMillis
+        start.add(java.util.Calendar.DATE, -1)
+        val before = start.timeInMillis
+        val now = today to Long.MAX_VALUE
+        val last = before to today
+        val days = mapOf("today" to now, "yesterday" to last, word(R.string.today) to now, word(R.string.yesterday) to last)
+        return app.avefiles.core.SmartQuery.read(line, kinds, days)
+    }
+
     /** Searches this folder and everything inside it, up to 200 matches. */
     fun search(text: String) {
         query = text
@@ -323,10 +343,11 @@ class AveFilesViewModel(
         if (text.isBlank()) return
         searching = viewModelScope.launch {
             delay(250)
+            val asked = smart(text)
             found = withContext(Dispatchers.IO) {
                 File(root).walkTopDown().onEnter { !it.name.startsWith('.') }
                     .onEach { ensureActive() }
-                    .filter { it.path != root && !it.name.startsWith('.') && app.avefiles.core.Letters.contains(it.name, text.trim()) }
+                    .filter { it.path != root && !it.name.startsWith('.') && asked.matches(it.name, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified()) }
                     .take(200)
                     .map { FileEntry(it.name, it.path, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified(), it.list()?.size) }
                     .toList()

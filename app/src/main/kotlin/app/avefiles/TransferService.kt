@@ -89,6 +89,7 @@ object TransferRun {
 
 class TransferService : Service() {
     private var worker: Thread? = null
+    @Volatile private var timedOut = false
 
     override fun onBind(intent: Intent?): IBinder? = null
 
@@ -112,6 +113,7 @@ class TransferService : Service() {
         getSystemService(NotificationManager::class.java).cancel(DONE_ID)
         val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
         ServiceCompat.startForeground(this, ID, notification(0), type)
+        timedOut = false
         if (worker == null) worker = Thread(::work).also { it.start() }
         return START_NOT_STICKY
     }
@@ -174,6 +176,10 @@ class TransferService : Service() {
                 lost = outcome.lost
                 if (cancelled || lost) break
             }
+        } catch (e: Exception) {
+            // A drive pulled at the wrong moment must end the run, not the app.
+            android.util.Log.w("AveFiles", "Transfer stopped", e)
+            lost = true
         } finally {
             if (awake.isHeld) awake.release()
             TransferRun.seconds = (SystemClock.elapsedRealtime() - began) / 1000
@@ -181,7 +187,7 @@ class TransferService : Service() {
             TransferStore.record(this, TransferRun.label, sent, bytes, failed.size)
             TransferRun.result = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
             TransferRun.active = false
-            if (!cancelled && !inFront()) announce(sent, bytes, failed.size, lost)
+            if ((!cancelled || timedOut) && !inFront()) announce(sent, bytes, failed.size, lost || timedOut)
             worker = null
             ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
             stopSelf()
@@ -190,7 +196,10 @@ class TransferService : Service() {
 
     /** Android 15 limits how long a data transfer service may run. */
     override fun onTimeout(startId: Int, fgsType: Int) {
+        timedOut = true
         TransferRun.cancel.set(true)
+        // Android ends the app if the service stays in the foreground after this call.
+        ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
         stopSelf()
     }
 

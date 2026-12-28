@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.3
+
+- [ ] Find: "videos", "100mb", "today", "photos yesterday", also in the app's language
+- [ ] A file named after a keyword is still found
+- [ ] Folder header shows the size of its files
+
 ## Phone checklist for 1.73.2
 
 - [ ] Leave the app during a copy: a finished notification arrives; none after Cancel

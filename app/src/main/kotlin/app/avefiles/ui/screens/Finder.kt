@@ -151,13 +151,19 @@ fun FindBar(model: AveFilesViewModel) {
             model.query, model::search, Modifier.fillMaxWidth().autoFocus(), singleLine = true,
             shape = androidx.compose.foundation.shape.CircleShape,
             placeholder = { Text(stringResource(R.string.search_hint)) },
-            trailingIcon = model.query.trim().takeIf { it.isNotEmpty() }?.let { text ->
+            trailingIcon = model.query.trim().takeIf { it.isNotEmpty() && model.smart(it).terms.isEmpty() }?.let { text ->
                 {
                     IconButton({ model.savingSearch = SavedSearch(0, text, query = text, folder = model.stack?.current?.path.orEmpty()) }) {
                         Icon(Glyphs.Save, stringResource(R.string.tg_save))
                     }
                 }
             },
+        )
+        val terms = model.smart(model.query).terms
+        if (terms.isNotEmpty()) Text(
+            terms.joinToString(" · "), Modifier.padding(start = 16.dp, top = 6.dp),
+            style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
+            color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }

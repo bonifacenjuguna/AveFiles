@@ -358,11 +358,13 @@ private fun summary(model: AveFilesViewModel, path: String): String? {
     val entries = (model.listings[path] as? FolderResult.Success)?.entries ?: return null
     val folders = entries.count { it.isFolder }
     val files = entries.size - folders
+    val bytes = entries.sumOf { it.size }
+    val total = if (bytes > 0) " · " + android.text.format.Formatter.formatShortFileSize(androidx.compose.ui.platform.LocalContext.current, bytes) else ""
     return stringResource(
         R.string.folder_summary,
         pluralStringResource(R.plurals.folder_count, folders, folders),
         pluralStringResource(R.plurals.file_count, files, files),
-    )
+    ) + total
 }
 
 /** Opening grows the sheet out of the tapped row; going back folds it into the same row. */
