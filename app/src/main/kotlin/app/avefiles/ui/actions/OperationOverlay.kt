@@ -2,24 +2,15 @@ package app.avefiles.ui.actions
 
 import app.avefiles.PlayerActivity
 import app.avefiles.coreWords
-import app.avefiles.ui.IconAct
-import app.avefiles.ui.WordButton
 import app.avefiles.ui.lock.VaultScreen
 
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -28,16 +19,13 @@ import androidx.compose.runtime.setValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import app.avefiles.AveFilesViewModel
-import app.avefiles.Busy
 import app.avefiles.Notice
 import app.avefiles.OpKind
 import app.avefiles.R
-import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.video.VideoScreen
 import app.avefiles.core.OpProblem
 
@@ -70,7 +58,12 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
         QuickAccess(model)
         AudioPages(model)
         // Music starting while a video floats takes its place.
-        LaunchedEffect(model.player.openRequest) { if (model.player.openRequest) model.video.close() }
+        LaunchedEffect(model.player.openRequest) {
+            if (model.player.takeOpenRequest()) {
+                model.video.close()
+                model.playerFull = true
+            }
+        }
         if (model.video.current == null) PlayerDock(model, Modifier.align(Alignment.BottomCenter))
         // Full screen lives in PlayerActivity; only the floating window is drawn here.
         if (model.video.floating) VideoScreen(model)
@@ -85,9 +78,7 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
             }
             onPauseOrDispose { }
         }
-        model.busy?.let { busy ->
-            BusyPill(busy, model.paused, model::togglePause, model::cancelOperation, Modifier.align(Alignment.Center))
-        }
+        model.busy?.let { BusyView(it, model.paused, model::togglePause, model::cancelOperation) }
         EmberBurst(model.burst)
         FileCard(model)
         TagSheets(model)
@@ -110,37 +101,6 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
                     }
                 }
             }
-        }
-    }
-}
-
-@Composable
-private fun BusyPill(busy: Busy, paused: Boolean, onPause: () -> Unit, onCancel: () -> Unit, modifier: Modifier) {
-    val view = LocalView.current
-    DisposableEffect(Unit) {
-        view.keepScreenOn = true
-        onDispose { view.keepScreenOn = false }
-    }
-    Surface(
-        modifier = modifier.padding(horizontal = 24.dp),
-        shape = CircleShape,
-        color = MaterialTheme.colorScheme.surfaceContainerHigh,
-        shadowElevation = 12.dp,
-    ) {
-        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            LiquidOrb(busy.fraction, paused)
-            Spacer(Modifier.width(12.dp))
-            Column {
-                val title = when (busy.kind) {
-                    OpKind.COPY -> R.string.busy_copy
-                    OpKind.MOVE -> R.string.busy_move
-                    OpKind.DELETE -> R.string.busy_delete
-                }
-                Text(stringResource(title), style = MaterialTheme.typography.labelLarge)
-                Text(stringResource(R.string.keep_open), style = MaterialTheme.typography.bodySmall)
-            }
-            if (busy.kind != OpKind.DELETE) IconAct(onPause, label = stringResource(if (paused) R.string.resume else R.string.pause))
-            WordButton(onCancel, Glyphs.Close, stringResource(R.string.action_cancel))
         }
     }
 }
@@ -195,7 +155,7 @@ fun PlayerOverlay(model: AveFilesViewModel) {
         }
     }
     Box(Modifier.fillMaxSize()) {
-        model.busy?.let { BusyPill(it, model.paused, model::togglePause, model::cancelOperation, Modifier.align(Alignment.Center)) }
+        model.busy?.let { BusyView(it, model.paused, model::togglePause, model::cancelOperation) }
         DetailsSheet(model)
         TagSheets(model)
         DeleteSheet(model)

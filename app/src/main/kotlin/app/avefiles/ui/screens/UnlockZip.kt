@@ -23,6 +23,7 @@ import app.avefiles.AveFilesViewModel
 import app.avefiles.R
 import app.avefiles.Words
 import app.avefiles.core.ZipLock
+import app.avefiles.ui.FlatField
 import app.avefiles.ui.icons.Glyphs
 import java.io.File
 import kotlinx.coroutines.Dispatchers
@@ -62,14 +63,15 @@ fun UnlockZip(model: AveFilesViewModel, path: String) {
                 Circle(Glyphs.Check, Words.of(R.string.ui_extract_here), enabled = pass.isNotEmpty() && !busy) { submit() }
             }) {
                 Column(Modifier.fillMaxWidth().padding(24.dp).offset(x = shake.value.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-                    Circle(Glyphs.Lock, Words.of(R.string.zip_needed), size = 88) { focus.requestFocus() }
-                    OutlinedTextField(pass, { pass = it; wrong = false }, Modifier.fillMaxWidth().padding(top = 32.dp).focusRequester(focus),
-                        label = { Text(Words.of(R.string.zip_pass)) }, singleLine = true, isError = wrong,
-                        supportingText = { if (wrong) Text(Words.of(R.string.zip_wrong)) },
-                        visualTransformation = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
-                        keyboardActions = KeyboardActions(onDone = { submit() }),
-                        trailingIcon = { IconButton({ visible = !visible }) { Icon(if (visible) Glyphs.EyeOff else Glyphs.Eye, Words.of(R.string.zip_show)) } })
+                    Icon(Glyphs.Lock, null, Modifier.padding(top = 40.dp).size(72.dp), tint = MaterialTheme.colorScheme.onSurface)
+                    FlatField(
+                        pass, { pass = it; wrong = false }, Words.of(R.string.zip_pass), Modifier.fillMaxWidth().padding(top = 40.dp).focusRequester(focus),
+                        isError = wrong, note = if (wrong) Words.of(R.string.zip_wrong) else null,
+                        look = if (visible) VisualTransformation.None else PasswordVisualTransformation(),
+                        keys = KeyboardOptions(keyboardType = KeyboardType.Password, imeAction = ImeAction.Done),
+                        actions = KeyboardActions(onDone = { submit() }),
+                        trailing = { IconButton({ visible = !visible }) { Icon(if (visible) Glyphs.EyeOff else Glyphs.Eye, Words.of(R.string.zip_show)) } },
+                    )
                     if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
                 }
             }

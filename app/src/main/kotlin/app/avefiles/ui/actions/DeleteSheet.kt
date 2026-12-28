@@ -2,7 +2,6 @@ package app.avefiles.ui.actions
 
 import app.avefiles.ui.theme.DeleteRed
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.material3.Icon
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.border
@@ -17,6 +16,7 @@ import androidx.compose.animation.fadeOut
 import androidx.compose.animation.slideInVertically
 import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -66,7 +66,7 @@ import kotlinx.coroutines.launch
 
 private const val HOLD_MILLIS = 900
 
-/** A floating card: it asks, shows what goes and needs a held press. */
+/** A floating sheet: it asks and shows what goes. */
 @Composable
 fun DeleteSheet(model: AveFilesViewModel) {
     var paths by remember { mutableStateOf(emptyList<String>()) }
@@ -104,12 +104,12 @@ fun DeleteSheet(model: AveFilesViewModel) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(
                             model::keepAfterAll, Modifier.weight(1f).height(48.dp),
-                            // Quiet, so it is not mistaken for the white hold button beside it.
+                            // Quiet, so it is not mistaken for the red button beside it.
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), contentColor = MaterialTheme.colorScheme.onSurface),
                         ) {
                             Text(stringResource(R.string.action_cancel))
                         }
-                        HoldButton(stringResource(R.string.delete_hold), Modifier.weight(1.4f), model::delete)
+                        RedButton(stringResource(R.string.w_delete), Modifier.weight(1.4f), model::delete)
                     }
                 }
             }
@@ -167,20 +167,21 @@ fun HoldButton(label: String, modifier: Modifier, onDone: () -> Unit) {
     }
 }
 
-/** The round form, for an icon among other actions. Red rises from the bottom. */
+/** The one look of a button that deletes: solid red, one tap. */
 @Composable
-fun HoldCircle(icon: ImageVector, label: String, onDone: () -> Unit) {
-    val fill = remember { Animatable(0f) }
-    Box(
-        Modifier
-            .size(56.dp)
-            .clip(CircleShape)
-            .background(Color.White)
-            .drawBehind { drawRect(DeleteRed, Offset(0f, size.height * (1f - fill.value)), Size(size.width, size.height * fill.value)) }
-            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), CircleShape)
-            .holdToRun(label, fill, onDone),
-        contentAlignment = Alignment.Center,
+fun RedButton(label: String, modifier: Modifier, onClick: () -> Unit) {
+    Button(
+        onClick, modifier.heightIn(min = 48.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
     ) {
-        Icon(icon, label, tint = if (fill.value > 0.5f) Color.White else Color.Black)
+        Text(label, style = MaterialTheme.typography.titleMedium, maxLines = 1)
+    }
+}
+
+/** The round form, for an icon among other actions. */
+@Composable
+fun RedCircle(icon: ImageVector, label: String, onClick: () -> Unit) {
+    Box(Modifier.size(56.dp).clip(CircleShape).background(DeleteRed).clickable(onClick = onClick), contentAlignment = Alignment.Center) {
+        Icon(icon, label, tint = Color.White)
     }
 }

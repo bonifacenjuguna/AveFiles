@@ -230,10 +230,17 @@ fun AppsPage(model: AveFilesViewModel) {
         Column(Modifier.statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 WordButton({ if (picked.isEmpty()) model.collection = null else picked = emptySet() }, if (picked.isEmpty()) Glyphs.Back else Glyphs.Close, stringResource(R.string.s_0_back))
-                Text(
-                    if (picked.isEmpty()) stringResource(R.string.s_42_apps) else Words.count(R.plurals.selected_count, picked.size),
-                    Modifier.weight(1f).padding(start = 8.dp), style = MaterialTheme.typography.titleLarge,
-                )
+                Column(Modifier.weight(1f).padding(start = 8.dp)) {
+                    Text(
+                        if (picked.isEmpty()) stringResource(R.string.s_42_apps) else Words.count(R.plurals.selected_count, picked.size),
+                        style = MaterialTheme.typography.titleLarge,
+                    )
+                    // App sizes are only real with Usage access; APK files can always be measured.
+                    if (picked.isNotEmpty() && (apk || model.usageAllowed)) {
+                        val total = (if (apk) apks else apps).orEmpty().filter { it.id in picked }.sumOf { it.bytes }
+                        Text(Formatter.formatFileSize(context, total), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 if (picked.isEmpty()) {
                     WordButton({ query = if (query == null) "" else null }, Glyphs.Search, stringResource(R.string.s_43_search))
                     SortButton(

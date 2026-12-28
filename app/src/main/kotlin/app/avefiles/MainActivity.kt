@@ -64,7 +64,7 @@ open class MainActivity : ComponentActivity() {
         if (intent?.action == Intent.ACTION_SEND_MULTIPLE) {
             model.shared = IntentCompat.getParcelableArrayListExtra(intent, Intent.EXTRA_STREAM, Uri::class.java).orEmpty()
         }
-        if (intent?.action == PlaybackService.OPEN_PLAYER) Player.get(this).let { if (it.current != null) it.openRequest = true }
+        if (intent?.action == PlaybackService.OPEN_PLAYER) Player.get(this).let { if (it.current != null) it.requestOpen() }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {

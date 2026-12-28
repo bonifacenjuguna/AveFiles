@@ -8,6 +8,13 @@ import android.os.Environment
 import android.text.format.Formatter
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.text.style.TextOverflow
+import app.avefiles.ui.FlatField
+import app.avefiles.ui.Pick
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -156,61 +163,103 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                 }) {
                 if (result != null) {
                     val saved = if (total > 0) ((total - result.length()) * 100 / total).toInt().coerceAtLeast(0) else 0
-                    ListItem({ Text(result.name) }, supportingContent = { Text(Words.of(R.string.zip_saved).format(size(result.length()), saved) + "\n" + result.parent) },
-                        leadingContent = { Icon(Glyphs.Archive, null) })
+                    Column(Modifier.fillMaxSize().padding(32.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+                        Icon(Glyphs.Archive, null, Modifier.size(72.dp))
+                        Text(result.name, Modifier.padding(top = 20.dp), style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
+                        Text(Words.of(R.string.zip_saved).format(size(result.length()), saved), textAlign = TextAlign.Center)
+                        Text(result.parent.orEmpty(), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    }
                 } else if (job != null) {
-                    LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(16.dp))
-                    ListItem({ Text(java.text.NumberFormat.getPercentInstance(Words.locale()).format(progress.toDouble().coerceAtMost(1.0))) }, supportingContent = { Text(current, maxLines = 1) })
-                } else LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
+                    Column(Modifier.fillMaxSize().padding(32.dp), Arrangement.Center, Alignment.CenterHorizontally) {
+                        Box(Modifier.size(220.dp), Alignment.Center) {
+                            CircularProgressIndicator(
+                                { progress.coerceIn(0f, 1f) }, Modifier.fillMaxSize(), strokeWidth = 8.dp,
+                                trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                            )
+                            Text(Words.percent((progress * 100).toInt().coerceIn(0, 100)), style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum"))
+                        }
+                        Text(current, Modifier.padding(top = 24.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                } else LazyColumn(contentPadding = PaddingValues(horizontal = 20.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
                     item {
-                        OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(Words.of(R.string.zip_name)) }, suffix = { Text(".zip") }, singleLine = true)
                         val wanted = "${name.trim()}.zip"
-                        if (name.isNotBlank() && '/' !in name && File(folder, wanted).exists())
-                            Text(Words.of(R.string.zip_exists).format(FileNames.free(folder, wanted, isFolder = false).name), color = MaterialTheme.colorScheme.primary)
+                        val taken = name.isNotBlank() && '/' !in name && File(folder, wanted).exists()
+                        FlatField(
+                            name, { name = it }, Words.of(R.string.zip_name), Modifier.fillMaxWidth(), suffix = ".zip",
+                            note = if (taken) Words.of(R.string.zip_exists).format(FileNames.free(folder, wanted, isFolder = false).name) else null,
+                        )
                         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     }
-                    item { Text(Words.of(R.string.zip_where), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }
-                    items(listOfNotNull(first.parentFile, downloads).distinct()) { place ->
-                        ListItem({ Text(place.name) }, Modifier.clickable { folder = place }, leadingContent = { RadioButton(folder == place, { folder = place }) })
-                    }
-                    item { HorizontalDivider() }
-                    items(listOf(0 to R.string.zip_store, 6 to R.string.zip_normal, 9 to R.string.zip_best)) { (value, label) ->
-                        ListItem({ Text(Words.of(label)) }, Modifier.clickable { level = value }, leadingContent = { RadioButton(level == value, { level = value }) })
+                    item { Label(Words.of(R.string.zip_where)) }
+                    item {
+                        Row(Modifier.horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                            listOfNotNull(first.parentFile, downloads).distinct().forEach { place ->
+                                Pick(folder == place, place.name, Glyphs.Folder) { folder = place }
+                            }
+                        }
                     }
                     item {
-                        HorizontalDivider()
-                        ListItem({ Text(Words.of(R.string.zip_hidden)) }, trailingContent = { Switch(hidden, { hidden = it }) })
-                        ListItem({ Text(Words.of(R.string.zip_protect)) }, supportingContent = { Text(Words.of(R.string.zip_note)) },
-                            trailingContent = { Switch(locked, { locked = it }) })
-                        if (locked) {
-                            val look = if (visible) VisualTransformation.None else PasswordVisualTransformation()
-                            val keys = KeyboardOptions(keyboardType = KeyboardType.Password)
-                            OutlinedTextField(pass, { pass = it }, Modifier.fillMaxWidth(), label = { Text(Words.of(R.string.zip_pass)) },
-                                singleLine = true, visualTransformation = look, keyboardOptions = keys,
-                                trailingIcon = { IconButton({ visible = !visible }) { Icon(if (visible) Glyphs.EyeOff else Glyphs.Eye, Words.of(R.string.zip_show)) } })
-                            LinearProgressIndicator({ strength(pass) }, Modifier.fillMaxWidth().padding(vertical = 4.dp),
+                        Row(Modifier.padding(top = 12.dp).horizontalScroll(rememberScrollState()), Arrangement.spacedBy(8.dp)) {
+                            listOf(0 to R.string.zip_store, 6 to R.string.zip_normal, 9 to R.string.zip_best).forEach { (value, label) ->
+                                Pick(level == value, Words.of(label)) { level = value }
+                            }
+                        }
+                    }
+                    item { Toggle(Words.of(R.string.zip_hidden), null, hidden) { hidden = it } }
+                    item { Toggle(Words.of(R.string.zip_protect), Words.of(R.string.zip_note), locked) { locked = it } }
+                    if (locked) item {
+                        val look = if (visible) VisualTransformation.None else PasswordVisualTransformation()
+                        val keys = KeyboardOptions(keyboardType = KeyboardType.Password)
+                        Column(verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                            FlatField(
+                                pass, { pass = it }, Words.of(R.string.zip_pass), Modifier.fillMaxWidth(), look = look, keys = keys,
+                                trailing = { IconButton({ visible = !visible }) { Icon(if (visible) Glyphs.EyeOff else Glyphs.Eye, Words.of(R.string.zip_show)) } },
+                            )
+                            LinearProgressIndicator({ strength(pass) }, Modifier.fillMaxWidth(),
                                 color = if (strength(pass) < 0.5f) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary)
-                            OutlinedTextField(again, { again = it }, Modifier.fillMaxWidth(), label = { Text(Words.of(R.string.zip_again)) },
-                                singleLine = true, visualTransformation = look, keyboardOptions = keys, isError = again.isNotEmpty() && again != pass,
-                                supportingText = { if (again.isNotEmpty() && again != pass) Text(Words.of(R.string.zip_mismatch)) })
-                            ListItem({ Text(Words.of(R.string.zip_suggest)) }, Modifier.clickable {
+                            val differs = again.isNotEmpty() && again != pass
+                            FlatField(
+                                again, { again = it }, Words.of(R.string.zip_again), Modifier.fillMaxWidth(), look = look, keys = keys,
+                                isError = differs, note = if (differs) Words.of(R.string.zip_mismatch) else null,
+                            )
+                            TextButton({
                                 val letters = "abcdefghjkmnpqrstuvwxyzABCDEFGHJKMNPQRSTUVWXYZ23456789-_!@#"
                                 val random = SecureRandom()
                                 pass = String(CharArray(16) { letters[random.nextInt(letters.length)] })
                                 again = pass
                                 visible = true
                                 (context.getSystemService(Context.CLIPBOARD_SERVICE) as ClipboardManager).setPrimaryClip(ClipData.newPlainText("ZIP", pass))
-                            }, leadingContent = { Icon(Glyphs.Copy, null) })
+                            }) {
+                                Icon(Glyphs.Copy, null, Modifier.padding(end = 8.dp).size(18.dp))
+                                Text(Words.of(R.string.zip_suggest))
+                            }
                         }
-                        HorizontalDivider()
                     }
+                    item { Spacer(Modifier.height(8.dp)) }
                     items(chosen, key = { it.path }) { item ->
-                        ListItem({ Text(item.name, maxLines = 1) },
-                            leadingContent = { Icon(if (item.isDirectory) Glyphs.Folder else Glyphs.Document, null) },
-                            trailingContent = { if (chosen.size > 1) IconButton({ chosen = chosen - item }) { Icon(Glyphs.Close, Words.of(R.string.zip_remove)) } })
+                        Row(Modifier.fillMaxWidth().heightIn(min = 48.dp), verticalAlignment = Alignment.CenterVertically) {
+                            Icon(if (item.isDirectory) Glyphs.Folder else Glyphs.Document, null, tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(item.name, Modifier.weight(1f).padding(horizontal = 16.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                            if (chosen.size > 1) IconButton({ chosen = chosen - item }) { Icon(Glyphs.Close, Words.of(R.string.zip_remove)) }
+                        }
                     }
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun Label(text: String) =
+    Text(text, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
+
+@Composable
+private fun Toggle(title: String, note: String?, on: Boolean, change: (Boolean) -> Unit) {
+    Row(Modifier.fillMaxWidth().clickable { change(!on) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+        Column(Modifier.weight(1f).padding(end = 16.dp)) {
+            Text(title, style = MaterialTheme.typography.bodyLarge)
+            if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+        Switch(on, change)
     }
 }

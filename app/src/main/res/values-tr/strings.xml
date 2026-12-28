@@ -68,7 +68,6 @@
         <item quantity="other">%d öğe çöp kutusuna taşınsın mı?</item>
     </plurals>
     <string name="delete_body">Çöp kutusuna gider; oradan geri yükleyebilirsiniz.</string>
-    <string name="delete_hold">Silmek için basılı tutun</string>
     <string name="and_more">ve %d tane daha</string>
     <string name="busy_copy">Kopyalanıyor</string>
     <string name="busy_move">Taşınıyor</string>
@@ -679,7 +678,6 @@
     <string name="s_67_looking_u2026">Aranıyor…</string>
     <string name="s_68_no_locations_found">Konum bulunamadı</string>
     <string name="s_69_show">Göster</string>
-    <string name="s_70_hold_to_delete">Silmek için basılı tutun</string>
     <string name="s_71_stop">Durdur</string>
     <string name="s_72_vault">Kasa</string>
     <string name="s_73_lock_vault">Kasayı kilitle</string>
@@ -1465,7 +1463,6 @@
     <string name="tr_left">Yaklaşık %1$s kaldı</string>
     <string name="tr_speed">Saniyede %1$s</string>
     <string name="tr_took">Geçen süre: %1$s</string>
-    <string name="sw_hold_free">Kalıcı silmek için basılı tutun</string>
     <string name="m_156_notifications">Bildirimler</string>
     <string name="m_157_system_settings">Sistem ayarları</string>
 </resources>

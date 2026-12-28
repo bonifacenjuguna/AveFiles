@@ -66,7 +66,6 @@
         <item quantity="other">¿Mover %d elementos a la papelera?</item>
     </plurals>
     <string name="delete_body">Irán a la papelera, desde donde puedes restaurarlos.</string>
-    <string name="delete_hold">Mantén pulsado para eliminar</string>
     <string name="and_more">y %d más</string>
     <string name="busy_copy">Copiando</string>
     <string name="busy_move">Moviendo</string>
@@ -690,7 +689,6 @@
     <string name="s_67_looking_u2026">Buscando…</string>
     <string name="s_68_no_locations_found">No se encontraron ubicaciones</string>
     <string name="s_69_show">Mostrar</string>
-    <string name="s_70_hold_to_delete">Mantén pulsado para eliminar</string>
     <string name="s_71_stop">Detener</string>
     <string name="s_72_vault">Caja fuerte</string>
     <string name="s_73_lock_vault">Cerrar caja fuerte</string>
@@ -1496,7 +1494,6 @@
     <string name="tr_left">Quedan unos %1$s</string>
     <string name="tr_speed">%1$s por segundo</string>
     <string name="tr_took">Tiempo empleado: %1$s</string>
-    <string name="sw_hold_free">Mantén pulsado para borrar para siempre</string>
     <string name="m_156_notifications">Notificaciones</string>
     <string name="m_157_system_settings">Ajustes del sistema</string>
 </resources>

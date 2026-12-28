@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.1-alpha]
+
+- Changed: Tags, Trash, Transfer, Make ZIP, ZIP password and opening a ZIP are redesigned without cards.
+- Changed: delete buttons are solid red and act on one tap. Hold to reset for the vault is unchanged.
+- Changed: deleting shows a black hole; clearing Trash shows a new whirlpool.
+- Changed: AveFiles' notifications and in-app messages have a new look and their own icons.
+- Changed: Swipe clean-up has a larger preview, loads pictures ahead and has no space under its button.
+- Changed: the liked mark is a heart; Open has a new icon; the drawer says Tags.
+- Added: the total size of selected apps (installed apps need Usage access).
+- Fixed: the music page could stay closed when a song was tapped.
+- Fixed: the floating music card could be cut in half while opening or closing.
+- Fixed: the media card could lose its details while a song loaded.
+- Not yet built or tested.
+
 ## [1.75.0-alpha]
 
 - Added: release signing. The key and its passwords are read from `.avefiles` in your user folder, never from the project.

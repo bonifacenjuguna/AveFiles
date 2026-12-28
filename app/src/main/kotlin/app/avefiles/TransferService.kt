@@ -18,7 +18,6 @@ import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 import app.avefiles.core.Transfer
@@ -214,13 +213,7 @@ class TransferService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), PendingIntent.FLAG_IMMUTABLE)
         getSystemService(NotificationManager::class.java).notify(
             DONE_ID,
-            NotificationCompat.Builder(this, CHANNEL)
-                .setSmallIcon(android.R.drawable.stat_sys_upload_done)
-                .setContentTitle(Words.of(if (lost) R.string.tr_stopped else R.string.tr_finished))
-                .setContentText(summary)
-                .setContentIntent(open)
-                .setAutoCancel(true)
-                .build(),
+            Notes.ended(this, CHANNEL, !lost && failed == 0, Words.of(if (lost) R.string.tr_stopped else R.string.tr_finished), summary, open),
         )
     }
 
@@ -231,16 +224,10 @@ class TransferService : Service() {
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), immutable)
         val stop = PendingIntent.getService(this, 1, Intent(this, TransferService::class.java).setAction(CANCEL), immutable)
         val pause = PendingIntent.getService(this, 2, Intent(this, TransferService::class.java).setAction(PAUSE), immutable)
-        return NotificationCompat.Builder(this, CHANNEL)
-            .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle(Words.of(if (TransferRun.paused) R.string.tr_paused else R.string.tr_copying))
-            .setSubText(Words.percent(percent))
-            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
-            .setContentText(TransferRun.label)
-            .setProgress(100, percent, false)
-            .setOngoing(true)
-            .setOnlyAlertOnce(true)
-            .setContentIntent(open)
+        return Notes.progress(
+            this, CHANNEL, if (TransferRun.move) R.drawable.note_move else R.drawable.note_copy,
+            Words.of(if (TransferRun.paused) R.string.tr_paused else R.string.tr_copying), TransferRun.label, percent, open,
+        )
             .addAction(0, Words.of(if (TransferRun.paused) R.string.tr_resume else R.string.tr_pause), pause)
             .addAction(0, Words.of(R.string.tr_cancel), stop)
             .build()

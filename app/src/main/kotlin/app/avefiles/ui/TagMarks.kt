@@ -1,9 +1,9 @@
 package app.avefiles.ui
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.avefiles.R
 import app.avefiles.data.TagStore
+import app.avefiles.ui.icons.Glyphs
 
 /** Flat colours that read on light, dark and black. The order matches [TagColourNames]. */
 val TagColours = listOf(
@@ -33,7 +34,7 @@ fun tagColour(index: Int) = TagColours[index.coerceIn(0, TagColours.lastIndex)]
 
 @Composable
 fun TagDot(colour: Int, size: Dp = 10.dp, modifier: Modifier = Modifier) {
-    Box(modifier.size(size).background(tagColour(colour), CircleShape))
+    Icon(Glyphs.TagFilled, null, modifier.size(size), tint = tagColour(colour))
 }
 
 /** Under a file's name in a list: a dot and a name for each of its tags. */
@@ -45,8 +46,8 @@ fun TagLine(path: String) {
         // Three names fit a narrow phone; the rest are counted.
         tags.take(3).forEach { tag ->
             Row(Modifier.weight(1f, fill = false), Arrangement.spacedBy(4.dp), Alignment.CenterVertically) {
-                TagDot(tag.colour, 8.dp)
-                Text(tag.name, style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                TagDot(tag.colour, 12.dp)
+                Text(tag.name, color = tagColour(tag.colour), style = MaterialTheme.typography.labelSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
             }
         }
         if (tags.size > 3) Text("+${tags.size - 3}", style = MaterialTheme.typography.labelSmall)
@@ -59,8 +60,12 @@ fun TagDots(path: String, modifier: Modifier = Modifier) {
     val tags = TagStore.book.of(path)
     if (tags.isEmpty()) return
     val names = tags.joinToString { it.name }
-    Row(modifier.semantics { contentDescription = names }.padding(6.dp), Arrangement.spacedBy(3.dp)) {
-        // A thin white ring keeps each dot visible on any picture.
-        tags.take(4).forEach { TagDot(it.colour, 11.dp, Modifier.border(1.dp, Color.White, CircleShape)) }
+    // One dark pill keeps every colour readable on any picture.
+    Row(
+        modifier.semantics { contentDescription = names }.padding(6.dp)
+            .background(Color.Black.copy(alpha = 0.55f), CircleShape).padding(horizontal = 5.dp, vertical = 3.dp),
+        Arrangement.spacedBy(3.dp),
+    ) {
+        tags.take(4).forEach { TagDot(it.colour, 12.dp) }
     }
 }

@@ -21,34 +21,6 @@ import app.avefiles.ui.theme.LocalReducedMotion
 import kotlin.math.*
 import kotlin.random.Random
 
-/** Progress as liquid filling an orb. It goes still when paused or motion is reduced. */
-@Composable
-fun LiquidOrb(fraction: Float, paused: Boolean, size: Dp = 44.dp) {
-    val color = MaterialTheme.colorScheme.primary
-    val track = MaterialTheme.colorScheme.surfaceContainerLowest
-    val still = LocalReducedMotion.current || paused
-    val phase = if (still) 0f else rememberInfiniteTransition(label = "wave").animateFloat(
-        0f, 2 * PI.toFloat(), infiniteRepeatable(tween(1100, easing = LinearEasing)), label = "phase",
-    ).value
-    Canvas(Modifier.size(size).clip(CircleShape)) {
-        val side = this.size
-        drawCircle(track)
-        for ((shift, alpha) in listOf(2.2f to 0.45f, 0f to 1f)) {
-            val level = side.height * (1f - fraction.coerceIn(0.05f, 1f))
-            val path = Path().apply {
-                moveTo(0f, side.height)
-                for (i in 0..24) {
-                    val x = side.width * i / 24
-                    lineTo(x, level + sin(phase + shift + i / 24f * 2 * PI.toFloat()) * 3.dp.toPx())
-                }
-                lineTo(side.width, side.height)
-                close()
-            }
-            drawPath(path, color, alpha)
-        }
-    }
-}
-
 /** Embers and a shockwave when items go to the trash. */
 @Composable
 fun EmberBurst(trigger: Int) {

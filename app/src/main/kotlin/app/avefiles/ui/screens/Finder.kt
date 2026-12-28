@@ -72,28 +72,40 @@ internal fun decode(path: String, kind: FileKind, max: Int): Bitmap? = runCatchi
     }
 }.getOrNull()
 
+private fun thumbKey(entry: FileEntry, max: Int) = "${entry.path}|${entry.modified}|$max|hd"
+
+private fun load(cacheDir: File, entry: FileEntry, max: Int): Bitmap? {
+    if (entry.kind != FileKind.IMAGE && entry.kind != FileKind.VIDEO && entry.kind != FileKind.AUDIO) return null
+    val key = thumbKey(entry, max)
+    // Saved on the phone, so the next launch shows pictures without decoding the originals.
+    val folder = File(cacheDir, "thumbs")
+    val saved = File(folder, UUID.nameUUIDFromBytes(key.toByteArray()).toString())
+    return (BitmapFactory.decodeFile(saved.path) ?: decode(entry.path, entry.kind, max)?.also { made ->
+        runCatching {
+            folder.mkdirs()
+            saved.outputStream().use {
+                made.compress(if (made.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 95, it)
+            }
+        }
+    })?.also { cache.put(key, it) }
+}
+
+/** Reads a picture into memory before it is on screen. */
+internal suspend fun preload(cacheDir: File, entry: FileEntry, max: Int) {
+    if (cache.get(thumbKey(entry, max)) == null) withContext(Dispatchers.IO) { load(cacheDir, entry, max) }
+}
+
 /** A thumbnail where the file has one, otherwise its glyph. */
 @Composable
-fun Thumb(entry: FileEntry, modifier: Modifier, max: Int = 512, fit: ContentScale = ContentScale.Crop, badge: Boolean = true) {
+fun Thumb(entry: FileEntry, modifier: Modifier, max: Int = 512, fit: ContentScale = ContentScale.Crop, badge: Boolean = true, plain: Boolean = false) {
     val tint = kindTint(entry.kind)
-    val key = "${entry.path}|${entry.modified}|$max|hd"
-    val media = entry.kind == FileKind.IMAGE || entry.kind == FileKind.VIDEO || entry.kind == FileKind.AUDIO
-    val folder = File(LocalContext.current.cacheDir, "thumbs")
+    val key = thumbKey(entry, max)
+    val cacheDir = LocalContext.current.cacheDir
     val picture by produceState(cache.get(key), key) {
-        value = cache.get(key) ?: if (!media) null else withContext(Dispatchers.IO) {
-            // Saved on the phone, so the next launch shows pictures without decoding the originals.
-            val saved = File(folder, UUID.nameUUIDFromBytes(key.toByteArray()).toString())
-            (BitmapFactory.decodeFile(saved.path) ?: decode(entry.path, entry.kind, max)?.also { made ->
-                runCatching {
-                    folder.mkdirs()
-                    saved.outputStream().use {
-                        made.compress(if (made.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 95, it)
-                    }
-                }
-            })?.also { cache.put(key, it) }
-        }
+        value = cache.get(key) ?: withContext(Dispatchers.IO) { load(cacheDir, entry, max) }
     }
-    Box(modifier.background(tint.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+    val bare = plain && picture != null
+    Box(modifier.background(if (bare) Color.Transparent else tint.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
         val shown = picture
         if (shown == null) {
             Icon(Glyphs.of(entry.kind), null, tint = tint)

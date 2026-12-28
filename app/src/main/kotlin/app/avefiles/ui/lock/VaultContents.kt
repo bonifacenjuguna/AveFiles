@@ -46,7 +46,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import app.avefiles.AveFilesViewModel
 import app.avefiles.ui.SelectMark
-import app.avefiles.ui.actions.HoldButton
+import app.avefiles.ui.actions.RedButton
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.kindTint
 import app.avefiles.core.FileKind
@@ -107,7 +107,7 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
                         style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                     Text(stringResource(R.string.ui_this_is_permanent_nothing_goes_to_trash), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    HoldButton(stringResource(R.string.s_70_hold_to_delete), Modifier.fillMaxWidth()) {
+                    RedButton(stringResource(R.string.w_delete), Modifier.fillMaxWidth()) {
                         vault.delete(deleting)
                         deleting = emptyList()
                         viewing = null

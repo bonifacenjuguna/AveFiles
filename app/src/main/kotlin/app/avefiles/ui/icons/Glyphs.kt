@@ -18,13 +18,7 @@ object Glyphs {
     val Menu = glyph("menu", "M4 5h16M4 12h16M4 19h16")
     val Back = glyph("back", "M0 0m15 18-6-6 6-6")
     val Chevron = glyph("chevron", "M0 0m9 18 6-6-6-6")
-    /** The like hand: a rounded cuff with a button and four soft fingers. Drawn for AveFiles, not from Lucide. */
-    private const val CUFF = "M2.1 13.1a2.65 2.65 0 0 1 5.3 0v5.8a2.65 2.65 0 0 1-5.3 0z"
-    private const val HAND = "M9.8 12.5C9.8 11.8 10.1 11.4 10.6 11C11.6 10.1 12.1 8.600 12.500 6.600C12.900 4.900 12.700 2.400 14.700 2.400C16.600 2.400 17.600 4.100 17.400 6.100C17.300 7.300 17 8.300 16.700 9.300H20C21.300 9.300 22.200 9.900 22.200 10.850C22.200 11.600 21.800 12.100 21.200 12.350C21.700 12.600 22 13.200 22 13.900C22 14.600 21.600 15.150 21 15.400C21.400 15.700 21.600 16.200 21.600 16.900C21.600 17.600 21.200 18.200 20.500 18.450C20.800 18.700 20.900 19.100 20.900 19.600C20.900 20.750 19.900 21.550 18.400 21.550H13.600C12.400 21.550 11.400 21.300 10.600 20.750C10.100 20.400 9.800 20 9.800 19.400Z"
-    private const val CREASES = "M17.6 12.35h3.6M17.6 15.4h3.4M17.6 18.45h2.9"
-    private const val BUTTON = "M3.7 18.3a1.05 1.05 0 1 0 2.1 0a1.05 1.05 0 1 0 -2.1 0z"
-    /** Cut out of the filled hand, so the creases and button stay visible under any tint. */
-    private const val CUTOUTS = "M16.95 11.8h2.5a0.55 0.55 0 0 1 0 1.1h-2.5a0.55 0.55 0 0 1 0 -1.1zM16.95 14.85h2.4a0.55 0.55 0 0 1 0 1.1h-2.4a0.55 0.55 0 0 1 0 -1.1zM16.95 17.9h2a0.55 0.55 0 0 1 0 1.1h-2a0.55 0.55 0 0 1 0 -1.1zM3.6 18.3a1.15 1.15 0 1 0 2.3 0a1.15 1.15 0 1 0 -2.3 0z"
+    private const val HEART = "M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"
     val Star = like("like", solid = false)
     val StarFilled = like("liked", solid = true)
     val LikedBlue = Color(0xFF3B82F6)
@@ -70,7 +64,7 @@ object Glyphs {
     val Grid = glyph("grid", "M4 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 3h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM15 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1zM4 14h5a1 1 0 0 1 1 1v5a1 1 0 0 1 -1 1h-5a1 1 0 0 1 -1 -1v-5a1 1 0 0 1 1 -1z")
     val Rows = glyph("rows", "M3 5h.01M3 12h.01M3 19h.01M8 5h13M8 12h13M8 19h13")
     val Download = glyph("download", "M12 15V3M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M0 0m7 10 5 5 5-5")
-    val Open = glyph("open", "M13 3h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6M3 12h12M11 8l4 4-4 4")
+    val Open = glyph("open", "M2 12a10 10 0 1 0 20 0a10 10 0 1 0-20 0zM9 15l6-6M10 9h5v5")
     val Play = glyph("play", "M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z", solid = true)
     val Pause = glyph("pause", "M15 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1zM6 3h3a1 1 0 0 1 1 1v16a1 1 0 0 1 -1 1h-3a1 1 0 0 1 -1 -1v-16a1 1 0 0 1 1 -1z", solid = true)
     val Next = glyph("next", "M21 4v16M6.029 4.285A2 2 0 0 0 3 6v12a2 2 0 0 0 3.029 1.715l9.997-5.998a2 2 0 0 0 .003-3.432z", solid = true)
@@ -123,6 +117,12 @@ object Glyphs {
     val Scissors = glyph("scissors", "M3 6a3 3 0 1 0 6 0a3 3 0 1 0-6 0M3 18a3 3 0 1 0 6 0a3 3 0 1 0-6 0M8.12 8.12L12 12M20 4L8.12 15.88M14.8 14.8L20 20")
 
     val Tag = glyph("tag", "M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42zM7.5 7.5h.01")
+    /** A filled tag with its hole cut out, for showing a tag's colour. */
+    val TagFilled = ImageVector.Builder(name = "tag_filled", defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
+        .addPath(
+            pathData = addPathNodes("M12.586 2.586A2 2 0 0 0 11.172 2H4a2 2 0 0 0-2 2v7.172a2 2 0 0 0 .586 1.414l8.704 8.704a2.426 2.426 0 0 0 3.42 0l6.58-6.58a2.426 2.426 0 0 0 0-3.42zM5.8 7.5a1.7 1.7 0 1 0 3.4 0a1.7 1.7 0 1 0-3.4 0z"),
+            pathFillType = PathFillType.EvenOdd, fill = SolidColor(Color.Black),
+        ).build()
     val Folder = glyph("folder", "M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.69-.9L9.6 3.9A2 2 0 0 0 7.93 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z")
     val Image = glyph("image", "M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-14a2 2 0 0 1 2 -2zM7 9a2 2 0 1 0 4 0a2 2 0 1 0 -4 0zM0 0m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21")
     val Video = glyph("video", "M0 0m16 13 5.223 3.482a.5.5 0 0 0 .777-.416V7.87a.5.5 0 0 0-.752-.432L16 10.5M4 6h10a2 2 0 0 1 2 2v8a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-8a2 2 0 0 1 2 -2z")
@@ -143,24 +143,7 @@ object Glyphs {
         FileKind.OTHER -> Other
     }
 
-    private fun like(name: String, solid: Boolean): ImageVector {
-        val ink = SolidColor(Color.Black)
-        val icon = ImageVector.Builder(name = name, defaultWidth = 24.dp, defaultHeight = 24.dp, viewportWidth = 24f, viewportHeight = 24f)
-        fun line(path: String, width: Float) = icon.addPath(
-            pathData = addPathNodes(path),
-            stroke = ink,
-            strokeLineWidth = width,
-            strokeLineCap = StrokeCap.Round,
-            strokeLineJoin = StrokeJoin.Round,
-        )
-        if (solid) icon.addPath(pathData = addPathNodes(CUFF + HAND + CUTOUTS), pathFillType = PathFillType.EvenOdd, fill = ink)
-        line(CUFF + HAND, 1.7f)
-        if (!solid) {
-            line(CREASES, 1.4f)
-            icon.addPath(pathData = addPathNodes(BUTTON), fill = ink)
-        }
-        return icon.build()
-    }
+    private fun like(name: String, solid: Boolean): ImageVector = glyph(name, HEART, solid)
 
     private fun glyph(name: String, path: String, solid: Boolean = false): ImageVector =
         ImageVector.Builder(

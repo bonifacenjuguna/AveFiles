@@ -1,6 +1,6 @@
 package app.avefiles.ui.screens
 
-import app.avefiles.ui.actions.HoldButton
+import app.avefiles.ui.actions.RedButton
 import android.media.MediaScannerConnection
 import android.os.Environment
 import androidx.activity.compose.BackHandler
@@ -20,6 +20,8 @@ import androidx.compose.ui.semantics.CustomAccessibilityAction
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutLinearInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -63,6 +65,8 @@ private enum class Act { TRASH, KEEP, LATER }
 
 /** One decision; [binned] is set only for [Act.TRASH]. */
 private data class Decision(val file: FileEntry, val act: Act, val binned: Trashed? = null)
+
+private val LocalPlayerShown = compositionLocalOf { false }
 
 private val orders = listOf(R.string.w_oldest_first, R.string.w_largest_first, R.string.w_newest_first)
 
@@ -207,9 +211,11 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 (slideOutHorizontally(Motion.smooth()) { -it * way / 3 } + fadeOut(Motion.fade()))
         }, label = "stage") { shownStage ->
         when (shownStage) {
-            0 -> FolderChoice(::leave, ::keptMarks, { kept.edit().remove("kept").apply() }) { folder, files ->
-                Sorting.files = files
-                Sorting.folder = folder
+            0 -> CompositionLocalProvider(LocalPlayerShown provides (model.player.current != null)) {
+                FolderChoice(::leave, ::keptMarks, { kept.edit().remove("kept").apply() }) { folder, files ->
+                    Sorting.files = files
+                    Sorting.folder = folder
+                }
             }
             2 -> Page(
                 stringResource(R.string.sw_done), ::leave, below = if (model.player.current != null) 96 else 16,
@@ -231,8 +237,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                     ).forEach { (label, count) -> Text(Words.of(label, count), Modifier.padding(4.dp), style = MaterialTheme.typography.titleMedium) }
                     if (binned.isNotEmpty() && !Sorting.purging) {
                         Spacer(Modifier.height(32.dp))
-                        // A held press, because this cannot be undone.
-                        HoldButton(stringResource(R.string.sw_hold_free), Modifier.fillMaxWidth()) {
+                        RedButton(stringResource(R.string.trash_forever), Modifier.fillMaxWidth()) {
                             if (model.busy == null && !Sorting.purging) {
                                 Sorting.purging = true
                                 model.purge(binned.map { it.copy(size = it.item.length()) })
@@ -249,6 +254,11 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 }
                 val offset = remember(file.path, index) { Animatable(from * (width * 1.4f), Offset.VectorConverter) }
                 LaunchedEffect(offset) { if (calm) offset.snapTo(Offset.Zero) else offset.animateTo(Offset.Zero, Motion.playful()) }
+                // The next few pictures are decoded ahead, so each one is there the moment it is uncovered.
+                val cacheDir = context.cacheDir
+                LaunchedEffect(index, Sorting.files) {
+                    Sorting.files.drop(index + 1).take(4).forEach { preload(cacheDir, it, 1440) }
+                }
                 fun choose(act: Act) { if (!busy && leaving == null) leaving = act }
                 fun settle() = scope.launch { offset.animateTo(Offset.Zero, Motion.playful()) }
                 val line = width * 0.3f
@@ -278,7 +288,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 ) {
                     LinearProgressIndicator({ progress }, Modifier.fillMaxWidth().padding(horizontal = 24.dp))
                     // Inset from the edges, so a swipe is not taken for Android's back gesture.
-                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(32.dp, 16.dp)) {
+                    BoxWithConstraints(Modifier.weight(1f).fillMaxWidth().padding(16.dp, 8.dp)) {
                         val wide = constraints.maxWidth.toFloat()
                         SideEffect { width = wide }
                         LaunchedEffect(offset, leaving) {
@@ -288,17 +298,20 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                                 Act.KEEP -> Offset(wide * 1.4f, offset.value.y)
                                 Act.LATER -> Offset(0f, -constraints.maxHeight * 1.3f)
                             }
-                            if (!calm) offset.animateTo(away, Motion.quick())
+                            if (!calm) offset.animateTo(away, tween(150, easing = FastOutLinearInEasing))
                             decide(file, act) { settle() }
                         }
                         // The next file waits underneath and rises as this one leaves.
                         Sorting.files.getOrNull(index + 1)?.let { next ->
-                            Thumb(next, Modifier.fillMaxSize().graphicsLayer {
-                                val away = (offset.value.getDistance() / wide).coerceIn(0f, 1f)
-                                scaleX = 0.92f + 0.08f * away
-                                scaleY = scaleX
-                                alpha = away
-                            }, max = 1440, fit = ContentScale.Fit)
+                            // Keyed, so a card never shows the picture of the one before.
+                            key(next.path) {
+                                Thumb(next, Modifier.fillMaxSize().graphicsLayer {
+                                    val away = (offset.value.getDistance() / wide * 2f).coerceIn(0f, 1f)
+                                    scaleX = 0.94f + 0.06f * away
+                                    scaleY = scaleX
+                                    alpha = away
+                                }, max = 1440, fit = ContentScale.Fit, plain = true)
+                            }
                         }
                         // Held near the bottom, a card tilts the other way, as paper does.
                         var lean by remember(offset) { mutableFloatStateOf(1f) }
@@ -357,7 +370,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
                             Box(Modifier.weight(1f).fillMaxWidth().clickable { model.openFile(file) }, Alignment.Center) {
-                                Thumb(file, Modifier.fillMaxSize(), max = 1440, fit = ContentScale.Fit)
+                                key(file.path) { Thumb(file, Modifier.fillMaxSize(), max = 1440, fit = ContentScale.Fit, plain = true) }
                                 val x = offset.value.x / line
                                 val up = -offset.value.y / line
                                 val skipping = up > abs(x)
@@ -368,8 +381,8 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                                     tint = MaterialTheme.colorScheme.onSurface,
                                 )
                             }
-                            Text(file.name, Modifier.padding(top = 12.dp), style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                            Text("${sizeText(file.size)} · ${Words.date(file.modified)}", color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(file.name, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                            Text("${sizeText(file.size)} · ${Words.date(file.modified)}", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
                     if (failed) Text(stringResource(R.string.sw_failed), Modifier.fillMaxWidth().padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
@@ -397,7 +410,9 @@ private fun FolderChoice(close: () -> Unit, keptMarks: () -> Set<String>, forget
     }
     fun up() { if (folder == root) close() else folder = folder.parentFile ?: root }
     BackHandler { up() }
-    Page(stringResource(R.string.sw_title), ::up, subtitle = if (folder == root) stringResource(R.string.sw_pick) else folder.name, below = 96) {
+    // Room is kept only for the music pill; with nothing playing the button sits at the bottom.
+    val below = if (LocalPlayerShown.current) 80 else 0
+    Page(stringResource(R.string.sw_title), ::up, subtitle = if (folder == root) stringResource(R.string.sw_pick) else folder.name, below = below) {
         if (content == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 24.dp))
         LazyColumn(Modifier.weight(1f)) {
             items(content?.first.orEmpty(), key = { it.path }) { f ->

@@ -41,7 +41,6 @@
     <string name="action_confirm">पुष्टि करें</string>
     <string name="action_drop">यहाँ छोड़ें</string>
     <string name="delete_body">ये ट्रैश में जाएँगे, जहाँ से आप इन्हें वापस ला सकते हैं।</string>
-    <string name="delete_hold">मिटाने के लिए दबाए रखें</string>
     <string name="and_more">और %d</string>
     <string name="busy_copy">कॉपी हो रहा है</string>
     <string name="busy_move">ले जाया जा रहा है</string>
@@ -615,7 +614,6 @@
     <string name="s_67_looking_u2026">खोज रहे हैं\u2026</string>
     <string name="s_68_no_locations_found">कोई जगह नहीं मिली</string>
     <string name="s_69_show">दिखाएँ</string>
-    <string name="s_70_hold_to_delete">मिटाने के लिए दबाए रखें</string>
     <string name="s_71_stop">रोकें</string>
     <string name="s_72_vault">वॉल्ट</string>
     <string name="s_73_lock_vault">वॉल्ट लॉक करें</string>
@@ -1476,7 +1474,6 @@
     <string name="tr_left">लगभग %1$s बाकी</string>
     <string name="tr_speed">%1$s प्रति सेकंड</string>
     <string name="tr_took">लगा समय: %1$s</string>
-    <string name="sw_hold_free">हमेशा के लिए मिटाने को दबाए रखें</string>
     <string name="m_156_notifications">सूचनाएँ</string>
     <string name="m_157_system_settings">सिस्टम सेटिंग</string>
 </resources>

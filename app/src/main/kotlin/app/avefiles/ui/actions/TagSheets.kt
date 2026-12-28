@@ -4,7 +4,6 @@ package app.avefiles.ui.actions
 
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
@@ -101,7 +100,7 @@ private fun TagSheet(model: AveFilesViewModel, paths: List<String>) {
                         .triStateToggleable(state, role = Role.Checkbox) { TagStore.change { it.mark(paths, tag.id, state != ToggleableState.On) } },
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TagDot(tag.colour, 16.dp)
+                    TagDot(tag.colour, 24.dp)
                     Text(tag.name, Modifier.weight(1f).padding(horizontal = 16.dp), maxLines = 1, overflow = TextOverflow.Ellipsis)
                     TriStateCheckbox(state, null, Modifier.padding(end = 4.dp))
                 }
@@ -157,12 +156,14 @@ private fun ColumnScope.TagForm(tag: Tag?, save: (String, Int) -> Unit) {
         (0 until TagBook.COLOURS).forEach { c ->
             val label = stringResource(TagColourNames[c])
             Box(
-                Modifier.size(36.dp).clip(CircleShape)
-                    .border(2.dp, if (c == colour) MaterialTheme.colorScheme.onSurface else androidx.compose.ui.graphics.Color.Transparent, CircleShape)
+                Modifier.weight(1f).aspectRatio(1f).clip(CircleShape)
                     .selectable(c == colour, role = Role.RadioButton) { colour = c }
                     .semantics { contentDescription = label }
-                    .padding(6.dp).background(tagColour(c), CircleShape),
-            )
+                    .padding(3.dp).background(tagColour(c), CircleShape),
+                Alignment.Center,
+            ) {
+                if (c == colour) Icon(Glyphs.Check, null, Modifier.size(20.dp), tint = androidx.compose.ui.graphics.Color.White)
+            }
         }
     }
     Box(Modifier.fillMaxWidth().padding(top = 16.dp), Alignment.Center) {

@@ -9,6 +9,17 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.1-alpha
+
+- [ ] Tags, Trash, Transfer (with and without a drive), Make ZIP, password and opening a ZIP, in black and light
+- [ ] Delete: one tap on the red button; black hole; copy and move panel
+- [ ] Empty trash whirlpool
+- [ ] Notifications for copy, move, delete, ZIP, extract, export and transfer, collapsed and expanded
+- [ ] Tap songs many times, also after watching a video; open from the media card
+- [ ] Collapse and expand the music card after dragging it up
+- [ ] Swipe clean-up: speed, preview size, bottom button
+- [ ] Selected apps show a total with Usage access
+
 ## Phone checklist for 1.75.0-alpha
 
 - [ ] `assembleRelease` finishes and `apksigner verify` accepts the APK

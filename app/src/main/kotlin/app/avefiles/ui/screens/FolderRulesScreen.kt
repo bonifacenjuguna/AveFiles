@@ -1,6 +1,6 @@
 package app.avefiles.ui.screens
 
-import app.avefiles.ui.actions.HoldCircle
+import app.avefiles.ui.actions.RedCircle
 import android.content.Context
 import android.os.Environment
 import android.media.MediaScannerConnection
@@ -235,7 +235,7 @@ private fun RuleEditor(start: Rule, rules: List<Rule>, close: () -> Unit, copy: 
     val valid = from != null && to != null && from != to
     BackHandler(enabled = browsing.isNotEmpty()) { browsing = "" }
     if (browsing.isEmpty()) Page(Words.of(if (exists) R.string.fr_edit else R.string.fr_new), close, actions = {
-        if (exists) HoldCircle(Glyphs.Trash, Words.of(R.string.fr_delete), delete)
+        if (exists) RedCircle(Glyphs.Trash, Words.of(R.string.fr_delete), delete)
         if (exists) Circle(Glyphs.Copy, Words.of(R.string.fr_duplicate), on = false, enabled = valid) { copy(rule) }
         Circle(Glyphs.Check, Words.of(R.string.fr_save), enabled = valid) { save(rule) }
     }) {
