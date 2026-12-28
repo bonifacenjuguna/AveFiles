@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.0]
+
+- Added: Transfer, in Tools. Copies or moves between phone, memory card and USB drive, after a check that shows duplicates, name clashes, refused files and space.
+- Added: two-way sync, routines, drive history, free up phone, year and month folders, full verify.
+- Added: transfers run in a foreground service with a notification.
+- Permissions: FOREGROUND_SERVICE_DATA_SYNC and POST_NOTIFICATIONS. No internet permission.
+- Transfer logic is unit tested. The app has not been compiled or tested on a phone.
+
 ## [1.72.1]
 
 - Fixed: leaving a folder while a file was moving, undoing a skip and a list refresh mid-move could upset the Swipe clean-up queue.

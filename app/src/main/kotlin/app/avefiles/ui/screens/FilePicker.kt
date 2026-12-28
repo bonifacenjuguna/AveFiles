@@ -23,8 +23,8 @@ import java.io.File
 
 /** Our own browser for choosing files: folders first, then whatever [accept] lets through. */
 @Composable
-internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean, close: () -> Unit, pick: (List<File>) -> Unit) {
-    val root = remember { Environment.getExternalStorageDirectory() }
+internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean, close: () -> Unit, start: File = Environment.getExternalStorageDirectory(), pick: (List<File>) -> Unit) {
+    val root = remember { start }
     var folder by remember { mutableStateOf(root) }
     var chosen by remember { mutableStateOf(listOf<File>()) }
     val files = remember(folder) {

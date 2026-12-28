@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.0 (use copies of files first)
+
+- [ ] OTG and memory card: From, To and Swap; FAT32 drive with a file over 4 GB
+- [ ] Copy twice: the second check skips everything
+- [ ] Unplug during a copy, reconnect, run again: it continues
+- [ ] Move: originals go only after the copy is there; tags follow
+- [ ] Two-way sync twice: nothing new the second time
+- [ ] Screen off during a long copy; notification Cancel; refuse the notification permission
+- [ ] Routine, history, free up phone; black and light themes, one other language
+
 ## Phone checklist for 1.72.1
 
 - [ ] Swipe then press Back at once; open another folder: count starts from 1

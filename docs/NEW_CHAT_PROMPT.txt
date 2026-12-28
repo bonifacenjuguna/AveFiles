@@ -1,6 +1,6 @@
-Read docs/HANDOFF.md first. Current version: 1.72.1.
-1.72.1 (Swipe clean-up fixes; before it, white Export button, one centred level pill in both players) is delivered; CI passed on 1.70.0. Nothing is phone-checked yet: phone-check the lists in docs/QUALITY.md.
-Then, only when the owner says go: backup and restore (settings, favourites, playlists, tags, saved searches, folder rules; preview, then merge or replace; list files not found), then storage history (sizes by category on app open, weekly and monthly change, biggest new files, link to clean up).
+Read docs/HANDOFF.md first. Current version: 1.73.0.
+1.73.0 (Transfer tool) is delivered. Its core logic passed its unit tests; the Android code has not been compiled. First fix any CI errors, then phone-check the 1.73.0 list in docs/QUALITY.md.
+Then, only when the owner says go: backup and restore, then storage history.
 Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
 
 Translation rule: new visible text goes in values/strings.xml and every full translation; run python3 tools/check_translations.py.

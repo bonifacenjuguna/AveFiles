@@ -35,6 +35,7 @@ object Glyphs {
     val AudioStudio = glyph("audiostudio", "M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3")
     val VideoStudio = glyph("videostudio", "M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11l-.9-2.4a2 2 0 0 1 1.3-2.5l13.5-4a2 2 0 0 1 2.5 1.3l.6 2.1zM6.2 5.3l3.1 3.9M12.4 3.4l3.1 4")
     val Usb = glyph("usb", "M12 3v18M9 6l3-3 3 3M12 17l-6-4V9M12 14l6-4V8M10 21h4")
+    val Transfer = glyph("transfer", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4")
     val SdCard = glyph("sdcard", "M6 22a2 2 0 0 1-2-2V8l6-6h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2zM8 10V8M12 10V6M16 10V6")
     val Sun = glyph("sun", "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0zM12 2v2M12 20v2M0 0m4.93 4.93 1.41 1.41M0 0m17.66 17.66 1.41 1.41M2 12h2M20 12h2M0 0m6.34 17.66-1.41 1.41M0 0m19.07 4.93-1.41 1.41")
     val Moon = glyph("moon", "M20.985 12.486a9 9 0 1 1-9.473-9.472c.405-.022.617.46.402.803a6 6 0 0 0 8.268 8.268c.344-.215.825-.004.803.401")

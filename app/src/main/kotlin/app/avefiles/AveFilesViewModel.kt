@@ -761,6 +761,9 @@ class AveFilesViewModel(
         }
     }
 
+    /** Tags and favourites follow files that Transfer moved. */
+    fun followTransfer(moved: List<Pair<String, String>>) = follow(moved)
+
     fun cancelCarry() {
         carry = null
     }
