@@ -18,7 +18,7 @@ object NaturalOrder : Comparator<String> {
                 i = endA
                 j = endB
             } else {
-                val order = rank(a[i]).compareTo(rank(b[j]))
+                val order = Letters.rank(a[i]).compareTo(Letters.rank(b[j]))
                 if (order != 0) return order
                 i++
                 j++
@@ -27,12 +27,6 @@ object NaturalOrder : Comparator<String> {
         val rest = (a.length - i) - (b.length - j)
         // Fall back to exact text so the order is total and stable.
         return if (rest != 0) rest else a.compareTo(b)
-    }
-
-    /** Doubled, so that ё fits between е and ж instead of after я. */
-    private fun rank(c: Char): Int {
-        val small = c.lowercaseChar()
-        return if (small == 'ё') 'е'.code * 2 + 1 else small.code * 2
     }
 
     private fun Char.isAsciiDigit() = this in '0'..'9'

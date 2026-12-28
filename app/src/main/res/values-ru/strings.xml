@@ -924,7 +924,7 @@
     <string name="m_127_first_picture_u2192">Первое изображение: %1$s → %2$s</string>
     <string name="m_128_can_u2019t_preview_the_first_p">Не удаётся показать первое изображение</string>
     <string name="m_129_too_large_to_preview">Слишком большой для предпросмотра</string>
-    <string name="m_130_fit_picture">Вписать изображение</string>
+    <string name="m_130_fit_picture">По изображению</string>
     <string name="m_131_save">Сохранить · %1$s</string>
     <string name="m_132_save_clean_copies">Сохранить очищенные копии</string>
     <string name="m_133_set_as">Установить как</string>

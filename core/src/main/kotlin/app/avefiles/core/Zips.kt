@@ -9,18 +9,30 @@ data class ZipItem(val name: String, val size: Long, val isFolder: Boolean)
 
 object Zips {
     /**
-     * Opens a zip whatever its names are written in. Russian Windows stores them as CP866
-     * without saying so, which fails or shows broken letters when read as UTF-8.
-     * Entries marked as UTF-8 are still read as UTF-8.
+     * Opens a zip whatever its names are written in. Older Windows stores them in the
+     * local code page without saying so, which fails or shows broken letters when read
+     * as UTF-8. Entries marked as UTF-8 are still read as UTF-8.
      */
     fun open(zip: File): ZipFile {
         val utf = runCatching { ZipFile(zip) }
         val file = utf.getOrNull()
         if (file != null && runCatching { file.entries().asSequence().none { '\uFFFD' in it.name } }.getOrDefault(false)) return file
-        val old = runCatching { ZipFile(zip, Charset.forName("IBM866")) }.getOrNull()
+        val old = runCatching { ZipFile(zip, legacy(zip)) }.getOrNull()
             ?: return file ?: throw utf.exceptionOrNull()!!
         file?.close()
         return old
+    }
+
+    private fun legacy(zip: File): Charset {
+        // Latin-1 keeps every byte as one character, so the raw names can be looked at.
+        val raw = ZipFile(zip, Charsets.ISO_8859_1).use { file -> file.entries().asSequence().joinToString("\n") { it.name } }
+            .toByteArray(Charsets.ISO_8859_1)
+        val name = when {
+            Legacy.chinese() -> "GB18030"
+            Legacy.cyrillic(raw) { it in 0x80..0xAF || it in 0xE0..0xF1 } -> "IBM866"
+            else -> "IBM437"
+        }
+        return Legacy.charset(name) ?: Charsets.ISO_8859_1
     }
 
     fun list(zip: File): List<ZipItem> = open(zip).use { file ->

@@ -11,7 +11,7 @@ object Arrange {
         type: (T) -> String,
         size: (T) -> Long,
     ): Comparator<T> {
-        val byName = Comparator<T> { a, b -> name(a).compareTo(name(b), ignoreCase = true) }
+        val byName = Comparator<T> { a, b -> Letters.order.compare(name(a), name(b)) }
         return when (order) {
             SortOrder.NAME_AZ -> byName
             SortOrder.NAME_ZA -> byName.reversed()

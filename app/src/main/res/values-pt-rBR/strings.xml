@@ -849,7 +849,7 @@
     <string name="m_127_first_picture_u2192">Primeira imagem: %1$s \u2192 %2$s</string>
     <string name="m_128_can_u2019t_preview_the_first_p">Não é possível mostrar a primeira imagem</string>
     <string name="m_129_too_large_to_preview">Grande demais para mostrar</string>
-    <string name="m_130_fit_picture">Ajustar à imagem</string>
+    <string name="m_130_fit_picture">Do tamanho da imagem</string>
     <string name="m_131_save">Salvar %1$s</string>
     <string name="m_132_save_clean_copies">Salvar cópias limpas</string>
     <string name="m_133_set_as">Definir como</string>

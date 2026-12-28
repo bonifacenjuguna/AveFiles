@@ -13,7 +13,7 @@ class RussianTest {
     @Test fun yoSortsAfterYe() {
         val names = listOf("жук", "ёж", "ель", "яблоко")
         assertEquals(listOf("ель", "ёж", "жук", "яблоко"), names.sortedWith(NaturalOrder))
-        assertEquals(listOf("ель", "ёж", "жук", "яблоко"), names.sortedBy(Letters::sortKey))
+        assertEquals(listOf("ель", "ёж", "жук", "яблоко"), names.sortedWith(Letters.order))
     }
 
     @Test fun searchTreatsYoAsYe() {

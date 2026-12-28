@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.63.3]
+
+- Fixed: the "Fit picture" page size read as a command in Russian, Hindi, Bengali and Portuguese.
+- Fixed: the Bengali wait message after wrong vault passwords was unclear.
+- Fixed: names starting with accented letters sorted after Z, and ё still sorted after я in Z to A and some lists.
+- Fixed: search now ignores accents.
+- Fixed: 1.63.2 could read old Portuguese or Chinese subtitle and ZIP text as Russian.
+- Not yet compiled or tested on a phone.
+
 ## [1.63.2]
 
 - Fixed: subtitles saved in Windows-1251 showed as unreadable letters.

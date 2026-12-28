@@ -6,7 +6,7 @@ object Headings {
         val first = name.firstOrNull() ?: return "#"
         return when {
             first.isDigit() -> "0 – 9"
-            first.isLetter() -> first.uppercaseChar().toString()
+            first.isLetter() -> Letters.heading(first).toString()
             else -> "#"
         }
     }

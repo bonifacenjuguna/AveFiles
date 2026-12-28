@@ -120,7 +120,7 @@ private fun Playlists(model: AveFilesViewModel, adding: Boolean, pick: (String) 
         leadingIcon = { Icon(Glyphs.Plus, null) },
         trailingIcon = { IconAct(::create, enabled = name.isNotBlank(), label = stringResource(R.string.create_label)) },
     )
-    val names = library.playlists.keys.sortedBy { app.avefiles.core.Letters.sortKey(it) }
+    val names = library.playlists.keys.sortedWith(app.avefiles.core.Letters.order)
     if (names.isEmpty()) Empty(stringResource(R.string.no_playlists))
     val rows1 = rememberLazyListState()
     LazyColumn(Modifier.fastScroll(rows1), state = rows1, contentPadding = room, verticalArrangement = Arrangement.spacedBy(8.dp)) {

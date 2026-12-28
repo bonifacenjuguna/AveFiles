@@ -351,7 +351,7 @@ class AveFilesViewModel(
         viewModelScope.launch {
             val list = withContext(Dispatchers.IO) { favorites.map(::File).filter { it.exists() }.map(::entry) }
             pageLoading = false
-            collection = R.string.drawer_favorites to list.sortedBy { app.avefiles.core.Letters.sortKey(it.name) }
+            collection = R.string.drawer_favorites to list.sortedWith(compareBy(app.avefiles.core.Letters.order) { it.name })
         }
     }
 

@@ -481,7 +481,7 @@
     <string name="vault_mismatch">দুটি এখনও মিলছে না</string>
     <string name="vault_rules">%1$d থেকে %2$dটি অক্ষর। সংখ্যা, বর্ণ, চিহ্ন: যেমন খুশি মেশান। যত লম্বা, তত নিরাপদ।</string>
     <string name="vault_length">%1$dটি অক্ষর (%2$d থেকে %3$d)</string>
-    <string name="vault_wait">অনেকবার ভুল হয়েছে। %1$d সে অপেক্ষা করুন</string>
+    <string name="vault_wait">অনেকবার ভুল হয়েছে। %1$d সেকেন্ড অপেক্ষা করুন</string>
     <plurals name="vault_type_move"><item quantity="one">%dটি বাছাই করা আইটেম ভেতরে সরাতে পাসওয়ার্ড লিখুন।</item><item quantity="other">%dটি বাছাই করা আইটেম ভেতরে সরাতে পাসওয়ার্ড লিখুন।</item></plurals>
     <string name="vt_split">ভাগ করুন</string>
     <string name="vt_push_in">কাছে টানুন</string>
@@ -898,7 +898,7 @@
     <string name="m_127_first_picture_u2192">প্রথম ছবি: %1$s → %2$s</string>
     <string name="m_128_can_u2019t_preview_the_first_p">প্রথম ছবির প্রিভিউ করা যাচ্ছে না</string>
     <string name="m_129_too_large_to_preview">প্রিভিউর জন্য খুব বড়</string>
-    <string name="m_130_fit_picture">ছবি ফিট করুন</string>
+    <string name="m_130_fit_picture">ছবির মাপে</string>
     <string name="m_131_save">%1$s সেভ করুন</string>
     <string name="m_132_save_clean_copies">তথ্যমুক্ত কপি সেভ করুন</string>
     <string name="m_133_set_as">হিসেবে সেট করুন</string>

@@ -834,7 +834,7 @@
     <string name="m_127_first_picture_u2192">पहली तस्वीर: %1$s \u2192 %2$s</string>
     <string name="m_128_can_u2019t_preview_the_first_p">पहली तस्वीर का प्रीव्यू नहीं हो सकता</string>
     <string name="m_129_too_large_to_preview">प्रीव्यू के लिए बहुत बड़ी</string>
-    <string name="m_130_fit_picture">तस्वीर फ़िट करें</string>
+    <string name="m_130_fit_picture">तस्वीर के आकार का</string>
     <string name="m_131_save">%1$s सेव करें</string>
     <string name="m_132_save_clean_copies">साफ़ कॉपी सेव करें</string>
     <string name="m_133_set_as">इस रूप में लगाएँ</string>
