@@ -68,7 +68,6 @@
         <item quantity="other">%dটি আইটেম ট্র্যাশে সরাবেন?</item>
     </plurals>
     <string name="delete_body">এগুলো ট্র্যাশে যাবে, সেখান থেকে ফিরিয়ে আনতে পারবেন।</string>
-    <string name="delete_hold">মুছতে চেপে ধরে রাখুন</string>
     <string name="and_more">এবং আরও %dটি</string>
     <string name="busy_copy">কপি হচ্ছে</string>
     <string name="busy_move">সরানো হচ্ছে</string>
@@ -679,7 +678,6 @@
     <string name="s_67_looking_u2026">খোঁজা হচ্ছে…</string>
     <string name="s_68_no_locations_found">কোনো অবস্থান পাওয়া যায়নি</string>
     <string name="s_69_show">দেখান</string>
-    <string name="s_70_hold_to_delete">মুছতে চেপে ধরে রাখুন</string>
     <string name="s_71_stop">থামান</string>
     <string name="s_72_vault">ভল্ট</string>
     <string name="s_73_lock_vault">ভল্ট লক করুন</string>
@@ -1465,7 +1463,6 @@
     <string name="tr_left">প্রায় %1$s বাকি</string>
     <string name="tr_speed">প্রতি সেকেন্ডে %1$s</string>
     <string name="tr_took">সময় লেগেছে: %1$s</string>
-    <string name="sw_hold_free">চিরতরে মুছতে চেপে ধরে রাখুন</string>
     <string name="m_156_notifications">বিজ্ঞপ্তি</string>
     <string name="m_157_system_settings">সিস্টেম সেটিংস</string>
 </resources>

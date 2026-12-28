@@ -69,7 +69,6 @@
         <item quantity="other">Move %d items to Trash?</item>
     </plurals>
     <string name="delete_body">They go to Trash, where you can restore them.</string>
-    <string name="delete_hold">Hold to delete</string>
     <string name="and_more">and %d more</string>
     <string name="busy_copy">Copying</string>
     <string name="busy_move">Moving</string>
@@ -680,7 +679,6 @@
     <string name="s_67_looking_u2026">Looking\u2026</string>
     <string name="s_68_no_locations_found">No locations found</string>
     <string name="s_69_show">Show</string>
-    <string name="s_70_hold_to_delete">Hold to delete</string>
     <string name="s_71_stop">Stop</string>
     <string name="s_72_vault">Vault</string>
     <string name="s_73_lock_vault">Lock vault</string>
@@ -1466,7 +1464,6 @@
     <string name="tr_left">About %1$s left</string>
     <string name="tr_speed">%1$s per second</string>
     <string name="tr_took">Time taken: %1$s</string>
-    <string name="sw_hold_free">Hold to delete for good</string>
     <string name="m_156_notifications">Notifications</string>
     <string name="m_157_system_settings">System settings</string>
 </resources>

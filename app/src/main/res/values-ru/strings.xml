@@ -71,7 +71,6 @@
         <item quantity="other">Переместить %d объекта в корзину?</item>
     </plurals>
     <string name="delete_body">Всё удалённое можно восстановить из корзины.</string>
-    <string name="delete_hold">Удерживайте, чтобы удалить</string>
     <string name="and_more">и ещё %d</string>
     <string name="busy_copy">Копирование</string>
     <string name="busy_move">Перемещение</string>
@@ -705,7 +704,6 @@
     <string name="s_67_looking_u2026">Поиск…</string>
     <string name="s_68_no_locations_found">Геоданные не найдены</string>
     <string name="s_69_show">Показать</string>
-    <string name="s_70_hold_to_delete">Удерживайте, чтобы удалить</string>
     <string name="s_71_stop">Стоп</string>
     <string name="s_72_vault">Сейф</string>
     <string name="s_73_lock_vault">Запереть сейф</string>
@@ -1516,7 +1514,6 @@
     <string name="tr_left">Осталось около %1$s</string>
     <string name="tr_speed">%1$s в секунду</string>
     <string name="tr_took">Затрачено: %1$s</string>
-    <string name="sw_hold_free">Удерживайте, чтобы удалить навсегда</string>
     <string name="m_156_notifications">Уведомления</string>
     <string name="m_157_system_settings">Системные настройки</string>
 </resources>

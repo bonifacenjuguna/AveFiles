@@ -46,7 +46,6 @@
     <plurals name="carry_move"><item quantity="one">Movendo %d item</item><item quantity="many">Movendo %d itens</item><item quantity="other">Movendo %d itens</item></plurals>
     <plurals name="delete_title"><item quantity="one">Mover %d item para a Lixeira?</item><item quantity="many">Mover %d itens para a Lixeira?</item><item quantity="other">Mover %d itens para a Lixeira?</item></plurals>
     <string name="delete_body">Eles vão para a Lixeira, de onde você pode restaurá-los.</string>
-    <string name="delete_hold">Segure para excluir</string>
     <string name="and_more">e mais %d</string>
     <string name="busy_copy">Copiando</string>
     <string name="busy_move">Movendo</string>
@@ -630,7 +629,6 @@
     <string name="s_67_looking_u2026">Procurando\u2026</string>
     <string name="s_68_no_locations_found">Nenhuma localização encontrada</string>
     <string name="s_69_show">Mostrar</string>
-    <string name="s_70_hold_to_delete">Segure para excluir</string>
     <string name="s_71_stop">Parar</string>
     <string name="s_72_vault">Cofre</string>
     <string name="s_73_lock_vault">Bloquear cofre</string>
@@ -1416,7 +1414,6 @@
     <string name="tr_left">Faltam cerca de %1$s</string>
     <string name="tr_speed">%1$s por segundo</string>
     <string name="tr_took">Tempo gasto: %1$s</string>
-    <string name="sw_hold_free">Segure para excluir de vez</string>
     <string name="m_156_notifications">Notificações</string>
     <string name="m_157_system_settings">Configurações do sistema</string>
 </resources>

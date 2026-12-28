@@ -3,7 +3,9 @@ package app.avefiles.ui.screens
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
-import app.avefiles.ui.actions.HoldButton
+import app.avefiles.ui.actions.RedButton
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -79,38 +81,32 @@ fun TagsScreen(model: AveFilesViewModel) {
         ) {
             LazyColumn(Modifier.fillMaxSize()) {
                 item(key = "tags") { Heading(stringResource(R.string.tg_tags)) }
-                if (book.tags.isEmpty()) item(key = "no-tags") { Hint(stringResource(R.string.tg_none)) }
+                if (book.tags.isEmpty()) item(key = "no-tags") { Hint(Glyphs.Tag, stringResource(R.string.tg_none)) }
                 items(book.tags, key = { "t${it.id}" }) { tag ->
-                    ListItem(
-                        { Text(tag.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    val count = Words.count(R.plurals.item_count, counts[tag.id] ?: 0)
+                    Entry(
+                        { TagDot(tag.colour, 34.dp) }, tag.name, count,
                         Modifier.animateItem().clickable { model.openTag(tag.id) },
-                        supportingContent = { Text(Words.count(R.plurals.item_count, counts[tag.id] ?: 0)) },
-                        leadingContent = { Box(Modifier.size(40.dp), Alignment.Center) { TagDot(tag.colour, 22.dp) } },
-                        trailingContent = {
-                            RowMenu(
-                                stringResource(R.string.tg_edit), { editing = tag },
-                                stringResource(R.string.tg_delete), stringResource(R.string.tg_keep),
-                            ) { TagStore.change { it.delete(tag.id) } }
-                        },
-                    )
-                    HorizontalDivider()
+                    ) {
+                        RowMenu(
+                            stringResource(R.string.tg_edit), { editing = tag },
+                            stringResource(R.string.tg_delete), stringResource(R.string.tg_keep),
+                        ) { TagStore.change { it.delete(tag.id) } }
+                    }
                 }
                 item(key = "searches") { Heading(stringResource(R.string.tg_searches)) }
-                if (book.searches.isEmpty()) item(key = "no-searches") { Hint(stringResource(R.string.tg_no_searches)) }
+                if (book.searches.isEmpty()) item(key = "no-searches") { Hint(Glyphs.Search, stringResource(R.string.tg_no_searches)) }
                 items(book.searches, key = { "s${it.id}" }) { search ->
-                    ListItem(
-                        { Text(search.name, maxLines = 1, overflow = TextOverflow.Ellipsis) },
+                    Entry(
+                        { Icon(Glyphs.Search, null, Modifier.size(28.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant) },
+                        search.name, describe(search),
                         Modifier.animateItem().clickable { model.runSearch(search) },
-                        supportingContent = { Text(describe(search), maxLines = 2, overflow = TextOverflow.Ellipsis) },
-                        leadingContent = { Box(Modifier.size(40.dp), Alignment.Center) { Icon(Glyphs.Search, null) } },
-                        trailingContent = {
-                            RowMenu(
-                                stringResource(R.string.tg_rename_search), { renaming = search },
-                                stringResource(R.string.tg_delete_search), null,
-                            ) { TagStore.change { it.drop(search.id) } }
-                        },
-                    )
-                    HorizontalDivider()
+                    ) {
+                        RowMenu(
+                            stringResource(R.string.tg_rename_search), { renaming = search },
+                            stringResource(R.string.tg_delete_search), null,
+                        ) { TagStore.change { it.drop(search.id) } }
+                    }
                 }
             }
         }
@@ -122,15 +118,41 @@ fun TagsScreen(model: AveFilesViewModel) {
 
 @Composable
 private fun Heading(text: String) {
-    Text(text, Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+    Text(
+        text, Modifier.padding(start = 20.dp, top = 24.dp, bottom = 8.dp),
+        style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
+    )
 }
 
+/** An empty section: its own mark, then what to do. */
 @Composable
-private fun Hint(text: String) {
-    Text(text, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+private fun Hint(icon: ImageVector, text: String) {
+    Column(
+        Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 28.dp),
+        verticalArrangement = Arrangement.spacedBy(12.dp), horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Icon(icon, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.outline)
+        Text(text, textAlign = TextAlign.Center, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
 }
 
-/** Edit, or delete with a held press. */
+/** A flat row: the mark, a large name with its detail, and the menu. No lines and no boxes. */
+@Composable
+private fun Entry(mark: @Composable () -> Unit, name: String, detail: String, modifier: Modifier, menu: @Composable () -> Unit) {
+    Row(
+        modifier.fillMaxWidth().heightIn(min = 72.dp).padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Box(Modifier.size(40.dp), Alignment.Center) { mark() }
+        Column(Modifier.weight(1f).padding(horizontal = 18.dp)) {
+            Text(name, style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            Text(detail, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2, overflow = TextOverflow.Ellipsis)
+        }
+        menu()
+    }
+}
+
+/** Edit or delete. */
 @Composable
 private fun RowMenu(edit: String, onEdit: () -> Unit, delete: String, note: String?, onDelete: () -> Unit) {
     var open by remember { mutableStateOf(false) }
@@ -139,8 +161,7 @@ private fun RowMenu(edit: String, onEdit: () -> Unit, delete: String, note: Stri
         DropdownMenu(open, { open = false }) {
             DropdownMenuItem({ Text(edit) }, { open = false; onEdit() }, leadingIcon = { Icon(Glyphs.Edit, null) })
             Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
-                Text(delete, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                HoldButton(stringResource(R.string.delete_hold), Modifier.fillMaxWidth()) { open = false; onDelete() }
+                RedButton(delete, Modifier.fillMaxWidth()) { open = false; onDelete() }
                 if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             }
         }

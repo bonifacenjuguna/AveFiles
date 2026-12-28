@@ -1,6 +1,11 @@
 package app.avefiles.ui.screens
 
 import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
@@ -81,29 +86,59 @@ private fun build(spec: TransferSpec, cancelled: () -> Boolean): List<TransferLe
 }
 
 @Composable
-private fun Line(title: String, detail: String? = null, ticked: Boolean = false, onClick: (() -> Unit)? = null, used: Float? = null, end: @Composable () -> Unit = {}) {
+private fun Line(
+    title: String, detail: String? = null, ticked: Boolean = false, onClick: (() -> Unit)? = null,
+    used: Float? = null, mark: ImageVector? = null, pick: Boolean = false, end: @Composable () -> Unit = {},
+) {
     val colors = MaterialTheme.colorScheme
     Row(
-        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 8.dp),
-        Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
+        Modifier.fillMaxWidth().then(if (onClick != null) Modifier.clickable(onClick = onClick) else Modifier).heightIn(min = 56.dp).padding(horizontal = 20.dp, vertical = 10.dp),
+        Arrangement.spacedBy(16.dp), Alignment.CenterVertically,
     ) {
+        if (mark != null) Icon(mark, null, Modifier.size(24.dp), tint = colors.onSurfaceVariant)
         Column(Modifier.weight(1f)) {
             // Tabular figures keep changing numbers from shifting sideways.
             Text(title, style = MaterialTheme.typography.bodyLarge.copy(fontFeatureSettings = "tnum"))
             if (detail != null) Text(detail, style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"), color = colors.onSurfaceVariant)
-            if (used != null) LinearProgressIndicator({ used }, Modifier.fillMaxWidth().padding(top = 8.dp).height(3.dp))
+            if (used != null) LinearProgressIndicator({ used }, Modifier.fillMaxWidth().padding(top = 8.dp).height(4.dp))
         }
-        if (ticked) Icon(Glyphs.Check, null, tint = colors.primary)
+        // A choice shows an empty ring until it is picked, so it reads as something to tap.
+        if (pick || ticked) Box(
+            Modifier.size(26.dp).then(
+                if (ticked) Modifier.background(colors.onSurface, CircleShape) else Modifier.border(1.5.dp, colors.outline, CircleShape),
+            ),
+            Alignment.Center,
+        ) {
+            if (ticked) Icon(Glyphs.Check, null, Modifier.size(16.dp), tint = colors.background)
+        }
         end()
     }
-    HorizontalDivider(Modifier.padding(horizontal = 20.dp))
 }
 
 @Composable
 private fun Head(text: String) = Text(
-    text, Modifier.padding(start = 20.dp, top = 18.dp, bottom = 4.dp),
-    style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary,
+    text, Modifier.padding(start = 20.dp, top = 24.dp, bottom = 6.dp),
+    style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant,
 )
+
+private fun mark(volume: Volume) = if (!volume.removable) Glyphs.Smartphone else if (volume.usb) Glyphs.Usb else Glyphs.SdCard
+
+/** One end of the transfer, large enough to read at a glance. Tapping it picks the next drive. */
+@Composable
+private fun End(heading: String, volume: Volume, free: String, onClick: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Row(Modifier.fillMaxWidth().clickable(onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
+        Box(Modifier.size(56.dp).background(colors.onSurface, CircleShape), Alignment.Center) {
+            Icon(mark(volume), null, tint = colors.background)
+        }
+        Column(Modifier.weight(1f).padding(start = 18.dp)) {
+            Text(heading, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
+            Text(label(volume), style = MaterialTheme.typography.headlineSmall)
+            Text(free, style = MaterialTheme.typography.bodySmall.copy(fontFeatureSettings = "tnum"), color = colors.onSurfaceVariant)
+            LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 8.dp).height(4.dp))
+        }
+    }
+}
 
 @Composable
 internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, close: () -> Unit) {
@@ -186,15 +221,25 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
         val scroll = Modifier.weight(1f).verticalScroll(rememberScrollState())
         @Composable
         fun Buttons(content: @Composable RowScope.() -> Unit) =
-            Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = 96.dp), Arrangement.spacedBy(12.dp), content = content)
+            Row(
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = if (model.player.current != null) 96.dp else 16.dp),
+                Arrangement.spacedBy(12.dp), content = content,
+            )
 
         if (TransferRun.active) {
             val part = if (TransferRun.total > 0) TransferRun.done.toFloat() / TransferRun.total else 0f
             Column(scroll) {
                 val smooth by animateFloatAsState(part, label = "transfer")
-                Head(Words.of(if (TransferRun.paused) R.string.tr_paused else R.string.tr_copying))
-                Text(Words.percent((part * 100).toInt()), Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.displayLarge.copy(fontFeatureSettings = "tnum"))
-                LinearProgressIndicator({ smooth }, Modifier.fillMaxWidth().padding(20.dp).height(3.dp))
+                Box(Modifier.align(Alignment.CenterHorizontally).padding(vertical = 24.dp).size(220.dp), Alignment.Center) {
+                    CircularProgressIndicator(
+                        { smooth }, Modifier.fillMaxSize(), strokeWidth = 8.dp,
+                        trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.1f),
+                    )
+                    Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                        Text(Words.percent((part * 100).toInt()), style = MaterialTheme.typography.displayMedium.copy(fontFeatureSettings = "tnum"))
+                        Text(Words.of(if (TransferRun.paused) R.string.tr_paused else R.string.tr_copying), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                }
                 Line(TransferRun.name, Words.of(R.string.tr_progress, size(TransferRun.done), size(TransferRun.total)))
                 Line(Words.of(R.string.tr_count, TransferRun.count, TransferRun.files))
                 val speed = TransferRun.speed
@@ -209,7 +254,13 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
             }
         } else if (result != null) {
             Column(scroll) {
-                Head(Words.of(if (result.cancelled) R.string.tr_stopped else R.string.tr_finished))
+                val good = !result.cancelled && !result.lost && result.failed.isEmpty()
+                Column(Modifier.fillMaxWidth().padding(vertical = 24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Box(Modifier.size(88.dp).background(MaterialTheme.colorScheme.onSurface, CircleShape), Alignment.Center) {
+                        Icon(if (good) Glyphs.Check else Glyphs.Info, null, Modifier.size(40.dp), tint = MaterialTheme.colorScheme.background)
+                    }
+                    Text(Words.of(if (result.cancelled) R.string.tr_stopped else R.string.tr_finished), Modifier.padding(top = 16.dp), style = MaterialTheme.typography.headlineSmall)
+                }
                 if (result.lost) Line(Words.of(R.string.tr_lost))
                 Line(Words.of(R.string.tr_sent, result.sent, size(result.bytes)))
                 if (result.failed.isNotEmpty()) Line(Words.of(R.string.tr_failed, result.failed.size))
@@ -272,35 +323,46 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
                 }
             }
             Column(scroll) {
-                if (drives.isEmpty()) Line(Words.of(R.string.tr_none))
-                Head(Words.of(R.string.tr_from))
-                from?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), used = it.usedFraction, onClick = { fromPath = next(it, null) }) }
-                TextButton({ haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove); val old = from?.path.orEmpty(); fromPath = to?.path.orEmpty(); toPath = old }, Modifier.align(Alignment.CenterHorizontally), enabled = drives.isNotEmpty()) {
-                    Text(Words.of(R.string.tr_swap))
+                from?.let { End(Words.of(R.string.tr_from), it, Words.of(R.string.tr_free, size(it.free))) { fromPath = next(it, null) } }
+                val target = to
+                if (target == null) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 40.dp, vertical = 32.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Glyphs.Usb, null, Modifier.size(48.dp), tint = MaterialTheme.colorScheme.outline)
+                        Text(Words.of(R.string.tr_none), Modifier.padding(top = 12.dp), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                    }
+                } else {
+                    Row(Modifier.padding(start = 26.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Circle(Glyphs.Sort, Words.of(R.string.tr_swap), on = false, size = 44) {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            val old = from?.path.orEmpty()
+                            fromPath = target.path
+                            toPath = old
+                        }
+                        Text(Words.of(R.string.tr_swap), Modifier.padding(start = 16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    End(Words.of(R.string.tr_to), target, Words.of(R.string.tr_free, size(target.free))) { toPath = next(target, from) }
                 }
-                Head(Words.of(R.string.tr_to))
-                to?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), used = it.usedFraction, onClick = { toPath = next(it, from) }) }
                 if (suggested.isNotEmpty()) Head(Words.of(R.string.tr_suggested))
                 suggested.forEach { (count, idea) ->
                     val text = if (FileKind.AUDIO.name in idea.kinds) R.string.tr_new_music else R.string.tr_new_media
-                    Line(Words.of(text, count), title(idea), onClick = { check(idea) })
+                    Line(Words.of(text, count), title(idea), onClick = { check(idea) }, mark = Glyphs.Sparkles)
                 }
                 if (routines.isNotEmpty()) Head(Words.of(R.string.tr_routines))
                 routines.forEach { routine ->
                     val here = named(routine.from) != null && named(routine.to) != null
-                    Line(title(routine), if (here) fresh[routine]?.let { Words.of(R.string.tr_new, it) } else Words.of(R.string.tr_none), onClick = { if (here) check(routine) }) {
+                    Line(title(routine), if (here) fresh[routine]?.let { Words.of(R.string.tr_new, it) } else Words.of(R.string.tr_none), onClick = { if (here) check(routine) }, mark = Glyphs.Repeat) {
                         TextButton({ routines = routines - routine; TransferStore.saveRoutines(context, routines) }) { Text(Words.of(R.string.tr_remove)) }
                     }
                 }
                 Head(Words.of(R.string.tr_more))
-                Line(Words.of(R.string.tr_free_up), Words.of(R.string.tr_free_up_sub), onClick = {
+                Line(Words.of(R.string.tr_free_up), Words.of(R.string.tr_free_up_sub), mark = Glyphs.Sparkles, onClick = {
                     val drive = to?.takeIf { it.removable } ?: drives.firstOrNull()
                     if (phone != null && drive != null) check(TransferSpec(phone.path, drive.path, move = true, freeUp = true))
                 })
-                Line(Words.of(R.string.tr_history), onClick = { page = Page.HISTORY })
+                Line(Words.of(R.string.tr_history), onClick = { page = Page.HISTORY }, mark = Glyphs.History)
             }
-            Buttons {
-                val ready = from != null && to != null
+            if (to != null) Buttons {
+                val ready = from != null
                 OutlinedButton({ spec = TransferStore.last(context, from!!.path, to!!.path).copy(sync = true, files = emptySet()); page = Page.CHOOSE }, Modifier.weight(1f), enabled = ready) { Text(Words.of(R.string.tr_sync)) }
                 Button({ spec = TransferStore.last(context, from!!.path, to!!.path); page = Page.CHOOSE }, Modifier.weight(1f), enabled = ready) { Text(Words.of(R.string.tr_choose)) }
             }
@@ -321,18 +383,18 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
                 if (spec.sync) Line(Words.of(R.string.tr_sync_note))
                 Head(Words.of(R.string.tr_what))
                 listOf(FileKind.AUDIO to R.string.tr_music, FileKind.VIDEO to R.string.tr_videos, FileKind.IMAGE to R.string.tr_photos, FileKind.DOCUMENT to R.string.tr_documents).forEach { (kind, name) ->
-                    Line(Words.of(name), totals[kind.name]?.let { "${it.first} · ${size(it.second)}" }, ticked = kind.name in spec.kinds, onClick = { spec = spec.copy(kinds = spec.kinds.flip(kind.name)) })
+                    Line(mark = Glyphs.of(kind), pick = true, title = Words.of(name), detail = totals[kind.name]?.let { "${it.first} · ${size(it.second)}" }, ticked = kind.name in spec.kinds, onClick = { spec = spec.copy(kinds = spec.kinds.flip(kind.name)) })
                 }
                 if (!spec.sync) Line(Words.of(R.string.tr_files), spec.files.size.takeIf { it > 0 }?.toString(), onClick = { picking = true })
                 if (!spec.sync) {
                     Head(Words.of(R.string.tr_options))
-                    Line(Words.of(R.string.tr_move), Words.of(R.string.tr_move_sub), spec.move, { spec = spec.copy(move = !spec.move) })
-                    Line(Words.of(R.string.tr_dates), ticked = spec.dates, onClick = { spec = spec.copy(dates = !spec.dates) })
+                    Line(Words.of(R.string.tr_move), Words.of(R.string.tr_move_sub), spec.move, { spec = spec.copy(move = !spec.move) }, pick = true)
+                    Line(Words.of(R.string.tr_dates), ticked = spec.dates, onClick = { spec = spec.copy(dates = !spec.dates) }, pick = true)
                 }
-                Line(Words.of(R.string.tr_verify), Words.of(R.string.tr_verify_sub), spec.verify, { spec = spec.copy(verify = !spec.verify) })
+                Line(Words.of(R.string.tr_verify), Words.of(R.string.tr_verify_sub), spec.verify, { spec = spec.copy(verify = !spec.verify) }, pick = true)
                 val folders = (spec.folders + tops).distinct()
                 if (folders.isNotEmpty()) Head(Words.of(R.string.tr_folders))
-                folders.forEach { Line(it, ticked = it in spec.folders, onClick = { spec = spec.copy(folders = spec.folders.flip(it)) }) }
+                folders.forEach { Line(it, ticked = it in spec.folders, onClick = { spec = spec.copy(folders = spec.folders.flip(it)) }, mark = Glyphs.Folder, pick = true) }
             }
             Buttons {
                 Button({ check(spec) }, Modifier.weight(1f), enabled = spec.kinds.isNotEmpty() || spec.folders.isNotEmpty() || spec.files.isNotEmpty()) { Text(Words.of(R.string.tr_check)) }
@@ -380,7 +442,7 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
                         val path = item.source.path
                         Line(
                             item.source.name, "→ " + (named(destination.path) ?: destination.name) + " · " + size(item.size),
-                            ticked = path !in excluded, onClick = { excluded = if (path in excluded) excluded - path else excluded + path },
+                            ticked = path !in excluded, onClick = { excluded = if (path in excluded) excluded - path else excluded + path }, pick = true,
                         )
                     }
                     if (review && listed.size > REVIEW) Line("+" + (listed.size - REVIEW))
@@ -388,7 +450,7 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
                 val battery = context.getSystemService(BatteryManager::class.java)
                 if (!battery.isCharging && battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) in 1..19) Line(Words.of(R.string.tr_battery))
                 val saved = spec in routines
-                Line(Words.of(R.string.tr_save), ticked = saved, onClick = {
+                Line(Words.of(R.string.tr_save), ticked = saved, pick = true, onClick = {
                     routines = if (saved) routines - spec else routines + spec
                     TransferStore.saveRoutines(context, routines)
                 })

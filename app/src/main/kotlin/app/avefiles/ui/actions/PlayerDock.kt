@@ -69,14 +69,16 @@ fun PlayerDock(model: AveFilesViewModel, modifier: Modifier) {
     val density = LocalDensity.current
     val widest = with(density) { (screen.screenWidthDp - 66).dp.toPx() }
     val tallest = with(density) { (screen.screenHeightDp - 220).dp.toPx() }
-    LaunchedEffect(player.openRequest) {
-        if (player.openRequest) { model.playerFull = true; hidden = false; player.openRequest = false }
-    }
+    // A request opens the page (see OperationOverlay); here the card stops being tucked away.
+    LaunchedEffect(player.openRequest, model.playerFull) { if (model.playerFull) hidden = false }
     BackHandler(enabled = model.playerFull) { model.playerFull = false; hidden = true }
     AnimatedContent(
         model.playerFull to hidden, modifier,
         contentAlignment = Alignment.BottomCenter,
-        transitionSpec = { (slideInVertically(Motion.smooth()) { it / 3 } + fadeIn(Motion.quick())) togetherWith fadeOut(Motion.quick()) using SizeTransform(clip = false) },
+        transitionSpec = {
+            val rise = with(density) { 48.dp.roundToPx() }
+            (slideInVertically(Motion.smooth()) { rise } + fadeIn(Motion.quick())) togetherWith fadeOut(Motion.quick()) using SizeTransform(clip = false)
+        },
         label = "player",
     ) { (open, away) ->
         when {
@@ -84,8 +86,11 @@ fun PlayerDock(model: AveFilesViewModel, modifier: Modifier) {
             away -> Box(Modifier.fillMaxWidth(), Alignment.CenterEnd) {
                 // A small bubble: out of the way, and one tap brings the card back.
                 Box(
-                    Modifier.offset { IntOffset(slide.floatValue.toInt(), -lift.floatValue.toInt()) }.navigationBarsPadding()
-                        .padding(end = 10.dp, bottom = 104.dp).clip(CircleShape)
+                    Modifier.navigationBarsPadding()
+                        .padding(
+                            end = 10.dp + with(density) { (-slide.floatValue).coerceAtLeast(0f).toDp() },
+                            bottom = 104.dp + with(density) { lift.floatValue.coerceAtLeast(0f).toDp() },
+                        ).clip(CircleShape)
                         .pointerInput(widest, tallest) {
                             detectDragGestures { change, drag ->
                                 change.consume()
@@ -145,8 +150,8 @@ private fun MiniPlayer(player: Player, lift: MutableFloatState, hide: () -> Unit
     val colors = MaterialTheme.colorScheme
     CompositionLocalProvider(LocalContentColor provides colors.onSurface) {
         Box(
-            Modifier.offset { IntOffset(0, -lift.floatValue.toInt()) }
-                .navigationBarsPadding().padding(start = 10.dp, end = 10.dp, bottom = 96.dp).fillMaxWidth()
+            Modifier.navigationBarsPadding()
+                .padding(start = 10.dp, end = 10.dp, bottom = 96.dp + with(LocalDensity.current) { lift.floatValue.coerceAtLeast(0f).toDp() }).fillMaxWidth()
                 .clip(shape).background(colors.surfaceContainerHigh).border(1.dp, colors.outlineVariant, shape)
                 .pointerInput(Unit) {
                     detectDragGesturesAfterLongPress(onDragStart = { haptics.performHapticFeedback(HapticFeedbackType.LongPress) }) { change, drag ->

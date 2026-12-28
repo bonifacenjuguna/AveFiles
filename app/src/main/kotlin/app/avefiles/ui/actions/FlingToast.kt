@@ -4,6 +4,10 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.animate
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.background
+import androidx.compose.foundation.shape.CircleShape
+import app.avefiles.ui.icons.Glyphs
 import androidx.compose.foundation.gestures.Orientation
 import androidx.compose.foundation.gestures.draggable
 import androidx.compose.foundation.gestures.rememberDraggableState
@@ -114,15 +118,22 @@ fun FlingToast(message: String, action: String?, onAction: () -> Unit, onGone: (
                 }
             }
             .semantics { liveRegion = LiveRegionMode.Polite },
-        shape = RoundedCornerShape(18.dp),
-        color = MaterialTheme.colorScheme.inverseSurface,
+        shape = RoundedCornerShape(28.dp),
+        color = MaterialTheme.colorScheme.surfaceContainerHigh,
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shadowElevation = 8.dp,
     ) {
-        Row(Modifier.padding(start = 20.dp, end = 8.dp).heightIn(min = 52.dp), verticalAlignment = Alignment.CenterVertically) {
+        Row(Modifier.padding(start = 10.dp, end = 10.dp).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
+            // The app's black and white circle, as on its tools.
+            Box(Modifier.size(36.dp).background(MaterialTheme.colorScheme.onSurface, CircleShape), Alignment.Center) {
+                Icon(Glyphs.Info, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.background)
+            }
+            Spacer(Modifier.width(12.dp))
             Text(message, Modifier.weight(1f, fill = false).padding(vertical = 8.dp))
             if (action == null) Spacer(Modifier.width(12.dp))
             action?.let {
                 TextButton({ onAction(); scope.launch { tear() } }, enabled = !leaving) {
-                    Text(it, color = MaterialTheme.colorScheme.inversePrimary)
+                    Text(it, color = MaterialTheme.colorScheme.primary, style = MaterialTheme.typography.titleSmall)
                 }
             }
         }

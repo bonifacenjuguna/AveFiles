@@ -32,6 +32,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -137,10 +138,7 @@ fun TrashScreen(model: AveFilesViewModel) {
                         }
                     }
                     // The rule in force, tappable to change it.
-                    Column(
-                        Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).clip(RoundedCornerShape(24.dp))
-                            .background(MaterialTheme.colorScheme.surfaceContainer).clickable { sheet = TrashSheet.Settings }.padding(18.dp),
-                    ) {
+                    Column(Modifier.fillMaxWidth().clickable { sheet = TrashSheet.Settings }.padding(horizontal = 20.dp, vertical = 12.dp)) {
                         Text(amount(entries.sumOf { it.size }), style = MaterialTheme.typography.headlineLarge)
                         Text(pluralStringResource(R.plurals.trash_items, entries.size, entries.size))
                         Text(
@@ -295,9 +293,8 @@ private fun Line(
         FileEntry(entry.from.name, entry.item.path, entry.item.isDirectory, entry.size, entry.item.lastModified(), null)
     }
     Row(
-        modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 4.dp).clip(RoundedCornerShape(18.dp))
-            .background(colors.surfaceContainerLow).background(if (chosen) SelectionWash else Color.Transparent)
-            .combinedClickable(onClick = onTap, onLongClick = onHold).padding(10.dp),
+        modifier.fillMaxWidth().background(if (chosen) SelectionWash else Color.Transparent)
+            .combinedClickable(onClick = onTap, onLongClick = onHold).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -361,7 +358,7 @@ private fun Clearing(model: AveFilesViewModel, amount: (Long) -> String) {
     val reduced = LocalReducedMotion.current
     val colors = MaterialTheme.colorScheme
     val spin = if (reduced) 0f else rememberInfiniteTransition(label = "vortex").animateFloat(
-        0f, 1f, infiniteRepeatable(tween(900, easing = LinearEasing)), label = "spin",
+        0f, 1f, infiniteRepeatable(tween(1100, easing = LinearEasing)), label = "spin",
     ).value
     val finish = remember { Animatable(0f) }
     LaunchedEffect(done) {
@@ -380,11 +377,17 @@ private fun Clearing(model: AveFilesViewModel, amount: (Long) -> String) {
         Canvas(Modifier.size(200.dp)) {
             val radius = size.minDimension / 2
             if (done == null) {
-                repeat(36) {
-                    val t = (spin + it / 36f) % 1f
-                    val angle = (it * 2.4f + t * 3f) * PI.toFloat()
-                    val from = center + Offset(cos(angle), sin(angle)) * (radius * (1f - t))
-                    drawCircle(colors.primary, 5.dp.toPx() * (1f - t) + 1f, from, alpha = t.coerceAtLeast(0.2f))
+                // A whirlpool: five arms wind into the centre, each thinning to a point.
+                repeat(5) { arm ->
+                    val start = (spin + arm / 5f) * 2f * PI.toFloat()
+                    var last: Offset? = null
+                    repeat(29) { step ->
+                        val t = step / 28f
+                        val angle = start + t * 1.35f * PI.toFloat()
+                        val here = center + Offset(cos(angle), sin(angle)) * (radius * (0.96f - 0.86f * t))
+                        last?.let { drawLine(lerp(colors.onBackground, colors.background, 0.75f * t), it, here, 11.dp.toPx() * (1f - t) + 1f, StrokeCap.Round) }
+                        last = here
+                    }
                 }
             } else {
                 val t = finish.value

@@ -57,7 +57,6 @@
         <item quantity="other">将 %d 项移到回收站？</item>
     </plurals>
     <string name="delete_body">这些项目会移到回收站，可从中恢复。</string>
-    <string name="delete_hold">长按删除</string>
     <string name="and_more">另有 %d 项</string>
     <string name="busy_copy">正在复制</string>
     <string name="busy_move">正在移动</string>
@@ -659,7 +658,6 @@
     <string name="s_67_looking_u2026">正在查找…</string>
     <string name="s_68_no_locations_found">未找到位置</string>
     <string name="s_69_show">显示</string>
-    <string name="s_70_hold_to_delete">长按删除</string>
     <string name="s_71_stop">停止</string>
     <string name="s_72_vault">保险箱</string>
     <string name="s_73_lock_vault">锁定保险箱</string>
@@ -1445,7 +1443,6 @@
     <string name="tr_left">剩余约 %1$s</string>
     <string name="tr_speed">每秒 %1$s</string>
     <string name="tr_took">用时：%1$s</string>
-    <string name="sw_hold_free">按住即可永久删除</string>
     <string name="m_156_notifications">通知</string>
     <string name="m_157_system_settings">系统设置</string>
 </resources>

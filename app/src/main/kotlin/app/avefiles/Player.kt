@@ -48,7 +48,13 @@ class Player private constructor(private val context: Context) {
         private set
     var repeat by mutableIntStateOf(settings.getInt("repeat", 1)) // 0 off, 1 all, 2 one
         private set
-    var openRequest by mutableStateOf(false)
+    /** Counts requests to show the player. A count cannot stick the way an on/off flag can. */
+    var openRequest by mutableIntStateOf(0)
+        private set
+    private var opened = 0
+    fun requestOpen() { openRequest++ }
+    /** True once for each new request. */
+    fun takeOpenRequest(): Boolean = (opened != openRequest).also { opened = openRequest }
     var direction = 1
         private set
     private var original = emptyList<FileEntry>()
@@ -132,6 +138,8 @@ class Player private constructor(private val context: Context) {
     val duration get() = if (ready) media?.duration ?: 0 else 0
 
     private var startAt = 0
+    /** The length read from the file, for phones whose player reports none. */
+    private var tagLength = 0L
 
     fun play(list: List<FileEntry>, at: Int, from: Int = 0) {
         // The song is already on: keep it going, take the new list and show the player.
@@ -140,7 +148,7 @@ class Player private constructor(private val context: Context) {
             original = list
             shuffled = false
             index = at
-            openRequest = true
+            requestOpen()
             if (paused) start() else publish()
             return
         }
@@ -150,7 +158,7 @@ class Player private constructor(private val context: Context) {
         shuffled = false
         index = at
         failures = 0
-        openRequest = true
+        requestOpen()
         fresh()
     }
 
@@ -190,7 +198,9 @@ class Player private constructor(private val context: Context) {
         title = entry.name.substringBeforeLast('.')
         artist = ""
         art = null
+        tagLength = 0
         readTags(entry.path)
+        publish()
         val next = MediaPlayer()
         media = next
         next.setAudioAttributes(attributes)
@@ -230,6 +240,7 @@ class Player private constructor(private val context: Context) {
             tags.setDataSource(path)
             val name = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
             val by = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
+            val length = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
             var picture = tags.embeddedPicture?.let {
                 val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeByteArray(it, 0, it.size, o)
@@ -248,6 +259,7 @@ class Player private constructor(private val context: Context) {
                     if (!name.isNullOrBlank()) title = name
                     artist = by.orEmpty()
                     art = picture
+                    tagLength = length
                     publish()
                 }
             }
@@ -319,12 +331,13 @@ class Player private constructor(private val context: Context) {
 
     /** Feeds Android's media card: lock screen, quick settings, headsets. */
     private fun publish() {
-        if (current == null || !ready) return
+        if (current == null) return
+        val length = if (ready && duration > 0) duration.toLong() else tagLength
         session.setMetadata(
             MediaMetadata.Builder()
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
                 .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
-                .putLong(MediaMetadata.METADATA_KEY_DURATION, duration.toLong())
+                .putLong(MediaMetadata.METADATA_KEY_DURATION, length)
                 .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, art ?: blank())
                 .build(),
         )
@@ -337,7 +350,10 @@ class Player private constructor(private val context: Context) {
                 )
                 .addCustomAction("shuffle", Words.of(R.string.w_shuffle), if (shuffled) R.drawable.ic_shuffle_on else R.drawable.ic_shuffle)
                 .addCustomAction("repeat", Words.of(R.string.w_repeat), repeatIcon)
-                .setState(if (playing) PlaybackState.STATE_PLAYING else PlaybackState.STATE_PAUSED, position.toLong(), if (playing) speed else 0f)
+                .setState(
+                    if (playing) PlaybackState.STATE_PLAYING else if (!ready && wanted) PlaybackState.STATE_BUFFERING else PlaybackState.STATE_PAUSED,
+                    if (ready) position.toLong() else startAt.toLong(), if (playing) speed else 0f,
+                )
                 .build(),
         )
         session.isActive = true

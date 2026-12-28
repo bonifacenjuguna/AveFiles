@@ -62,7 +62,6 @@
         <item quantity="other">Pindahkan %d item ke Sampah?</item>
     </plurals>
     <string name="delete_body">Item masuk ke Sampah, dan Anda bisa memulihkannya dari sana.</string>
-    <string name="delete_hold">Tahan untuk menghapus</string>
     <string name="and_more">dan %d lainnya</string>
     <string name="busy_copy">Menyalin</string>
     <string name="busy_move">Memindahkan</string>
@@ -666,7 +665,6 @@
     <string name="s_67_looking_u2026">Mencari…</string>
     <string name="s_68_no_locations_found">Tidak ada lokasi</string>
     <string name="s_69_show">Tampilkan</string>
-    <string name="s_70_hold_to_delete">Tahan untuk menghapus</string>
     <string name="s_71_stop">Berhenti</string>
     <string name="s_72_vault">Brankas</string>
     <string name="s_73_lock_vault">Kunci brankas</string>
@@ -1462,7 +1460,6 @@
     <string name="tr_left">Sisa sekitar %1$s</string>
     <string name="tr_speed">%1$s per detik</string>
     <string name="tr_took">Waktu: %1$s</string>
-    <string name="sw_hold_free">Tahan untuk hapus permanen</string>
     <string name="m_156_notifications">Notifikasi</string>
     <string name="m_157_system_settings">Setelan sistem</string>
 </resources>

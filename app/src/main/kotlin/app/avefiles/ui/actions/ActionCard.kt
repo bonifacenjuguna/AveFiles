@@ -17,6 +17,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -111,10 +112,40 @@ fun FileCard(model: AveFilesViewModel) {
         Act(stringResource(R.string.hide), Glyphs.Lock) { close(); model.hideFiles(listOf(path)) },
         Act(Words.of(R.string.w_delete), Glyphs.Trash) { model.askDelete(setOf(path)) },
     )
-    ActionCard(
-        file.name, Formatter.formatFileSize(context, file.length()),
-        { Icon(Glyphs.of(FileKinds.of(file.name)), null, Modifier.size(36.dp)) }, first + rest, close,
-    )
+    val size = Formatter.formatFileSize(context, file.length())
+    if (apk) {
+        ActionCard(file.name, size, { Icon(Glyphs.of(FileKinds.of(file.name)), null, Modifier.size(36.dp)) }, first + rest, close)
+    } else {
+        ArchiveActions(file.name, size, first + rest, close)
+    }
+}
+
+/** An archive's own page: what it is, then what can be done with it, flat. */
+@Composable
+private fun ArchiveActions(title: String, size: String, actions: List<Act>, close: () -> Unit) {
+    Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding()) {
+                Row(Modifier.padding(horizontal = 4.dp)) { WordButton(close, Glyphs.Back, stringResource(R.string.back)) }
+                Column(Modifier.verticalScroll(rememberScrollState())) {
+                    Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 16.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                        Icon(Glyphs.Archive, null, Modifier.size(72.dp))
+                        Text(title, Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleLarge, maxLines = 3, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
+                        Text(size, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    }
+                    actions.forEach { act ->
+                        Row(
+                            Modifier.fillMaxWidth().heightIn(min = 52.dp).clickable { close(); act.run() }.padding(horizontal = 24.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(act.icon, null, Modifier.size(22.dp))
+                            Text(act.label, Modifier.padding(start = 20.dp), style = MaterialTheme.typography.bodyLarge)
+                        }
+                    }
+                }
+            }
+        }
+    }
 }
 
 /** What is inside a ZIP, without unpacking it. */

@@ -20,7 +20,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.platform.LocalContext
-import androidx.core.app.NotificationCompat
 import androidx.core.app.ServiceCompat
 import androidx.core.content.ContextCompat
 
@@ -112,17 +111,21 @@ object Jobs {
         val stop = PendingIntent.getService(
             context, 3, Intent(context, JobService::class.java).setAction(JobService.CANCEL), PendingIntent.FLAG_IMMUTABLE,
         )
-        return NotificationCompat.Builder(context, TransferService.CHANNEL)
-            .setSmallIcon(android.R.drawable.stat_sys_upload)
-            .setContentTitle(Words.of(job?.title ?: R.string.tr_channel))
-            .setSubText(Words.percent(job?.percent ?: 0))
-            .setProgress(100, job?.percent ?: 0, false)
-            .setCategory(NotificationCompat.CATEGORY_PROGRESS)
-            .setOngoing(true)
-            .setOnlyAlertOnce(true)
-            .setContentIntent(open(context))
-            .addAction(0, Words.of(R.string.tr_cancel), stop)
-            .build()
+        val percent = job?.percent ?: 0
+        return Notes.progress(
+            context, TransferService.CHANNEL, icon(job?.title), Words.of(job?.title ?: R.string.tr_channel),
+            Words.of(R.string.keep_open).takeIf { job == null }.orEmpty(), percent, open(context),
+        ).addAction(0, Words.of(R.string.tr_cancel), stop).build()
+    }
+
+    private fun icon(title: Int?) = when (title) {
+        R.string.busy_copy -> R.drawable.note_copy
+        R.string.busy_move -> R.drawable.note_move
+        R.string.busy_delete -> R.drawable.note_delete
+        R.string.zip_title -> R.drawable.note_zip
+        R.string.ui_extract_here -> R.drawable.note_extract
+        R.string.m_29_saving -> R.drawable.note_export
+        else -> R.drawable.ic_notification
     }
 
     private fun open(context: Context) =
@@ -136,13 +139,7 @@ object Jobs {
     private fun announce(context: Context, title: Int, ok: Boolean) {
         context.getSystemService(NotificationManager::class.java).notify(
             DONE_ID,
-            NotificationCompat.Builder(context, TransferService.CHANNEL)
-                .setSmallIcon(android.R.drawable.stat_sys_upload_done)
-                .setContentTitle(Words.of(if (ok) R.string.tr_finished else R.string.tr_stopped))
-                .setContentText(Words.of(title))
-                .setContentIntent(open(context))
-                .setAutoCancel(true)
-                .build(),
+            Notes.ended(context, TransferService.CHANNEL, ok, Words.of(title), Words.of(if (ok) R.string.tr_finished else R.string.tr_stopped), open(context)),
         )
     }
 
