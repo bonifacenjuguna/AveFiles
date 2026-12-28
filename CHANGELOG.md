@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.4]
+
+- Changed: copy, move, delete, Make ZIP and Extract keep running after the app is left, with progress, Cancel and a finished notification.
+- Changed: video and audio export keep running in the background too.
+- Permission: FOREGROUND_SERVICE_MEDIA_PROCESSING, approved by the owner, for those exports on Android 15 and later.
+- Not yet tested on a phone.
+
 ## [1.73.3]
 
 - Added: search understands type, size and day, such as "videos 100mb today".

@@ -9,6 +9,14 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.4
+
+- [ ] Large copy, move, ZIP and extract with the app left: progress, then a finished notification
+- [ ] Cancel from the notification for each
+- [ ] Export a long video and audio file, leave the app, check progress, Cancel and the result (Android 15 and older)
+- [ ] A small copy shows no notification
+- [ ] Refuse notifications: the job still finishes
+
 ## Phone checklist for 1.73.3
 
 - [ ] Find: "videos", "100mb", "today", "photos yesterday", also in the app's language

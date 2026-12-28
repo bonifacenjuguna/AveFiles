@@ -728,7 +728,7 @@ class AveFilesViewModel(
         viewModelScope.launch {
             withContext(Dispatchers.IO) { entries.forEach { Trash.stamp(it.box) } }
             if (trash != null) openTrash()
-        }
+        }.invokeOnCompletion { app.avefiles.Jobs.end(job, null) }
     }
 
     fun restore(entries: List<Trashed>) {
@@ -892,19 +892,21 @@ class AveFilesViewModel(
         paused = false
         pauseFlag.set(false)
         busy = Busy(OpKind.COPY, 0f)
+        val job = app.avefiles.Jobs.begin(getApplication(), app.avefiles.R.string.ui_extract_here) { flag.set(true) }
         viewModelScope.launch {
             val made = withContext(Dispatchers.IO) {
                 runCatching {
                     Zips.extract(File(path), {
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { busy = Busy(OpKind.COPY, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password)
+                    }, { busy = Busy(OpKind.COPY, it); app.avefiles.Jobs.progress(job, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password)
                 }
             }
+            app.avefiles.Jobs.end(job, if (flag.get()) null else made.isSuccess)
             busy = null
             if (!flag.get()) show(if (made.isSuccess) R.string.extracted else R.string.extract_failed)
             changed(OpReport(touched = made.getOrNull().orEmpty().map { it.path }))
-        }
+        }.invokeOnCompletion { app.avefiles.Jobs.end(job, null) }
     }
 
     /** Lets a result list use the same delete sheet, Trash and undo as Browse. */
@@ -1048,6 +1050,12 @@ class AveFilesViewModel(
         paused = false
         pauseFlag.set(false)
         busy = Busy(kind, 0f)
+        val title = when (kind) {
+            OpKind.COPY -> R.string.busy_copy
+            OpKind.MOVE -> R.string.busy_move
+            OpKind.DELETE -> R.string.busy_delete
+        }
+        val job = app.avefiles.Jobs.begin(getApplication(), title) { flag.set(true) }
         // Not tied to the screen: a started copy finishes even if the activity closes.
         viewModelScope.launch {
             val report = withContext(Dispatchers.IO) {
@@ -1056,11 +1064,12 @@ class AveFilesViewModel(
                         // The copy loop asks often, so waiting here pauses it.
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { fraction -> busy = Busy(kind, fraction) })
+                    }, { fraction -> busy = Busy(kind, fraction); app.avefiles.Jobs.progress(job, fraction) })
                 } catch (_: SecurityException) {
                     OpReport(failed = 1, problem = OpProblem.FAILED)
                 }
             }
+            app.avefiles.Jobs.end(job, if (flag.get()) null else report.failed == 0)
             busy = null
             follow(report.moved)
             onDone(report)

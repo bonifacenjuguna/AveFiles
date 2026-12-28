@@ -94,14 +94,18 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
             error = Words.of(R.string.zip_space)
             return
         }
-        job = scope.launch {
+        // Cancel in the notification stops the same coroutine as Cancel on screen.
+        var running: Job? = null
+        val id = app.avefiles.Jobs.begin(context, R.string.zip_title) { running?.cancel() }
+        running = scope.launch {
+            var ok: Boolean? = null
             try {
                 val result = withContext(Dispatchers.IO) {
                     val part = FileNames.free(folder, ".${name.trim()}.zip.part", isFolder = false)
                     try {
                         val ok = ZipMaker.write(part, list, level, if (locked) pass.toCharArray() else null, { !isActive }) { done, file ->
                             val now = done.toFloat() / total.coerceAtLeast(1)
-                            if (now - progress >= 0.01f) { progress = now; current = file }
+                            if (now - progress >= 0.01f) { progress = now; current = file; app.avefiles.Jobs.progress(id, now) }
                         }
                         val target = FileNames.free(folder, "${name.trim()}.zip", isFolder = false)
                         target.takeIf { ok && part.renameTo(it) } ?: error("zip")
@@ -110,6 +114,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                     }
                 }
                 made = result
+                ok = true
                 haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 MediaScannerConnection.scanFile(context, arrayOf(result.path), null, null)
                 model.clearSelection()
@@ -118,13 +123,20 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                 throw e
             } catch (e: ZipMaker.TooBig) {
                 error = Words.of(R.string.zip_big)
+                ok = false
             } catch (e: Exception) {
                 error = Words.of(R.string.zip_failed)
+                ok = false
             } finally {
+                app.avefiles.Jobs.end(id, ok)
                 job = null
             }
         }
+        job = running
+        running?.invokeOnCompletion { app.avefiles.Jobs.end(id, null) }
     }
+
+    app.avefiles.AskToNotify(job != null)
 
     Dialog({ if (job == null) close() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
         Surface(Modifier.fillMaxSize()) {

@@ -46,6 +46,7 @@ private class Shown(val id: Int, val text: String, val undo: (() -> Unit)?)
 /** Progress, result messages and the delete question, above everything else. */
 @Composable
 fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
+    app.avefiles.AskToNotify(model.busy != null)
     val notice = model.notice
     val message = notice?.let { noticeText(it) }
     // Hand the text to local state first: clearing the notice must not cancel the snackbar.

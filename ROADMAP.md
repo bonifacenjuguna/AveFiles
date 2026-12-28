@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.73.3
+Current version: 1.73.4
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.73.4: copy, move, delete, ZIP and exports keep running in the background (not compiled or tested)
 - [x] 1.73.3: smart search, folder sizes in headers, transfer fixes (not compiled or tested)
 - [x] 1.73.2: Transfer translation review and polish (not compiled or tested)
 

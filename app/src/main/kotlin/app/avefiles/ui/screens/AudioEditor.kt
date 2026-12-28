@@ -245,11 +245,16 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
         at = start
     }
 
+    var notify by remember { mutableStateOf(false) }
+    app.avefiles.AskToNotify(notify)
+
     fun save() {
         exporting = false
         cancel.set(false)
         progress = 0f
         busy(true)
+        notify = true
+        val id = app.avefiles.Jobs.begin(context, R.string.m_29_saving, media = true) { cancel.set(true) }
         scope.launch {
             var full = false
             val saved = withContext(Dispatchers.IO) {
@@ -261,13 +266,14 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                     full = true
                     null
                 } else SafeSave.publish(folder, "$clean.$type", OpJournal(File(context.filesDir, "operations"))) { part ->
-                    val made = exportAudio(file, start * 1000, end * 1000, fx, peaks.max(), part, clean, type, kbps, cancel::get) { progress = it }
+                    val made = exportAudio(file, start * 1000, end * 1000, fx, peaks.max(), part, clean, type, kbps, cancel::get) { progress = it; app.avefiles.Jobs.progress(id, it) }
                     made?.also {
                         val tags = Tags(title, artist, album, cover)
                         runCatching { if (type == "m4a") writeTags(it, tags) else if (type == "mp3") tagMp3(it, tags) }
                     } != null
                 }
             }
+            app.avefiles.Jobs.end(id, if (cancel.get()) null else saved != null)
             progress = null
             busy(false)
             if (saved == null) message = if (full) Words.of(R.string.m_13_not_enough_free_space) else if (cancel.get()) cancelledNothing else Words.of(R.string.m_14_could_not_save_this_song) else {
@@ -277,7 +283,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                 model.refresh()
                 message = Words.of(R.string.m_15_saved_as, saved.name)
             }
-        }
+        }.invokeOnCompletion { app.avefiles.Jobs.end(id, null) }
     }
     if (picking) Photos({ picking = false }, many = false) { files ->
         picking = false

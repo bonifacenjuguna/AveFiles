@@ -279,6 +279,9 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
     }
 
     /** Runs slow work behind the progress screen; one job at a time. */
+    var notify by remember { mutableStateOf(false) }
+    app.avefiles.AskToNotify(notify)
+
     fun work(label: String, job: suspend CoroutineScope.() -> Unit) {
         if (progress != null) return
         editor.playing = false
@@ -299,7 +302,11 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
         val done = editor.project
         val heard = done.withLayerSound()
         val (w, h) = frameSize(if (done.ratio > 0) done.ratio else shape, short)
+        notify = true
         work(Words.of(R.string.m_28_preparing)) {
+            val self = coroutineContext[kotlinx.coroutines.Job]!!
+            val id = app.avefiles.Jobs.begin(context, R.string.m_29_saving, media = true) { self.cancel() }
+            var ok = false
             val temp = File(context.cacheDir, "video-export.mp4")
             val bed = File(context.cacheDir, "video-bed.wav")
             val folder = File(path).parentFile!!
@@ -323,7 +330,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
                 }
                 busy = Words.of(R.string.m_29_saving)
                 if (!mixed) message = Words.of(R.string.m_30_could_not_mix_the_sound)
-                else if (!exportVideo(context, done, w, h, fps, bitrate, temp, bed.takeIf { heard.tracks.isNotEmpty() }, before, drawn) { progress = it }) {
+                else if (!exportVideo(context, done, w, h, fps, bitrate, temp, bed.takeIf { heard.tracks.isNotEmpty() }, before, drawn) { progress = it; app.avefiles.Jobs.progress(id, it) }) {
                     message = Words.of(R.string.m_31_this_phone_could_not_save_that)
                 } else {
                     val saved = withContext(Dispatchers.IO) {
@@ -348,12 +355,14 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
                         addRecent(context, "video", saved.path)
                         MediaScannerConnection.scanFile(context, arrayOf(saved.path), null, null)
                         model.refresh()
+                        ok = true
                         message = Words.of(R.string.m_15_saved_as, saved.name)
                     }
                 }
             } finally {
                 temp.delete()
                 bed.delete()
+                app.avefiles.Jobs.end(id, if (self.isCancelled) null else ok)
             }
         }
     }

@@ -19,6 +19,7 @@
 
     <!-- Transfer: keeps a copy running and shows its progress. -->
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE_DATA_SYNC" />
+    <uses-permission android:name="android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING" />
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <!-- Keeps a long transfer running with the screen off. -->
     <uses-permission android:name="android.permission.WAKE_LOCK" />
@@ -124,6 +125,11 @@
                 <data android:mimeType="*/*" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name=".JobService"
+            android:exported="false"
+            android:foregroundServiceType="dataSync|mediaProcessing" />
 
         <service
             android:name=".TransferService"
