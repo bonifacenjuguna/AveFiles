@@ -38,21 +38,28 @@ object TransferStore {
         return List(array.length()) { array.getString(it) }.toSet()
     }
 
-    fun routines(context: Context): List<TransferSpec> = read(context, "routines").map {
-        TransferSpec(
-            it.getString("from"), it.getString("to"), set(it, "kinds"), set(it, "folders"), set(it, "files"),
-            it.optBoolean("move"), it.optBoolean("verify"), it.optBoolean("dates"), it.optBoolean("sync"), it.optBoolean("freeUp"),
-        )
-    }
-
-    fun saveRoutines(context: Context, routines: List<TransferSpec>) = write(
-        context, "routines",
-        routines.distinct().map {
-            JSONObject().put("from", it.from).put("to", it.to).put("kinds", JSONArray(it.kinds)).put("folders", JSONArray(it.folders))
-                .put("files", JSONArray(it.files)).put("move", it.move).put("verify", it.verify).put("dates", it.dates)
-                .put("sync", it.sync).put("freeUp", it.freeUp)
-        },
+    private fun spec(it: JSONObject) = TransferSpec(
+        it.getString("from"), it.getString("to"), set(it, "kinds"), set(it, "folders"), set(it, "files"),
+        it.optBoolean("move"), it.optBoolean("verify"), it.optBoolean("dates"), it.optBoolean("sync"), it.optBoolean("freeUp"),
     )
+
+    private fun json(it: TransferSpec) = JSONObject().put("from", it.from).put("to", it.to).put("kinds", JSONArray(it.kinds))
+        .put("folders", JSONArray(it.folders)).put("files", JSONArray(it.files)).put("move", it.move).put("verify", it.verify)
+        .put("dates", it.dates).put("sync", it.sync).put("freeUp", it.freeUp)
+
+    fun routines(context: Context): List<TransferSpec> = read(context, "routines").map(::spec)
+
+    fun saveRoutines(context: Context, routines: List<TransferSpec>) = write(context, "routines", routines.distinct().map(::json))
+
+    /** The last choices for this pair of places. Move is never carried over. */
+    fun last(context: Context, from: String, to: String): TransferSpec =
+        read(context, "last").map(::spec).firstOrNull { it.from == from && it.to == to } ?: TransferSpec(from, to)
+
+    fun remember(context: Context, choice: TransferSpec) {
+        val kept = choice.copy(files = emptySet(), move = false, sync = false)
+        val others = read(context, "last").map(::spec).filterNot { it.from == choice.from && it.to == choice.to }
+        write(context, "last", (listOf(kept) + others).take(10).map(::json))
+    }
 
     fun history(context: Context): List<TransferRecord> = read(context, "history").map {
         TransferRecord(it.getLong("time"), it.getString("label"), it.getInt("sent"), it.getLong("bytes"), it.getInt("failed"))

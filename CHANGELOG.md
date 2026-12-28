@@ -4,6 +4,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.1]
+
+- Added: review the files before a transfer or sync and untick any of them.
+- Added: routines show how many files are new.
+- Added: retry one failed file or all of them.
+- Added: Pause and Continue in the transfer notification.
+- Added: Transfer entries in the three-dots menu on memory cards and USB drives.
+- Added: suggestions for new photos, videos and music; fit what I can; low battery note; remembered choices; counts and sizes by kind; speed, time left and time taken.
+- Changed: newest files go first; unfinished downloads are left out.
+- Permission: WAKE_LOCK, so a transfer continues with the screen off. Held only while copying.
+- Transfer logic is unit tested. This version has not been compiled or tested on a phone.
+
 ## [1.73.0]
 
 - Added: Transfer, in Tools. Copies or moves between phone, memory card and USB drive, after a check that shows duplicates, name clashes, refused files and space.

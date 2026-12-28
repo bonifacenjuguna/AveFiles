@@ -1452,4 +1452,20 @@
     <string name="tr_again">Run again</string>
     <string name="tr_done">Done</string>
     <string name="tr_channel">File transfers</string>
+    <string name="tr_review">Review files</string>
+    <string name="tr_review_sub">Untick any file you want to leave out</string>
+    <string name="tr_retry">Retry</string>
+    <string name="tr_retry_failed">Retry failed</string>
+    <string name="tr_to_drive">Send from phone to this drive</string>
+    <string name="tr_from_here">Transfer from here</string>
+    <string name="tr_suggested">Suggested</string>
+    <string name="tr_new_media">New photos and videos: %1$d</string>
+    <string name="tr_new_music">New music: %1$d</string>
+    <string name="tr_fit">Fit what I can</string>
+    <string name="tr_fit_sub">Keeps the newest files that fit</string>
+    <string name="tr_battery">Battery is low. Connect the charger.</string>
+    <string name="tr_count">%1$d of %2$d files</string>
+    <string name="tr_left">About %1$s left</string>
+    <string name="tr_speed">%1$s per second</string>
+    <string name="tr_took">Time taken: %1$s</string>
 </resources>

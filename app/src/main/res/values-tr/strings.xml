@@ -1451,4 +1451,20 @@
     <string name="tr_again">Yeniden çalıştır</string>
     <string name="tr_done">Bitti</string>
     <string name="tr_channel">Dosya aktarımları</string>
+    <string name="tr_review">Dosyaları gözden geçir</string>
+    <string name="tr_review_sub">Dışarıda bırakmak istediğiniz dosyanın işaretini kaldırın</string>
+    <string name="tr_retry">Yeniden dene</string>
+    <string name="tr_retry_failed">Başarısızları yeniden dene</string>
+    <string name="tr_to_drive">Telefondan bu sürücüye gönder</string>
+    <string name="tr_from_here">Buradan aktar</string>
+    <string name="tr_suggested">Öneriler</string>
+    <string name="tr_new_media">Yeni fotoğraf ve videolar: %1$d</string>
+    <string name="tr_new_music">Yeni müzik: %1$d</string>
+    <string name="tr_fit">Sığanları al</string>
+    <string name="tr_fit_sub">Sığan en yeni dosyaları tutar</string>
+    <string name="tr_battery">Pil zayıf. Şarj cihazını takın.</string>
+    <string name="tr_count">%1$d / %2$d dosya</string>
+    <string name="tr_left">Yaklaşık %1$s kaldı</string>
+    <string name="tr_speed">Saniyede %1$s</string>
+    <string name="tr_took">Geçen süre: %1$s</string>
 </resources>

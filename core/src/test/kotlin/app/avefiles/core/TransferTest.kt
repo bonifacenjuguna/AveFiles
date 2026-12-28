@@ -50,6 +50,22 @@ class TransferTest {
         assertTrue(File(phone, "c.txt").exists())
     }
 
+    @Test fun leavesOutUntickedFiles() {
+        val kept = write(phone, "e.txt", "e")
+        write(phone, "f.txt", "ff")
+        assertEquals(1, plan().without(setOf(kept.path)).going.size)
+        assertEquals(1, plan().only(setOf(kept.path)).going.size)
+    }
+
+    @Test fun skipsUnfinishedAndFitsWhatItCan() {
+        write(phone, "g.crdownload", "half")
+        write(phone, "h.txt", "12345")
+        write(phone, "i.txt", "123")
+        val plan = plan()
+        assertEquals(2, plan.going.size)
+        assertEquals(1, plan.overflow(5).size)
+    }
+
     @Test fun secondRunSendsNothing() {
         write(phone, "d.txt", "d")
         Transfer.run(plan(), drive, move = false, verify = false)

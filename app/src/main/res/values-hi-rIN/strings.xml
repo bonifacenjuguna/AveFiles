@@ -1462,4 +1462,20 @@
     <string name="tr_again">फिर चलाएँ</string>
     <string name="tr_done">हो गया</string>
     <string name="tr_channel">फ़ाइल ट्रांसफ़र</string>
+    <string name="tr_review">फ़ाइलें देखें</string>
+    <string name="tr_review_sub">जिन फ़ाइलों को छोड़ना है उनका निशान हटाएँ</string>
+    <string name="tr_retry">फिर कोशिश करें</string>
+    <string name="tr_retry_failed">विफल को फिर भेजें</string>
+    <string name="tr_to_drive">फ़ोन से इस ड्राइव में भेजें</string>
+    <string name="tr_from_here">यहाँ से ट्रांसफ़र करें</string>
+    <string name="tr_suggested">सुझाव</string>
+    <string name="tr_new_media">नई फ़ोटो और वीडियो: %1$d</string>
+    <string name="tr_new_music">नया संगीत: %1$d</string>
+    <string name="tr_fit">जितना आ सके उतना रखें</string>
+    <string name="tr_fit_sub">सबसे नई फ़ाइलें रखता है जो आ सकें</string>
+    <string name="tr_battery">बैटरी कम है। चार्जर लगाएँ।</string>
+    <string name="tr_count">%2$d में से %1$d फ़ाइलें</string>
+    <string name="tr_left">लगभग %1$s बाकी</string>
+    <string name="tr_speed">%1$s प्रति सेकंड</string>
+    <string name="tr_took">लगा समय: %1$s</string>
 </resources>

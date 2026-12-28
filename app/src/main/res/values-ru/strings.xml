@@ -1502,4 +1502,20 @@
     <string name="tr_again">Запустить снова</string>
     <string name="tr_done">Готово</string>
     <string name="tr_channel">Передача файлов</string>
+    <string name="tr_review">Просмотреть файлы</string>
+    <string name="tr_review_sub">Снимите отметку с файлов, которые не нужны</string>
+    <string name="tr_retry">Повторить</string>
+    <string name="tr_retry_failed">Повторить неудачные</string>
+    <string name="tr_to_drive">Отправить с телефона на этот накопитель</string>
+    <string name="tr_from_here">Перенести отсюда</string>
+    <string name="tr_suggested">Предложения</string>
+    <string name="tr_new_media">Новые фото и видео: %1$d</string>
+    <string name="tr_new_music">Новая музыка: %1$d</string>
+    <string name="tr_fit">Взять то, что поместится</string>
+    <string name="tr_fit_sub">Оставляет самые новые файлы, которые помещаются</string>
+    <string name="tr_battery">Низкий заряд. Подключите зарядное устройство.</string>
+    <string name="tr_count">%1$d из %2$d файлов</string>
+    <string name="tr_left">Осталось около %1$s</string>
+    <string name="tr_speed">%1$s в секунду</string>
+    <string name="tr_took">Затрачено: %1$s</string>
 </resources>

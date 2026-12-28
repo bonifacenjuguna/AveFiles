@@ -22,6 +22,14 @@ data class TransferPlan(val items: List<TransferItem>) {
     val going: List<TransferItem> get() = items.filter { it.goes }
     val bytes: Long get() = going.sumOf { it.size }
     fun count(kind: TransferKind) = items.count { it.kind == kind }
+    /** The plan with the files the person unticked left out. */
+    fun without(sources: Set<String>) = TransferPlan(items.filterNot { it.source.path in sources })
+    /** The files to leave out so that the rest fits in [room]. Earlier files are kept first. */
+    fun overflow(room: Long): Set<String> {
+        var left = room
+        return going.filterNot { item -> (item.size <= left).also { if (it) left -= item.size } }.map { it.source.path }.toSet()
+    }
+    fun only(sources: Set<String>) = TransferPlan(items.filter { it.source.path in sources })
 }
 
 data class TransferOutcome(
@@ -51,6 +59,9 @@ object Transfer {
         }.filter { it.isFile && !it.name.startsWith(".") && !Files.isSymbolicLink(it.toPath()) }
             .distinctBy { it.path }.toList()
 
+    /** A download or temporary file that is not ready to be kept. */
+    fun unfinished(name: String) = name.lowercase().let { it == "thumbs.db" || it == "desktop.ini" || it.substringAfterLast('.') in setOf("tmp", "crdownload", "part", "partial") }
+
     /**
      * Decides where each file of [sources] would land under [destination]. A file whose contents are
      * already anywhere there is a duplicate. A taken name with other contents gets a number.
@@ -70,7 +81,7 @@ object Transfer {
         fun digest(file: File) = digests.getOrPut(file.path) { hash(file, cancelled) }
         val claimed = HashSet<String>()
         val going = HashMap<Long, MutableList<File>>()
-        val items = sources.map { source ->
+        val items = sources.filterNot { unfinished(it.name) }.map { source ->
             val size = source.length()
             val wanted = File(destination, relative(source, sourceRoot, layout))
             val same = (present[size].orEmpty() + going[size].orEmpty()).any { other ->

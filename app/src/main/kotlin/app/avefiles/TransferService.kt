@@ -11,6 +11,8 @@ import android.content.pm.ServiceInfo
 import android.media.MediaScannerConnection
 import android.os.Build
 import android.os.IBinder
+import android.os.PowerManager
+import android.os.SystemClock
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -35,6 +37,10 @@ object TransferRun {
     var done by mutableStateOf(0L)
     var total by mutableStateOf(0L)
     var name by mutableStateOf("")
+    var speed by mutableStateOf(0L)
+    var count by mutableStateOf(0)
+    var files by mutableStateOf(0)
+    var seconds by mutableStateOf(0L)
     var result by mutableStateOf<TransferOutcome?>(null)
     val pause = AtomicBoolean(false)
     val cancel = AtomicBoolean(false)
@@ -52,12 +58,25 @@ object TransferRun {
         total = legs.sumOf { it.plan.bytes }
         done = 0
         name = ""
+        speed = 0
+        count = 0
+        files = legs.sumOf { it.plan.going.size }
         result = null
         paused = false
         pause.set(false)
         cancel.set(false)
         active = true
         ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java))
+    }
+
+    /** Sends chosen files of the last run again. */
+    fun retry(context: Context, sources: Set<String>) {
+        val again = legs.map { it.copy(plan = it.plan.only(sources)) }.filter { it.plan.going.isNotEmpty() }
+        if (again.isNotEmpty()) start(context, again, move, verify, label)
+    }
+
+    fun pauseFromApp(context: Context) {
+        context.startService(Intent(context, TransferService::class.java).setAction(TransferService.PAUSE))
     }
 
     fun togglePause() {
@@ -76,6 +95,13 @@ class TransferService : Service() {
             TransferRun.cancel.set(true)
             return START_NOT_STICKY
         }
+        if (intent?.action == PAUSE) {
+            if (worker != null) {
+                TransferRun.togglePause()
+                getSystemService(NotificationManager::class.java).notify(ID, notification(percent()))
+            }
+            return START_NOT_STICKY
+        }
         if (Build.VERSION.SDK_INT >= 26) {
             getSystemService(NotificationManager::class.java).createNotificationChannel(
                 NotificationChannel(CHANNEL, Words.of(R.string.tr_channel), NotificationManager.IMPORTANCE_LOW),
@@ -88,6 +114,12 @@ class TransferService : Service() {
     }
 
     private fun work() {
+        val awake = getSystemService(PowerManager::class.java).newWakeLock(PowerManager.PARTIAL_WAKE_LOCK, "AveFiles:transfer")
+        awake.setReferenceCounted(false)
+        awake.acquire(LONGEST)
+        val began = SystemClock.elapsedRealtime()
+        var sampleAt = began
+        var sampleBytes = 0L
         var sent = 0
         var bytes = 0L
         val failed = mutableListOf<Pair<String, TransferProblem>>()
@@ -102,11 +134,26 @@ class TransferService : Service() {
                 val outcome = Transfer.run(
                     leg.plan, leg.destination, TransferRun.move, TransferRun.verify,
                     cancelled = {
-                        while (TransferRun.pause.get() && !TransferRun.cancel.get()) Thread.sleep(100)
+                        if (TransferRun.pause.get() && !TransferRun.cancel.get()) {
+                            // A paused transfer lets the phone sleep.
+                            if (awake.isHeld) awake.release()
+                            while (TransferRun.pause.get() && !TransferRun.cancel.get()) Thread.sleep(100)
+                            awake.acquire(LONGEST)
+                            sampleAt = SystemClock.elapsedRealtime()
+                            sampleBytes = TransferRun.done
+                        }
                         TransferRun.cancel.get()
                     },
-                    onProgress = { at, _, name ->
+                    onProgress = { at, count, name ->
                         TransferRun.done = before + at
+                        TransferRun.count = sent + count
+                        val now = SystemClock.elapsedRealtime()
+                        if (now - sampleAt >= 1000) {
+                            val latest = (TransferRun.done - sampleBytes).coerceAtLeast(0) * 1000 / (now - sampleAt)
+                            TransferRun.speed = if (TransferRun.speed == 0L) latest else (TransferRun.speed * 3 + latest) / 4
+                            sampleAt = now
+                            sampleBytes = TransferRun.done
+                        }
                         TransferRun.name = name
                         val percent = percent()
                         if (percent != shown) {
@@ -125,6 +172,8 @@ class TransferService : Service() {
                 if (cancelled || lost) break
             }
         } finally {
+            if (awake.isHeld) awake.release()
+            TransferRun.seconds = (SystemClock.elapsedRealtime() - began) / 1000
             touched.chunked(500).forEach { MediaScannerConnection.scanFile(this, it.toTypedArray(), null, null) }
             TransferStore.record(this, TransferRun.label, sent, bytes, failed.size)
             TransferRun.result = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
@@ -147,6 +196,7 @@ class TransferService : Service() {
         val immutable = PendingIntent.FLAG_IMMUTABLE
         val open = PendingIntent.getActivity(this, 0, Intent(this, MainActivity::class.java), immutable)
         val stop = PendingIntent.getService(this, 1, Intent(this, TransferService::class.java).setAction(CANCEL), immutable)
+        val pause = PendingIntent.getService(this, 2, Intent(this, TransferService::class.java).setAction(PAUSE), immutable)
         return NotificationCompat.Builder(this, CHANNEL)
             .setSmallIcon(android.R.drawable.stat_sys_upload)
             .setContentTitle(Words.of(R.string.tr_copying))
@@ -155,13 +205,16 @@ class TransferService : Service() {
             .setOngoing(true)
             .setOnlyAlertOnce(true)
             .setContentIntent(open)
+            .addAction(0, Words.of(if (TransferRun.paused) R.string.tr_resume else R.string.tr_pause), pause)
             .addAction(0, Words.of(R.string.tr_cancel), stop)
             .build()
     }
 
-    private companion object {
+    companion object {
         const val CHANNEL = "transfers"
         const val CANCEL = "app.avefiles.CANCEL_TRANSFER"
+        const val PAUSE = "app.avefiles.PAUSE_TRANSFER"
         const val ID = 41
+        const val LONGEST = 6L * 60 * 60 * 1000
     }
 }

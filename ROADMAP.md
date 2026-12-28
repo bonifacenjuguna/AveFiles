@@ -1,6 +1,6 @@
 # AveFiles Roadmap
 
-Current version: 1.73.0
+Current version: 1.73.1
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
@@ -166,6 +166,7 @@ The core file manager is largely written. A UI redesign followed, and it is the 
 - [ ] Two panes on wide screens
 - [x] USB OTG drives
 - [x] Transfer tool: check, duplicates, verify, resume, sync, routines, history, free up (needs phone test)
+- [x] Transfer: review and untick files, new counts on routines, retry failed, Pause in the notification (needs phone test)
 - [x] Batch rename with preview (base name)
 
 ### 7. First release

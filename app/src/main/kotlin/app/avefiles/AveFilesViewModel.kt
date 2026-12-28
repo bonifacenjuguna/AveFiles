@@ -117,6 +117,8 @@ class AveFilesViewModel(
     var tagging by mutableStateOf<List<String>?>(null)
     /** The Tags and saved searches page. */
     var tagsOpen by mutableStateOf(false)
+    /** The Transfer tool, with what it should open on; an empty source means its first page. */
+    var transfer by mutableStateOf<app.avefiles.data.TransferSpec?>(null)
     /** The tag whose files are listed. */
     var collectionTag by mutableStateOf<Long?>(null)
         private set
@@ -1099,6 +1101,7 @@ class AveFilesViewModel(
         leaveModes()
         storagePage = null
         tagsOpen = false
+        transfer = null
         tab = newTab
         saved[KEY_TAB] = newTab.ordinal
     }

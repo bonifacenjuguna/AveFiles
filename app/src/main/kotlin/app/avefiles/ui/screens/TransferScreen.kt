@@ -1,6 +1,7 @@
 package app.avefiles.ui.screens
 
 import android.Manifest
+import android.os.BatteryManager
 import android.os.Build
 import android.text.format.DateUtils
 import android.text.format.Formatter
@@ -40,6 +41,9 @@ import kotlinx.coroutines.withContext
 
 private enum class Page { HOME, CHOOSE, CHECK, HISTORY }
 
+private const val REVIEW = 300
+/** Space left free on the destination. */
+private const val RESERVE = 32L * 1024 * 1024
 private const val LARGE = 100L * 1024 * 1024
 private const val OLD = 90L * 24 * 60 * 60 * 1000
 
@@ -59,7 +63,7 @@ private fun build(spec: TransferSpec, cancelled: () -> Boolean): List<TransferLe
             (byKind + byFolder + byHand).distinctBy { it.path }
         }
         val plan = Transfer.plan(
-            chosen, from, to,
+            chosen.sortedByDescending { it.lastModified() }, from, to,
             layout = if (spec.dates && !spec.sync) TransferLayout.DATE else TransferLayout.KEEP,
             limit = if (TransferStore.isFat32(to.path)) Transfer.FAT_LIMIT else null,
             strictNames = to.path != android.os.Environment.getExternalStorageDirectory().path,
@@ -96,19 +100,23 @@ private fun Head(text: String) = Text(
 )
 
 @Composable
-internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
+internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, close: () -> Unit) {
     val context = LocalContext.current
     fun size(bytes: Long) = Formatter.formatFileSize(context, bytes)
     val volumes = model.volumes
     val phone = volumes.firstOrNull { !it.removable }
     val drives = volumes.filter { it.removable }
-    var page by remember { mutableStateOf(Page.HOME) }
-    var fromPath by remember { mutableStateOf("") }
-    var toPath by remember { mutableStateOf("") }
-    var spec by remember { mutableStateOf(TransferSpec("", "")) }
+    var page by remember { mutableStateOf(if (preset.from.isEmpty()) Page.HOME else Page.CHOOSE) }
+    var fromPath by remember { mutableStateOf(preset.from) }
+    var toPath by remember { mutableStateOf(preset.to) }
+    var spec by remember { mutableStateOf(preset) }
+    var suggested by remember { mutableStateOf(listOf<Pair<Int, TransferSpec>>()) }
     var legs by remember { mutableStateOf<List<TransferLeg>?>(null) }
     var routines by remember { mutableStateOf(TransferStore.routines(context)) }
     var picking by remember { mutableStateOf(false) }
+    var review by remember { mutableStateOf(false) }
+    var excluded by remember { mutableStateOf(setOf<String>()) }
+    var fresh by remember { mutableStateOf(mapOf<TransferSpec, Int>()) }
 
     val from = volumes.firstOrNull { it.path == fromPath } ?: phone
     val to = volumes.firstOrNull { it.path == toPath && it.path != from?.path } ?: volumes.firstOrNull { it.path != from?.path }
@@ -121,12 +129,15 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
     fun check(next: TransferSpec) {
         spec = next
         legs = null
+        review = false
+        excluded = emptySet()
         page = Page.CHECK
     }
 
     val ask = rememberLauncherForActivityResult(ActivityResultContracts.RequestPermission()) {}
     fun start() {
-        val ready = legs ?: return
+        TransferStore.remember(context, spec)
+        val ready = legs?.map { leg -> leg.copy(plan = leg.plan.without(excluded)) } ?: return
         if (Build.VERSION.SDK_INT >= 33) ask.launch(Manifest.permission.POST_NOTIFICATIONS)
         TransferRun.start(context.applicationContext, ready, spec.move && !spec.sync, spec.verify, title(spec))
     }
@@ -135,7 +146,7 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
         if (TransferRun.result != null) {
             TransferRun.result = null
             page = Page.HOME
-        } else if (page == Page.HOME || TransferRun.active) {
+        } else if (page == Page.HOME || TransferRun.active || page == Page.CHOOSE && preset.from.isNotEmpty()) {
             close()
         } else {
             page = if (page == Page.CHECK && !spec.freeUp) Page.CHOOSE else Page.HOME
@@ -165,10 +176,16 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                 Text("${(part * 100).toInt()}%", Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.displayLarge)
                 LinearProgressIndicator({ part }, Modifier.fillMaxWidth().padding(20.dp).height(3.dp))
                 Line(TransferRun.name, Words.of(R.string.tr_progress, size(TransferRun.done), size(TransferRun.total)))
+                Line(Words.of(R.string.tr_count, TransferRun.count, TransferRun.files))
+                val speed = TransferRun.speed
+                if (speed > 0 && !TransferRun.paused) {
+                    val left = (TransferRun.total - TransferRun.done).coerceAtLeast(0) / speed
+                    Line(Words.of(R.string.tr_left, DateUtils.formatElapsedTime(left)), Words.of(R.string.tr_speed, size(speed)))
+                }
             }
             Buttons {
                 OutlinedButton({ TransferRun.cancel.set(true) }, Modifier.weight(1f)) { Text(Words.of(R.string.tr_cancel)) }
-                Button({ TransferRun.togglePause() }, Modifier.weight(1f)) { Text(Words.of(if (TransferRun.paused) R.string.tr_resume else R.string.tr_pause)) }
+                Button({ TransferRun.pauseFromApp(context.applicationContext) }, Modifier.weight(1f)) { Text(Words.of(if (TransferRun.paused) R.string.tr_resume else R.string.tr_pause)) }
             }
         } else if (result != null) {
             Column(scroll) {
@@ -176,6 +193,7 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                 if (result.lost) Line(Words.of(R.string.tr_lost))
                 Line(Words.of(R.string.tr_sent, result.sent, size(result.bytes)))
                 Line(Words.of(R.string.tr_failed, result.failed.size))
+                Line(Words.of(R.string.tr_took, DateUtils.formatElapsedTime(TransferRun.seconds)))
                 result.failed.take(50).forEach { (path, reason) ->
                     val why = when (reason) {
                         TransferProblem.MISSING -> R.string.tr_r_missing
@@ -184,12 +202,20 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                         TransferProblem.KEPT -> R.string.tr_r_kept
                         TransferProblem.WRITE -> R.string.tr_r_write
                     }
-                    Line(File(path).name, Words.of(why))
+                    Line(File(path).name, Words.of(why)) {
+                        // A kept original was copied already, so sending it again would double it.
+                        if (reason != TransferProblem.KEPT) TextButton({ TransferRun.retry(context.applicationContext, setOf(path)) }) { Text(Words.of(R.string.tr_retry)) }
+                    }
                 }
                 Line(Words.of(R.string.tr_eject))
             }
             Buttons {
-                OutlinedButton({ TransferRun.result = null; check(spec) }, Modifier.weight(1f), enabled = spec.from.isNotEmpty()) { Text(Words.of(R.string.tr_again)) }
+                val again = result.failed.filter { it.second != TransferProblem.KEPT }.map { it.first }.toSet()
+                if (again.isNotEmpty() && !result.lost) {
+                    OutlinedButton({ TransferRun.retry(context.applicationContext, again) }, Modifier.weight(1f)) { Text(Words.of(R.string.tr_retry_failed)) }
+                } else {
+                    OutlinedButton({ TransferRun.result = null; check(spec) }, Modifier.weight(1f), enabled = spec.from.isNotEmpty()) { Text(Words.of(R.string.tr_again)) }
+                }
                 Button({ TransferRun.result = null; page = Page.HOME }, Modifier.weight(1f)) { Text(Words.of(R.string.tr_done)) }
             }
         } else if (page == Page.HISTORY) {
@@ -202,6 +228,29 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                 }
             }
         } else if (page == Page.HOME) {
+            // How much each routine would send now. Reads only.
+            LaunchedEffect(routines, volumes.map { it.path }) {
+                fresh = emptyMap()
+                withContext(Dispatchers.IO) {
+                    val job = currentCoroutineContext()
+                    routines.filter { named(it.from) != null && named(it.to) != null }.forEach { routine ->
+                        val count = build(routine) { !job.isActive }.sumOf { it.plan.going.size }
+                        if (job.isActive) fresh = fresh + (routine to count)
+                    }
+                }
+            }
+            val drive = to?.takeIf { it.removable } ?: drives.firstOrNull()
+            LaunchedEffect(phone?.path, drive?.path, result) {
+                suggested = emptyList()
+                if (phone != null && drive != null) withContext(Dispatchers.IO) {
+                    val job = currentCoroutineContext()
+                    listOf(setOf(FileKind.IMAGE.name, FileKind.VIDEO.name), setOf(FileKind.AUDIO.name)).forEach { kinds ->
+                        val idea = TransferSpec(phone.path, drive.path, kinds)
+                        val count = build(idea) { !job.isActive }.sumOf { it.plan.going.size }
+                        if (job.isActive && count > 0) suggested = suggested + (count to idea)
+                    }
+                }
+            }
             Column(scroll) {
                 if (drives.isEmpty()) Line(Words.of(R.string.tr_none))
                 Head(Words.of(R.string.tr_from))
@@ -211,11 +260,15 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                 }
                 Head(Words.of(R.string.tr_to))
                 to?.let { Line(label(it), Words.of(R.string.tr_free, size(it.free)), onClick = { toPath = next(it, from) }) }
+                if (suggested.isNotEmpty()) Head(Words.of(R.string.tr_suggested))
+                suggested.forEach { (count, idea) ->
+                    val text = if (FileKind.AUDIO.name in idea.kinds) R.string.tr_new_music else R.string.tr_new_media
+                    Line(Words.of(text, count), title(idea), onClick = { check(idea) })
+                }
                 if (routines.isNotEmpty()) Head(Words.of(R.string.tr_routines))
                 routines.forEach { routine ->
                     val here = named(routine.from) != null && named(routine.to) != null
-                    val detail = routine.kinds.size + routine.folders.size + routine.files.size
-                    Line(title(routine), if (here) detail.takeIf { it > 0 }?.toString() else Words.of(R.string.tr_none), onClick = { if (here) check(routine) }) {
+                    Line(title(routine), if (here) fresh[routine]?.let { Words.of(R.string.tr_new, it) } else Words.of(R.string.tr_none), onClick = { if (here) check(routine) }) {
                         TextButton({ routines = routines - routine; TransferStore.saveRoutines(context, routines) }) { Text(Words.of(R.string.tr_remove)) }
                     }
                 }
@@ -228,19 +281,27 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
             }
             Buttons {
                 val ready = from != null && to != null
-                OutlinedButton({ spec = TransferSpec(from!!.path, to!!.path, sync = true); page = Page.CHOOSE }, Modifier.weight(1f), enabled = ready) { Text(Words.of(R.string.tr_sync)) }
-                Button({ spec = TransferSpec(from!!.path, to!!.path); page = Page.CHOOSE }, Modifier.weight(1f), enabled = ready) { Text(Words.of(R.string.tr_choose)) }
+                OutlinedButton({ spec = TransferStore.last(context, from!!.path, to!!.path).copy(sync = true, files = emptySet()); page = Page.CHOOSE }, Modifier.weight(1f), enabled = ready) { Text(Words.of(R.string.tr_sync)) }
+                Button({ spec = TransferStore.last(context, from!!.path, to!!.path); page = Page.CHOOSE }, Modifier.weight(1f), enabled = ready) { Text(Words.of(R.string.tr_choose)) }
             }
         } else if (page == Page.CHOOSE) {
             val tops = remember(spec.from) {
                 File(spec.from).listFiles()?.filter { it.isDirectory && !it.name.startsWith(".") && it.name != "Android" }?.map { it.name }?.sorted().orEmpty()
+            }
+            val totals by produceState(emptyMap<String, Pair<Int, Long>>(), spec.from) {
+                value = withContext(Dispatchers.IO) {
+                    val job = currentCoroutineContext()
+                    Transfer.files(listOf(File(spec.from))) { !job.isActive }
+                        .groupBy { FileKinds.of(it.name).name }
+                        .mapValues { (_, found) -> found.size to found.sumOf { it.length() } }
+                }
             }
             fun Set<String>.flip(value: String) = if (value in this) this - value else this + value
             Column(scroll) {
                 if (spec.sync) Line(Words.of(R.string.tr_sync_note))
                 Head(Words.of(R.string.tr_what))
                 listOf(FileKind.AUDIO to R.string.tr_music, FileKind.VIDEO to R.string.tr_videos, FileKind.IMAGE to R.string.tr_photos, FileKind.DOCUMENT to R.string.tr_documents).forEach { (kind, name) ->
-                    Line(Words.of(name), ticked = kind.name in spec.kinds, onClick = { spec = spec.copy(kinds = spec.kinds.flip(kind.name)) })
+                    Line(Words.of(name), totals[kind.name]?.let { "${it.first} · ${size(it.second)}" }, ticked = kind.name in spec.kinds, onClick = { spec = spec.copy(kinds = spec.kinds.flip(kind.name)) })
                 }
                 if (!spec.sync) Line(Words.of(R.string.tr_files), spec.files.size.takeIf { it > 0 }?.toString(), onClick = { picking = true })
                 if (!spec.sync) {
@@ -249,8 +310,9 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                     Line(Words.of(R.string.tr_dates), ticked = spec.dates, onClick = { spec = spec.copy(dates = !spec.dates) })
                 }
                 Line(Words.of(R.string.tr_verify), Words.of(R.string.tr_verify_sub), spec.verify, { spec = spec.copy(verify = !spec.verify) })
-                if (tops.isNotEmpty()) Head(Words.of(R.string.tr_folders))
-                tops.forEach { Line(it, ticked = it in spec.folders, onClick = { spec = spec.copy(folders = spec.folders.flip(it)) }) }
+                val folders = (spec.folders + tops).distinct()
+                if (folders.isNotEmpty()) Head(Words.of(R.string.tr_folders))
+                folders.forEach { Line(it, ticked = it in spec.folders, onClick = { spec = spec.copy(folders = spec.folders.flip(it)) }) }
             }
             Buttons {
                 Button({ check(spec) }, Modifier.weight(1f), enabled = spec.kinds.isNotEmpty() || spec.folders.isNotEmpty() || spec.files.isNotEmpty()) { Text(Words.of(R.string.tr_check)) }
@@ -271,7 +333,7 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                     LinearProgressIndicator(Modifier.fillMaxWidth().padding(20.dp))
                 } else {
                     ready.forEach { leg ->
-                        val plan = leg.plan
+                        val plan = leg.plan.without(excluded)
                         if (spec.sync) Head("→ " + (named(leg.destination.path) ?: leg.destination.name))
                         Line(Words.of(R.string.tr_new, plan.count(TransferKind.NEW)))
                         Line(Words.of(R.string.tr_duplicates, plan.count(TransferKind.DUPLICATE)))
@@ -282,13 +344,29 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
                         }
                         val free = leg.destination.usableSpace
                         Line(Words.of(R.string.tr_to_send, size(plan.bytes)), Words.of(R.string.tr_free, size(free)))
-                        if (plan.bytes > free) {
+                        val room = (free - RESERVE).coerceAtLeast(0)
+                        if (plan.bytes > room) {
                             fits = false
-                            Line(Words.of(R.string.tr_no_space, size(plan.bytes - free)))
+                            Line(Words.of(R.string.tr_no_space, size(plan.bytes - room)))
+                            Line(Words.of(R.string.tr_fit), Words.of(R.string.tr_fit_sub), onClick = { excluded = excluded + plan.overflow(room) })
                         }
                     }
-                    if (ready.all { it.plan.going.isEmpty() }) Line(Words.of(R.string.tr_nothing))
+                    if (ready.all { it.plan.without(excluded).going.isEmpty() }) Line(Words.of(R.string.tr_nothing))
+                    val listed = ready.flatMap { leg -> leg.plan.going.map { leg.destination to it } }
+                    if (listed.isNotEmpty()) {
+                        Line(Words.of(R.string.tr_review), Words.of(R.string.tr_review_sub), onClick = { review = !review })
+                    }
+                    if (review) listed.take(REVIEW).forEach { (destination, item) ->
+                        val path = item.source.path
+                        Line(
+                            item.source.name, "→ " + (named(destination.path) ?: destination.name) + " · " + size(item.size),
+                            ticked = path !in excluded, onClick = { excluded = if (path in excluded) excluded - path else excluded + path },
+                        )
+                    }
+                    if (review && listed.size > REVIEW) Line("+" + (listed.size - REVIEW))
                 }
+                val battery = context.getSystemService(BatteryManager::class.java)
+                if (!battery.isCharging && battery.getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY) in 1..19) Line(Words.of(R.string.tr_battery))
                 val saved = spec in routines
                 Line(Words.of(R.string.tr_save), ticked = saved, onClick = {
                     routines = if (saved) routines - spec else routines + spec
@@ -297,7 +375,7 @@ internal fun TransferScreen(model: AveFilesViewModel, close: () -> Unit) {
             }
             Buttons {
                 OutlinedButton(back, Modifier.weight(1f)) { Text(Words.of(R.string.tr_back)) }
-                Button(::start, Modifier.weight(1f), enabled = fits && ready?.any { it.plan.going.isNotEmpty() } == true) { Text(Words.of(R.string.tr_start)) }
+                Button(::start, Modifier.weight(1f), enabled = fits && ready?.any { it.plan.without(excluded).going.isNotEmpty() } == true) { Text(Words.of(R.string.tr_start)) }
             }
         }
     }

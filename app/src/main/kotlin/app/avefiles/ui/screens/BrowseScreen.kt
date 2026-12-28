@@ -189,6 +189,20 @@ fun BrowseScreen(model: AveFilesViewModel, backEnabled: Boolean) {
                             DropdownMenuItem(
                                 { Text(stringResource(if (model.grid) R.string.view_list else R.string.view_grid)) },
                                 { more = false; model.grid = !model.grid }, leadingIcon = { iconFor(stringResource(if (model.grid) R.string.view_list else R.string.view_grid))?.let { Icon(it, null) } })
+                            val here = stack.current.path
+                            val drive = model.volumes.firstOrNull { it.removable && (here == it.path || here.startsWith(it.path + "/")) }
+                            val phone = model.volumes.firstOrNull { !it.removable }
+                            if (drive != null && phone != null) {
+                                DropdownMenuItem({ Text(stringResource(R.string.tr_to_drive)) }, {
+                                    more = false
+                                    model.transfer = app.avefiles.data.TransferSpec(phone.path, drive.path)
+                                }, leadingIcon = { Icon(Glyphs.Transfer, null) })
+                                DropdownMenuItem({ Text(stringResource(R.string.tr_from_here)) }, {
+                                    more = false
+                                    val folder = here.removePrefix(drive.path).trim('/')
+                                    model.transfer = app.avefiles.data.TransferSpec(drive.path, phone.path, folders = if (folder.isEmpty()) emptySet() else setOf(folder))
+                                }, leadingIcon = { Icon(Glyphs.Transfer, null) })
+                            }
                             DropdownMenuItem({ Text(stringResource(R.string.new_folder)) }, { more = false; model.startNewFolder() }, leadingIcon = { Icon(Glyphs.NewFolder, null) })
                             DropdownMenuItem({ Text(stringResource(R.string.menu_select_all)) }, { more = false; model.selectAll() }, leadingIcon = { iconFor(stringResource(R.string.menu_select_all))?.let { Icon(it, null) } })
                             DropdownMenuItem({ Text(stringResource(R.string.info)) }, { more = false; model.details = stack.current.path }, leadingIcon = { iconFor(stringResource(R.string.info))?.let { Icon(it, null) } })

@@ -42,7 +42,6 @@ private class ToolEntry(val group: String, val name: String, val icon: ImageVect
 fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var hidden by remember { mutableStateOf(false) }
     var rulesOpen by remember { mutableStateOf(false) }
-    var transfer by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     var pickingFor by remember { mutableStateOf<ImageTool?>(null) }
     var editing by remember { mutableStateOf<FileEntry?>(null) }
@@ -61,7 +60,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
-        ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { transfer = true },
+        ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
@@ -73,10 +72,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
-    if (transfer) {
-        TransferScreen(model) { transfer = false }
-        return
-    }
     if (swiping) {
         SwipeClean(model) { swiping = false }
         return

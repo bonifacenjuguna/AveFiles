@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.1
+
+- [ ] Untick files in Review, for copy and for two-way sync; space and counts follow
+- [ ] Routine shows the new count, then 0 after running it
+- [ ] Retry one failed file and Retry failed
+- [ ] Pause and Continue from the notification and from the screen
+- [ ] Screen off for a long copy
+- [ ] Three dots on a drive, at its root and in a subfolder; Back returns to the folder
+- [ ] Suggestions, Fit what I can on a nearly full drive, choices remembered
+
 ## Phone checklist for 1.73.0 (use copies of files first)
 
 - [ ] OTG and memory card: From, To and Swap; FAT32 drive with a file over 4 GB

@@ -61,6 +61,11 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
     }
     Box(Modifier.fillMaxSize()) {
         if (model.tagsOpen) app.avefiles.ui.screens.TagsScreen(model)
+        model.transfer?.let { preset ->
+            androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
+                app.avefiles.ui.screens.TransferScreen(model, preset) { model.transfer = null }
+            }
+        }
         QuickAccess(model)
         AudioPages(model)
         // Music starting while a video floats takes its place.

@@ -1482,4 +1482,20 @@
     <string name="tr_again">Ejecutar otra vez</string>
     <string name="tr_done">Listo</string>
     <string name="tr_channel">Transferencias de archivos</string>
+    <string name="tr_review">Revisar archivos</string>
+    <string name="tr_review_sub">Desmarca los archivos que quieras excluir</string>
+    <string name="tr_retry">Reintentar</string>
+    <string name="tr_retry_failed">Reintentar fallidos</string>
+    <string name="tr_to_drive">Enviar del teléfono a esta unidad</string>
+    <string name="tr_from_here">Transferir desde aquí</string>
+    <string name="tr_suggested">Sugerencias</string>
+    <string name="tr_new_media">Fotos y vídeos nuevos: %1$d</string>
+    <string name="tr_new_music">Música nueva: %1$d</string>
+    <string name="tr_fit">Incluir lo que quepa</string>
+    <string name="tr_fit_sub">Conserva los archivos más recientes que quepan</string>
+    <string name="tr_battery">Batería baja. Conecta el cargador.</string>
+    <string name="tr_count">%1$d de %2$d archivos</string>
+    <string name="tr_left">Quedan unos %1$s</string>
+    <string name="tr_speed">%1$s por segundo</string>
+    <string name="tr_took">Tiempo empleado: %1$s</string>
 </resources>

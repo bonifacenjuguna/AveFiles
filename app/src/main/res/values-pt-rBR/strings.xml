@@ -1402,4 +1402,20 @@
     <string name="tr_again">Executar de novo</string>
     <string name="tr_done">Concluir</string>
     <string name="tr_channel">Transferências de arquivos</string>
+    <string name="tr_review">Revisar arquivos</string>
+    <string name="tr_review_sub">Desmarque os arquivos que quiser deixar de fora</string>
+    <string name="tr_retry">Tentar novamente</string>
+    <string name="tr_retry_failed">Tentar falhas novamente</string>
+    <string name="tr_to_drive">Enviar do celular para esta unidade</string>
+    <string name="tr_from_here">Transferir daqui</string>
+    <string name="tr_suggested">Sugestões</string>
+    <string name="tr_new_media">Fotos e vídeos novos: %1$d</string>
+    <string name="tr_new_music">Músicas novas: %1$d</string>
+    <string name="tr_fit">Incluir o que couber</string>
+    <string name="tr_fit_sub">Mantém os arquivos mais novos que couberem</string>
+    <string name="tr_battery">Bateria fraca. Conecte o carregador.</string>
+    <string name="tr_count">%1$d de %2$d arquivos</string>
+    <string name="tr_left">Faltam cerca de %1$s</string>
+    <string name="tr_speed">%1$s por segundo</string>
+    <string name="tr_took">Tempo gasto: %1$s</string>
 </resources>

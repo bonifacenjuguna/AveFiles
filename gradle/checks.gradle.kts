@@ -36,6 +36,7 @@ tasks.register("projectChecks") {
             "android.permission.FOREGROUND_SERVICE_MEDIA_PLAYBACK",
             "android.permission.FOREGROUND_SERVICE_DATA_SYNC", // Transfer, approved by the owner.
             "android.permission.POST_NOTIFICATIONS", // Transfer progress, approved by the owner.
+            "android.permission.WAKE_LOCK", // Transfer with the screen off, approved by the owner.
             "android.permission.MANAGE_EXTERNAL_STORAGE",
             "android.permission.READ_EXTERNAL_STORAGE",
             "android.permission.USE_BIOMETRIC",
