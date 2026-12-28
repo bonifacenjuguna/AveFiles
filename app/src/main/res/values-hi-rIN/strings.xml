@@ -1315,4 +1315,9 @@
     <string name="fr_count">%2$d में से %1$d जाएँगी</string>
     <string name="fr_move">फ़ाइलें ले जाएँ</string>
     <string name="fr_clash">नाम मौजूद है, दोनों रहेंगी</string>
+    <string name="fr_all">सभी चुनें या हटाएँ</string>
+    <string name="fr_same">वही फ़ाइल पहले से है</string>
+    <string name="fr_duplicate">नियम की प्रति बनाएँ</string>
+    <string name="fr_create">गंतव्य फ़ोल्डर बनाया जाएगा</string>
+    <string name="fr_loop">दूसरा नियम इन्हें वापस ले जाता है</string>
 </resources>

@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.65.2]
+
+- Fixed: two private icons stopped the build.
+- Folder rules: identical copies unticked, select all, duplicate rule, live matches, loop and new-folder hints, dismissed lists stay quiet.
+- Not yet compiled or tested on a phone.
+
 ## [1.65.1]
 
 - Fixed: the changelog heading that stopped CI.

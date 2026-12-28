@@ -1304,4 +1304,9 @@
     <string name="fr_count">%2$d dosyadan %1$d tanesi taşınacak</string>
     <string name="fr_move">Dosyaları taşı</string>
     <string name="fr_clash">Ad kullanımda, ikisi de kalır</string>
+    <string name="fr_all">Tümünü seç veya bırak</string>
+    <string name="fr_same">Aynı kopya zaten orada</string>
+    <string name="fr_duplicate">Kuralı çoğalt</string>
+    <string name="fr_create">Hedef klasör oluşturulacak</string>
+    <string name="fr_loop">Başka bir kural bu dosyaları geri taşıyor</string>
 </resources>

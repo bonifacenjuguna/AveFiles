@@ -1284,4 +1284,9 @@
     <string name="fr_count">将移动 %1$d/%2$d</string>
     <string name="fr_move">移动文件</string>
     <string name="fr_clash">重名，两个都保留</string>
+    <string name="fr_all">全选或全不选</string>
+    <string name="fr_same">目标位置已有相同文件</string>
+    <string name="fr_duplicate">复制规则</string>
+    <string name="fr_create">将创建目标文件夹</string>
+    <string name="fr_loop">另一条规则会把这些文件移回</string>
 </resources>

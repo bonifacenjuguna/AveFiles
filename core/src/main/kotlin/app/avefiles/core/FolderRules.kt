@@ -10,7 +10,7 @@ data class Rule(
 
     fun matches(file: File, now: Long) = (extensions.isEmpty() || file.extension.lowercase() in extensions) &&
         file.name.contains(contains.trim(), ignoreCase = true) &&
-        file.length() >= minMb * 1_000_000L && now - file.lastModified() >= olderDays * 86_400_000L
+        file.length() >= minMb * 1_000_000L && now - file.lastModified() >= maxOf(olderDays * 86_400_000L, 10_000L)
 }
 
 data class Planned(val file: File, val folder: File, val rule: Rule)
@@ -22,6 +22,20 @@ object FolderRules {
     fun inside(root: File, path: String): File? {
         val parts = path.split('/').filter { it.isNotBlank() }
         return if (parts.isEmpty() || parts.any { it == "." || it == ".." }) null else File(root, parts.joinToString("/"))
+    }
+
+    /** True when [b] already holds exactly the bytes of [a]. */
+    fun same(a: File, b: File): Boolean = b.isFile && a.length() == b.length() && a.inputStream().buffered().use { x ->
+        b.inputStream().buffered().use { y ->
+            var next = x.read()
+            while (next != -1 && next == y.read()) next = x.read()
+            next == -1
+        }
+    }
+
+    /** True when another enabled rule would send these files straight back. */
+    fun loops(rule: Rule, others: List<Rule>) = others.any {
+        it.on && it.id != rule.id && it.from.trim('/') == rule.to.trim('/') && it.to.trim('/') == rule.from.trim('/')
     }
 
     /** What would move. Rules run in order and the first match wins. Subfolders, hidden and unfinished files stay. */

@@ -20,6 +20,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.rotate
 import androidx.compose.foundation.shape.CircleShape
@@ -65,6 +69,10 @@ private class RuleStore(context: Context) {
 
     fun remember(done: List<Pair<File, File>>) =
         prefs.edit().putString("last", JSONArray(done.map { JSONArray().put(it.first.path).put(it.second.path) }).toString()).apply()
+
+    var seen: Set<String>
+        get() = prefs.getStringSet("seen", emptySet()).orEmpty()
+        set(value) = prefs.edit().putStringSet("seen", value).apply()
 
     var onOpen: Boolean
         get() = prefs.getBoolean("open", true)
@@ -139,7 +147,8 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
     }, label = "rules") { shown ->
         when (shown) {
             1 -> held?.let { rule ->
-                RuleEditor(rule, rules.any { it.id == rule.id }, { editing = null },
+                RuleEditor(rule, rules, { editing = null },
+                    copy = { keep(rules + it.copy(id = System.currentTimeMillis())); editing = null },
                     delete = { keep(rules.filter { it.id != rule.id }); editing = null },
                     save = { saved ->
                         keep(if (rules.any { it.id == saved.id }) rules.map { if (it.id == saved.id) saved else it } else rules + saved)
@@ -192,7 +201,7 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                         Text(Words.of(R.string.fr_templates), Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp),
                             style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     }
-                    items(templates) { t ->
+                    items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }) { t ->
                         val name = Words.of(R.string.fr_route).format(t.types.substringBefore(',').uppercase(), t.to)
                         ListItem({ Text(name) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis(), name = name) },
                             leadingContent = { Icon(iconFor(t), null) })
@@ -204,8 +213,12 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
 }
 
 @Composable
-private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: () -> Unit, save: (Rule) -> Unit) {
+private fun RuleEditor(start: Rule, rules: List<Rule>, close: () -> Unit, copy: (Rule) -> Unit, delete: () -> Unit, save: (Rule) -> Unit) {
     var rule by remember { mutableStateOf(start) }
+    val exists = rules.any { it.id == start.id }
+    val matches by produceState(emptyList<Planned>(), rule) {
+        value = withContext(Dispatchers.IO) { FolderRules.plan(root, listOf(rule.copy(on = true))) }
+    }
     var browsing by remember { mutableStateOf("") }
     val from = FolderRules.inside(root, rule.from)
     val to = FolderRules.inside(root, rule.to)
@@ -214,11 +227,13 @@ private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: 
     BackHandler(enabled = browsing.isNotEmpty()) { browsing = "" }
     if (browsing.isEmpty()) Page(Words.of(if (exists) R.string.fr_edit else R.string.fr_new), close, actions = {
         if (exists) Circle(Glyphs.Trash, Words.of(R.string.fr_delete), on = armed) { if (armed) delete() else armed = true }
+        if (exists) Circle(Glyphs.Copy, Words.of(R.string.fr_duplicate), on = false, enabled = valid) { copy(rule) }
         Circle(Glyphs.Check, Words.of(R.string.fr_save), enabled = valid) { save(rule) }
     }) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             @Composable fun field(label: String, value: String, browse: String? = null, change: (String) -> Unit) =
                 OutlinedTextField(value, change, Modifier.fillMaxWidth(), label = { Text(label) }, singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = if (label == Words.of(R.string.fr_size) || label == Words.of(R.string.fr_days)) KeyboardType.Number else KeyboardType.Text),
                     trailingIcon = browse?.let { key -> { IconButton({ browsing = key }) { Icon(Glyphs.Folder, Words.of(R.string.fr_browse)) } } })
             field(Words.of(R.string.fr_name), rule.name) { rule = rule.copy(name = it) }
             field(Words.of(R.string.fr_from), rule.from, "from") { rule = rule.copy(from = it) }
@@ -237,7 +252,12 @@ private fun RuleEditor(start: Rule, exists: Boolean, close: () -> Unit, delete: 
             field(Words.of(R.string.fr_contains), rule.contains) { rule = rule.copy(contains = it) }
             field(Words.of(R.string.fr_size), rule.minMb.takeIf { it > 0 }?.toString().orEmpty()) { rule = rule.copy(minMb = it.toIntOrNull() ?: 0) }
             field(Words.of(R.string.fr_days), rule.olderDays.takeIf { it > 0 }?.toString().orEmpty()) { rule = rule.copy(olderDays = it.toIntOrNull() ?: 0) }
-            Text(if (valid) Words.of(R.string.fr_match).format(FolderRules.plan(root, listOf(rule.copy(on = true))).size) else Words.of(R.string.fr_invalid))
+            Text(if (valid) Words.of(R.string.fr_match).format(matches.size) else Words.of(R.string.fr_invalid))
+            if (valid) {
+                matches.take(5).forEach { Text(it.file.name, maxLines = 1, style = MaterialTheme.typography.bodySmall) }
+                if (to?.isDirectory == false) Text(Words.of(R.string.fr_create), color = MaterialTheme.colorScheme.primary)
+                if (FolderRules.loops(rule, rules)) Text(Words.of(R.string.fr_loop), color = MaterialTheme.colorScheme.error)
+            }
         }
     }
     else {
@@ -267,11 +287,23 @@ private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, done
     var skipped by remember { mutableStateOf(emptySet<String>()) }
     var busy by remember { mutableStateOf(false) }
     val shown = remember { plan }
+    val haptics = LocalHapticFeedback.current
+    var same by remember { mutableStateOf(emptySet<String>()) }
+    LaunchedEffect(Unit) {
+        same = withContext(Dispatchers.IO) {
+            shown.filter { runCatching { FolderRules.same(it.file, File(it.folder, it.file.name)) }.getOrDefault(false) }.map { it.file.path }.toSet()
+        }
+        skipped = skipped + same
+    }
     val chosen = shown.filter { it.file.path !in skipped }
     BackHandler(enabled = busy) {}
     Page(Words.of(R.string.fr_count).format(chosen.size, shown.size), { if (!busy) close() }, below = below, actions = {
+        Circle(Glyphs.Copy, Words.of(R.string.fr_all), on = skipped.isEmpty(), enabled = !busy) {
+            skipped = if (skipped.isEmpty()) shown.map { it.file.path }.toSet() else emptySet()
+        }
         Circle(Glyphs.Check, Words.of(R.string.fr_move), enabled = chosen.isNotEmpty() && !busy) {
             busy = true
+            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
             scope.launch {
                 val moved = withContext(Dispatchers.IO + NonCancellable) {
                     FolderRules.run(chosen).also { if (it.isNotEmpty()) RuleStore(context).remember(it); rescan(context, it) }
@@ -288,7 +320,7 @@ private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, done
                 fun flip() { if (!busy) skipped = if (path in skipped) skipped - path else skipped + path }
                 ListItem({ Text(move.file.name) }, Modifier.clickable { flip() },
                     supportingContent = {
-                        Text(Format.size(move.file.length()) + " · " + move.rule.to + if (clash) " · " + Words.of(R.string.fr_clash) else "")
+                        Text(Format.size(move.file.length()) + " · " + move.rule.to + if (path in same) " · " + Words.of(R.string.fr_same) else if (clash) " · " + Words.of(R.string.fr_clash) else "")
                     },
                     leadingContent = { Icon(iconFor(move.rule), null) },
                     trailingContent = { Checkbox(path !in skipped, { flip() }) })
@@ -306,10 +338,13 @@ fun RulesOnOpen(model: AveFilesViewModel) {
     var plan by remember { mutableStateOf(emptyList<Planned>()) }
     LaunchedEffect(Unit) {
         val store = RuleStore(context)
-        if (!checked && store.onOpen) plan = withContext(Dispatchers.IO) { FolderRules.plan(root, store.rules()) }
+        if (!checked && store.onOpen) plan = withContext(Dispatchers.IO) {
+            FolderRules.plan(root, store.rules()).takeIf { found -> found.any { it.file.path !in store.seen } }.orEmpty()
+        }
         checked = true
     }
-    if (plan.isNotEmpty()) Dialog({ plan = emptyList() }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
-        Surface(Modifier.fillMaxSize()) { Review(plan, { plan = emptyList() }, below = 16) { plan = emptyList(); model.refresh() } }
+    val dismiss = { RuleStore(context).seen = plan.map { it.file.path }.toSet(); plan = emptyList() }
+    if (plan.isNotEmpty()) Dialog(dismiss, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+        Surface(Modifier.fillMaxSize()) { Review(plan, dismiss, below = 16) { plan = emptyList(); model.refresh() } }
     }
 }

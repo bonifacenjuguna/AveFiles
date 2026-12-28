@@ -1305,4 +1305,9 @@
     <string name="fr_count">%1$d of %2$d will move</string>
     <string name="fr_move">Move files</string>
     <string name="fr_clash">Name taken, keeps both</string>
+    <string name="fr_all">Select all or none</string>
+    <string name="fr_same">Identical copy already there</string>
+    <string name="fr_duplicate">Duplicate rule</string>
+    <string name="fr_create">The destination folder will be created</string>
+    <string name="fr_loop">Another rule moves these files back</string>
 </resources>

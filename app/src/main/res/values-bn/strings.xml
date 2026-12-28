@@ -1304,4 +1304,9 @@
     <string name="fr_count">%2$dটির মধ্যে %1$dটি সরবে</string>
     <string name="fr_move">ফাইল সরান</string>
     <string name="fr_clash">নাম আছে, দুটিই থাকবে</string>
+    <string name="fr_all">সব বা কিছুই না বাছুন</string>
+    <string name="fr_same">হুবহু কপি আগেই আছে</string>
+    <string name="fr_duplicate">নিয়মের কপি করুন</string>
+    <string name="fr_create">গন্তব্য ফোল্ডার তৈরি হবে</string>
+    <string name="fr_loop">আরেকটি নিয়ম ফাইলগুলো ফিরিয়ে আনে</string>
 </resources>

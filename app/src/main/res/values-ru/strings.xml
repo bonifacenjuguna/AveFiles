@@ -1355,4 +1355,9 @@
     <string name="fr_count">Переместится: %1$d из %2$d</string>
     <string name="fr_move">Переместить файлы</string>
     <string name="fr_clash">Имя занято, сохранятся оба</string>
+    <string name="fr_all">Выбрать всё или ничего</string>
+    <string name="fr_same">Такая же копия уже есть</string>
+    <string name="fr_duplicate">Дублировать правило</string>
+    <string name="fr_create">Папка назначения будет создана</string>
+    <string name="fr_loop">Другое правило возвращает эти файлы</string>
 </resources>

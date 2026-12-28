@@ -1255,4 +1255,9 @@
     <string name="fr_count">%1$d de %2$d serão movidos</string>
     <string name="fr_move">Mover arquivos</string>
     <string name="fr_clash">Nome em uso, mantém os dois</string>
+    <string name="fr_all">Selecionar tudo ou nada</string>
+    <string name="fr_same">Já há uma cópia idêntica</string>
+    <string name="fr_duplicate">Duplicar regra</string>
+    <string name="fr_create">A pasta de destino será criada</string>
+    <string name="fr_loop">Outra regra devolve estes arquivos</string>
 </resources>

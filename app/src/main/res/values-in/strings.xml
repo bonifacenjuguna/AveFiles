@@ -1301,4 +1301,9 @@
     <string name="fr_count">%1$d dari %2$d akan dipindah</string>
     <string name="fr_move">Pindahkan file</string>
     <string name="fr_clash">Nama sudah ada, keduanya disimpan</string>
+    <string name="fr_all">Pilih semua atau kosongkan</string>
+    <string name="fr_same">Salinan identik sudah ada</string>
+    <string name="fr_duplicate">Gandakan aturan</string>
+    <string name="fr_create">Folder tujuan akan dibuat</string>
+    <string name="fr_loop">Aturan lain mengembalikan file ini</string>
 </resources>
