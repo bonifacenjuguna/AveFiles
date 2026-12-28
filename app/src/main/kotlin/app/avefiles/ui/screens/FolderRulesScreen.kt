@@ -79,6 +79,8 @@ private class RuleStore(context: Context) {
         set(value) = prefs.edit().putBoolean("open", value).apply()
 }
 
+private fun Rule.label() = name.ifBlank { Words.of(R.string.fr_route).format(types.substringBefore(',').uppercase(), to) }
+
 private val root: File get() = Environment.getExternalStorageDirectory()
 
 private val templates = listOf(
@@ -181,11 +183,11 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                     items(rules, key = { it.id }) { rule ->
                         val at = rules.indexOf(rule)
                         ListItem(
-                            { Text(rule.name) }, Modifier.animateItem().clickable { editing = rule },
+                            { Text(rule.label()) }, Modifier.animateItem().clickable { editing = rule },
                             supportingContent = {
                                 Text(Words.of(R.string.fr_route).format(rule.from, rule.to) + " · " + Words.of(R.string.fr_waiting).format(waiting[rule.id] ?: 0))
                             },
-                            leadingContent = { Circle(iconFor(rule), rule.name, on = rule.on, size = 44) { editing = rule } },
+                            leadingContent = { Circle(iconFor(rule), rule.label(), on = rule.on, size = 44) { editing = rule } },
                             trailingContent = {
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     if (at > 0) IconButton({ keep(rules.toMutableList().also { it.add(at - 1, it.removeAt(at)) }) }) {
@@ -204,10 +206,10 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                             style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
                     }
                     items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }.sortedByDescending { ideas[it] ?: 0 }) { t ->
-                        val name = Words.of(R.string.fr_route).format(t.types.substringBefore(',').uppercase(), t.to)
+                        val name = t.label()
                         val count = ideas[t] ?: 0
                         val waitingFor: (@Composable () -> Unit)? = if (count > 0) { { Text(Words.of(R.string.fr_waiting).format(count)) } } else null
-                        ListItem({ Text(name) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis(), name = name) },
+                        ListItem({ Text(name) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis()) },
                             supportingContent = waitingFor,
                             leadingContent = { Icon(iconFor(t), null) })
                     }
@@ -227,7 +229,7 @@ private fun RuleEditor(start: Rule, rules: List<Rule>, close: () -> Unit, copy: 
     var browsing by remember { mutableStateOf("") }
     val from = FolderRules.inside(root, rule.from)
     val to = FolderRules.inside(root, rule.to)
-    val valid = rule.name.isNotBlank() && from != null && to != null && from != to
+    val valid = from != null && to != null && from != to
     var armed by remember { mutableStateOf(false) }
     BackHandler(enabled = browsing.isNotEmpty()) { browsing = "" }
     if (browsing.isEmpty()) Page(Words.of(if (exists) R.string.fr_edit else R.string.fr_new), close, actions = {
@@ -325,7 +327,7 @@ private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, done
                 fun flip() { if (!busy) skipped = if (path in skipped) skipped - path else skipped + path }
                 ListItem({ Text(move.file.name) }, Modifier.clickable { flip() },
                     supportingContent = {
-                        Text(Format.size(move.file.length()) + " · " + move.rule.to + if (path in same) " · " + Words.of(R.string.fr_same) else if (clash) " · " + Words.of(R.string.fr_clash) else "")
+                        Text(Format.size(move.file.length(), Words.locale()) + " · " + move.rule.to + if (path in same) " · " + Words.of(R.string.fr_same) else if (clash) " · " + Words.of(R.string.fr_clash) else "")
                     },
                     leadingContent = { Icon(iconFor(move.rule), null) },
                     trailingContent = { Checkbox(path !in skipped, { flip() }) })

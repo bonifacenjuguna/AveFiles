@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.67.1]
+
+- Rule names made by the app, the default ZIP name, sizes and percentages follow the chosen language.
+- Not yet compiled or tested on a phone.
+
 ## [1.67.0]
 
 - Search matches words in any order, including apps.

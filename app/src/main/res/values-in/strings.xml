@@ -1294,7 +1294,7 @@
     <string name="fr_size">Minimal MB</string>
     <string name="fr_days">Lebih lama dari (hari)</string>
     <string name="fr_match">Cocok saat ini: %1$d</string>
-    <string name="fr_invalid">Isi nama dan dua folder berbeda</string>
+    <string name="fr_invalid">Pilih dua folder berbeda</string>
     <string name="fr_browse">Telusuri</string>
     <string name="fr_phone">Penyimpanan ponsel</string>
     <string name="fr_choose">Pilih folder ini</string>
@@ -1332,4 +1332,5 @@
     <string name="zip_wrong">Kata sandi salah</string>
     <string name="zip_space">Ruang kosong tidak cukup</string>
     <string name="zip_exists">Nama sudah ada. Disimpan sebagai %1$s</string>
+    <string name="zip_default">Arsip</string>
 </resources>

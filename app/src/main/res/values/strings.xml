@@ -1298,7 +1298,7 @@
     <string name="fr_size">At least this many MB</string>
     <string name="fr_days">Older than this many days</string>
     <string name="fr_match">Files matching now: %1$d</string>
-    <string name="fr_invalid">Give a name and two different folders</string>
+    <string name="fr_invalid">Choose two different folders</string>
     <string name="fr_browse">Browse</string>
     <string name="fr_phone">Phone storage</string>
     <string name="fr_choose">Choose this folder</string>
@@ -1336,4 +1336,5 @@
     <string name="zip_wrong">Wrong password</string>
     <string name="zip_space">Not enough free space</string>
     <string name="zip_exists">Name taken. It will be saved as %1$s</string>
+    <string name="zip_default">Archive</string>
 </resources>

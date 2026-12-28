@@ -1277,7 +1277,7 @@
     <string name="fr_size">至少多少 MB</string>
     <string name="fr_days">早于多少天</string>
     <string name="fr_match">当前匹配：%1$d</string>
-    <string name="fr_invalid">请填写名称和两个不同的文件夹</string>
+    <string name="fr_invalid">请选择两个不同的文件夹</string>
     <string name="fr_browse">浏览</string>
     <string name="fr_phone">手机存储</string>
     <string name="fr_choose">选择此文件夹</string>
@@ -1315,4 +1315,5 @@
     <string name="zip_wrong">密码错误</string>
     <string name="zip_space">可用空间不足</string>
     <string name="zip_exists">重名，将保存为 %1$s</string>
+    <string name="zip_default">压缩包</string>
 </resources>
