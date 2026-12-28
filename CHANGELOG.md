@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.66.1]
+
+- Open password ZIPs (AES and ZipCrypto) with a password page.
+- Make ZIP: stores already compressed files, remembers choices, warns on a taken name, keeps the screen on.
+- Not yet compiled or tested on a phone.
+
 ## [1.66.0]
 
 - Make ZIP from a file's menu or a selection: compression level, AES-256 password, progress and cancel.

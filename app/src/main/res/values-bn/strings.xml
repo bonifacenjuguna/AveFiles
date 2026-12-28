@@ -1331,4 +1331,8 @@
     <string name="zip_big">একটি ZIP-এর জন্য খুব বড় (সীমা 4 GB)</string>
     <string name="zip_failed">ZIP বানানো যায়নি</string>
     <string name="zip_short">সংকুচিত</string>
+    <string name="zip_needed">পাসওয়ার্ড লাগবে</string>
+    <string name="zip_wrong">ভুল পাসওয়ার্ড</string>
+    <string name="zip_space">যথেষ্ট খালি জায়গা নেই</string>
+    <string name="zip_exists">নামটি আছে। %1$s নামে সংরক্ষণ হবে</string>
 </resources>

@@ -1311,4 +1311,8 @@
     <string name="zip_big">超过单个 ZIP 上限（4 GB）</string>
     <string name="zip_failed">无法创建 ZIP</string>
     <string name="zip_short">压缩</string>
+    <string name="zip_needed">需要密码</string>
+    <string name="zip_wrong">密码错误</string>
+    <string name="zip_space">可用空间不足</string>
+    <string name="zip_exists">重名，将保存为 %1$s</string>
 </resources>

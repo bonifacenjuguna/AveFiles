@@ -780,10 +780,15 @@ class AveFilesViewModel(
 
     /** The ZIP whose contents are on screen. */
     var archive by mutableStateOf<String?>(null)
+    var unlocking by mutableStateOf<String?>(null)
     var zipping by mutableStateOf<List<String>?>(null)
 
-    fun extract(path: String) {
+    fun extract(path: String, password: CharArray? = null) {
         if (busy != null) return
+        if (password == null && app.avefiles.core.ZipLock.locked(File(path))) {
+            unlocking = path
+            return
+        }
         val flag = AtomicBoolean(false)
         cancelFlag = flag
         paused = false
@@ -795,7 +800,7 @@ class AveFilesViewModel(
                     Zips.extract(File(path), {
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { busy = Busy(OpKind.COPY, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted))
+                    }, { busy = Busy(OpKind.COPY, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password)
                 }
             }
             busy = null

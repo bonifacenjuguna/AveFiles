@@ -1328,4 +1328,8 @@
     <string name="zip_big">Terlalu besar untuk satu ZIP (maks. 4 GB)</string>
     <string name="zip_failed">Gagal membuat ZIP</string>
     <string name="zip_short">Kompres</string>
+    <string name="zip_needed">Perlu kata sandi</string>
+    <string name="zip_wrong">Kata sandi salah</string>
+    <string name="zip_space">Ruang kosong tidak cukup</string>
+    <string name="zip_exists">Nama sudah ada. Disimpan sebagai %1$s</string>
 </resources>

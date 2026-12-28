@@ -15,6 +15,9 @@ import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
+import androidx.compose.ui.platform.LocalHapticFeedback
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.PasswordVisualTransformation
@@ -51,13 +54,20 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
     var name by remember { mutableStateOf(if (paths.size == 1) first.nameWithoutExtension else first.parentFile?.name ?: "Archive") }
     val downloads = remember { File(Environment.getExternalStorageDirectory(), "Download") }
     var folder by remember { mutableStateOf(first.parentFile ?: downloads) }
-    var level by remember { mutableIntStateOf(6) }
-    var hidden by remember { mutableStateOf(false) }
+    val prefs = remember { context.getSharedPreferences("avefiles_zip", Context.MODE_PRIVATE) }
+    var level by remember { mutableIntStateOf(prefs.getInt("level", 6)) }
+    var hidden by remember { mutableStateOf(prefs.getBoolean("hidden", false)) }
+    var job by remember { mutableStateOf<Job?>(null) }
+    val view = LocalView.current
+    val haptics = LocalHapticFeedback.current
+    DisposableEffect(job != null) {
+        view.keepScreenOn = job != null
+        onDispose { view.keepScreenOn = false }
+    }
     var locked by remember { mutableStateOf(false) }
     var pass by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     var visible by remember { mutableStateOf(false) }
-    var job by remember { mutableStateOf<Job?>(null) }
     var progress by remember { mutableFloatStateOf(0f) }
     var current by remember { mutableStateOf("") }
     var made by remember { mutableStateOf<File?>(null) }
@@ -75,6 +85,11 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
         val list = entries ?: return
         error = null
         progress = 0f
+        prefs.edit().putInt("level", level).putBoolean("hidden", hidden).apply()
+        if (level == 0 && total > folder.usableSpace) {
+            error = Words.of(R.string.zip_space)
+            return
+        }
         job = scope.launch {
             try {
                 val result = withContext(Dispatchers.IO) {
@@ -91,6 +106,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                     }
                 }
                 made = result
+                haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                 MediaScannerConnection.scanFile(context, arrayOf(result.path), null, null)
                 model.clearSelection()
                 model.refresh()
@@ -114,6 +130,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                 Words.of(R.string.zip_items).format(files, size(total)), below = 16, actions = {
                     when {
                         result != null -> {
+                            Circle(Glyphs.Eye, Words.of(R.string.m_108_view_contents), on = false) { model.archive = result.path; close() }
                             Circle(Glyphs.Share, Words.of(R.string.w_share), on = false) { shareFiles(context, listOf(result.path)) }
                             Circle(Glyphs.Check, Words.of(R.string.fr_close)) { close() }
                         }
@@ -131,6 +148,9 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                 } else LazyColumn(contentPadding = PaddingValues(horizontal = 16.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                     item {
                         OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), label = { Text(Words.of(R.string.zip_name)) }, suffix = { Text(".zip") }, singleLine = true)
+                        val wanted = "${name.trim()}.zip"
+                        if (name.isNotBlank() && '/' !in name && File(folder, wanted).exists())
+                            Text(Words.of(R.string.zip_exists).format(FileNames.free(folder, wanted, isFolder = false).name), color = MaterialTheme.colorScheme.primary)
                         error?.let { Text(it, color = MaterialTheme.colorScheme.error) }
                     }
                     item { Text(Words.of(R.string.zip_where), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary) }

@@ -1331,4 +1331,8 @@
     <string name="zip_big">Tek ZIP için çok büyük (sınır 4 GB)</string>
     <string name="zip_failed">ZIP oluşturulamadı</string>
     <string name="zip_short">Sıkıştır</string>
+    <string name="zip_needed">Parola gerekli</string>
+    <string name="zip_wrong">Yanlış parola</string>
+    <string name="zip_space">Yeterli boş alan yok</string>
+    <string name="zip_exists">Ad kullanımda. %1$s olarak kaydedilecek</string>
 </resources>

@@ -1332,4 +1332,8 @@
     <string name="zip_big">Too large for one ZIP (4 GB limit)</string>
     <string name="zip_failed">Could not create the ZIP</string>
     <string name="zip_short">Compress</string>
+    <string name="zip_needed">Password needed</string>
+    <string name="zip_wrong">Wrong password</string>
+    <string name="zip_space">Not enough free space</string>
+    <string name="zip_exists">Name taken. It will be saved as %1$s</string>
 </resources>

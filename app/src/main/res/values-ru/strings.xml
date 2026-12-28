@@ -1382,4 +1382,8 @@
     <string name="zip_big">Слишком большой объём (не более 4 ГБ)</string>
     <string name="zip_failed">Не удалось создать ZIP</string>
     <string name="zip_short">Сжать</string>
+    <string name="zip_needed">Нужен пароль</string>
+    <string name="zip_wrong">Неверный пароль</string>
+    <string name="zip_space">Недостаточно места</string>
+    <string name="zip_exists">Имя занято. Сохранится как %1$s</string>
 </resources>

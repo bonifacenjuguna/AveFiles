@@ -8,6 +8,8 @@ import java.util.zip.ZipFile
 data class ZipItem(val name: String, val size: Long, val isFolder: Boolean)
 
 object Zips {
+    private class Part(val name: String, val size: Long, val isDirectory: Boolean, val open: () -> java.io.InputStream)
+
     /**
      * Opens a zip whatever its names are written in. Older Windows stores them in the
      * local code page without saying so, which fails or shows broken letters when read
@@ -35,7 +37,7 @@ object Zips {
         return Legacy.charset(name) ?: Charsets.ISO_8859_1
     }
 
-    fun list(zip: File): List<ZipItem> = open(zip).use { file ->
+    fun list(zip: File): List<ZipItem> = if (ZipLock.locked(zip)) ZipLock.items(zip).map { ZipItem(it.name, it.size, it.folder) } else open(zip).use { file ->
         file.entries().asSequence().map { ZipItem(it.name, it.size.coerceAtLeast(0L), it.isDirectory) }.toList()
     }
 
@@ -43,10 +45,11 @@ object Zips {
      * Unpacks into a new folder beside the archive and never overwrites. A failed or
      * cancelled run removes that folder, so no half-written files remain.
      */
-    fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit, unnamed: String = "Extracted"): List<File> {
+    fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit, unnamed: String = "Extracted", password: CharArray? = null): List<File> {
         val parent = zip.absoluteFile.parentFile ?: throw IOException("No parent folder")
-        open(zip).use { file ->
-            val entries = file.entries().asSequence().toList()
+        (if (password == null) open(zip) else null).use { file ->
+            val entries = if (file == null) ZipLock.items(zip).map { item -> Part(item.name, item.size, item.folder) { ZipLock.open(zip, item, password) } }
+            else file.entries().asSequence().map { e -> Part(e.name, e.size, e.isDirectory) { file.getInputStream(e) } }.toList()
             val total = entries.sumOf { it.size.coerceAtLeast(0L) }.coerceAtLeast(1L)
             if (total > parent.usableSpace) throw IOException("Not enough space")
             val target = FileNames.free(parent, zip.name.substringBeforeLast('.').ifEmpty { unnamed }, true)
@@ -67,7 +70,7 @@ object Zips {
                         continue
                     }
                     out.parentFile?.mkdirs()
-                    file.getInputStream(entry).use { input ->
+                    entry.open().use { input ->
                         out.outputStream().use { output ->
                             while (true) {
                                 if (cancelled()) return emptyList()

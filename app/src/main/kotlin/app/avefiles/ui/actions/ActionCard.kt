@@ -77,6 +77,7 @@ fun ActionCard(title: String, subtitle: String, lead: @Composable () -> Unit, ac
 @Composable
 fun FileCard(model: AveFilesViewModel) {
     model.archive?.let { ArchivePage(model, it) }
+    model.unlocking?.let { app.avefiles.ui.screens.UnlockZip(model, it) }
     model.zipping?.let { app.avefiles.ui.screens.MakeZipScreen(model, it) { model.zipping = null } }
     val path = model.quick ?: return
     val context = LocalContext.current

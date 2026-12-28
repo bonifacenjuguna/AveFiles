@@ -1342,4 +1342,8 @@
     <string name="zip_big">एक ZIP के लिए बहुत बड़ा (सीमा 4 GB)</string>
     <string name="zip_failed">ZIP नहीं बन सकी</string>
     <string name="zip_short">संपीड़ित</string>
+    <string name="zip_needed">पासवर्ड चाहिए</string>
+    <string name="zip_wrong">गलत पासवर्ड</string>
+    <string name="zip_space">पर्याप्त खाली जगह नहीं</string>
+    <string name="zip_exists">नाम मौजूद है। %1$s नाम से सहेजेंगे</string>
 </resources>

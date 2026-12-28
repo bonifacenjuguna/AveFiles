@@ -18,6 +18,7 @@ import javax.crypto.spec.SecretKeySpec
 object ZipMaker {
     class Entry(val file: File, val name: String)
     class TooBig : Exception()
+    private val packedAlready = "jpg jpeg png gif webp heic mp4 mkv webm mov mp3 m4a aac ogg flac zip rar 7z gz xz apk docx xlsx pptx".split(' ').toSet()
 
     /** Everything under [roots], named from each root down. Two roots with one name are both kept. */
     fun collect(roots: List<File>, hidden: Boolean): List<Entry> {
@@ -42,17 +43,27 @@ object ZipMaker {
     private fun le(size: Int, fill: ByteBuffer.() -> Unit): ByteArray =
         ByteBuffer.allocate(size).order(ByteOrder.LITTLE_ENDIAN).apply(fill).array()
 
-    private class Aes(password: CharArray, salt: ByteArray) {
-        private val key = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1").generateSecret(PBEKeySpec(password, salt, 1000, 528)).encoded
-        private val cipher = Cipher.getInstance("AES/ECB/NoPadding").apply { init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, 0, 32, "AES")) }
-        val mac: Mac = Mac.getInstance("HmacSHA1").apply { init(SecretKeySpec(key, 32, 32, "HmacSHA1")) }
-        val check = key.copyOfRange(64, 66)
+    internal class Aes(password: CharArray, salt: ByteArray, private val size: Int = 32) {
+        private val key = SecretKeyFactory.getInstance("PBKDF2WithHmacSHA1").generateSecret(PBEKeySpec(password, salt, 1000, (size * 2 + 2) * 8)).encoded
+        private val cipher = Cipher.getInstance("AES/ECB/NoPadding").apply { init(Cipher.ENCRYPT_MODE, SecretKeySpec(key, 0, size, "AES")) }
+        val mac: Mac = Mac.getInstance("HmacSHA1").apply { init(SecretKeySpec(key, size, size, "HmacSHA1")) }
+        val check = key.copyOfRange(size * 2, size * 2 + 2)
         private val counter = ByteArray(16)
         private var pad = ByteArray(16)
         private var used = 16
 
         fun seal(data: ByteArray, length: Int) {
-            for (i in 0 until length) {
+            xor(data, 0, length)
+            mac.update(data, 0, length)
+        }
+
+        fun unseal(data: ByteArray, off: Int, length: Int) {
+            mac.update(data, off, length)
+            xor(data, off, length)
+        }
+
+        private fun xor(data: ByteArray, off: Int, length: Int) {
+            for (i in off until off + length) {
                 if (used == 16) {
                     var c = 0
                     while (++counter[c] == 0.toByte()) c++
@@ -61,7 +72,6 @@ object ZipMaker {
                 }
                 data[i] = (data[i].toInt() xor pad[used++].toInt()).toByte()
             }
-            mac.update(data, 0, length)
         }
     }
 
@@ -79,7 +89,7 @@ object ZipMaker {
                 val folder = entry.name.endsWith("/")
                 val name = entry.name.toByteArray(Charsets.UTF_8)
                 val secret = password != null && !folder
-                val inner = if (folder || level == 0) 0 else 8
+                val inner = if (folder || level == 0 || entry.file.extension.lowercase() in packedAlready) 0 else 8
                 val method = if (secret) 99 else inner
                 val flags = 0x800 or (if (secret) 1 else 0)
                 val t = Calendar.getInstance().apply { timeInMillis = entry.file.lastModified() }

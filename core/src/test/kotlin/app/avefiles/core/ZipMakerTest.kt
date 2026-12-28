@@ -5,6 +5,7 @@ import java.nio.file.Files
 import java.util.zip.ZipFile
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class ZipMakerTest {
@@ -19,6 +20,11 @@ class ZipMakerTest {
         val locked = File(root, "locked.zip")
         ZipMaker.write(locked, entries, 0, "secret".toCharArray())
         assertFalse(locked.readText(Charsets.ISO_8859_1).contains("hello"))
+        assertTrue(ZipLock.accepts(locked, "secret".toCharArray()))
+        assertFalse(ZipLock.accepts(locked, "wrong".toCharArray()))
+        ZipMaker.write(locked, entries, 9, "secret".toCharArray())
+        val item = ZipLock.items(locked).first { !it.folder }
+        assertEquals("hello hello hello", ZipLock.open(locked, item, "secret".toCharArray()).reader().readText())
         root.deleteRecursively()
     }
 }
