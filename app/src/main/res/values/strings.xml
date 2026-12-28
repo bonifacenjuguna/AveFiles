@@ -1370,4 +1370,19 @@
     <string name="tg_days_365">Last year</string>
     <string name="tg_in">In %1$s</string>
     <string name="tg_hint">Tip: type .pdf to find one file type</string>
+    <string name="sw_title">Swipe clean-up</string>
+    <string name="sw_pick">Choose a folder</string>
+    <string name="sw_start">Sort files here: %1$d</string>
+    <string name="sw_keep">Keep</string>
+    <string name="sw_position">File %1$d / %2$d</string>
+    <string name="sw_to_free">To free</string>
+    <string name="sw_checked">Checked: %1$d</string>
+    <string name="sw_trashed">Trashed: %1$d</string>
+    <string name="sw_kept">Kept: %1$d</string>
+    <string name="sw_free_now">Free space now</string>
+    <string name="sw_confirm">Tap again to delete for good</string>
+    <string name="sw_done">All sorted</string>
+    <string name="sw_failed">Could not move this file to Trash</string>
+    <string name="sw_again">Another folder</string>
+    <string name="sw_finish">Finish now</string>
 </resources>

@@ -1400,4 +1400,19 @@
     <string name="tg_days_365">Último año</string>
     <string name="tg_in">En %1$s</string>
     <string name="tg_hint">Consejo: escribe .pdf para buscar un tipo de archivo</string>
+    <string name="sw_title">Limpieza deslizando</string>
+    <string name="sw_pick">Elige una carpeta</string>
+    <string name="sw_start">Ordenar archivos de aquí: %1$d</string>
+    <string name="sw_keep">Conservar</string>
+    <string name="sw_position">Archivo %1$d / %2$d</string>
+    <string name="sw_to_free">Por liberar</string>
+    <string name="sw_checked">Revisados: %1$d</string>
+    <string name="sw_trashed">A la papelera: %1$d</string>
+    <string name="sw_kept">Conservados: %1$d</string>
+    <string name="sw_free_now">Liberar espacio ahora</string>
+    <string name="sw_confirm">Toca otra vez para borrar para siempre</string>
+    <string name="sw_done">Todo ordenado</string>
+    <string name="sw_failed">No se pudo mover este archivo a la papelera</string>
+    <string name="sw_again">Otra carpeta</string>
+    <string name="sw_finish">Terminar ahora</string>
 </resources>

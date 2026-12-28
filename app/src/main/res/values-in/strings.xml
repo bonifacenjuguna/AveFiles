@@ -1366,4 +1366,19 @@
     <string name="tg_days_365">Setahun terakhir</string>
     <string name="tg_in">Di %1$s</string>
     <string name="tg_hint">Tips: ketik .pdf untuk mencari satu jenis file</string>
+    <string name="sw_title">Bersihkan dengan geser</string>
+    <string name="sw_pick">Pilih folder</string>
+    <string name="sw_start">Pilah file di sini: %1$d</string>
+    <string name="sw_keep">Pertahankan</string>
+    <string name="sw_position">File ke-%1$d dari %2$d</string>
+    <string name="sw_to_free">Akan dibebaskan</string>
+    <string name="sw_checked">Diperiksa: %1$d</string>
+    <string name="sw_trashed">Ke Sampah: %1$d</string>
+    <string name="sw_kept">Disimpan: %1$d</string>
+    <string name="sw_free_now">Kosongkan ruang sekarang</string>
+    <string name="sw_confirm">Ketuk lagi untuk menghapus permanen</string>
+    <string name="sw_done">Semua sudah dipilah</string>
+    <string name="sw_failed">File ini tidak bisa dipindahkan ke Sampah</string>
+    <string name="sw_again">Folder lain</string>
+    <string name="sw_finish">Selesai sekarang</string>
 </resources>

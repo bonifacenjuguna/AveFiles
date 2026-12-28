@@ -48,6 +48,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var choosingSong by remember { mutableStateOf(false) }
     var studio by remember { mutableStateOf("") }
     var choosingVideo by remember { mutableStateOf(false) }
+    var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     fun storage(page: StoragePage) {
         model.select(Tab.STORAGE)
@@ -62,6 +63,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
+        ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.sw_title), Glyphs.Swipe) { swiping = true },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.fr_title), Glyphs.FolderSize) { rulesOpen = true },
@@ -69,6 +71,10 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
+    if (swiping) {
+        SwipeClean(model) { swiping = false }
+        return
+    }
     if (rulesOpen) {
         FolderRulesScreen(model) { rulesOpen = false }
         return

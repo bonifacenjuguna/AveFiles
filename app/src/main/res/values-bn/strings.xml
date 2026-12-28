@@ -1369,4 +1369,19 @@
     <string name="tg_days_365">গত এক বছর</string>
     <string name="tg_in">%1$s-এর ভেতরে</string>
     <string name="tg_hint">পরামর্শ: এক ধরনের ফাইল খুঁজতে .pdf লিখুন</string>
+    <string name="sw_title">সোয়াইপ করে পরিষ্কার</string>
+    <string name="sw_pick">একটি ফোল্ডার বেছে নিন</string>
+    <string name="sw_start">এখানকার ফাইল বাছাই: %1$d</string>
+    <string name="sw_keep">রাখুন</string>
+    <string name="sw_position">ফাইল %1$d / %2$d</string>
+    <string name="sw_to_free">খালি হবে</string>
+    <string name="sw_checked">দেখা হয়েছে: %1$d</string>
+    <string name="sw_trashed">ট্র্যাশে গেছে: %1$d</string>
+    <string name="sw_kept">রাখা হয়েছে: %1$d</string>
+    <string name="sw_free_now">এখনই জায়গা খালি করুন</string>
+    <string name="sw_confirm">স্থায়ীভাবে মুছতে আবার ট্যাপ করুন</string>
+    <string name="sw_done">সব বাছাই শেষ</string>
+    <string name="sw_failed">ফাইলটি ট্র্যাশে সরানো যায়নি</string>
+    <string name="sw_again">অন্য ফোল্ডার</string>
+    <string name="sw_finish">এখন শেষ করুন</string>
 </resources>

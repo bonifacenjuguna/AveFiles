@@ -1369,4 +1369,19 @@
     <string name="tg_days_365">Son bir yıl</string>
     <string name="tg_in">Klasör: %1$s</string>
     <string name="tg_hint">İpucu: tek bir dosya türünü bulmak için .pdf yazın</string>
+    <string name="sw_title">Kaydırarak temizle</string>
+    <string name="sw_pick">Bir klasör seçin</string>
+    <string name="sw_start">Buradaki dosyaları ayıkla: %1$d</string>
+    <string name="sw_keep">Tut</string>
+    <string name="sw_position">Dosya %1$d / %2$d</string>
+    <string name="sw_to_free">Açılacak alan</string>
+    <string name="sw_checked">Bakılan: %1$d</string>
+    <string name="sw_trashed">Çöpe atılan: %1$d</string>
+    <string name="sw_kept">Tutulan: %1$d</string>
+    <string name="sw_free_now">Alanı şimdi boşalt</string>
+    <string name="sw_confirm">Kalıcı silmek için tekrar dokunun</string>
+    <string name="sw_done">Hepsi ayıklandı</string>
+    <string name="sw_failed">Bu dosya çöp kutusuna taşınamadı</string>
+    <string name="sw_again">Başka klasör</string>
+    <string name="sw_finish">Şimdi bitir</string>
 </resources>

@@ -1380,4 +1380,19 @@
     <string name="tg_days_365">पिछला साल</string>
     <string name="tg_in">%1$s में</string>
     <string name="tg_hint">सुझाव: एक तरह की फ़ाइल खोजने के लिए .pdf लिखें</string>
+    <string name="sw_title">स्वाइप से सफ़ाई</string>
+    <string name="sw_pick">कोई फ़ोल्डर चुनें</string>
+    <string name="sw_start">यहाँ की फ़ाइलें छाँटें: %1$d</string>
+    <string name="sw_keep">रखें</string>
+    <string name="sw_position">फ़ाइल %1$d / %2$d</string>
+    <string name="sw_to_free">खाली होगा</string>
+    <string name="sw_checked">जाँची गईं: %1$d</string>
+    <string name="sw_trashed">ट्रैश में: %1$d</string>
+    <string name="sw_kept">रखी गईं: %1$d</string>
+    <string name="sw_free_now">अभी जगह खाली करें</string>
+    <string name="sw_confirm">हमेशा के लिए हटाने को फिर टैप करें</string>
+    <string name="sw_done">छँटाई पूरी</string>
+    <string name="sw_failed">यह फ़ाइल ट्रैश में नहीं जा सकी</string>
+    <string name="sw_again">दूसरा फ़ोल्डर</string>
+    <string name="sw_finish">अभी खत्म करें</string>
 </resources>

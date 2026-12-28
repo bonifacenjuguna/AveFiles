@@ -9,6 +9,14 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.69.0
+
+- [ ] Swipe left, right and fling; a short drag springs back; back gesture still works
+- [ ] Undo after keep and after trash, also from the end screen
+- [ ] Trashed files appear in Trash; Free space now needs two taps
+- [ ] Photo, video, PDF, very long name; rotate and switch tabs mid-sort
+- [ ] Memory card folder, largest font, one other language
+
 ## Phone checklist for 1.68.0
 
 - [ ] Tag two files and a folder; dots show in the list and grid

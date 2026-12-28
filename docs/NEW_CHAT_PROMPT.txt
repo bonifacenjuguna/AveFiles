@@ -1,7 +1,6 @@
-1.68.0 (tags and saved searches) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds and phone-check the 1.68.0 list in docs/QUALITY.md. Then, only when the owner says go: 1.68.1 backup and restore (settings, favourites, playlists, tags and saved searches from data/TagStore.kt, folder rules; preview, then merge or replace; list files not found), then 1.68.2 storage history (record sizes by category on app open, weekly and monthly change, biggest new files, link to clean up). Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
+Read docs/HANDOFF.md first. Current version: 1.69.0.
+1.69.0 (Swipe clean-up) and 1.68.0 (tags) are delivered, not yet compiled or tried on a phone. Fix what CI finds, then phone-check the lists in docs/QUALITY.md.
+Then, only when the owner says go: backup and restore (settings, favourites, playlists, tags, saved searches, folder rules; preview, then merge or replace; list files not found), then storage history (sizes by category on app open, weekly and monthly change, biggest new files, link to clean up).
+Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
 
-Current version: 1.68.0
-
-## Translation rule (applies to every change)
-
-Any new or changed UI, tool, message or feature must add its text to `values/strings.xml` and to **every** full translation in the same change. Never type visible text into Kotlin. Run `python3 tools/check_translations.py` before finishing. See `docs/TRANSLATING.md`.
+Translation rule: new visible text goes in values/strings.xml and every full translation; run python3 tools/check_translations.py.

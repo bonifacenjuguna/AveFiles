@@ -1420,4 +1420,19 @@
     <string name="tg_days_365">За год</string>
     <string name="tg_in">В папке: %1$s</string>
     <string name="tg_hint">Совет: введите .pdf, чтобы найти файлы одного типа</string>
+    <string name="sw_title">Разбор свайпом</string>
+    <string name="sw_pick">Выберите папку</string>
+    <string name="sw_start">Разобрать файлы здесь: %1$d</string>
+    <string name="sw_keep">Оставить</string>
+    <string name="sw_position">Файл %1$d / %2$d</string>
+    <string name="sw_to_free">Можно освободить</string>
+    <string name="sw_checked">Просмотрено: %1$d</string>
+    <string name="sw_trashed">В корзину: %1$d</string>
+    <string name="sw_kept">Оставлено: %1$d</string>
+    <string name="sw_free_now">Освободить место сейчас</string>
+    <string name="sw_confirm">Нажмите ещё раз, чтобы удалить навсегда</string>
+    <string name="sw_done">Всё разобрано</string>
+    <string name="sw_failed">Не удалось переместить файл в корзину</string>
+    <string name="sw_again">Другая папка</string>
+    <string name="sw_finish">Закончить сейчас</string>
 </resources>

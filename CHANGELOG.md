@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.69.0]
+
+- Added: Swipe clean-up under Tools. Swipe left to trash, right to keep, with Undo and the space to free.
+- Not yet compiled or tested on a phone.
+
 ## [1.68.0]
 
 - Added: coloured tags for files and folders, from the selection menu, file menus, viewers, players and Details.
