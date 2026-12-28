@@ -28,6 +28,8 @@ import app.avefiles.ui.icons.Glyphs
 import kotlinx.coroutines.delay
 
 private var notice by mutableStateOf<String?>(null)
+/** "Connected to OTG drive" and the like, for a few seconds. */
+internal val deviceNotice: String? get() = notice
 private fun title(volume: Volume) = if (volume.usb) Words.of(R.string.otg_drive) else Words.of(R.string.m_65_memory_card)
 private fun icon(volume: Volume) = if (volume.usb) Glyphs.Usb else Glyphs.SdCard
 
@@ -69,7 +71,7 @@ internal fun DeviceCards(model: AveFilesViewModel) {
             pair.forEach { volume ->
                 Column(
                     Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(colors.surfaceContainerLow)
-                        .clickable { model.browse(volume.path) }.padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
+                        .clickable { model.browse(volume.path) }.padding(start = 18.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(icon(volume), null, tint = colors.primary)
@@ -81,7 +83,7 @@ internal fun DeviceCards(model: AveFilesViewModel) {
                             )
                         }
                     }
-                    LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).height(3.dp))
+                    LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp).height(3.dp))
                     // Uses the whole tile width, so the total is never cut short.
                     Text(Words.of(R.string.free_of, Formatter.formatFileSize(context, volume.total)), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                 }
@@ -89,8 +91,6 @@ internal fun DeviceCards(model: AveFilesViewModel) {
             if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
-    // Connection messages are sentences, so they get the full width instead of a tile.
-    notice?.let { Text(it, color = colors.primary, style = MaterialTheme.typography.labelMedium) }
 }
 
 /** Marks a file in a list that lives on a drive or card. */

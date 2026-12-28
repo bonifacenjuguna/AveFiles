@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.6
+
+- [ ] Connect and remove a drive: the bottom bar keeps its size and nothing jumps
+- [ ] Large text and a small screen: Home scrolls above the bar
+
 ## Phone checklist for 1.73.5
 
 - [ ] One drive, then a drive and a card: tiles sit two to a row, nothing cut off, also in Russian and with large text

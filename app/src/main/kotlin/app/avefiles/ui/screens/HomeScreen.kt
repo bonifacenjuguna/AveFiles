@@ -91,11 +91,17 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         }
         val top: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         if (model.hasAccess == false) AccessBeacon(rememberAccessRequest(model), Modifier.height(232.dp))
-        else Row(Modifier.fillMaxWidth().height(272.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        else Row(Modifier.fillMaxWidth().height(246.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             StorageRing(model)
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
-                Text(stringResource(R.string.recent), style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant)
-                RecentDeck(model, Modifier.height(244.dp).fillMaxWidth())
+                // A drive coming or going is announced here, so nothing below moves.
+                val news = deviceNotice
+                Text(
+                    news ?: stringResource(R.string.recent), Modifier.height(20.dp), maxLines = 1,
+                    style = if (news != null) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
+                    color = if (news != null) colors.primary else colors.onSurfaceVariant,
+                )
+                RecentDeck(model, Modifier.height(224.dp).fillMaxWidth())
             }
         }
         Preview(model)
@@ -136,9 +142,11 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), content = tiles)
             }
         } else {
-            top()
-            tiles()
-            Spacer(Modifier.weight(1f))
+            // The dock is measured first and keeps its size; on a short screen the content scrolls.
+            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
+                top()
+                tiles()
+            }
         }
         Dock(wrap = true, modifier = Modifier.align(Alignment.CenterHorizontally), items = listOf(
             DockItem(Glyphs.Browse, R.string.tab_browse) { model.select(Tab.BROWSE) },

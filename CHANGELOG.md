@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.6]
+
+- Fixed: the bottom bar on Home was squashed when a drive was connected.
+- Changed: storage circle and recent files are a little higher and shorter; the drive message shows above Recent files.
+- Not yet tested on a phone.
+
 ## [1.73.5]
 
 - Changed: drives and memory cards on Home are half-width tiles, two to a row, without the arrow.
