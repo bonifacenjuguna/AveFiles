@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.0-alpha
+
+- [ ] `assembleRelease` finishes and `apksigner verify` accepts the APK
+- [ ] The release APK installs beside the debug one
+- [ ] Release build only (it is shrunk): PDF viewer and tools, video editor export, MP3 export, editor drafts reopen, drives on Home
+
 ## Phone checklist for 1.74.0-beta
 
 - [x] Hold to delete is white and fills red in Black and Light; letting go early does nothing

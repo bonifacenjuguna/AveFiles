@@ -31,6 +31,22 @@ setx JAVA_HOME "C:\Program Files\Android\Android Studio\jbr"
 .\gradlew.bat :app:assembleDebug
 ```
 
+## Signed release build
+
+Make the key once. It asks for a password and writes `release.jks` and `keystore.properties` into `.avefiles` in your user folder:
+
+```powershell
+powershell -ExecutionPolicy Bypass -File tools\make_key.ps1
+```
+
+Then build:
+
+```powershell
+.\gradlew.bat :app:assembleRelease
+```
+
+The APK is in `app\build\outputs\apk\release`. Back up the whole `.avefiles` folder: without that key and password you cannot update the app. CI and the GitHub release still build the debug APK.
+
 ## Put it on the phone
 
 Turn on Developer options and USB debugging, connect the cable, then run `.\gradlew.bat :app:installDebug`. Or copy the APK to the phone and open it.

@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.74.0-beta
+Current version: 1.75.0-alpha
 Last reviewed: 2026-12-28
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [~] 1.75.0-alpha: release signing (not yet built)
 - [x] 1.74.0-beta: red hold-to-delete, access list, drag feel, credits (checked on phone)
 - [x] 1.73.6-beta: Home spacing and dock fix (checked on phone)
 - [x] 1.73.5-beta: drive tiles on Home, two to a row (checked on phone)

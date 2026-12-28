@@ -6,7 +6,7 @@ Every delivery includes:
 
 1. Full project zip (and a patch zip from 0.2-beta on).
 2. Commit subject, commit description and tag, each in its own separate text block, plain text only, never as git or PowerShell commands.
-3. ROADMAP.md ticked, CHANGELOG.md updated, version raised (always ending in -beta) in `app/build.gradle.kts` (`versionName` and `versionCode`).
+3. ROADMAP.md ticked, CHANGELOG.md updated, version raised (ending in -beta unless the owner names another suffix) in `app/build.gradle.kts` (`versionName` and `versionCode`).
 4. docs/NEW_CHAT_PROMPT.txt rewritten for the next step.
 5. An honest note of what was tested and what was not.
 

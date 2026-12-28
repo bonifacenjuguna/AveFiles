@@ -1,7 +1,14 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.compose.compiler)
 }
+
+// The release key lives outside the project (tools/make_key.ps1), so zips and Git never carry it.
+// Without it, debug builds work as before and the release APK is left unsigned.
+val signingFile = File(System.getProperty("user.home"), ".avefiles/keystore.properties")
+val signing = Properties().apply { if (signingFile.isFile) signingFile.reader().use { load(it) } }
 
 android {
     namespace = "app.avefiles"
@@ -15,13 +22,22 @@ android {
         applicationId = "app.avefiles"
         minSdk = 26
         targetSdk = 36
-        versionCode = 128
-        versionName = "1.74.0-beta"
+        versionCode = 129
+        versionName = "1.75.0-alpha"
         if (file("src/main/cpp/lame").exists()) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
     // MP3 is built only when LAME's source is in src/main/cpp/lame.
     if (file("src/main/cpp/lame").exists()) externalNativeBuild { cmake { path = file("src/main/cpp/CMakeLists.txt") } }
+
+    signingConfigs {
+        if (signingFile.isFile) create("release") {
+            storeFile = signingFile.parentFile.resolve(signing.getProperty("storeFile"))
+            storePassword = signing.getProperty("storePassword")
+            keyAlias = signing.getProperty("keyAlias")
+            keyPassword = signing.getProperty("keyPassword")
+        }
+    }
 
     buildTypes {
         debug {
@@ -29,6 +45,7 @@ android {
             applicationIdSuffix = ".debug"
         }
         release {
+            signingConfig = signingConfigs.findByName("release")
             isMinifyEnabled = true
             isShrinkResources = true
             proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")

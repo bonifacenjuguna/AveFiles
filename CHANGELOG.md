@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.0-alpha]
+
+- Added: release signing. The key and its passwords are read from `.avefiles` in your user folder, never from the project.
+- Added: `tools/make_key.ps1` creates the key and its settings file.
+- Changed: the Release workflow marks alpha tags as pre-releases.
+- Not yet built or tested.
+
 ## [1.74.0-beta]
 
 - Changed: hold to delete is white and fills with pure red. Delete buttons that act on one tap are red.

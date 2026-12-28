@@ -1,6 +1,6 @@
-Read docs/HANDOFF.md first. Current version: 1.74.0-beta.
-1.74.0-beta (red hold-to-delete, access list, drag feel, credits) is delivered and marked phone-checked. First fix any CI errors.
-Every version carries -beta.
+Read docs/HANDOFF.md first. Current version: 1.75.0-alpha.
+1.75.0-alpha (release signing, tools/make_key.ps1) is delivered and not yet built. First fix any CI or assembleRelease errors.
+Every version carries -beta, except 1.75.0-alpha, which the owner asked for.
 Then, only when the owner says go: backup and restore, then storage history.
 Older open items: password ZIP from the three-dots menu, delete-rule confirmation.
 
