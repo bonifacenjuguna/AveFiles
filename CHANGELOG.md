@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.70.1]
+
+- Fixed: tapping a file in Swipe clean-up opens it inside AveFiles, not in another app.
+- Fixed: Free space now stays on the summary and shows what was freed, with no late message in Trash.
+- Fixed: files deleted or renamed while open leave the queue; folders show a loading line.
+- Not yet tested on a phone.
+
 ## [1.70.0]
 
 - Added: Swipe clean-up: swipe up to skip for now, sort order, kept files are remembered, screen stays on, TalkBack actions.

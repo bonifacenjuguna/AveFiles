@@ -1382,4 +1382,5 @@
     <string name="sw_again">Folder lain</string>
     <string name="sw_finish">Selesai sekarang</string>
     <string name="sw_show_kept">Tampilkan lagi yang disimpan: %1$d</string>
+    <string name="sw_freed">Sudah dibebaskan</string>
 </resources>

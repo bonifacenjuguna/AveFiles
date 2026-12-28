@@ -1336,4 +1336,5 @@
     <string name="sw_again">Outra pasta</string>
     <string name="sw_finish">Concluir agora</string>
     <string name="sw_show_kept">Rever arquivos mantidos: %1$d</string>
+    <string name="sw_freed">Liberado</string>
 </resources>

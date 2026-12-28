@@ -1365,4 +1365,5 @@
     <string name="sw_again">其他文件夹</string>
     <string name="sw_finish">现在结束</string>
     <string name="sw_show_kept">重新显示已保留文件：%1$d</string>
+    <string name="sw_freed">已释放</string>
 </resources>

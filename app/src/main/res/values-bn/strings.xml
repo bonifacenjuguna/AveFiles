@@ -1385,4 +1385,5 @@
     <string name="sw_again">অন্য ফোল্ডার</string>
     <string name="sw_finish">এখন শেষ করুন</string>
     <string name="sw_show_kept">রাখা ফাইল আবার দেখান: %1$d</string>
+    <string name="sw_freed">খালি হয়েছে</string>
 </resources>

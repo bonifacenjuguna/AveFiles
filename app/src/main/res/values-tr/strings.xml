@@ -1385,4 +1385,5 @@
     <string name="sw_again">Başka klasör</string>
     <string name="sw_finish">Şimdi bitir</string>
     <string name="sw_show_kept">Tutulanları yeniden göster: %1$d</string>
+    <string name="sw_freed">Açılan alan</string>
 </resources>

@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.70.1
+
+- [ ] Tap a photo, video, PDF and song: opens in AveFiles, Back returns to the same card
+- [ ] Delete a file from the viewer: the next card appears
+- [ ] Free space now shows Freed; Trash shows no old message
+
 ## Phone checklist for 1.70.0
 
 - [ ] Swipe up skips; the file returns at the end; Undo brings it from above

@@ -1,6 +1,6 @@
 # AveFiles Roadmap
 
-Current version: 1.70.0
+Current version: 1.70.1
 Last reviewed: 2026-12-24 (from the source code; not compiled or run)
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
@@ -10,6 +10,9 @@ Milestones name **what** gets built. The app version (in `app/build.gradle.kts`)
 ## You are here
 
 The core file manager is largely written. A UI redesign followed, and it is the look to keep. Audio is written; 1.18.0 needs CI and a phone test.
+
+## 1.70.1
+- [x] Swipe clean-up final touches (needs CI and phone test)
 
 ## 1.70.0
 - [x] Swipe clean-up: skip, sort order, kept memory, transitions (needs CI, phone test and native review)

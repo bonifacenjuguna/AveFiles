@@ -48,7 +48,7 @@ import app.avefiles.core.Letters
 import app.avefiles.core.Trash
 import app.avefiles.core.Trashed
 import app.avefiles.data.TagStore
-import app.avefiles.data.openWithAnotherApp
+import app.avefiles.ui.openFile
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.theme.Motion
@@ -75,10 +75,13 @@ private object Sorting {
     var done by mutableStateOf(emptyList<Decision>())
     var finished by mutableStateOf(false)
 
+    /** Set once the person asked to delete for good; [freed] follows when it is done. */
+    var purging by mutableStateOf(false)
+    var freed by mutableStateOf<Long?>(null)
     var order by mutableIntStateOf(0)
     var browse by mutableStateOf<File?>(null)
 
-    fun reset() { folder = null; files = emptyList(); done = emptyList(); finished = false }
+    fun reset() { folder = null; files = emptyList(); done = emptyList(); finished = false; purging = false; freed = null }
 }
 
 private fun sizeText(bytes: Long) = Format.size(bytes, Words.locale())
@@ -171,6 +174,21 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
         }
     }
 
+    // A file deleted or renamed in the viewer leaves the queue.
+    LaunchedEffect(model.revision) {
+        val seen = Sorting.done.size
+        Sorting.files = Sorting.files.take(seen) + Sorting.files.drop(seen).filter { File(it.path).exists() }
+    }
+
+    // Announced here, so the Trash page does not report it again later.
+    LaunchedEffect(model.trashDone) {
+        val result = model.trashDone ?: return@LaunchedEffect
+        if (Sorting.purging) {
+            Sorting.freed = result.bytes
+            model.trashDone = null
+        }
+    }
+
     BackHandler { if (Sorting.folder == null) leave() else Sorting.reset() }
 
     Surface(Modifier.fillMaxSize()) {
@@ -189,7 +207,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
             2 -> Page(
                 stringResource(R.string.sw_done), ::leave, below = if (model.player.current != null) 96 else 16,
                 actions = {
-                    if (Sorting.done.isNotEmpty()) Circle(Glyphs.Undo, stringResource(R.string.undo), enabled = !busy) { undo() }
+                    if (Sorting.done.isNotEmpty() && !Sorting.purging) Circle(Glyphs.Undo, stringResource(R.string.undo), enabled = !busy) { undo() }
                     Circle(Glyphs.Folder, stringResource(R.string.sw_again)) { Sorting.reset() }
                 },
             ) {
@@ -197,21 +215,21 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                     var sure by remember { mutableStateOf(false) }
                     val count = remember { Animatable(0f) }
                     LaunchedEffect(bytes) { if (calm) count.snapTo(bytes.toFloat()) else count.animateTo(bytes.toFloat(), Motion.smooth()) }
-                    Text(sizeText(if (count.isRunning) count.value.toLong() else bytes), style = MaterialTheme.typography.displayLarge)
-                    Text(stringResource(R.string.sw_to_free), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    Text(sizeText(Sorting.freed ?: if (count.isRunning) count.value.toLong() else bytes), style = MaterialTheme.typography.displayLarge)
+                    Text(stringResource(if (Sorting.freed != null) R.string.sw_freed else R.string.sw_to_free), color = MaterialTheme.colorScheme.onSurfaceVariant)
                     Spacer(Modifier.height(32.dp))
                     listOf(
                         R.string.sw_checked to Sorting.done.count { it.act != Act.LATER },
                         R.string.sw_trashed to binned.size,
                         R.string.sw_kept to Sorting.done.count { it.act == Act.KEEP },
                     ).forEach { (label, count) -> Text(Words.of(label, count), Modifier.padding(4.dp), style = MaterialTheme.typography.titleMedium) }
-                    if (binned.isNotEmpty()) {
+                    if (binned.isNotEmpty() && !Sorting.purging) {
                         Spacer(Modifier.height(32.dp))
                         // Two taps, because this cannot be undone.
                         Button({
-                            if (!sure) sure = true else {
+                            if (!sure) sure = true else if (model.busy == null) {
+                                Sorting.purging = true
                                 model.purge(binned.map { it.copy(size = it.item.length()) })
-                                leave()
                             }
                         }) { Text(stringResource(if (sure) R.string.sw_confirm else R.string.sw_free_now)) }
                     }
@@ -331,7 +349,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                                 },
                             horizontalAlignment = Alignment.CenterHorizontally,
                         ) {
-                            Box(Modifier.weight(1f).fillMaxWidth().clickable { openWithAnotherApp(context, file) }, Alignment.Center) {
+                            Box(Modifier.weight(1f).fillMaxWidth().clickable { model.openFile(file) }, Alignment.Center) {
                                 Thumb(file, Modifier.fillMaxSize(), max = 1440, fit = ContentScale.Fit)
                                 val x = offset.value.x / line
                                 val up = -offset.value.y / line
@@ -373,6 +391,7 @@ private fun FolderChoice(close: () -> Unit, keptMarks: () -> Set<String>, forget
     fun up() { if (folder == root) close() else folder = folder.parentFile ?: root }
     BackHandler { up() }
     Page(stringResource(R.string.sw_title), ::up, subtitle = if (folder == root) stringResource(R.string.sw_pick) else folder.name, below = 96) {
+        if (content == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 24.dp))
         LazyColumn(Modifier.weight(1f)) {
             items(content?.first.orEmpty(), key = { it.path }) { f ->
                 ListItem({ Text(f.name) }, Modifier.clickable { folder = f }, leadingContent = { Icon(Glyphs.Folder, null) })
