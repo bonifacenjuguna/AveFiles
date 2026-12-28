@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.72.1]
+
+- Fixed: leaving a folder while a file was moving, undoing a skip and a list refresh mid-move could upset the Swipe clean-up queue.
+- Fixed: sorting the top level of phone storage showed "0" as the title.
+- Not yet compiled or tested on a phone.
+
 ## [1.72.0]
 
 - Changed: Export is solid white with black text, with no gradient.

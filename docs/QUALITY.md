@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.72.1
+
+- [ ] Swipe then press Back at once; open another folder: count starts from 1
+- [ ] Skip, delete that file from the viewer, Undo
+- [ ] Sort the top level of storage: title says Internal storage
+- [ ] Export each editor with no edits, in another format
+
 ## Phone checklist for 1.72.0
 
 - [ ] Video: left drag shows yellow light, right drag blue volume, same spot; switch quickly between them

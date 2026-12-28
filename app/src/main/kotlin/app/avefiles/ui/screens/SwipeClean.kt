@@ -121,6 +121,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
         busy = true
         failed = false
         // The model's scope: leaving the page must not lose track of a file already moved.
+        val session = Sorting.folder
         model.viewModelScope.launch {
             val there = File(target.path).exists()
             val entry = if (act != Act.TRASH || !there) null else withContext(Dispatchers.IO) {
@@ -130,6 +131,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
             }
             from = Offset.Zero
             when {
+                Sorting.folder != session -> Unit
                 // Removed by another app meanwhile: move on without counting it.
                 !there -> Sorting.files = Sorting.files - target
                 act == Act.TRASH && entry == null -> { failed = true; refused() }
@@ -158,12 +160,15 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                     back = last.file.copy(name = it.name, path = it.path)
                 } != null
             }
-            if (ok) {
+            if (ok && Sorting.done.lastOrNull() === last) {
                 // The card returns from the side it left by.
                 from = when (last.act) { Act.TRASH -> Offset(-1f, 0f); Act.KEEP -> Offset(1f, 0f); Act.LATER -> Offset(0f, -1f) }
                 if (last.act == Act.KEEP) setKept(last.file, false)
                 val files = Sorting.files.toMutableList()
-                if (last.act == Act.LATER) files.removeAt(files.lastIndex)
+                if (last.act == Act.LATER) {
+                    val queued = files.indexOfLast { it.path == last.file.path }
+                    if (queued > Sorting.done.lastIndex) files.removeAt(queued)
+                }
                 files[Sorting.done.lastIndex] = back
                 Sorting.files = files
                 Sorting.done = Sorting.done.dropLast(1)
@@ -176,6 +181,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
 
     // A file deleted or renamed in the viewer leaves the queue.
     LaunchedEffect(model.revision) {
+        if (busy) return@LaunchedEffect
         val seen = Sorting.done.size
         Sorting.files = Sorting.files.take(seen) + Sorting.files.drop(seen).filter { File(it.path).exists() }
     }
@@ -260,7 +266,8 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 }
 
                 Page(
-                    Sorting.folder?.name.orEmpty(), { Sorting.reset() }, below = if (model.player.current != null) 96 else 16,
+                    if (Sorting.folder == Environment.getExternalStorageDirectory()) stringResource(R.string.storage_internal) else Sorting.folder?.name.orEmpty(),
+                    { Sorting.reset() }, below = if (model.player.current != null) 96 else 16,
                     subtitle = "${Words.of(R.string.sw_position, index + 1, Sorting.files.size)} · ${sizeText(bytes)}",
                     actions = {
                         Choose(Act.TRASH, Glyphs.Trash, trashLabel) { -offset.value.x / line }
