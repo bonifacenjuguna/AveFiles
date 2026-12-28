@@ -1335,4 +1335,5 @@
     <string name="sw_failed">Não foi possível mover este arquivo para a lixeira</string>
     <string name="sw_again">Outra pasta</string>
     <string name="sw_finish">Concluir agora</string>
+    <string name="sw_show_kept">Rever arquivos mantidos: %1$d</string>
 </resources>

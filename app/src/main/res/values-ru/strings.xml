@@ -1435,4 +1435,5 @@
     <string name="sw_failed">Не удалось переместить файл в корзину</string>
     <string name="sw_again">Другая папка</string>
     <string name="sw_finish">Закончить сейчас</string>
+    <string name="sw_show_kept">Снова показать оставленные: %1$d</string>
 </resources>

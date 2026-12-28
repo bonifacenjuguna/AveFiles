@@ -58,6 +58,7 @@ object Glyphs {
     val Flip = glyph("flip", "M8 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h3M16 3h3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-3M12 20v2M12 14v2M12 8v2M12 2v2")
     val Light = glyph("light", "M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M6.3 17.7l-1.4 1.4M19.1 4.9l-1.4 1.4")
     val Fingerprint = glyph("fingerprint", "M12 10a2 2 0 0 0-2 2c0 3-.5 5.500-1.500 7.500M14 13c0 3.500-.5 6-1.500 8.500M6.500 16c.5-1.500.5-2.500.5-4a5 5 0 0 1 10 0c0 3-.2 5-.8 7M3.500 14V12a8.500 8.500 0 0 1 17 0c0 1.500 0 3-.2 4.500M5 5.500A10 10 0 0 1 19 5.500")
+    val Skip = glyph("skip", "M12 19V5M5 12l7-7 7 7")
     val Swipe = glyph("swipe", "M8 4h8a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2ZM3 7v10M21 7v10")
     val Check = glyph("check", "M20 6 9 17l-5-5")
     val Close = glyph("close", "M18 6 6 18M0 0m6 6 12 12")

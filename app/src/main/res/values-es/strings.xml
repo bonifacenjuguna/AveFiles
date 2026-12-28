@@ -1415,4 +1415,5 @@
     <string name="sw_failed">No se pudo mover este archivo a la papelera</string>
     <string name="sw_again">Otra carpeta</string>
     <string name="sw_finish">Terminar ahora</string>
+    <string name="sw_show_kept">Volver a ver conservados: %1$d</string>
 </resources>

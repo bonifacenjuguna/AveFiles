@@ -1395,4 +1395,5 @@
     <string name="sw_failed">यह फ़ाइल ट्रैश में नहीं जा सकी</string>
     <string name="sw_again">दूसरा फ़ोल्डर</string>
     <string name="sw_finish">अभी खत्म करें</string>
+    <string name="sw_show_kept">रखी गई फ़ाइलें फिर दिखाएँ: %1$d</string>
 </resources>

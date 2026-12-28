@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.70.0]
+
+- Added: Swipe clean-up: swipe up to skip for now, sort order, kept files are remembered, screen stays on, TalkBack actions.
+- Changed: smoother stage transitions, buttons respond to the drag, reduced motion is respected.
+- Fixed: README version, which failed the project check, and a name clash in the new tool.
+- Not yet compiled or tested on a phone.
+
 ## [1.69.0]
 
 - Added: Swipe clean-up under Tools. Swipe left to trash, right to keep, with Undo and the space to free.

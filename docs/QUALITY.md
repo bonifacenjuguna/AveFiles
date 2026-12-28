@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.70.0
+
+- [ ] Swipe up skips; the file returns at the end; Undo brings it from above
+- [ ] Kept files are not asked again; Show kept files again works
+- [ ] Three sort orders; Back returns to the same folder
+- [ ] Reduce motion fades; TalkBack offers Trash, Keep and Skip
+
 ## Phone checklist for 1.69.0
 
 - [ ] Swipe left, right and fling; a short drag springs back; back gesture still works

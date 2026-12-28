@@ -1381,4 +1381,5 @@
     <string name="sw_failed">File ini tidak bisa dipindahkan ke Sampah</string>
     <string name="sw_again">Folder lain</string>
     <string name="sw_finish">Selesai sekarang</string>
+    <string name="sw_show_kept">Tampilkan lagi yang disimpan: %1$d</string>
 </resources>

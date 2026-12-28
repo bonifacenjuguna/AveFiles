@@ -1385,4 +1385,5 @@
     <string name="sw_failed">Could not move this file to Trash</string>
     <string name="sw_again">Another folder</string>
     <string name="sw_finish">Finish now</string>
+    <string name="sw_show_kept">Show kept files again: %1$d</string>
 </resources>
