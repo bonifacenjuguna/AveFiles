@@ -83,8 +83,8 @@ object Jobs {
         if (Build.VERSION.SDK_INT < 29) return 0
         var types = 0
         running.values.forEach {
-            types = types or if (it.media && Build.VERSION.SDK_INT >= 35) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
-            else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC
+            types = types or (if (it.media && Build.VERSION.SDK_INT >= 35) ServiceInfo.FOREGROUND_SERVICE_TYPE_MEDIA_PROCESSING
+            else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC)
         }
         // An ended job still has to be answered with a type.
         return if (types != 0) types else ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC

@@ -1,5 +1,7 @@
 package app.avefiles
 
+import app.avefiles.R
+import app.avefiles.Words
 import app.avefiles.ui.TextSession
 
 import android.app.Application
@@ -728,7 +730,7 @@ class AveFilesViewModel(
         viewModelScope.launch {
             withContext(Dispatchers.IO) { entries.forEach { Trash.stamp(it.box) } }
             if (trash != null) openTrash()
-        }.invokeOnCompletion { app.avefiles.Jobs.end(job, null) }
+        }
     }
 
     fun restore(entries: List<Trashed>) {
@@ -1077,7 +1079,7 @@ class AveFilesViewModel(
             notice = Notice.Finished(kind, report, back.takeIf { report.done > 0 })
             changed(report)
             if (trash != null) openTrash()
-        }
+        }.invokeOnCompletion { app.avefiles.Jobs.end(job, null) }
     }
 
     /** Tells galleries and players about the change, then reads the folders again. */
