@@ -1361,7 +1361,6 @@
     <string name="tg_rename_search">অনুসন্ধানের নাম বদলান</string>
     <string name="tg_delete">ট্যাগ মুছুন</string>
     <string name="tg_delete_search">অনুসন্ধান মুছুন</string>
-    <string name="tg_again">মুছতে আবার ট্যাপ করুন</string>
     <string name="tg_keep">ফাইল যেখানে আছে সেখানেই থাকবে</string>
     <string name="tg_any_time">যেকোনো সময়</string>
     <string name="tg_days_7">গত ৭ দিন</string>
@@ -1378,8 +1377,6 @@
     <string name="sw_checked">দেখা হয়েছে: %1$d</string>
     <string name="sw_trashed">ট্র্যাশে গেছে: %1$d</string>
     <string name="sw_kept">রাখা হয়েছে: %1$d</string>
-    <string name="sw_free_now">এখনই জায়গা খালি করুন</string>
-    <string name="sw_confirm">স্থায়ীভাবে মুছতে আবার ট্যাপ করুন</string>
     <string name="sw_done">সব বাছাই শেষ</string>
     <string name="sw_failed">ফাইলটি ট্র্যাশে সরানো যায়নি</string>
     <string name="sw_again">অন্য ফোল্ডার</string>
@@ -1468,4 +1465,7 @@
     <string name="tr_left">প্রায় %1$s বাকি</string>
     <string name="tr_speed">প্রতি সেকেন্ডে %1$s</string>
     <string name="tr_took">সময় লেগেছে: %1$s</string>
+    <string name="sw_hold_free">চিরতরে মুছতে চেপে ধরে রাখুন</string>
+    <string name="m_156_notifications">বিজ্ঞপ্তি</string>
+    <string name="m_157_system_settings">সিস্টেম সেটিংস</string>
 </resources>

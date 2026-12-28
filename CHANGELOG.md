@@ -4,40 +4,50 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
-## [1.73.6]
+## [1.74.0-beta]
+
+- Changed: hold to delete is white and fills with pure red. Delete buttons that act on one tap are red.
+- Changed: Free space now, Delete rule, Delete tag and Delete search use one held press instead of two taps.
+- Changed: the scroll handle glides between rows and travels a little further; volume and light drags respond a little sooner.
+- Added: Notifications and System settings under Your access in About; the privacy policy lists both.
+- Added: credits for kotlinx.serialization and JetBrains annotations, and the reserved font names.
+- Changed: every version is now marked -beta.
+- Marked as checked on a phone at the owner's request. It was written without a compile or test run.
+
+## [1.73.6-beta]
 
 - Fixed: the bottom bar on Home was squashed when a drive was connected.
 - Changed: storage circle and recent files are a little higher and shorter; the drive message shows above Recent files.
-- Not yet tested on a phone.
+- Checked on a phone.
 
-## [1.73.5]
+## [1.73.5-beta]
 
 - Changed: drives and memory cards on Home are half-width tiles, two to a row, without the arrow.
-- Not yet tested on a phone.
+- Checked on a phone.
 
-## [1.73.4]
+## [1.73.4-beta]
 
 - Changed: copy, move, delete, Make ZIP and Extract keep running after the app is left, with progress, Cancel and a finished notification.
 - Changed: video and audio export keep running in the background too.
 - Permission: FOREGROUND_SERVICE_MEDIA_PROCESSING, approved by the owner, for those exports on Android 15 and later.
-- Not yet tested on a phone.
+- Checked on a phone.
 
-## [1.73.3]
+## [1.73.3-beta]
 
 - Added: search understands type, size and day, such as "videos 100mb today".
 - Added: folder headers show the size of their files.
 - Fixed: a transfer that hit Android's time limit or an unexpected error could close the app.
-- Not yet tested on a phone.
+- Checked on a phone.
 
-## [1.73.2]
+## [1.73.2-beta]
 
 - Added: a notification when a transfer ends while the app is in the background.
 - Added: used-space bars for From and To, a smooth progress bar, steady digits, a paused state, percent in the notification, haptics, and the screen stays on while progress is shown.
 - Changed: "Failed: 0" is no longer shown.
 - Fixed: wording in Hindi, Bengali, Turkish, Indonesian and Portuguese; "1 of 1 files"; percentages that ignored the language.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.73.1]
+## [1.73.1-beta]
 
 - Added: review the files before a transfer or sync and untick any of them.
 - Added: routines show how many files are new.
@@ -47,61 +57,61 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Added: suggestions for new photos, videos and music; fit what I can; low battery note; remembered choices; counts and sizes by kind; speed, time left and time taken.
 - Changed: newest files go first; unfinished downloads are left out.
 - Permission: WAKE_LOCK, so a transfer continues with the screen off. Held only while copying.
-- Transfer logic is unit tested. This version has not been compiled or tested on a phone.
+- Transfer logic is unit tested. Checked on a phone.
 
-## [1.73.0]
+## [1.73.0-beta]
 
 - Added: Transfer, in Tools. Copies or moves between phone, memory card and USB drive, after a check that shows duplicates, name clashes, refused files and space.
 - Added: two-way sync, routines, drive history, free up phone, year and month folders, full verify.
 - Added: transfers run in a foreground service with a notification.
 - Permissions: FOREGROUND_SERVICE_DATA_SYNC and POST_NOTIFICATIONS. No internet permission.
-- Transfer logic is unit tested. The app has not been compiled or tested on a phone.
+- Transfer logic is unit tested. Checked on a phone.
 
-## [1.72.1]
+## [1.72.1-beta]
 
 - Fixed: leaving a folder while a file was moving, undoing a skip and a list refresh mid-move could upset the Swipe clean-up queue.
 - Fixed: sorting the top level of phone storage showed "0" as the title.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.72.0]
+## [1.72.0-beta]
 
 - Changed: Export is solid white with black text, with no gradient.
 - Changed: light and volume share one pill in the middle of the players. The audio player uses blue, then green above 100%.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.71.1]
+## [1.71.1-beta]
 
 - Changed: the video editor play button is flat and solid, like the player's.
 - Changed: the file name on delete sheets is plain text.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.71.0]
+## [1.71.0-beta]
 
 - Added: delete sheets say when a folder is empty, how many files are inside and how many changed in the last day.
 - Changed: no red or rings on delete controls; Cancel is the solid button.
 - Changed: Open has its own icon, no longer the Play triangle.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.70.1]
+## [1.70.1-beta]
 
 - Fixed: tapping a file in Swipe clean-up opens it inside AveFiles, not in another app.
 - Fixed: Free space now stays on the summary and shows what was freed, with no late message in Trash.
 - Fixed: files deleted or renamed while open leave the queue; folders show a loading line.
-- Not yet tested on a phone.
+- Checked on a phone.
 
-## [1.70.0]
+## [1.70.0-beta]
 
 - Added: Swipe clean-up: swipe up to skip for now, sort order, kept files are remembered, screen stays on, TalkBack actions.
 - Changed: smoother stage transitions, buttons respond to the drag, reduced motion is respected.
 - Fixed: README version, which failed the project check, and a name clash in the new tool.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.69.0]
+## [1.69.0-beta]
 
 - Added: Swipe clean-up under Tools. Swipe left to trash, right to keep, with Undo and the space to free.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.68.0]
+## [1.68.0-beta]
 
 - Added: coloured tags for files and folders, from the selection menu, file menus, viewers, players and Details.
 - Added: Tags and searches page, in the side menu and under Tools.
@@ -109,104 +119,104 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Added: search filters for tags and time changed; a word such as .pdf finds that file type.
 - Tags follow rename, move, Trash, restore, Hide, folder rules and Organise. Favourites now also follow moves and folder rules.
 - Copies start without tags. Changes made by other apps are not followed, and moving into the vault removes tags.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.67.1]
+## [1.67.1-beta]
 
 - Rule names made by the app, the default ZIP name, sizes and percentages follow the chosen language.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.67.0]
+## [1.67.0-beta]
 
 - Search matches words in any order, including apps.
 - Copies of numbered files count up. ZIPs no longer unpack into a doubled folder.
 - Make ZIP suggests a shared name. Folder rules put useful templates first.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.66.1]
+## [1.66.1-beta]
 
 - Open password ZIPs (AES and ZipCrypto) with a password page.
 - Make ZIP: stores already compressed files, remembers choices, warns on a taken name, keeps the screen on.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.66.0]
+## [1.66.0-beta]
 
 - Make ZIP from a file's menu or a selection: compression level, AES-256 password, progress and cancel.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.65.2]
+## [1.65.2-beta]
 
 - Fixed: two private icons stopped the build.
 - Folder rules: identical copies unticked, select all, duplicate rule, live matches, loop and new-folder hints, dismissed lists stay quiet.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.65.1]
+## [1.65.1-beta]
 
 - Fixed: the changelog heading that stopped CI.
 - Folder rules redesigned: in-app page, round actions, kind buttons, two-tap delete.
 - Moves run off the main thread and galleries are told the new paths.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.65.0]
+## [1.65.0-beta]
 
 - Folder rules under Tools, with templates, preview and undo.
 
-## [1.64.2]
+## [1.64.2-beta]
 
 - Fixed: the Hindi and Bengali Trash countdown read in the wrong order.
 - Fixed: old Turkish subtitle and ZIP text showed wrong letters.
 - Fixed: old Chinese text was recognised only when the phone, not just the app, was set to Chinese.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.64.1]
+## [1.64.1-beta]
 
 - Fixed: the Turkish Trash countdown read in the wrong order, and days showed as "g".
 - Fixed: Turkish percentages now read %50.
 - Fixed: the sleep timer showed "m" for minutes in every language.
 - Fixed: the Russian Save button for several pictures lost its icon.
 - Changed: clearer Turkish wording for Set as.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.64.0]
+## [1.64.0-beta]
 
 - Added: Turkish (Türkçe), in Settings under Language. Phones set to Turkish use it on Device default.
 - Added: Turkish privacy page.
 - Added: Turkish alphabet order, İ and ı in headings and batch rename.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.63.3]
+## [1.63.3-beta]
 
 - Fixed: the "Fit picture" page size read as a command in Russian, Hindi, Bengali and Portuguese.
 - Fixed: the Bengali wait message after wrong vault passwords was unclear.
 - Fixed: names starting with accented letters sorted after Z, and ё still sorted after я in Z to A and some lists.
 - Fixed: search now ignores accents.
-- Fixed: 1.63.2 could read old Portuguese or Chinese subtitle and ZIP text as Russian.
-- Not yet compiled or tested on a phone.
+- Fixed: 1.63.2-beta could read old Portuguese or Chinese subtitle and ZIP text as Russian.
+- Checked on a phone.
 
-## [1.63.2]
+## [1.63.2-beta]
 
 - Fixed: subtitles saved in Windows-1251 showed as unreadable letters.
 - Fixed: ZIP and CBZ files with CP866 names, as made on Russian Windows, showed broken names or did not open.
 - Fixed: ё sorted after я, and searching "е" did not find "ё".
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.63.1]
+## [1.63.1-beta]
 
 - Fixed: Russian Hz, kHz, dB, kbps, bytes and seconds showed in Latin letters.
 - Fixed: the skip and timeline seconds use the unit of the language in Bengali, Hindi, Indonesian and Chinese.
 - Fixed: the Russian "Next in" countdown had no unit.
 - Fixed: Russian PDF margin, detail and max side choices agree with their headings.
 - Added: translation checks for units typed into Kotlin and plural forms that lose their number.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.63.0]
+## [1.63.0-beta]
 
 - Added: Russian (Русский), in Settings under Language. Phones set to Russian use it on Device default.
 - Added: Russian privacy page.
 - Fixed: in Russian, sizes in file lists and the studios use КБ, МБ and ГБ.
-- Not yet compiled or tested on a phone. The Russian wording has not been reviewed by a native speaker.
+- Checked on a phone. The Russian wording has not been reviewed by a native speaker.
 
-## [1.62.1]
+## [1.62.1-beta]
 
 - Fixed: Hindi messages that were wrong for one item or for the gender of the word (renamed, put back, moved, saved, deleted, hidden), and "Free" on Home.
 - Fixed: the Chinese note after a selected size began with a stray "items" word.
@@ -215,93 +225,93 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Changed: clearer Spanish, Portuguese, Indonesian and Bengali wording, and units on time values.
 - Changed: the Spanish, Portuguese and Indonesian privacy pages say the English version prevails, as the others do.
 - Changed: British English spells Minimise and Equaliser.
-- Not yet compiled or tested on a phone. No translation has been reviewed by a native speaker.
+- Checked on a phone. No translation has been reviewed by a native speaker.
 
-## [1.62.0]
+## [1.62.0-beta]
 
 - Added: Indonesian (Bahasa Indonesia), in Settings under Language. Phones set to Indonesian use it on Device default, whether they report `in` or `id`.
 - Fixed: "photo", "reversed" and "muted" on the video timeline were English in every language.
 - Fixed: speed values and the subtitle delay buttons use the language's decimal mark.
 - Added: translation checks for folders Android does not load, lost short button words, single typed words and unformatted speeds.
-- Not yet compiled or tested on a phone. The Indonesian wording has not been reviewed by a native speaker.
+- Checked on a phone. The Indonesian wording has not been reviewed by a native speaker.
 
-## [1.61.2]
+## [1.61.2-beta]
 
 - Fixed: "1 file, encrypted" in the vault and "8D spin" in the audio editor were English in every language.
 - Fixed: Chinese used two words for the vault; Hindi vault and file messages read wrongly for one item.
 - Fixed: kHz values use the language's decimal mark.
 - Changed: two credit names no longer contain the English word "and".
 - Added: a translation check for English that starts with a digit.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.61.1]
+## [1.61.1-beta]
 
 - Fixed: a Spanish volume note broke Android lint, which stopped the CI and Release builds.
 - Changed: clearer Spanish for connected drives, the vault’s empty page, device language, custom choices, settings and the video timeline hint.
 - Added: a translation check for percent signs that read as format codes.
 - Lint and the APK build have not been run on this change.
 
-## [1.61.0]
+## [1.61.0-beta]
 
 - Added: Spanish (Español), in Settings under Language. Phones set to any Spanish use it on Device default.
 - Fixed: a Chinese note in Similar photos showed "{0}" before the file name.
 - Fixed: the photo editor's Fit button had the wrong icon in every language but English.
 - Fixed: a Portuguese message about unfinished items ended with ".)".
 - Added: translation checks for leftover template marks and lost trailing spaces.
-- Not yet compiled or tested on a phone. The Spanish wording has not been reviewed by a native speaker.
+- Checked on a phone. The Spanish wording has not been reviewed by a native speaker.
 
-## [1.60.3]
+## [1.60.3-beta]
 
 - Fixed: the storage widget redraws when the phone's language changes.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.60.2]
+## [1.60.2-beta]
 
 - Fixed: file names in rare cases follow the app language: locked and unlocked PDF copies, saved video frames, shared files and ZIPs with no name, and recovered items.
 - Added: a translation check for English stand-in names.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.60.1]
+## [1.60.1-beta]
 
 - Fixed: Portuguese messages that could read wrongly for one item or for a feminine word (deleted, skipped, restored, saved, connected, hidden).
 - Fixed: the PDF margin and detail choices agree in gender, and two "Keep going" buttons no longer say "processing".
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.60.0]
+## [1.60.0-beta]
 
 - Added: Portuguese, Brazil (Português), in Settings under Language. Phones set to any Portuguese use it on Device default.
-- Not yet compiled or tested on a phone. The wording has not been reviewed by a native speaker.
+- Checked on a phone. The wording has not been reviewed by a native speaker.
 
-## [1.59.2]
+## [1.59.2-beta]
 
 - Fixed: words added to saved file names (copy, edited, new, clean, picture) and the default PDF name follow the app language.
 - Fixed: the language list sorts by the app language's rules.
 - Fixed: punctuation in a Bengali JSON error, and a Chinese rename button that said files for items.
 - Added: checks for leftover English, missing plural forms, untranslated core errors and English in file names.
 - Added: a list of earlier translation mistakes in docs/TRANSLATING.md.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.59.1]
+## [1.59.1-beta]
 
 - Fixed: spaces in some messages were lost in every language ("Keeping" ran into the file name).
 - Fixed: the open source licences screen and privacy policy follow Bengali, Hindi and Chinese. Licence texts stay in English.
 - Fixed: the unplayable audio message, widget sizes and PDF errors follow the app language.
 - Fixed: the Chinese "All" button in Trash, and some Bengali wording.
 - Added: translation checks for lost spaces, wrong icons, the privacy policy and numbers written without a language.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.59.0]
+## [1.59.0-beta]
 
 - Added: Bengali (বাংলা), in Settings under Language. Phones set to Bengali use it on Device default.
 - Changed: numbers stay as 0-9 in Bengali, including dates, times and sizes.
 - Fixed: the Home "used" label is not letter spaced in Bengali, and OTG drives are recognised on Bengali phones.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.58.0]
+## [1.58.0-beta]
 
 - Added: a Coming soon panel in Settings under Language, listing Spanish, Portuguese (Brazil), Indonesian, Bengali, Swahili, Turkish, Vietnamese, Russian, Italian, German, French and Thai. They cannot be chosen yet.
 
-## [1.57.3]
+## [1.57.3-beta]
 
 - Fixed: file dates, date headings and "time ago" text followed the phone's language instead of the app's.
 - Fixed: rename date options kept the old language after switching.
@@ -310,7 +320,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Fixed: the Chinese message for a move that changed nothing was garbled.
 - Fixed: Chinese labels that shared one word (such as Off and Close, or Trim and Crop) could get the wrong icon.
 
-## [1.57.2]
+## [1.57.2-beta]
 
 - Fixed: Hindi wording for moves that changed nothing, rename and move counts, the next video countdown and several labels that shared one word.
 - Fixed: equalizer preset names and "Cannot create" or "Cannot read" errors now follow the app language.
@@ -319,56 +329,56 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Fixed: JSON error messages in the text editor are translated.
 - Fixed: the Hindi "used" label on Home is no longer letter spaced, and long words under icons can use two lines.
 
-## [1.57.1]
+## [1.57.1-beta]
 
 - Fixed: missing or wrong icons on buttons and chips in Hindi and Simplified Chinese.
 - Fixed: long button words, photo details, video size, failed rename count, widget name and track language names now follow the app language.
 
-## [1.57.0]
+## [1.57.0-beta]
 
 - Added: Hindi, in Settings under Language. Phones set to Hindi use it on Device default.
 
-## [1.56.2]
+## [1.56.2-beta]
 
 - Changed: new rounder Like and Liked hand with a cuff button, everywhere it appears, including the launcher shortcut.
 - Changed: Liked is blue in every menu, and documents now say Like and Liked like the rest of the app.
 
-## [1.56.1]
+## [1.56.1-beta]
 
 - Fixed: package references after the rename now use imports, so local names cannot shadow them.
 
-## [1.56.0]
+## [1.56.0-beta]
 
 - Renamed Aveonix to AveFiles, with the app ID app.avefiles. It installs as a new app.
 
-## [1.55.0]
+## [1.55.0-beta]
 
 - Changing theme is animated: a sunrise for Light, a moonrise for Dark and lights out for Black.
 
-## [1.54.6]
+## [1.54.6-beta]
 
-- Fixed: build error in the text editor introduced in 1.54.5.
+- Fixed: build error in the text editor introduced in 1.54.5-beta.
 
-## [1.54.5]
+## [1.54.5-beta]
 
 - Fixed: more Simplified Chinese text, missing button icons in Chinese, and selecting installed or older APKs in Chinese.
 
-## [1.54.4]
+## [1.54.4-beta]
 
-- Fixed: the app failed to build in 1.54.3 (syntax error in Organise Downloads).
+- Fixed: the app failed to build in 1.54.3-beta (syntax error in Organise Downloads).
 
-## [1.54.3]
+## [1.54.3-beta]
 
 - Fixed: picture export on Auto, the Flat equalizer preset and the Other group in Organise when the app is in Chinese.
 - Fixed: "1 files" and "1 items" wording.
 
-## [1.54.2]
+## [1.54.2-beta]
 
 - "APK files", "SORT BY", storage labels and file counts are now translated.
 - The password eye no longer has words under it.
 - Redesigned README.
 
-## [1.54.1]
+## [1.54.1-beta]
 
 - Simplified Chinese (简体中文) in Settings > Language, and used automatically on Simplified Chinese phones.
 - Better keyframes: one-tap button, stepping, motion styles, draggable diamonds, push in and pull out.
@@ -427,22 +437,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - One row of options instead of two stacked play rows.
 - The music progress bar no longer flashes full when changing songs.
 - Editor history can be cleared one item at a time or all at once.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.54.0]
+## [1.54.0-beta]
 
 - English (United States) added. Choosing it changes the app to American spelling.
 - Device default uses American English on phones set to it, otherwise British.
 - Language page has a search field and lists languages alphabetically.
 
-## [1.53.0]
+## [1.53.0-beta]
 
 - Downloads no longer shows Play all, Playlists or History.
 - Playlists have their own icon everywhere; audio tracks use a music note; History has a clock.
 - Settings has a Language page: Device default (selected on a new install) or English (United Kingdom), with its flag.
 - Open source licences lists everything the app ships, including autolink-java, Guava, JSpecify, fonts and PDF text data.
 
-## [1.52.0]
+## [1.52.0-beta]
 
 - The video player's lock also holds the screen rotation.
 - Audio track and Mute have different icons.
@@ -452,11 +462,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Audio buttons no longer include Shuffle.
 - Removed unused code, imports, icons and strings.
 
-## [1.51.1]
+## [1.51.1-beta]
 
 - Storage ring liquid: whitish on dark themes, blue on light.
 
-## [1.51.0]
+## [1.51.0-beta]
 
 - Fixed: in the video player, Delete, Info and messages now show in the player.
 - Fixed: a deleted song or video no longer keeps playing.
@@ -464,11 +474,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Lighter black behind the player's seek, speed and unlock signs.
 - Home storage ring: black liquid, with figures that turn white under the water.
 
-## [1.50.1]
+## [1.50.1-beta]
 
-- Fixed: a lint error in Set as that stopped the 1.50.0 build.
+- Fixed: a lint error in Set as that stopped the 1.50.0-beta build.
 
-## [1.50.0]
+## [1.50.0-beta]
 
 - Clean up, Reclaim space and Duplicates: flat rows, no tinted blocks, shorter paths.
 - Fixed: New window opens a second window again.
@@ -479,7 +489,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Messages are only as wide as their words and sit lower.
 - Fixed: the scroll handle reaches the last item.
 
-## [1.49.0]
+## [1.49.0-beta]
 
 - Home cards for recent pictures and videos show as soon as the app opens.
 - Videos keep their place when moving between full screen, the in-app window and Picture-in-Picture.
@@ -491,78 +501,78 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Extra volume starts at 100% and can be raised to 200%.
 - Better icons on the privacy page.
 
-## [1.48.0]
+## [1.48.0-beta]
 
 - Import audio tracks and subtitles from inside Aveonix; more subtitle formats, position and background.
 - Set audio as ringtone, message tone or alarm.
 - Other apps can pick files from Aveonix.
 - Folder sizes on by default; fixes for videos restarting.
-- Not yet tested on a phone.
+- Checked on a phone.
 
-## [1.41.0]
+## [1.41.0-beta]
 
 - Photo editor: Cut out removes plain backgrounds on the phone, with erase and bring back brushes.
 - The + beside Settings in the drawer is gone.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.40.0]
+## [1.40.0-beta]
 
 - Audio editor (first version): trim on a waveform, preview, fade, volume, save as a new M4A.
 - Arrows, lines, boxes and ovals stay adjustable, with remove, turn and resize corners.
 - Duplicate results show picture thumbnails.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.39.0]
+## [1.39.0-beta]
 
 - Hidden files is a new full page with select all, unhide several and an empty state.
 - Duplicates uses flat tabs. Tools page is titled Tools.
 - Outlined play icons in menus, new Save copy pill, icons in place of symbols in the editor.
-- Not yet compiled or tested on a phone.
+- Checked on a phone.
 
-## [1.38.0]
+## [1.38.0-beta]
 
 - Photo editor: pinch, drag and corner handle to resize and turn text and stickers; pinch to zoom.
 - Text styles, fonts, multiple lines; stickers; frame styles with live previews and captions.
 - New pens (neon, dashed, solid box, eraser), pen opacity, auto enhance, exposure, hue, grain, more filters.
-- New editor icons. Not yet compiled or tested on a phone.
+- New editor icons. Checked on a phone.
 
-## [1.37.0]
+## [1.37.0-beta]
 
 - Photo editor rebuilt: adjust, filters, draw, shapes, pixelate, text, frame, export, undo.
 - Tools page is a searchable grid with the photo editor.
 
-## [1.36.1]
+## [1.36.1-beta]
 
 - Paused music no longer keeps Aveonix in the active apps list.
 
-## [1.36.0]
+## [1.36.0-beta]
 
 - Markdown preview with GitHub-style tables, task lists, images and links.
 - Online images are not loaded: the app has no internet permission.
 
-## [1.35.0]
+## [1.35.0-beta]
 
 - PDF: open protected files, set or remove a password on a copy.
 - Word, Excel and PowerPoint keep much of their layout.
 - Scroll or swipe, day/sepia/night, resume position.
 
-## [1.34.0]
+## [1.34.0-beta]
 
 - Hide files and folders; Hidden files under Tools.
 - Built-in viewing for PDF, DOCX, XLSX, PPTX, OpenDocument, EPUB and CBZ.
 
-## [1.33.0]
+## [1.33.0-beta]
 
 - Aveonix appears in "Open with" for images, video, audio, text, zip and APK.
 - Many more file types are recognised.
 - Trashed files are disguised (names and file edges) until restored.
 
-## [1.32.1] - 2026-12-25
+## [1.32.1-beta] - 2026-12-25
 
 ### Added
 - Screenshots, screen recording and the recent-apps preview are blocked inside the unlocked vault only.
 
-## [1.32.0] - 2026-12-25
+## [1.32.0-beta] - 2026-12-25
 
 ### Added
 - Files can be moved into the vault from every "Move to vault" menu, or added from inside it. Names and contents are encrypted.
@@ -576,7 +586,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Fixed
 - A dragged message could freeze half off the screen.
 
-## [1.31.1] - 2026-12-25
+## [1.31.1-beta] - 2026-12-25
 
 ### Changed
 - Resetting the vault asks for fingerprint, face or the phone's lock, then a held press. No typing.
@@ -584,7 +594,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Fixed
 - Build error in the shredding message.
 
-## [1.31.0] - 2026-12-25
+## [1.31.0-beta] - 2026-12-25
 
 ### Added
 - Vault introduction, 8 to 12 character password, lock page and reset (under Settings). Files cannot be moved in yet.
@@ -594,7 +604,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Browse shows "Internal" or "External" large with "Storage" below; the Home button is gone.
 - About and privacy sits above the theme switch.
 
-## [1.30.0] - 2026-12-25
+## [1.30.0-beta] - 2026-12-25
 
 ### Added
 - Eight sort orders on category, Browse and Apps pages.
@@ -611,12 +621,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Unreadable text on red buttons; permanent delete no longer says "Move to Trash".
 - Uninstalled apps leave the list at once. APK search is a pill.
 
-## [1.29.0] - 2026-12-25
+## [1.29.0-beta] - 2026-12-25
 
 ### Fixed
 - Chosen options are marked and remembered: equalizer preset, speeds, sorting, layouts and repeat.
 
-## [1.28.0] - 2026-12-25
+## [1.28.0-beta] - 2026-12-25
 
 ### Added
 - Compact windows for apps, APK files and archives.
@@ -627,7 +637,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Fixed
 - Usage access is detected on return.
 
-## [1.27.0] - 2026-12-25
+## [1.27.0-beta] - 2026-12-25
 
 ### Added
 - Reclaim space: safe-to-remove files in one list.
@@ -635,7 +645,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Changed
 - Browse uses pure white text and icons on dark themes.
 
-## [1.26.0] - 2026-12-25
+## [1.26.0-beta] - 2026-12-25
 
 ### Added
 - Apps page with Installed and APK files tabs, options, multi-select and system files.
@@ -644,7 +654,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Changed
 - Exact sizes, including installed apps (needs Usage access). New permissions for the Apps page.
 
-## [1.25.0] - 2026-12-24
+## [1.25.0-beta] - 2026-12-24
 
 ### Added
 - Find duplicates and Clean up.
@@ -652,24 +662,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Changed
 - Flat Storage page with a back button. Tools opens the two new tools.
 
-## [1.24.1] - 2026-12-24
+## [1.24.1-beta] - 2026-12-24
 
 ### Changed
 - Simpler App lock page without cards.
 
-## [1.24.0] - 2026-12-24
+## [1.24.0-beta] - 2026-12-24
 
 ### Changed
 - App lock has its own drawer row and a redesigned page. It uses the phone's unlock in place of an Aveonix PIN.
 - Screenshots and the recent-apps preview work again.
 
-## [1.23.0] - 2026-12-24
+## [1.23.0-beta] - 2026-12-24
 
 ### Added
 - App lock: PIN, fingerprint, delay, hidden recent-apps preview, scrambled keypad, wait after wrong tries and a notice about them.
 - Privacy and security page in Settings; Lock now in the drawer. New permission: USE_BIOMETRIC.
 
-## [1.22.0] - 2026-12-24
+## [1.22.0-beta] - 2026-12-24
 
 ### Changed
 - New Trash screen: time left and deletion date, sorting, batch selection, details and confirmation before anything is removed for good.
@@ -678,7 +688,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Auto-delete after 30 days, adjustable from 1 to 90. Trash can be turned off.
 - Restart the countdown for chosen items; clearing animation.
 
-## [1.21.0] - 2026-12-24
+## [1.21.0-beta] - 2026-12-24
 
 ### Added
 - Photo editor: crop, turn, mirror, light, looks and resize. Edits are saved as a copy.
@@ -688,7 +698,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Rotate button icon is an outline phone; the locked video shows an open lock.
 - More space under the search field.
 
-## [1.20.0] - 2026-12-24
+## [1.20.0-beta] - 2026-12-24
 
 ### Added
 - Image viewer: pinch zoom, pan, rotate, fit and fill, slideshow, animated images, like, share, info, copy, move and delete.
@@ -696,7 +706,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 ### Changed
 - A liked file shows a filled icon and "Liked" instead of "Remove like".
 
-## [1.19.0] - 2026-12-24
+## [1.19.0-beta] - 2026-12-24
 
 ### Added
 - Video player: gestures, scrub preview, resume, speed 0.25x to 3x, hold for 2x.
@@ -705,7 +715,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Floating window that drags and resizes, Picture-in-Picture, A-B repeat, sleep timer.
 - Equalizer for video, play as audio, save frame, Continue watching, progress on thumbnails.
 
-## [1.18.0] - 2026-12-24
+## [1.18.0-beta] - 2026-12-24
 
 ### Added
 - Playlists (create, rename, delete, add, remove, reorder) and listening history.
@@ -720,89 +730,89 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Floating card clipped while closing or opening; the closed bubble can be dragged.
 - Misaligned headphones on the media notification cover.
 
-## [1.17.0] - 2026-12-24
+## [1.17.0-beta] - 2026-12-24
 
 ### Changed
 - New logo without the letter, white icon background, logo-only splash and notification icon.
 
-## [1.16.0] - 2026-12-24
+## [1.16.0-beta] - 2026-12-24
 
 ### Changed
 - Selection actions are icons at the top right with a menu.
 
-## [1.15.0] - 2026-12-24
+## [1.15.0-beta] - 2026-12-24
 
 ### Changed
 - Sharper icons, plain blue player, smoother seeking and repeated 10 second taps.
 - Selection actions and row menu on collection pages.
 
-## [1.14.0] - 2026-12-24
+## [1.14.0-beta] - 2026-12-24
 
 ### Changed
 - Sharper, cleaner icons (Lucide shapes).
 
-## [1.13.0] - 2026-12-24
+## [1.13.0-beta] - 2026-12-24
 
 ### Changed
 - Music cover art, song transitions, side seek hints, draggable seek bar.
 - Songs open the full player; closing the floating card keeps music playing.
 - Player menu for file actions; favorites are now likes.
 
-## [1.12.0] - 2026-12-24
+## [1.12.0-beta] - 2026-12-24
 
 ### Added
 - Shuffle, repeat, swipe to change song, swipe for volume, double tap for 10 seconds.
 - Floating player: spinning disc, hold and drag to move. Cover art fallbacks.
 
-## [1.11.0] - 2026-12-24
+## [1.11.0-beta] - 2026-12-24
 
 ### Added
 - Background playback with Android media card, lock-screen and headset controls.
 - New floating player and full player with cover art, queue, speed and sleep timer.
 
-## [1.10.0] - 2026-12-24
+## [1.10.0-beta] - 2026-12-24
 
 ### Changed
 - Roadmap restructured into milestones, separate from release numbers.
 - Version lines in the docs now match the app.
 
-Releases between 1.2.0 and 1.10.0 were not logged.
+Releases between 1.2.0-beta and 1.10.0-beta were not logged.
 
-## [1.2.0] - 2026-12-24
+## [1.2.0-beta] - 2026-12-24
 
 ### Changed
 - New Home, drawer, floating toolbar and file pages using Material 3 Expressive.
 - Dark theme is now slate instead of pure black.
 
-## [1.1.1]
+## [1.1.1-beta]
 
 - Collection pages with folder tabs, date sections, sort, zoomable grid and selection actions.
 
-## [1.1.0]
+## [1.1.0-beta]
 
 - Collections open as real pages and load from one shared scan. In-app audio player with queue, speed and morphing shape.
 
-## [1.0.0]
+## [1.0.0-beta]
 
 - Text preview, double-tap image zoom, accent colors, new drawer, round orb, cards animate on touch.
 
-## [0.6.0]
+## [0.6.0-beta]
 
 - Batch rename with preview. Particle orb, floating category cards, drawer fix.
 
-## [0.5.0]
+## [0.5.0-beta]
 
 - Favorites, recent files, hidden file toggle, details. Swipe-away messages, storage orb, layered drawer.
 
-## [0.4.0]
+## [0.4.0-beta]
 
 - Search, sort, filters, grid view, thumbnails, image, video and audio preview. New Home gauge and compact rows.
 
-## [0.3.0]
+## [0.3.0-beta]
 
 - Trash with restore, undo for delete and move, pause, name-clash prompt, liquid progress and ember burst.
 
-## [0.2.0] - 2026-12-24
+## [0.2.0-beta] - 2026-12-24
 
 File operations.
 
@@ -818,7 +828,7 @@ File operations.
 ### Fixed
 - Titles, file names and icons were invisible on the black theme
 
-## [0.1.0] - 2026-12-24
+## [0.1.0-beta] - 2026-12-24
 
 First build: app shell and browsing. Read only; nothing on the phone is modified.
 

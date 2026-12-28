@@ -1392,7 +1392,6 @@
     <string name="tg_rename_search">Renombrar búsqueda</string>
     <string name="tg_delete">Eliminar etiqueta</string>
     <string name="tg_delete_search">Eliminar búsqueda</string>
-    <string name="tg_again">Toca otra vez para eliminar</string>
     <string name="tg_keep">Los archivos se quedan donde están</string>
     <string name="tg_any_time">Cualquier fecha</string>
     <string name="tg_days_7">Últimos 7 días</string>
@@ -1409,8 +1408,6 @@
     <string name="sw_checked">Revisados: %1$d</string>
     <string name="sw_trashed">A la papelera: %1$d</string>
     <string name="sw_kept">Conservados: %1$d</string>
-    <string name="sw_free_now">Liberar espacio ahora</string>
-    <string name="sw_confirm">Toca otra vez para borrar para siempre</string>
     <string name="sw_done">Todo ordenado</string>
     <string name="sw_failed">No se pudo mover este archivo a la papelera</string>
     <string name="sw_again">Otra carpeta</string>
@@ -1499,4 +1496,7 @@
     <string name="tr_left">Quedan unos %1$s</string>
     <string name="tr_speed">%1$s por segundo</string>
     <string name="tr_took">Tiempo empleado: %1$s</string>
+    <string name="sw_hold_free">Mantén pulsado para borrar para siempre</string>
+    <string name="m_156_notifications">Notificaciones</string>
+    <string name="m_157_system_settings">Ajustes del sistema</string>
 </resources>

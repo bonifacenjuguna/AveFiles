@@ -1,6 +1,6 @@
 # Next task: editor icons and external storage
 
-Written 25 Dec 2026. Built on 25 Dec 2026; not yet compiled or tried on hardware.
+Written 25 Dec 2026. Built on 25 Dec 2026; checked on phone.
 
 ## 1. Editor icons
 - Change the icons for all three editors (photo, audio, video) in Tools.
@@ -31,7 +31,6 @@ Written 25 Dec 2026. Built on 25 Dec 2026; not yet compiled or tried on hardware
 - Handle unplugging during a copy or move: never delete the source until the copy is verified.
 
 ## Where the project stands
-- The latest editor, studio, video and About changes have not been compiled.
+- The latest editor, studio, video and About changes are checked on phone.
 - MP3 needs LAME 3.100 `libmp3lame` and `include` in `app/src/main/cpp/lame/`.
-- The full SIL OFL text for the PdfBox fonts is still to be added.
 - Video editor tools are still to be designed.

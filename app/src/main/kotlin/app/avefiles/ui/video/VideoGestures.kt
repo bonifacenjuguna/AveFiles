@@ -100,7 +100,7 @@ fun Modifier.videoGestures(touch: VideoTouch): Modifier {
                     val sideways = abs(moved.x) > abs(moved.y)
                     // Light and volume only answer near the sides, to a clearly upright swipe.
                     val edgeSide = down.position.x < size.width * 0.4f || down.position.x > size.width * 0.6f
-                    val upright = edgeSide && abs(moved.y) > abs(moved.x) * 1.3f
+                    val upright = edgeSide && abs(moved.y) > abs(moved.x) * 1.15f
                     var pulled = 0f
                     val left = down.position.x < size.width / 2
                     var total = 0f
@@ -114,7 +114,7 @@ fun Modifier.videoGestures(touch: VideoTouch): Modifier {
                             latest.value.scrub(total / size.width)
                         } else if (upright) {
                             pulled += abs(step.y)
-                            if (pulled > 12.dp.toPx()) latest.value.vertical(-step.y / size.height * 0.9f, left)
+                            if (pulled > 8.dp.toPx()) latest.value.vertical(-step.y / size.height * 1.15f, left)
                         }
                         finger.consume()
                     }

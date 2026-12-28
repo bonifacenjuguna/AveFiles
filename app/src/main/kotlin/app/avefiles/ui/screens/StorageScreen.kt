@@ -1,5 +1,7 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.theme.DeleteRed
+import androidx.compose.material3.ButtonDefaults
 import app.avefiles.Words
 import app.avefiles.ui.WordButton
 
@@ -426,6 +428,7 @@ private fun Results(model: AveFilesViewModel, empty: String, scan: (List<File>, 
         Button(
             onClick = { model.askDelete(picked) },
             enabled = picked.isNotEmpty() && model.busy == null,
+            colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
             modifier = Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).heightIn(min = 56.dp),
         ) { Text(stringResource(R.string.delete_selected, picked.size)) }
     }

@@ -1361,7 +1361,6 @@
     <string name="tg_rename_search">Aramayı yeniden adlandır</string>
     <string name="tg_delete">Etiketi sil</string>
     <string name="tg_delete_search">Aramayı sil</string>
-    <string name="tg_again">Silmek için tekrar dokunun</string>
     <string name="tg_keep">Dosyalar yerinde kalır</string>
     <string name="tg_any_time">Tüm zamanlar</string>
     <string name="tg_days_7">Son 7 gün</string>
@@ -1378,8 +1377,6 @@
     <string name="sw_checked">Bakılan: %1$d</string>
     <string name="sw_trashed">Çöpe atılan: %1$d</string>
     <string name="sw_kept">Tutulan: %1$d</string>
-    <string name="sw_free_now">Alanı şimdi boşalt</string>
-    <string name="sw_confirm">Kalıcı silmek için tekrar dokunun</string>
     <string name="sw_done">Hepsi ayıklandı</string>
     <string name="sw_failed">Bu dosya çöp kutusuna taşınamadı</string>
     <string name="sw_again">Başka klasör</string>
@@ -1468,4 +1465,7 @@
     <string name="tr_left">Yaklaşık %1$s kaldı</string>
     <string name="tr_speed">Saniyede %1$s</string>
     <string name="tr_took">Geçen süre: %1$s</string>
+    <string name="sw_hold_free">Kalıcı silmek için basılı tutun</string>
+    <string name="m_156_notifications">Bildirimler</string>
+    <string name="m_157_system_settings">Sistem ayarları</string>
 </resources>

@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.actions.HoldButton
 import android.media.MediaScannerConnection
 import android.os.Environment
 import androidx.activity.compose.BackHandler
@@ -218,7 +219,6 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 },
             ) {
                 Column(Modifier.fillMaxSize().padding(24.dp), Arrangement.Center, Alignment.CenterHorizontally) {
-                    var sure by remember { mutableStateOf(false) }
                     val count = remember { Animatable(0f) }
                     LaunchedEffect(bytes) { if (calm) count.snapTo(bytes.toFloat()) else count.animateTo(bytes.toFloat(), Motion.smooth()) }
                     Text(sizeText(Sorting.freed ?: if (count.isRunning) count.value.toLong() else bytes), style = MaterialTheme.typography.displayLarge)
@@ -231,13 +231,13 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                     ).forEach { (label, count) -> Text(Words.of(label, count), Modifier.padding(4.dp), style = MaterialTheme.typography.titleMedium) }
                     if (binned.isNotEmpty() && !Sorting.purging) {
                         Spacer(Modifier.height(32.dp))
-                        // Two taps, because this cannot be undone.
-                        Button({
-                            if (!sure) sure = true else if (model.busy == null) {
+                        // A held press, because this cannot be undone.
+                        HoldButton(stringResource(R.string.sw_hold_free), Modifier.fillMaxWidth()) {
+                            if (model.busy == null && !Sorting.purging) {
                                 Sorting.purging = true
                                 model.purge(binned.map { it.copy(size = it.item.length()) })
                             }
-                        }) { Text(stringResource(if (sure) R.string.sw_confirm else R.string.sw_free_now)) }
+                        }
                     }
                 }
             }

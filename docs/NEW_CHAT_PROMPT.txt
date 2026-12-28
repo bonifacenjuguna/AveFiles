@@ -1,6 +1,7 @@
-Read docs/HANDOFF.md first. Current version: 1.73.6.
-1.73.6 (Home spacing and dock fix) is delivered. First fix any CI errors, then phone-check the 1.73.6 and earlier lists in docs/QUALITY.md.
+Read docs/HANDOFF.md first. Current version: 1.74.0-beta.
+1.74.0-beta (red hold-to-delete, access list, drag feel, credits) is delivered and marked phone-checked. First fix any CI errors.
+Every version carries -beta.
 Then, only when the owner says go: backup and restore, then storage history.
-Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
+Older open items: password ZIP from the three-dots menu, delete-rule confirmation.
 
 Translation rule: new visible text goes in values/strings.xml and every full translation; run python3 tools/check_translations.py.

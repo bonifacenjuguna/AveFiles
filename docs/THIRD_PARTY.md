@@ -62,6 +62,9 @@ Apache License 2.0. Video editor preview and export.
 
 - autolink-java (MIT), used by commonmark's autolink extension.
 - Guava and JSpecify (Apache 2.0), used by Media3.
+- Kotlin, kotlinx.coroutines, kotlinx.serialization and JetBrains annotations (Apache 2.0), Jetpack Compose and AndroidX (Apache 2.0).
+- LAME 3.100 (LGPL 2), only in builds that include its source.
+- Liberation fonts reserved names: Arimo, Tinos, Cousine (Google, 2010) and Liberation (Red Hat, 2012).
 - Bouncy Castle (MIT), Liberation fonts (SIL OFL 1.1), Adobe CMaps, glyph list and font metrics (BSD 3-Clause) and Unicode data (Unicode licence), all through PdfBox-Android.
 
 Full licence texts are in app/src/main/assets/licenses.

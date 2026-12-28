@@ -223,7 +223,7 @@ private fun Songs(model: AveFilesViewModel, paths: List<String>, list: String?) 
             IconAct({
                 library.delete(list)
                 model.audioPage = AudioPage.Playlists
-            }, label = stringResource(R.string.delete_label))
+            }, label = stringResource(R.string.delete_label), danger = true)
         },
         dismissButton = { IconAct({ sure = false }, label = stringResource(R.string.action_cancel)) },
     )

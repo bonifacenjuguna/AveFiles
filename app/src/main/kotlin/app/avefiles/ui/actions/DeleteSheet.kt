@@ -1,5 +1,12 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.theme.DeleteRed
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.material3.Icon
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.border
+import androidx.compose.animation.core.AnimationVector1D
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.Animatable
@@ -97,7 +104,8 @@ fun DeleteSheet(model: AveFilesViewModel) {
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(
                             model::keepAfterAll, Modifier.weight(1f).height(48.dp),
-                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onSurface, contentColor = MaterialTheme.colorScheme.surface),
+                            // Quiet, so it is not mistaken for the white hold button beside it.
+                            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), contentColor = MaterialTheme.colorScheme.onSurface),
                         ) {
                             Text(stringResource(R.string.action_cancel))
                         }
@@ -109,46 +117,70 @@ fun DeleteSheet(model: AveFilesViewModel) {
     }
 }
 
-/** Fills while pressed; letting go early does nothing. A screen reader activates it directly. */
+/** Runs [onDone] after a held press. Letting go early does nothing; a screen reader activates it directly. */
 @Composable
-fun HoldButton(label: String, modifier: Modifier, onDone: () -> Unit) {
+private fun Modifier.holdToRun(label: String, fill: Animatable<Float, AnimationVector1D>, onDone: () -> Unit): Modifier {
     val done by rememberUpdatedState(onDone)
-    val fill = remember { Animatable(0f) }
     val scope = rememberCoroutineScope()
     val haptics = LocalHapticFeedback.current
-    val colors = MaterialTheme.colorScheme
+    return pointerInput(Unit) {
+        detectTapGestures(
+            onPress = {
+                // Timed with delay, so turning animations off cannot make it instant.
+                val timer = scope.launch {
+                    delay(HOLD_MILLIS.toLong())
+                    haptics.performHapticFeedback(HapticFeedbackType.LongPress)
+                    done()
+                }
+                val filling = scope.launch { fill.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing)) }
+                tryAwaitRelease()
+                timer.cancel()
+                filling.cancel()
+                scope.launch { fill.animateTo(0f, Motion.quick()) }
+            },
+        )
+    }.semantics(mergeDescendants = true) {
+        role = Role.Button
+        onClick(label) {
+            done()
+            true
+        }
+    }
+}
+
+/** White at rest; red sweeps across while pressed. */
+@Composable
+fun HoldButton(label: String, modifier: Modifier, onDone: () -> Unit) {
+    val fill = remember { Animatable(0f) }
     Box(
         modifier
             .heightIn(min = 48.dp)
             .clip(CircleShape)
-            .background(colors.onSurface.copy(alpha = 0.08f))
-            .drawBehind { drawRect(colors.onSurface, size = Size(size.width * fill.value, size.height)) }
-            .pointerInput(Unit) {
-                detectTapGestures(
-                    onPress = {
-                        // Timed with delay, so turning animations off cannot make it instant.
-                        val timer = scope.launch {
-                            delay(HOLD_MILLIS.toLong())
-                            haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-                            done()
-                        }
-                        val filling = scope.launch { fill.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing)) }
-                        tryAwaitRelease()
-                        timer.cancel()
-                        filling.cancel()
-                        scope.launch { fill.animateTo(0f, Motion.quick()) }
-                    },
-                )
-            }
-            .semantics(mergeDescendants = true) {
-                role = Role.Button
-                onClick(label) {
-                    done()
-                    true
-                }
-            },
+            .background(Color.White)
+            .drawBehind { drawRect(DeleteRed, size = Size(size.width * fill.value, size.height)) }
+            // Keeps the white shape visible on light menus and sheets.
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), CircleShape)
+            .holdToRun(label, fill, onDone),
         contentAlignment = Alignment.Center,
     ) {
-        Text(label, style = MaterialTheme.typography.titleMedium, color = if (fill.value > 0.5f) colors.surface else colors.onSurface, maxLines = 1)
+        Text(label, Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.titleMedium, color = if (fill.value > 0.5f) Color.White else Color.Black, maxLines = 1)
+    }
+}
+
+/** The round form, for an icon among other actions. Red rises from the bottom. */
+@Composable
+fun HoldCircle(icon: ImageVector, label: String, onDone: () -> Unit) {
+    val fill = remember { Animatable(0f) }
+    Box(
+        Modifier
+            .size(56.dp)
+            .clip(CircleShape)
+            .background(Color.White)
+            .drawBehind { drawRect(DeleteRed, Offset(0f, size.height * (1f - fill.value)), Size(size.width, size.height * fill.value)) }
+            .border(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.4f), CircleShape)
+            .holdToRun(label, fill, onDone),
+        contentAlignment = Alignment.Center,
+    ) {
+        Icon(icon, label, tint = if (fill.value > 0.5f) Color.White else Color.Black)
     }
 }

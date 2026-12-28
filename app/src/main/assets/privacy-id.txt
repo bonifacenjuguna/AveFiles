@@ -1,4 +1,4 @@
-Berlaku 26 Desember 2026
+Berlaku 28 Desember 2026
 Ini adalah terjemahan. Jika berbeda dengan versi bahasa Inggris, versi bahasa Inggrislah yang berlaku.
 
 AveFiles adalah pengelola file. Aplikasi ini bekerja di ponsel Anda dan tidak punya izin internet. Kami tidak mengumpulkan, menerima, menjual, atau membagikan data Anda.
@@ -7,6 +7,8 @@ AveFiles adalah pengelola file. Aplikasi ini bekerja di ponsel Anda dan tidak pu
 File dan folder: untuk menampilkan, membuka, mencari, menyalin, memindahkan, mengganti nama, menghapus, dan mengeditnya, serta mencari duplikat dan file yang tidak terpakai.
 Daftar aplikasi terinstal: untuk menampilkan aplikasi dan file aplikasi Anda, serta membagikan, menginstal, atau mencopotnya saat Anda minta.
 Ukuran aplikasi (hanya jika Anda mengizinkan akses penggunaan): untuk menunjukkan ruang yang dipakai tiap aplikasi.
+Notifikasi (hanya jika Anda mengizinkan): untuk menampilkan progres dan hasil penyalinan, pemindahan, dan ekspor, serta kontrol musik.
+Setelan sistem (hanya jika Anda mengizinkan perubahan): untuk menjadikan lagu sebagai nada dering, nada pesan, atau alarm.
 
 ## Apa yang disimpan AveFiles di ponsel Anda
 Setelan, file yang disukai, playlist, riwayat pencarian, riwayat tontonan dan pemutaran, draf editor, indeks file, dan pratinjau sementara.

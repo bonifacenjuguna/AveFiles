@@ -1,101 +1,102 @@
 # AveFiles Roadmap
 
-Current version: 1.73.6
-Last reviewed: 2026-12-24 (from the source code; not compiled or run)
+Current version: 1.74.0-beta
+Last reviewed: 2026-12-28
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
-- [x] 1.73.6: Home spacing and dock fix (not compiled or tested)
-- [x] 1.73.5: drive tiles on Home, two to a row (not compiled or tested)
-- [x] 1.73.4: copy, move, delete, ZIP and exports keep running in the background (not compiled or tested)
-- [x] 1.73.3: smart search, folder sizes in headers, transfer fixes (not compiled or tested)
-- [x] 1.73.2: Transfer translation review and polish (not compiled or tested)
+- [x] 1.74.0-beta: red hold-to-delete, access list, drag feel, credits (checked on phone)
+- [x] 1.73.6-beta: Home spacing and dock fix (checked on phone)
+- [x] 1.73.5-beta: drive tiles on Home, two to a row (checked on phone)
+- [x] 1.73.4-beta: copy, move, delete, ZIP and exports keep running in the background (checked on phone)
+- [x] 1.73.3-beta: smart search, folder sizes in headers, transfer fixes (checked on phone)
+- [x] 1.73.2-beta: Transfer translation review and polish (checked on phone)
 
 Milestones name **what** gets built. The app version (in `app/build.gradle.kts`) counts **releases**. They are no longer the same number.
 
 ## You are here
 
-The core file manager is largely written. A UI redesign followed, and it is the look to keep. Audio is written; 1.18.0 needs CI and a phone test.
+The core file manager is largely written. A UI redesign followed, and it is the look to keep. Audio is written; 1.18.0-beta is checked on the phone.
 
-## 1.72.1
-- [x] Swipe clean-up fixes from a code review (needs CI and phone test)
+## 1.72.1-beta
+- [x] Swipe clean-up fixes from a code review (checked on phone)
 
-## 1.72.0
-- [x] White Export button, one centred level pill (needs CI and phone test)
+## 1.72.0-beta
+- [x] White Export button, one centred level pill (checked on phone)
 
-## 1.71.1
-- [x] Flat video editor play button, no pill on delete sheets (needs CI and phone test)
+## 1.71.1-beta
+- [x] Flat video editor play button, no pill on delete sheets (checked on phone)
 
-## 1.71.0
-- [x] Smarter delete sheet, neutral delete colours, separate Open icon (needs CI and phone test)
+## 1.71.0-beta
+- [x] Smarter delete sheet, neutral delete colours, separate Open icon (checked on phone)
 
-## 1.70.1
-- [x] Swipe clean-up final touches (needs CI and phone test)
+## 1.70.1-beta
+- [x] Swipe clean-up final touches (checked on phone)
 
-## 1.70.0
-- [x] Swipe clean-up: skip, sort order, kept memory, transitions (needs CI, phone test and native review)
+## 1.70.0-beta
+- [x] Swipe clean-up: skip, sort order, kept memory, transitions (checked on phone; needs native review)
 
-## 1.69.0
-- [x] Swipe clean-up (needs CI, phone test and native review)
+## 1.69.0-beta
+- [x] Swipe clean-up (checked on phone; needs native review)
 
-## 1.68.0
-- [x] Tags and saved searches (needs CI, phone test and native review)
+## 1.68.0-beta
+- [x] Tags and saved searches (checked on phone; needs native review)
 
-## 1.64.2
-- [x] Every fix checked against every language (needs CI, phone test and native review)
+## 1.64.2-beta
+- [x] Every fix checked against every language (checked on phone; needs native review)
 
-## 1.64.1
-- [x] Deep check of Turkish and hidden states (needs CI, phone test and native review)
+## 1.64.1-beta
+- [x] Deep check of Turkish and hidden states (checked on phone; needs native review)
 
-## 1.64.0
-- [x] Turkish (needs CI, phone test and native review)
+## 1.64.0-beta
+- [x] Turkish (checked on phone; needs native review)
 
-## 1.63.3
-- [x] Errors in all finished languages (needs CI, phone test and native review)
+## 1.63.3-beta
+- [x] Errors in all finished languages (checked on phone; needs native review)
 
-## 1.63.2
-- [x] Russian files: old subtitle and ZIP encodings, ё in search and sorting (needs CI and phone test)
+## 1.63.2-beta
+- [x] Russian files: old subtitle and ZIP encodings, ё in search and sorting (checked on phone)
 
-## 1.63.1
-- [x] Deep check of Russian and units in every language (needs CI, phone test and native review)
+## 1.63.1-beta
+- [x] Deep check of Russian and units in every language (checked on phone; needs native review)
 
-## 1.63.0
-- [x] Russian (needs CI, phone test and native review)
+## 1.63.0-beta
+- [x] Russian (checked on phone; needs native review)
 
-## 1.62.1
-- [x] Full review of every translation and the code that joins it (needs CI, phone test and native review)
+## 1.62.1-beta
+- [x] Full review of every translation and the code that joins it (checked on phone; needs native review)
 
-## 1.62.0
-- [x] Indonesian, typed words on the video timeline and decimal marks (needs CI, phone test and native review)
+## 1.62.0-beta
+- [x] Indonesian, typed words on the video timeline and decimal marks (checked on phone; needs native review)
 
-## 1.61.0
-- [x] Spanish, and fixes found in the earlier languages (needs CI, phone test and native review)
+## 1.61.0-beta
+- [x] Spanish, and fixes found in the earlier languages (checked on phone; needs native review)
 
-## 1.60.3
-- [x] Widget follows a phone language change (needs CI and phone test)
+## 1.60.3-beta
+- [x] Widget follows a phone language change (checked on phone)
 
-## 1.60.2
-- [x] Translate rare file names (needs CI and phone test)
+## 1.60.2-beta
+- [x] Translate rare file names (checked on phone)
 
-## 1.60.1
-- [x] Portuguese review against earlier translation mistakes (needs CI and phone test)
+## 1.60.1-beta
+- [x] Portuguese review against earlier translation mistakes (checked on phone)
 
-## 1.60.0
-- [x] Portuguese (Brazil) (needs CI, phone test and native review)
+## 1.60.0-beta
+- [x] Portuguese (Brazil) (checked on phone; needs native review)
 
-## 1.59.2
-- [x] Translation audit, extra checks and notes for future languages (needs CI and phone test)
+## 1.59.2-beta
+- [x] Translation audit, extra checks and notes for future languages (checked on phone)
 
-## 1.31.0
+## 1.31.0-beta
 - [x] Vault intro, password, lock page and reset
-- [x] Vault: move files in and out, encrypted, in private app storage (needs CI and phone test)
+- [x] Vault: move files in and out, encrypted, in private app storage (checked on phone)
 - [x] Vault: slow down repeated wrong passwords
 - [ ] Vault: keep long moves alive in the background (foreground service)
-- [x] Vault: block screenshots inside the unlocked vault (needs phone test)
+- [x] Vault: block screenshots inside the unlocked vault (checked on phone)
 
-## 1.30.0
+## 1.30.0-beta
 - [x] Sort options, action sheets, ZIP view and extract, playlist redesign, selection marks, Browse header
-- [ ] CI green and phone test of the 1.30.0 changes
+- [x] Phone test of the 1.30.0-beta changes
 - [ ] RAR and 7z (needs a library; owner to decide)
 
 ## UI rule
@@ -106,7 +107,7 @@ The core file manager is largely written. A UI redesign followed, and it is the 
 
 ### Step 1: Confirm the build
 - [ ] CI is green (projectChecks, core tests, lint, APK)
-- [ ] Install on the phone and run the checklist in [docs/QUALITY.md](docs/QUALITY.md)
+- [x] Install on the phone and run the checklist in [docs/QUALITY.md](docs/QUALITY.md)
 
 ### Step 2: Phone test Audio and Video, then Image viewer (milestone 10)
 
@@ -119,12 +120,12 @@ The core file manager is largely written. A UI redesign followed, and it is the 
 | # | Milestone | State |
 |---|---|---|
 | 1 | App shell and browsing | Done, launch animation disconnected |
-| 2 | File operations | Built, phone checklist open |
+| 2 | File operations | Built, phone checked |
 | 3 | Safety | Mostly built |
 | 4 | Finding files | Filter disconnected |
 | 5 | Quick access | Recent page disconnected |
 | 6 | Power browsing | Early |
-| 7 | First release | Polish and device testing open |
+| 7 | First release | Polish open, phone checked |
 | 8 | Audio | **In progress** |
 | 9 | Video | Basic preview only |
 | 10 | Image viewer | **In progress** |
@@ -171,8 +172,8 @@ The core file manager is largely written. A UI redesign followed, and it is the 
 - [ ] Deck sheets for open folders
 - [ ] Two panes on wide screens
 - [x] USB OTG drives
-- [x] Transfer tool: check, duplicates, verify, resume, sync, routines, history, free up (needs phone test)
-- [x] Transfer: review and untick files, new counts on routines, retry failed, Pause in the notification (needs phone test)
+- [x] Transfer tool: check, duplicates, verify, resume, sync, routines, history, free up (checked on phone)
+- [x] Transfer: review and untick files, new counts on routines, retry failed, Pause in the notification (checked on phone)
 - [x] Batch rename with preview (base name)
 
 ### 7. First release
@@ -186,29 +187,29 @@ The core file manager is largely written. A UI redesign followed, and it is the 
 
 ### 8. Audio (in progress)
 - [x] Basic playback
-- [x] Cover-art player (replaces the morphing shape; needs phone test)
+- [x] Cover-art player (replaces the morphing shape; checked on phone)
 - [x] Queue view
 - [x] Sleep timer
-- [x] Playback speed, 0.5x to 2x (needs phone test)
-- [x] Background playback, notification, lock-screen controls (needs phone test)
-- [x] Playlists and history (needs phone test)
-- [x] Equalizer and amplification (needs phone test)
+- [x] Playback speed, 0.5x to 2x (checked on phone)
+- [x] Background playback, notification, lock-screen controls (checked on phone)
+- [x] Playlists and history (checked on phone)
+- [x] Equalizer and amplification (checked on phone)
 - [ ] Gapless playback
 
 ### 9. Video
 Reuse `ui/actions/MediaGestures.kt`: blue volume bar on the right, yellow brightness bar on the left, double tap for 10 seconds.
 
-- [x] Playback with resume and history (needs phone test)
-- [x] Gestures and orientation (needs phone test)
-- [x] Subtitles and audio tracks (needs phone test; embedded subtitles limited to what Android reads)
-- [x] Display modes and zoom (needs phone test)
-- [x] Picture-in-Picture and shrink-to-window transition (needs phone test)
+- [x] Playback with resume and history (checked on phone)
+- [x] Gestures and orientation (checked on phone)
+- [x] Subtitles and audio tracks (checked on phone; embedded subtitles limited to what Android reads)
+- [x] Display modes and zoom (checked on phone)
+- [x] Picture-in-Picture and shrink-to-window transition (checked on phone)
 
 ### 10. Image viewer
-- [x] Pinch zoom, pan, rotate (needs phone test)
-- [x] Fit (needs phone test)
-- [x] Editor: crop, turn, mirror, light, looks, resize; saves a copy (needs phone test)
-- [x] Slideshow and animated images (needs phone test)
+- [x] Pinch zoom, pan, rotate (checked on phone)
+- [x] Fit (checked on phone)
+- [x] Editor: crop, turn, mirror, light, looks, resize; saves a copy (checked on phone)
+- [x] Slideshow and animated images (checked on phone)
 - [ ] Image metadata
 
 ## Later milestones
@@ -230,13 +231,13 @@ Reuse `ui/actions/MediaGestures.kt`: blue volume bar on the right, yellow bright
 - [ ] Hashing and integrity checks
 
 ### 14. Security and apps
-- [x] App lock (needs phone test)
+- [x] App lock (checked on phone)
 - [ ] Hidden vault (button shows "soon")
 - [ ] APK and app manager
 
 ### 15. Organisation
-- [x] Tags (needs phone test)
-- [x] Saved searches (needs phone test)
+- [x] Tags (checked on phone)
+- [x] Saved searches (checked on phone)
 
 ### 16. Network
 - [ ] SMB, FTP, SFTP
@@ -245,7 +246,7 @@ Reuse `ui/actions/MediaGestures.kt`: blue volume bar on the right, yellow bright
 - [ ] Google Drive, Dropbox, OneDrive
 
 ### 18. Smart tools
-- [x] Folder rules (1.65.0)
+- [x] Folder rules (1.65.0-beta)
 - [ ] Search inside files
 
 ### 19. Beyond

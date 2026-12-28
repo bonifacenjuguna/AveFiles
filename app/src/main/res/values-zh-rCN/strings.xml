@@ -1341,7 +1341,6 @@
     <string name="tg_rename_search">重命名搜索</string>
     <string name="tg_delete">删除标签</string>
     <string name="tg_delete_search">删除搜索</string>
-    <string name="tg_again">再点一次即删除</string>
     <string name="tg_keep">文件保留在原处</string>
     <string name="tg_any_time">不限时间</string>
     <string name="tg_days_7">最近 7 天</string>
@@ -1358,8 +1357,6 @@
     <string name="sw_checked">已查看：%1$d</string>
     <string name="sw_trashed">移入回收站：%1$d</string>
     <string name="sw_kept">已保留：%1$d</string>
-    <string name="sw_free_now">立即释放空间</string>
-    <string name="sw_confirm">再点一次永久删除</string>
     <string name="sw_done">整理完毕</string>
     <string name="sw_failed">无法将此文件移入回收站</string>
     <string name="sw_again">其他文件夹</string>
@@ -1448,4 +1445,7 @@
     <string name="tr_left">剩余约 %1$s</string>
     <string name="tr_speed">每秒 %1$s</string>
     <string name="tr_took">用时：%1$s</string>
+    <string name="sw_hold_free">按住即可永久删除</string>
+    <string name="m_156_notifications">通知</string>
+    <string name="m_157_system_settings">系统设置</string>
 </resources>

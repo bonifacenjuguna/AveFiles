@@ -1,4 +1,4 @@
-26 Aralık 2026 tarihinden itibaren geçerlidir
+28 Aralık 2026 tarihinden itibaren geçerlidir
 Bu bir çeviridir. İngilizce metinden farklı olduğu yerde İngilizce metin geçerlidir.
 
 AveFiles bir dosya yöneticisidir. Telefonunuzda çalışır ve internet izni yoktur. Verilerinizi toplamayız, almayız, satmayız ve paylaşmayız.
@@ -7,6 +7,8 @@ AveFiles bir dosya yöneticisidir. Telefonunuzda çalışır ve internet izni yo
 Dosyalar ve klasörler: göstermek, açmak, aramak, kopyalamak, taşımak, yeniden adlandırmak, silmek ve düzenlemek; ayrıca kopya ve kullanılmayan dosyaları bulmak için.
 Yüklü uygulamaların listesi: uygulamalarınızı ve kurulum dosyalarını göstermek; siz istediğinizde paylaşmak, yüklemek veya kaldırmak için.
 Uygulama boyutları (yalnızca kullanım erişimine izin verirseniz): her uygulamanın ne kadar yer kapladığını göstermek için.
+Bildirimler (yalnızca izin verirseniz): kopyalama, taşıma ve dışa aktarma işlemlerinin ilerlemesini ve sonucunu, ayrıca müzik denetimlerini göstermek için.
+Sistem ayarları (yalnızca değiştirmeye izin verirseniz): bir şarkıyı zil sesi, mesaj sesi veya alarm yapmak için.
 
 ## AveFiles telefonunuzda neyi saklar
 Ayarlarınız, beğendiğiniz dosyalar, oynatma listeleri, arama geçmişi, izleme ve dinleme geçmişi, düzenleyici taslakları, bir dosya dizini ve geçici önizlemeler.

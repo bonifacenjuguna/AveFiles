@@ -29,6 +29,9 @@ private class Reach(val seen: Float, val total: Int, val above: Float, val under
 /** Asked of a list when the handle is at the very bottom. */
 private const val END = Float.MAX_VALUE
 
+/** How far the list travels for each step of the finger. */
+private const val PULL = 1.15f
+
 /** A slim handle on the right edge: hold it and drag to fly through a long list. */
 fun Modifier.fastScroll(state: LazyListState, clear: Dp = 0.dp): Modifier = fastScroll(
     state, clear, { state.isScrollInProgress },
@@ -39,7 +42,16 @@ fun Modifier.fastScroll(state: LazyListState, clear: Dp = 0.dp): Modifier = fast
         Reach(info.visibleItemsInfo.size.toFloat(), info.totalItemsCount, state.firstVisibleItemIndex + part, info.afterContentPadding, ended = !state.canScrollForward)
     },
     // Past the last item the list stops itself, with that item fully in view.
-    { if (it == END) state.scrollToItem((state.layoutInfo.totalItemsCount - 1).coerceAtLeast(0), 100_000) else state.scrollToItem(it.toInt()) },
+    {
+        if (it == END) state.scrollToItem((state.layoutInfo.totalItemsCount - 1).coerceAtLeast(0), 100_000)
+        else {
+            // Stops part of the way through a row, so the drag glides instead of snapping row by row.
+            val index = it.toInt()
+            val items = state.layoutInfo.visibleItemsInfo
+            val size = (items.firstOrNull { item -> item.index == index } ?: items.firstOrNull())?.size ?: 0
+            state.scrollToItem(index, ((it - index) * size).toInt())
+        }
+    },
 )
 
 fun Modifier.fastScroll(state: LazyGridState, clear: Dp = 0.dp): Modifier = fastScroll(
@@ -111,24 +123,24 @@ private fun Modifier.fastScroll(
         awaitEachGesture {
             val down = awaitFirstDown(requireUnconsumed = false, pass = PointerEventPass.Initial)
             val now = latest()
-            if (shown.value < 0.3f || now.total <= now.seen + now.slack || down.position.x < size.width - 40.dp.toPx()) return@awaitEachGesture
+            if (shown.value < 0.3f || now.total <= now.seen + now.slack || down.position.x < size.width - 48.dp.toPx()) return@awaitEachGesture
             val top = 6.dp.toPx()
             val tall = 52.dp.toPx()
             val under = maxOf(now.under.toFloat(), floating.toPx())
             val run = size.height - under - top * 2 - tall
             val most = now.total - now.seen
             val y = top + run * if (now.ended) 1f else (now.above / most).coerceIn(0f, 1f)
-            if (run <= 0f || down.position.y < y - 12.dp.toPx() || down.position.y > y + tall + 12.dp.toPx()) return@awaitEachGesture
+            if (run <= 0f || down.position.y < y - 16.dp.toPx() || down.position.y > y + tall + 16.dp.toPx()) return@awaitEachGesture
             down.consume()
             held = true
             haptics.performHapticFeedback(HapticFeedbackType.LongPress)
-            val grab = down.position.y - y
+            val from = if (now.ended) 1f else (now.above / most).coerceIn(0f, 1f)
             try {
                 while (true) {
                     val change = awaitPointerEvent(PointerEventPass.Initial).changes.firstOrNull { it.id == down.id } ?: break
                     change.consume()
                     if (!change.pressed) break
-                    val at = ((change.position.y - grab - top) / run).coerceIn(0f, 1f)
+                    val at = (from + (change.position.y - down.position.y) * PULL / run).coerceIn(0f, 1f)
                     target = if (at >= 0.995f) END else at * most
                 }
             } finally {

@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import androidx.core.app.NotificationManagerCompat
 import app.avefiles.Words
 import app.avefiles.ui.WordButton
 import androidx.compose.ui.res.stringResource
@@ -102,6 +103,8 @@ private fun AccessSwitches() {
     val files = remember(seen) { StorageAccess.isGranted(context) }
     val usage = remember(seen) { AppStats.allowed(context) }
     val installs = remember(seen) { context.packageManager.canRequestPackageInstalls() }
+    val notices = remember(seen) { NotificationManagerCompat.from(context).areNotificationsEnabled() }
+    val system = remember(seen) { Settings.System.canWrite(context) }
     fun open(action: String) {
         runCatching { context.startActivity(Intent(action, Uri.fromParts("package", context.packageName, null))) }
     }
@@ -115,6 +118,11 @@ private fun AccessSwitches() {
             },
             Triple(Words.of(R.string.m_154_app_sizes), usage) { AppStats.openSettings(context) },
             Triple(Words.of(R.string.m_155_installing_apps), installs) { open(Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES) },
+            Triple(Words.of(R.string.m_156_notifications), notices) {
+                runCatching { context.startActivity(Intent(Settings.ACTION_APP_NOTIFICATION_SETTINGS).putExtra(Settings.EXTRA_APP_PACKAGE, context.packageName)) }
+                Unit
+            },
+            Triple(Words.of(R.string.m_157_system_settings), system) { open(Settings.ACTION_MANAGE_WRITE_SETTINGS) },
         ).forEach { (name, on, change) ->
             Row(Modifier.fillMaxWidth().clickable(onClick = change).padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
                 // A lit dot for allowed, a hollow one for not.

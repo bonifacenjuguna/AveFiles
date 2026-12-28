@@ -1,5 +1,9 @@
 package app.avefiles.ui.screens
 
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.Arrangement
+import app.avefiles.ui.actions.HoldButton
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -126,25 +130,19 @@ private fun Hint(text: String) {
     Text(text, Modifier.padding(horizontal = 16.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
 }
 
-/** Edit, or delete with a second tap to confirm. */
+/** Edit, or delete with a held press. */
 @Composable
 private fun RowMenu(edit: String, onEdit: () -> Unit, delete: String, note: String?, onDelete: () -> Unit) {
     var open by remember { mutableStateOf(false) }
-    var armed by remember { mutableStateOf(false) }
     Box {
-        WordButton({ armed = false; open = true }, Glyphs.More, stringResource(R.string.menu_more), words = false)
+        WordButton({ open = true }, Glyphs.More, stringResource(R.string.menu_more), words = false)
         DropdownMenu(open, { open = false }) {
             DropdownMenuItem({ Text(edit) }, { open = false; onEdit() }, leadingIcon = { Icon(Glyphs.Edit, null) })
-            DropdownMenuItem(
-                {
-                    Column {
-                        Text(if (armed) stringResource(R.string.tg_again) else delete, color = MaterialTheme.colorScheme.onSurface)
-                        if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
-                },
-                { if (armed) { open = false; onDelete() } else armed = true },
-                leadingIcon = { Icon(Glyphs.Trash, null) },
-            )
+            Column(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                Text(delete, style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                HoldButton(stringResource(R.string.delete_hold), Modifier.fillMaxWidth()) { open = false; onDelete() }
+                if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            }
         }
     }
 }

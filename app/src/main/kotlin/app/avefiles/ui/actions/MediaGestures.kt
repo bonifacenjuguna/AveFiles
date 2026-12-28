@@ -61,7 +61,7 @@ fun Modifier.mediaGestures(
         change.consume()
         x += drag.x
         y += drag.y
-        if (side && abs(y) > 16.dp.toPx() && abs(y) > abs(x) * 1.3f) onVertical(-drag.y / size.height * 0.8f, left)
+        if (side && abs(y) > 11.dp.toPx() && abs(y) > abs(x) * 1.15f) onVertical(-drag.y / size.height * 1.0f, left)
     }
 }
 

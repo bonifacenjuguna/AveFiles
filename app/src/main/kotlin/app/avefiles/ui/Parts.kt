@@ -168,9 +168,12 @@ fun iconFor(label: String): ImageVector? {
 @Composable
 fun IconAct(
     onClick: () -> Unit, modifier: Modifier = Modifier, enabled: Boolean = true, label: String,
-    icon: androidx.compose.ui.graphics.vector.ImageVector? = iconFor(label),
+    icon: androidx.compose.ui.graphics.vector.ImageVector? = iconFor(label), danger: Boolean = false,
 ) {
-    TextButton(onClick, modifier, enabled, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
+    TextButton(
+        onClick, modifier, enabled,
+        colors = if (danger) androidx.compose.material3.ButtonDefaults.textButtonColors(containerColor = app.avefiles.ui.theme.DeleteRed, contentColor = androidx.compose.ui.graphics.Color.White)
+        else androidx.compose.material3.ButtonDefaults.textButtonColors(), contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 8.dp, vertical = 6.dp)) {
         androidx.compose.foundation.layout.Column(horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
             if (icon != null) Icon(icon, null)
             Text(label, style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)

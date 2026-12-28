@@ -247,7 +247,7 @@ Design direction: Gallery (your files are the design) plus Deck (layered sheets 
 
 | Where | Transition |
 |---|---|
-| App launch | No custom intro (not in use; removed in 1.52.0) |
+| App launch | No custom intro (not in use; removed in 1.52.0-beta) |
 | Bottom tabs | Content slides in the tab's direction; the indicator stretches, then snaps |
 | Drawer | Screen scales and tilts back; drawer items follow one after another |
 | Open folder | Folder unfolds from the tapped spot and folds back on return |

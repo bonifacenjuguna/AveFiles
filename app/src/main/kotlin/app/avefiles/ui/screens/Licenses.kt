@@ -29,7 +29,7 @@ private class Credit(@StringRes val group: Int, val name: String, @StringRes val
 
 private val credits = listOf(
     Credit(R.string.lic_g_foundations, "Jetpack Compose, AndroidX", R.string.lic_compose, "The Android Open Source Project", "Apache-2.0"),
-    Credit(R.string.lic_g_foundations, "Kotlin, kotlinx.coroutines", R.string.lic_kotlin, "JetBrains s.r.o. and contributors", "Apache-2.0"),
+    Credit(R.string.lic_g_foundations, "Kotlin, kotlinx.coroutines, kotlinx.serialization, JetBrains annotations", R.string.lic_kotlin, "JetBrains s.r.o. and contributors", "Apache-2.0"),
     Credit(R.string.lic_g_foundations, "Guava", R.string.lic_guava, "Copyright (C) The Guava Authors", "Apache-2.0"),
     Credit(R.string.lic_g_foundations, "JSpecify", R.string.lic_jspecify, "Copyright The JSpecify Authors", "Apache-2.0"),
     Credit(R.string.lic_g_video, "AndroidX Media3", R.string.lic_media3, "The Android Open Source Project", "Apache-2.0"),
@@ -37,7 +37,7 @@ private val credits = listOf(
     Credit(R.string.lic_g_documents, "Bouncy Castle", R.string.lic_bouncy, "Copyright (c) 2000-2023 The Legion of the Bouncy Castle Inc.", "MIT"),
     Credit(R.string.lic_g_documents, "commonmark-java", R.string.lic_markdown, "Copyright (c) 2015, Atlassian Pty Ltd", "BSD-2"),
     Credit(R.string.lic_g_documents, "autolink-java", R.string.lic_autolink, "Copyright (c) 2015 Robin Stocker", "MIT"),
-    Credit(R.string.lic_g_fonts, "Liberation fonts", R.string.lic_liberation, "Copyright (c) 2010 Google Corporation. Copyright (c) 2012 Red Hat, Inc.", "OFL-1.1"),
+    Credit(R.string.lic_g_fonts, "Liberation fonts", R.string.lic_liberation, "Digitized data copyright (c) 2010 Google Corporation with Reserved Font Names Arimo, Tinos and Cousine. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.", "OFL-1.1"),
     Credit(R.string.lic_g_fonts, "Adobe CMaps, glyph list and font metrics", R.string.lic_adobe, "Copyright Adobe Systems Incorporated", "BSD-3"),
     Credit(R.string.lic_g_fonts, "Unicode data", R.string.lic_unicode, "Copyright (c) Unicode, Inc.", "Unicode"),
     Credit(R.string.lic_g_icons, "Lucide", R.string.lic_g_icons, "Copyright (c) Lucide Contributors", "ISC"),

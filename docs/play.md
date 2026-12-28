@@ -59,7 +59,7 @@ AveFiles needs All files access to manage files across your storage. It has no i
 
 **AveFiles privacy policy**
 
-Effective 26 December 2026
+Effective 28 December 2026
 
 AveFiles is a file manager. It works on your phone and has no internet permission. We do not collect, receive, sell or share your data.
 
@@ -68,6 +68,8 @@ AveFiles is a file manager. It works on your phone and has no internet permissio
 - Files and folders: to show, open, search, copy, move, rename, delete and edit them, and to find duplicates and unused files.
 - List of installed apps: to show your apps and app files, and to share, install or uninstall them when you ask.
 - App sizes (only if you allow usage access): to show how much space each app uses.
+- Notifications (only if you allow them): to show the progress and result of copies, moves and exports, and music controls.
+- System settings (only if you allow changing them): to set a song as your ringtone, message tone or alarm.
 
 **What AveFiles saves on your phone**
 

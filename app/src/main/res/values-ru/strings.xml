@@ -1412,7 +1412,6 @@
     <string name="tg_rename_search">Переименовать поиск</string>
     <string name="tg_delete">Удалить тег</string>
     <string name="tg_delete_search">Удалить поиск</string>
-    <string name="tg_again">Нажмите ещё раз, чтобы удалить</string>
     <string name="tg_keep">Файлы остаются на месте</string>
     <string name="tg_any_time">За всё время</string>
     <string name="tg_days_7">За 7 дней</string>
@@ -1429,8 +1428,6 @@
     <string name="sw_checked">Просмотрено: %1$d</string>
     <string name="sw_trashed">В корзину: %1$d</string>
     <string name="sw_kept">Оставлено: %1$d</string>
-    <string name="sw_free_now">Освободить место сейчас</string>
-    <string name="sw_confirm">Нажмите ещё раз, чтобы удалить навсегда</string>
     <string name="sw_done">Всё разобрано</string>
     <string name="sw_failed">Не удалось переместить файл в корзину</string>
     <string name="sw_again">Другая папка</string>
@@ -1519,4 +1516,7 @@
     <string name="tr_left">Осталось около %1$s</string>
     <string name="tr_speed">%1$s в секунду</string>
     <string name="tr_took">Затрачено: %1$s</string>
+    <string name="sw_hold_free">Удерживайте, чтобы удалить навсегда</string>
+    <string name="m_156_notifications">Уведомления</string>
+    <string name="m_157_system_settings">Системные настройки</string>
 </resources>

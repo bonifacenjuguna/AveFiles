@@ -18,6 +18,9 @@ import androidx.compose.ui.graphics.Color
 import app.avefiles.data.ThemeMode
 import app.avefiles.core.FileKind
 
+/** Pure red, kept for buttons that delete. */
+val DeleteRed = Color(0xFFFF0000)
+
 private val Black = darkColorScheme(
     primary = Color(0xFFFFB547),
     error = Color(0xFFD43D34),

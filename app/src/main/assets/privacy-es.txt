@@ -1,4 +1,4 @@
-En vigor desde el 26 de diciembre de 2026
+En vigor desde el 28 de diciembre de 2026
 Esto es una traducción. Si difiere de la versión en inglés, prevalece la versión en inglés.
 
 AveFiles es un gestor de archivos. Funciona en tu teléfono y no tiene permiso de internet. No recopilamos, recibimos, vendemos ni compartimos tus datos.
@@ -7,6 +7,8 @@ AveFiles es un gestor de archivos. Funciona en tu teléfono y no tiene permiso d
 Archivos y carpetas: para mostrarlos, abrirlos, buscarlos, copiarlos, moverlos, renombrarlos, eliminarlos y editarlos, y para encontrar duplicados y archivos sin usar.
 Lista de apps instaladas: para mostrar tus apps y archivos de apps, y para compartirlas, instalarlas o desinstalarlas cuando lo pidas.
 Tamaño de las apps (solo si permites el acceso al uso): para mostrar cuánto espacio ocupa cada app.
+Notificaciones (solo si las permites): para mostrar el progreso y el resultado de copias, traslados y exportaciones, y los controles de música.
+Ajustes del sistema (solo si permites cambiarlos): para poner una canción como tono de llamada, de mensaje o de alarma.
 
 ## Qué guarda AveFiles en tu teléfono
 Tu configuración, los archivos que marcas con Me gusta, las listas, el historial de búsqueda, de reproducción y de escucha, los borradores del editor, un índice de archivos y vistas previas temporales.

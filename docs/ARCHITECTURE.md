@@ -1,6 +1,6 @@
 # Architecture
 
-Two modules, on purpose. More are added when a feature needs its own boundary (media in 1.1).
+Two modules, on purpose. More are added when a feature needs its own boundary (media in 1.1-beta).
 
 ```
 app  (Android, Compose)  ->  core  (plain Kotlin, no Android)
@@ -21,14 +21,14 @@ app  (Android, Compose)  ->  core  (plain Kotlin, no Android)
 ## Decisions
 
 - **No navigation library yet.** Three tabs and a folder stack are plain state.
-- **No dependency injection, no Room yet.** Nothing needs them in 0.1.
-- **`java.io.File` with All files access.** The Storage Access Framework arrives where it is needed (USB, 0.6). Google Play reviews this permission before publishing.
+- **No dependency injection, no Room yet.** Nothing needs them in 0.1-beta.
+- **`java.io.File` with All files access.** The Storage Access Framework arrives where it is needed (USB, 0.6-beta). Google Play reviews this permission before publishing.
 - **Own icons.** Small vector paths instead of an icon library.
 
-## Known limits in 0.2
+## Known limits in 0.2-beta
 
-- Copies run while the app process lives. There is no foreground service yet (0.3), so Android may stop a long copy in the background. A stopped copy can leave a hidden `.avefiles-part` item in the destination; the original is untouched.
+- Copies run while the app process lives. There is no foreground service yet (0.3-beta), so Android may stop a long copy in the background. A stopped copy can leave a hidden `.avefiles-part` item in the destination; the original is untouched.
 
-- Very large folders are read in one pass, including a child count per subfolder. Measure in 0.4 when thumbnails arrive.
+- Very large folders are read in one pass, including a child count per subfolder. Measure in 0.4-beta when thumbnails arrive.
 - Scroll position is kept while the app is alive, not after Android ends the process.
 - A folder changed by another app is picked up when you return to AveFiles or open it again.

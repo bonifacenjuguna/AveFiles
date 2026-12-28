@@ -105,7 +105,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
         onDismissRequest = { clearing = false },
         title = { Text(stringResource(R.string.ui_clear_all_history)) },
         text = { Text(stringResource(R.string.ui_your_saved_files_stay_on_the_phone)) },
-        confirmButton = { IconAct({ forget(context, kind, null); clearing = false; changes++ }, label = stringResource(R.string.s_18_clear)) },
+        confirmButton = { IconAct({ forget(context, kind, null); clearing = false; changes++ }, label = stringResource(R.string.s_18_clear), danger = true) },
         dismissButton = { IconAct({ clearing = false }, label = stringResource(R.string.s_22_cancel)) },
     )
     about?.let { file ->

@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.theme.DeleteRed
 import app.avefiles.Words
 import app.avefiles.ui.SeekBar
 import app.avefiles.ui.WordButton
@@ -224,7 +225,11 @@ fun TrashScreen(model: AveFilesViewModel) {
                             listOf(1, 7, 30, 60, 90).forEach { Pick(days == it, "$it") { days = it } }
                         }
                         val lost = entries.count { Trash.expired(it, days, now) }
-                        Button({ model.chooseTrash(on, days); sheet = null }, Modifier.fillMaxWidth()) {
+                        Button(
+                            { model.chooseTrash(on, days); sheet = null }, Modifier.fillMaxWidth(),
+                            // Red only when saving deletes something at once.
+                            colors = if (lost > 0) ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White) else ButtonDefaults.buttonColors(),
+                        ) {
                             Text(if (lost > 0) stringResource(R.string.trash_save_delete, lost) else stringResource(R.string.trash_save))
                         }
                     }
@@ -255,7 +260,7 @@ fun TrashScreen(model: AveFilesViewModel) {
                             Button(
                                 { sheet = null; leaving = list },
                                 Modifier.weight(1.4f).height(54.dp), enabled = model.busy == null,
-                                colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.surfaceVariant, contentColor = MaterialTheme.colorScheme.onSurface),
+                                colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
                             ) { Text(stringResource(R.string.trash_forever), maxLines = 1) }
                         }
                     }
@@ -317,10 +322,9 @@ private fun Line(
 
 @Composable
 private fun Danger(text: String, modifier: Modifier, enabled: Boolean, click: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
     Button(
         click, modifier.height(52.dp), enabled,
-        colors = ButtonDefaults.buttonColors(containerColor = colors.surfaceVariant, contentColor = colors.onSurface),
+        colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
     ) {
         Icon(Glyphs.Trash, null, Modifier.size(18.dp))
         Text(text, Modifier.padding(start = 8.dp), maxLines = 1)

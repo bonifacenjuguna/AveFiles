@@ -1358,7 +1358,6 @@
     <string name="tg_rename_search">Ganti nama pencarian</string>
     <string name="tg_delete">Hapus tag</string>
     <string name="tg_delete_search">Hapus pencarian</string>
-    <string name="tg_again">Ketuk lagi untuk menghapus</string>
     <string name="tg_keep">File tetap di tempatnya</string>
     <string name="tg_any_time">Kapan saja</string>
     <string name="tg_days_7">7 hari terakhir</string>
@@ -1375,8 +1374,6 @@
     <string name="sw_checked">Diperiksa: %1$d</string>
     <string name="sw_trashed">Ke Sampah: %1$d</string>
     <string name="sw_kept">Disimpan: %1$d</string>
-    <string name="sw_free_now">Kosongkan ruang sekarang</string>
-    <string name="sw_confirm">Ketuk lagi untuk menghapus permanen</string>
     <string name="sw_done">Semua sudah dipilah</string>
     <string name="sw_failed">File ini tidak bisa dipindahkan ke Sampah</string>
     <string name="sw_again">Folder lain</string>
@@ -1465,4 +1462,7 @@
     <string name="tr_left">Sisa sekitar %1$s</string>
     <string name="tr_speed">%1$s per detik</string>
     <string name="tr_took">Waktu: %1$s</string>
+    <string name="sw_hold_free">Tahan untuk hapus permanen</string>
+    <string name="m_156_notifications">Notifikasi</string>
+    <string name="m_157_system_settings">Setelan sistem</string>
 </resources>

@@ -10,7 +10,7 @@ You need Git and a GitHub account.
 ```powershell
 git remote add origin https://github.com/YOUR-NAME/avefiles.git
 git push -u origin main
-git push origin v0.1.0
+git push origin v1.74.0-beta
 ```
 
 3. The **CI** workflow builds the APK. The **Release** workflow attaches it to a GitHub release for the tag, which is easy to download on the phone.

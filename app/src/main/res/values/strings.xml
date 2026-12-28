@@ -1362,7 +1362,6 @@
     <string name="tg_rename_search">Rename search</string>
     <string name="tg_delete">Delete tag</string>
     <string name="tg_delete_search">Delete search</string>
-    <string name="tg_again">Tap again to delete</string>
     <string name="tg_keep">Files stay where they are</string>
     <string name="tg_any_time">Any time</string>
     <string name="tg_days_7">Last 7 days</string>
@@ -1379,8 +1378,6 @@
     <string name="sw_checked">Checked: %1$d</string>
     <string name="sw_trashed">Trashed: %1$d</string>
     <string name="sw_kept">Kept: %1$d</string>
-    <string name="sw_free_now">Free space now</string>
-    <string name="sw_confirm">Tap again to delete for good</string>
     <string name="sw_done">All sorted</string>
     <string name="sw_failed">Could not move this file to Trash</string>
     <string name="sw_again">Another folder</string>
@@ -1469,4 +1466,7 @@
     <string name="tr_left">About %1$s left</string>
     <string name="tr_speed">%1$s per second</string>
     <string name="tr_took">Time taken: %1$s</string>
+    <string name="sw_hold_free">Hold to delete for good</string>
+    <string name="m_156_notifications">Notifications</string>
+    <string name="m_157_system_settings">System settings</string>
 </resources>

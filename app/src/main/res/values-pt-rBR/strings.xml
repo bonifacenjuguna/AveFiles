@@ -1312,7 +1312,6 @@
     <string name="tg_rename_search">Renomear busca</string>
     <string name="tg_delete">Excluir etiqueta</string>
     <string name="tg_delete_search">Excluir busca</string>
-    <string name="tg_again">Toque de novo para excluir</string>
     <string name="tg_keep">Os arquivos ficam onde estão</string>
     <string name="tg_any_time">Qualquer data</string>
     <string name="tg_days_7">Últimos 7 dias</string>
@@ -1329,8 +1328,6 @@
     <string name="sw_checked">Verificados: %1$d</string>
     <string name="sw_trashed">Na lixeira: %1$d</string>
     <string name="sw_kept">Mantidos: %1$d</string>
-    <string name="sw_free_now">Liberar espaço agora</string>
-    <string name="sw_confirm">Toque de novo para apagar de vez</string>
     <string name="sw_done">Tudo organizado</string>
     <string name="sw_failed">Não foi possível mover este arquivo para a lixeira</string>
     <string name="sw_again">Outra pasta</string>
@@ -1419,4 +1416,7 @@
     <string name="tr_left">Faltam cerca de %1$s</string>
     <string name="tr_speed">%1$s por segundo</string>
     <string name="tr_took">Tempo gasto: %1$s</string>
+    <string name="sw_hold_free">Segure para excluir de vez</string>
+    <string name="m_156_notifications">Notificações</string>
+    <string name="m_157_system_settings">Configurações do sistema</string>
 </resources>
