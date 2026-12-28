@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.64.2]
+
+- Fixed: the Hindi and Bengali Trash countdown read in the wrong order.
+- Fixed: old Turkish subtitle and ZIP text showed wrong letters.
+- Fixed: old Chinese text was recognised only when the phone, not just the app, was set to Chinese.
+- Not yet compiled or tested on a phone.
+
 ## [1.64.1]
 
 - Fixed: the Turkish Trash countdown read in the wrong order, and days showed as "g".

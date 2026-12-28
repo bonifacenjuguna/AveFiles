@@ -258,7 +258,7 @@
     <string name="trash_use">ট্র্যাশ ব্যবহার করুন</string>
     <string name="trash_off_note">বন্ধ: মোছা ফাইল সঙ্গে সঙ্গে চলে যায়। ট্র্যাশে আগে থেকে থাকা আইটেমের সময় গণনা চলতে থাকে।</string>
     <string name="trash_off_short">বন্ধ। এখন থেকে মুছলে স্থায়ীভাবে মুছবে।</string>
-    <string name="trash_keeps">এতদিন পর নিজে থেকে মুছে যাবে</string>
+    <string name="trash_keeps">নিজে থেকে মোছার সময়সীমা</string>
     <string name="trash_save">সেভ করুন</string>
     <string name="trash_save_delete">সেভ করুন ও এখনই %1$dটি মুছুন</string>
     <string name="trash_sort_soon">শিগগির শেষ</string>

@@ -8,13 +8,13 @@ object Subtitles {
     private val markup = Regex("""<[^>]*>|\{\\[^}]*\}""")
 
     /** Older files are often not UTF-8: Chinese, Russian and Western European ones each differ. */
-    fun decode(bytes: ByteArray, language: String = java.util.Locale.getDefault().language): String {
+    fun decode(bytes: ByteArray, language: String = Legacy.language()): String {
         val utf = bytes.toString(Charsets.UTF_8)
         if ('\uFFFD' !in utf) return utf
         val name = when {
             Legacy.chinese(language) -> "GB18030"
             Legacy.cyrillic(bytes) { it >= 0xC0 || it == 0xA8 || it == 0xB8 } -> "windows-1251"
-            else -> "windows-1252"
+            else -> Legacy.latin(language, windows = true)
         }
         return String(bytes, Legacy.charset(name) ?: Charsets.ISO_8859_1)
     }

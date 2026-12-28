@@ -30,7 +30,7 @@ object Zips {
         val name = when {
             Legacy.chinese() -> "GB18030"
             Legacy.cyrillic(raw) { it in 0x80..0xAF || it in 0xE0..0xF1 } -> "IBM866"
-            else -> "IBM437"
+            else -> Legacy.latin(Legacy.language(), windows = false)
         }
         return Legacy.charset(name) ?: Charsets.ISO_8859_1
     }

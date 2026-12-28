@@ -77,6 +77,10 @@ Check each of these before releasing a new one.
 | Percent signs and "m" for minutes were typed into Kotlin | Use `Words.percent` and `z_unit_minutes` | No |
 | A template with no words matched other labels and removed their icon | `Words.table` skips it | No |
 
+## Words used in Turkish
+
+Vault: Kasa · Trash: Çöp kutusu · Archive: Arşiv · File: dosya · Folder: klasör · Memory card: hafıza kartı · Play: Oynat · Rotate: Döndür · Delete: Sil · Remove: Kaldır · Clear: Temizle · Move out: Dışarı taşı · Trim: Kırp · Crop: Kadrajla · Split: Böl · Undo: Geri al · Redo: Yinele · Cancel: İptal
+
 ## Words used in Indonesian
 
 Vault: Brankas · Trash: Sampah · Archive: Arsip · File: file · Folder: folder · Memory card: kartu memori · Play: Putar · Rotate: Rotasi · Delete: Hapus · Remove: Singkirkan · Clear: Bersihkan · Move out: Keluarkan · Trim: Pangkas · Split: Pisahkan · Repeat: Pengulangan · Redo: Lakukan lagi
