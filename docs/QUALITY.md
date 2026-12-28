@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.5
+
+- [ ] One drive, then a drive and a card: tiles sit two to a row, nothing cut off, also in Russian and with large text
+- [ ] Tap opens the drive; the connected and removed messages show under the tiles
+
 ## Phone checklist for 1.73.4
 
 - [ ] Large copy, move, ZIP and extract with the app left: progress, then a finished notification

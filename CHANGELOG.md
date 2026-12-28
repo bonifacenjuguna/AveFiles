@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.73.5]
+
+- Changed: drives and memory cards on Home are half-width tiles, two to a row, without the arrow.
+- Not yet tested on a phone.
+
 ## [1.73.4]
 
 - Changed: copy, move, delete, Make ZIP and Extract keep running after the app is left, with progress, Cancel and a finished notification.

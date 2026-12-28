@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.73.4.
-1.73.4 (background copy, move, delete and ZIP) is delivered. First fix any CI errors, then phone-check the 1.73.4 and earlier lists in docs/QUALITY.md.
+Read docs/HANDOFF.md first. Current version: 1.73.5.
+1.73.5 (drive tiles on Home) is delivered. First fix any CI errors, then phone-check the 1.73.5 and earlier lists in docs/QUALITY.md.
 Then, only when the owner says go: backup and restore, then storage history.
 Older open items: password ZIP from the three-dots menu, delete-rule confirmation, older phone checks.
 

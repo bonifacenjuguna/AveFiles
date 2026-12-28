@@ -57,29 +57,40 @@ fun WatchStorage(model: AveFilesViewModel) {
     LaunchedEffect(notice) { if (notice != null) { delay(6000); notice = null } }
 }
 
-/** One full-width row on Home for each drive or card that is connected. */
+/** Drives and cards on Home, two to a row under the category tiles. A tap opens one. */
 @Composable
 internal fun DeviceCards(model: AveFilesViewModel) {
     val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
     val devices = model.volumes.filter { it.removable }
-    devices.forEach { volume ->
-        Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(20.dp)).background(colors.surfaceContainerLow).clickable { model.browse(volume.path) }.padding(horizontal = 18.dp, vertical = 10.dp)) {
-            Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(16.dp), Alignment.CenterVertically) {
-                Icon(icon(volume), null, tint = colors.primary)
-                Column(Modifier.weight(1f)) {
-                    Text(title(volume), style = MaterialTheme.typography.titleSmall)
-                    Text(
-                        notice ?: Words.of(R.string.z_freeof, Formatter.formatFileSize(context, volume.free), Formatter.formatFileSize(context, volume.total)),
-                        style = MaterialTheme.typography.bodySmall, color = if (notice != null) colors.primary else colors.onSurfaceVariant,
-                    )
+    devices.chunked(2).forEach { pair ->
+        // Both tiles take the height of the taller one, so wrapped text never unbalances the row.
+        Row(Modifier.height(IntrinsicSize.Min), Arrangement.spacedBy(8.dp)) {
+            pair.forEach { volume ->
+                Column(
+                    Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(colors.surfaceContainerLow)
+                        .clickable { model.browse(volume.path) }.padding(start = 18.dp, end = 14.dp, top = 10.dp, bottom = 10.dp),
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon(volume), null, tint = colors.primary)
+                        Column(Modifier.padding(start = 18.dp)) {
+                            Text(title(volume), style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
+                            Text(
+                                Formatter.formatFileSize(context, volume.free), style = MaterialTheme.typography.bodySmall,
+                                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurfaceVariant,
+                            )
+                        }
+                    }
+                    LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 8.dp, bottom = 4.dp).height(3.dp))
+                    // Uses the whole tile width, so the total is never cut short.
+                    Text(Words.of(R.string.free_of, Formatter.formatFileSize(context, volume.total)), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
                 }
-                Icon(Glyphs.Chevron, null)
             }
-            LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 6.dp).height(3.dp))
+            if (pair.size == 1) Spacer(Modifier.weight(1f))
         }
     }
-    if (devices.isEmpty()) notice?.let { Text(it, color = colors.primary, style = MaterialTheme.typography.labelMedium) }
+    // Connection messages are sentences, so they get the full width instead of a tile.
+    notice?.let { Text(it, color = colors.primary, style = MaterialTheme.typography.labelMedium) }
 }
 
 /** Marks a file in a list that lives on a drive or card. */
