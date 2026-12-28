@@ -520,7 +520,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
                         Arrangement.Center, Alignment.CenterHorizontally,
                     ) {
                         CircularProgressIndicator({ it }, color = Accent)
-                        Text("$busy ${(it * 100).roundToInt()}%", Modifier.padding(12.dp), color = Color.White)
+                        Text("$busy ${app.avefiles.Words.percent((it * 100).roundToInt())}", Modifier.padding(12.dp), color = Color.White)
                         IconAct(close, label = stringResource(R.string.ed_cancel))
                     }
                 }

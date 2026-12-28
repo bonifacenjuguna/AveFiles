@@ -258,7 +258,7 @@
     <string name="trash_use">Çöp kutusunu kullan</string>
     <string name="trash_off_note">Kapalı: silinen dosyalar hemen yok olur. Çöp kutusundakilerin geri sayımı sürer.</string>
     <string name="trash_off_short">Kapalı. Bundan sonra silinenler kalıcıdır.</string>
-    <string name="trash_keeps">Şu süre sonunda otomatik silinir</string>
+    <string name="trash_keeps">Otomatik silme süresi</string>
     <string name="trash_save">Kaydet</string>
     <string name="trash_save_delete">Kaydet ve %1$d öğeyi şimdi sil</string>
     <string name="trash_sort_soon">Süresi azalan</string>
@@ -348,14 +348,14 @@
     <string name="white">Beyaz</string>
     <string name="pick_title">Dosya seçin</string>
     <string name="pick_blocked">Dosya erişimi gerekli ve uygulama kilidi kapalı olmalı</string>
-    <string name="set_as">Olarak ayarla</string>
+    <string name="set_as">Şu olarak ayarla</string>
     <string name="ringtone">Zil sesi</string>
     <string name="message_tone">Mesaj sesi</string>
     <string name="alarm_tone">Alarm</string>
     <string name="ringtone_set">Zil sesi ayarlandı</string>
     <string name="message_tone_set">Mesaj sesi ayarlandı</string>
     <string name="alarm_set">Alarm sesi ayarlandı</string>
-    <string name="set_as_allow">İzin verin, sonra yeniden “Olarak ayarla” seçeneğini seçin</string>
+    <string name="set_as_allow">İzin verin, sonra yeniden “Şu olarak ayarla” seçeneğini seçin</string>
     <string name="mini_window">Mini pencere</string>
     <string name="language">Dil</string>
     <string name="language_device">Cihaz varsayılanı</string>
@@ -901,7 +901,7 @@
     <string name="m_130_fit_picture">Resme göre</string>
     <string name="m_131_save">Kaydet (%1$s)</string>
     <string name="m_132_save_clean_copies">Temiz kopyaları kaydet</string>
-    <string name="m_133_set_as">Olarak ayarla</string>
+    <string name="m_133_set_as">Şu olarak ayarla</string>
     <string name="m_134_delete">“%1$s” silinsin mi?</string>
     <string name="m_136_the_vault_list_cannot_be_read">Kasa listesi okunamıyor. Hiçbir şey değiştirilmedi.</string>
     <string name="m_137_nothing_hidden_yet">Henüz gizlenen bir şey yok</string>
@@ -1116,8 +1116,8 @@
     <string name="c_shared">AveFiles ile paylaşılan: %1$s</string>
     <string name="c_pictures">Resimler: %1$s</string>
     <string name="c_tracks">Kitaplığınızdaki parçalar: %1$s</string>
-    <string name="c_under_day">&lt;1 g</string>
-    <string name="c_days">%1$s g</string>
+    <string name="c_under_day">&lt;1 gün</string>
+    <string name="c_days">%1$s gün</string>
     <plurals name="rename_items_1"><item quantity="one">%1$s öğeyi yeniden adlandır</item><item quantity="other">%1$s öğeyi yeniden adlandır</item></plurals>
     <plurals name="rename_items_2"><item quantity="one">%1$s öğeyi yeniden adlandır</item><item quantity="other">%1$s öğeyi yeniden adlandır</item></plurals>
     <plurals name="delete_files"><item quantity="one">%1$s dosya silinsin mi?</item><item quantity="other">%1$s dosya silinsin mi?</item></plurals>
@@ -1270,4 +1270,6 @@
     <string name="z_unit_db">%1$s dB</string>
     <string name="z_unit_kbps">%1$s kb/sn</string>
     <string name="z_unit_bytes">%1$s B</string>
+    <string name="z_unit_percent">%%%1$s</string>
+    <string name="z_unit_minutes">%1$s dk</string>
 </resources>

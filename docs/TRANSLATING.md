@@ -73,6 +73,10 @@ Check each of these before releasing a new one.
 | "They" in the Trash message could refer to one item | Word it without a pronoun | No |
 | Dates used Traditional characters on a Traditional Chinese phone | `Words.locale()` keeps the phone's region only when the script matches too | No |
 
+| A heading joined to a count in code, like "after" + "30 days", broke Turkish word order | Word the heading so the value can follow it | No |
+| Percent signs and "m" for minutes were typed into Kotlin | Use `Words.percent` and `z_unit_minutes` | No |
+| A template with no words matched other labels and removed their icon | `Words.table` skips it | No |
+
 ## Words used in Indonesian
 
 Vault: Brankas · Trash: Sampah · Archive: Arsip · File: file · Folder: folder · Memory card: kartu memori · Play: Putar · Rotate: Rotasi · Delete: Hapus · Remove: Singkirkan · Clear: Bersihkan · Move out: Keluarkan · Trim: Pangkas · Split: Pisahkan · Repeat: Pengulangan · Redo: Lakukan lagi

@@ -396,7 +396,7 @@ private fun Clearing(model: AveFilesViewModel, amount: (Long) -> String) {
             }
         }
         if (done == null) {
-            Text(stringResource(R.string.trash_clearing) + " " + ((working?.fraction ?: 0f) * 100).roundToInt() + "%")
+            Text(stringResource(R.string.trash_clearing) + " " + app.avefiles.Words.percent(((working?.fraction ?: 0f) * 100).roundToInt()))
         } else {
             Text(
                 if (done.restored) stringResource(R.string.trash_back) else stringResource(R.string.trash_freed, amount(done.bytes)),

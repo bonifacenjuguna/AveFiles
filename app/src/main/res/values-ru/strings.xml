@@ -1321,4 +1321,6 @@
     <string name="z_unit_db">%1$s дБ</string>
     <string name="z_unit_kbps">%1$s кбит/с</string>
     <string name="z_unit_bytes">%1$s Б</string>
+    <string name="z_unit_percent">%1$s%%</string>
+    <string name="z_unit_minutes">%1$s мин</string>
 </resources>

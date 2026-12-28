@@ -42,7 +42,8 @@ object Words {
             // A template writes a literal percent twice; the filled label has it once.
             val parts = text.split(slot).map { it.replace("%%", "%") }
             if (parts.size == 1) same.getOrPut(text) { mutableListOf() }.add(plain)
-            else if (parts.any { it.isNotBlank() }) filled.add(Regex(parts.joinToString(".+") { Regex.escape(it) }) to plain)
+            // A template with no words, such as "%1$s · %2$s", would match almost any label.
+            else if (parts.any { part -> part.any(Char::isLetter) }) filled.add(Regex(parts.joinToString(".+") { Regex.escape(it) }) to plain)
             id++
         }
         // One translated word can stand for two English ones; the commoner use wins.
@@ -61,6 +62,9 @@ object Words {
 
     fun date(time: Long, style: Int = java.text.DateFormat.MEDIUM): String =
         java.text.DateFormat.getDateInstance(style, locale()).format(java.util.Date(time))
+
+    /** Where the sign goes differs: 50% in English, %50 in Turkish. */
+    fun percent(value: Int): String = of(R.string.z_unit_percent, value.toString())
 
     /** A speed or step such as 1.5 or 0.25, with the language's decimal mark. */
     fun number(value: Float): String = java.text.NumberFormat.getInstance(locale()).run {

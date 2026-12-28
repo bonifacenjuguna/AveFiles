@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.64.1]
+
+- Fixed: the Turkish Trash countdown read in the wrong order, and days showed as "g".
+- Fixed: Turkish percentages now read %50.
+- Fixed: the sleep timer showed "m" for minutes in every language.
+- Fixed: the Russian Save button for several pictures lost its icon.
+- Changed: clearer Turkish wording for Set as.
+- Not yet compiled or tested on a phone.
+
 ## [1.64.0]
 
 - Added: Turkish (Türkçe), in Settings under Language. Phones set to Turkish use it on Device default.

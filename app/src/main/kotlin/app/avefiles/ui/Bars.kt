@@ -161,7 +161,7 @@ fun RulerBar(
             drawLine(Color(0xFF6EA8FF), Offset(x, center.y - tall / 2), Offset(x, center.y + tall / 2), 2.5.dp.toPx())
         }
         Text(
-            "${percentOf(value, valueRange)}%", Modifier.width(48.dp), color = ink, textAlign = TextAlign.End,
+            app.avefiles.Words.percent(percentOf(value, valueRange)), Modifier.width(48.dp), color = ink, textAlign = TextAlign.End,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
         )
     }

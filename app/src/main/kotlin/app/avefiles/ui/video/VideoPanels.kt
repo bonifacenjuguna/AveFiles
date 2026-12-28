@@ -202,7 +202,7 @@ private fun Sync(value: Int, set: (Int) -> Unit) {
 private fun Display(model: AveFilesViewModel) {
     val video = model.video
     Frame.entries.forEach { Choice(stringResource(it.label), it == video.frame) { video.chooseFrame(it) } }
-    Text("${stringResource(R.string.zoom)}  ${(video.zoom * 100).roundToInt()}%")
+    Text("${stringResource(R.string.zoom)}  ${app.avefiles.Words.percent((video.zoom * 100).roundToInt())}")
     RulerBar(video.zoom, { video.zoom = it }, valueRange = 0.5f..4f)
     Text(stringResource(R.string.position_across))
     RulerBar(video.panX, { video.panX = it }, valueRange = -1f..1f)
@@ -243,7 +243,7 @@ private fun More(model: AveFilesViewModel, texture: TextureView?, close: () -> U
         stringResource(if (video.loopStart < 0) R.string.loop_start else if (video.loopEnd < 0) R.string.loop_end else R.string.loop_clear),
         video.loopEnd >= 0, Glyphs.RepeatOne,
     ) { video.markLoop() }
-    Choice(if (video.sleepMinutes == 0) stringResource(R.string.sleep) else "${stringResource(R.string.sleep)}: ${video.sleepMinutes}m", video.sleepMinutes > 0, Glyphs.Moon) { video.nextSleep() }
+    Choice(if (video.sleepMinutes == 0) stringResource(R.string.sleep) else "${stringResource(R.string.sleep)}: ${app.avefiles.Words.of(app.avefiles.R.string.z_unit_minutes, video.sleepMinutes.toString())}", video.sleepMinutes > 0, Glyphs.Moon) { video.nextSleep() }
     Choice(stringResource(R.string.open_in_editor), false, Glyphs.Edit) {
         // The editor lives in the main window, so bring that forward.
         video.close()

@@ -295,7 +295,7 @@ fun SoundControls(model: AveFilesViewModel, withSpeed: Boolean = true, padding: 
             }
         }
         if (sound.hasBass) {
-            Level(stringResource(R.string.bass), "${sound.bass / 10}%", sound.bass.toFloat(), 0f..1000f, sound.on) { sound.bassTo(it.roundToInt()) }
+            Level(stringResource(R.string.bass), app.avefiles.Words.percent(sound.bass / 10), sound.bass.toFloat(), 0f..1000f, sound.on) { sound.bassTo(it.roundToInt()) }
         }
         HorizontalDivider(color = colors.outlineVariant)
         // Never greyed: the booster works with the equaliser off.

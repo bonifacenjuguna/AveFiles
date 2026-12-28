@@ -144,7 +144,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
                     if (rule.format != PictureFormat.PNG) Row(verticalAlignment = Alignment.CenterVertically) {
                         Text(stringResource(R.string.ui_quality), Modifier.width(76.dp))
                         SeekBar(rule.quality.toFloat(), { rule = rule.copy(quality = it.roundToInt()) }, Modifier.weight(1f), 30f..100f)
-                        Text("${rule.quality}%", Modifier.padding(start = 10.dp))
+                        Text(app.avefiles.Words.percent(rule.quality), Modifier.padding(start = 10.dp))
                     }
                     // A real trial on the first picture, after the finger rests.
                     val trial by produceState(Words.of(R.string.m_126_working_out_the_size_u2026), rule, files.first()) {

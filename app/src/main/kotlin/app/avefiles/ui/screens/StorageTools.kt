@@ -83,7 +83,7 @@ fun FolderSizesPage(model: AveFilesViewModel) {
                         Icon(Glyphs.of(if (folder) FileKind.FOLDER else FileKinds.of(child.file.name)), null)
                         Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                             Text(child.file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                            Text("${bytes(child.size)} · ${(share * 100).toInt()}%" + if (folder) " · " + Words.count(R.plurals.file_count, child.files) else "", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                            Text("${bytes(child.size)} · ${app.avefiles.Words.percent((share * 100).toInt())}" + if (folder) " · " + Words.count(R.plurals.file_count, child.files) else "", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                             Box(Modifier.padding(top = 4.dp).fillMaxWidth(share.coerceIn(0.01f, 1f)).height(3.dp).clip(CircleShape).background(colors.primary))
                         }
                         IconAct({ model.askDelete(setOf(child.file.path)) }, label = stringResource(R.string.s_11_delete))

@@ -372,7 +372,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                 if (video.zoom != 1f && controls && !locked) TextButton(
                     { video.resetPosition() },
                     Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp),
-                ) { Text("${(video.zoom * 100).roundToInt()}%  ${stringResource(R.string.reset)}", color = Color.White) }
+                ) { Text("${app.avefiles.Words.percent((video.zoom * 100).roundToInt())}  ${stringResource(R.string.reset)}", color = Color.White) }
 
                 VideoControls(
                     model, visible = controls && panel == Panel.NONE, locked = locked, orientation = orientation,
