@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.73.2
+
+- [ ] Leave the app during a copy: a finished notification arrives; none after Cancel
+- [ ] Pause shows on screen and in the notification; screen stays on only while copying
+- [ ] Used-space bars under From and To
+- [ ] Percentages in Turkish and Bengali
+
 ## Phone checklist for 1.73.1
 
 - [ ] Untick files in Review, for copy and for two-way sync; space and counts follow
