@@ -45,9 +45,11 @@ object AppLanguage {
         activity.recreate()
     }
 
-    /** Turkish has its own alphabet and two letters i, which sorting and headings must follow. */
+    /** Sorting, headings and the reading of old files follow the app's language. */
     fun applyLetters(context: Context) {
-        app.avefiles.core.Letters.turkish = tag(context) == TURKISH
+        val tag = tag(context)
+        app.avefiles.core.Letters.turkish = tag == TURKISH
+        app.avefiles.core.Legacy.appLanguage = tag.substringBefore('-')
     }
 
     fun phone(): Locale = Resources.getSystem().configuration.locales[0]

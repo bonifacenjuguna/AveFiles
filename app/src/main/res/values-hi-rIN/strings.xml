@@ -211,7 +211,7 @@
     <string name="trash_use">ट्रैश इस्तेमाल करें</string>
     <string name="trash_off_note">बंद: मिटाई गई फ़ाइलें तुरंत हट जाती हैं। ट्रैश में पहले से मौजूद आइटम की गिनती चलती रहेगी।</string>
     <string name="trash_off_short">बंद। अब मिटाना स्थायी है।</string>
-    <string name="trash_keeps">इतने समय बाद अपने-आप मिटाएँ</string>
+    <string name="trash_keeps">अपने-आप मिटाने की अवधि</string>
     <string name="trash_save">सेव करें</string>
     <string name="trash_save_delete">सेव करें और अभी %1$d मिटाएँ</string>
     <string name="trash_sort_soon">जल्द खत्म होने वाले</string>

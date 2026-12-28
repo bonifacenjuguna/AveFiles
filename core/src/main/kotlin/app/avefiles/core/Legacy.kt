@@ -26,7 +26,18 @@ object Legacy {
         return inWords * 2 > all
     }
 
-    fun chinese(language: String = Locale.getDefault().language) = language == "zh"
+    /** Set by the app, whose language can differ from the phone's. */
+    @Volatile var appLanguage: String? = null
+
+    fun language(): String = appLanguage ?: Locale.getDefault().language
+
+    fun chinese(language: String = language()) = language == "zh"
+
+    /** Turkish code pages differ from the Western European ones in ğ, ş and the two letters i. */
+    fun latin(language: String, windows: Boolean): String = when {
+        language == "tr" -> if (windows) "windows-1254" else "IBM857"
+        else -> if (windows) "windows-1252" else "IBM437"
+    }
 
     fun charset(name: String): Charset? = runCatching { Charset.forName(name) }.getOrNull()
 }
