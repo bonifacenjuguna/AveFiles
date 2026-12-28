@@ -1309,4 +1309,26 @@
     <string name="fr_duplicate">Kuralı çoğalt</string>
     <string name="fr_create">Hedef klasör oluşturulacak</string>
     <string name="fr_loop">Başka bir kural bu dosyaları geri taşıyor</string>
+    <string name="zip_title">ZIP oluştur</string>
+    <string name="zip_done">ZIP oluşturuldu</string>
+    <string name="zip_items">Dosya: %1$d · %2$s</string>
+    <string name="zip_name">ZIP adı</string>
+    <string name="zip_where">Kayıt yeri</string>
+    <string name="zip_store">Sıkıştırmadan, en hızlı</string>
+    <string name="zip_normal">Dengeli</string>
+    <string name="zip_best">En küçük boyut</string>
+    <string name="zip_hidden">Gizli dosyaları ekle</string>
+    <string name="zip_protect">Parolayla koru</string>
+    <string name="zip_note">AES-256. Bazı basit uygulamalar açamaz.</string>
+    <string name="zip_pass">Parola</string>
+    <string name="zip_again">Parolayı yinele</string>
+    <string name="zip_mismatch">Parolalar eşleşmiyor</string>
+    <string name="zip_show">Parolayı göster</string>
+    <string name="zip_suggest">Güçlü parola öner ve kopyala</string>
+    <string name="zip_remove">Çıkar</string>
+    <string name="zip_cancel">İptal</string>
+    <string name="zip_saved">%1$s, %%%2$d daha küçük</string>
+    <string name="zip_big">Tek ZIP için çok büyük (sınır 4 GB)</string>
+    <string name="zip_failed">ZIP oluşturulamadı</string>
+    <string name="zip_short">Sıkıştır</string>
 </resources>

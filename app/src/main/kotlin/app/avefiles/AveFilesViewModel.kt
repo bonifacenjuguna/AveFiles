@@ -780,6 +780,7 @@ class AveFilesViewModel(
 
     /** The ZIP whose contents are on screen. */
     var archive by mutableStateOf<String?>(null)
+    var zipping by mutableStateOf<List<String>?>(null)
 
     fun extract(path: String) {
         if (busy != null) return

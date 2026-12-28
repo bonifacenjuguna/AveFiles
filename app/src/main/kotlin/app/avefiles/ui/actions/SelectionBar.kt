@@ -33,6 +33,7 @@ fun SelectionBar(
     onRename: () -> Unit,
     onShare: () -> Unit,
     onDelete: () -> Unit,
+    onZip: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     Surface(
@@ -46,6 +47,7 @@ fun SelectionBar(
             Action(Glyphs.Move, R.string.action_move, true, Modifier.weight(1f), onMove)
             Action(Glyphs.Rename, R.string.action_rename, canRename, Modifier.weight(1f), onRename)
             Action(Glyphs.Share, R.string.action_share, canShare, Modifier.weight(1f), onShare)
+            Action(Glyphs.Archive, R.string.zip_short, true, Modifier.weight(1f), onZip)
             Action(Glyphs.Trash, R.string.action_delete, true, Modifier.weight(1f), onDelete)
         }
     }

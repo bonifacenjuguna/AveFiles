@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.66.0]
+
+- Make ZIP from a file's menu or a selection: compression level, AES-256 password, progress and cancel.
+- Not yet compiled or tested on a phone.
+
 ## [1.65.2]
 
 - Fixed: two private icons stopped the build.

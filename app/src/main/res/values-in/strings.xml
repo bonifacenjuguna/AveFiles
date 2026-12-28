@@ -1306,4 +1306,26 @@
     <string name="fr_duplicate">Gandakan aturan</string>
     <string name="fr_create">Folder tujuan akan dibuat</string>
     <string name="fr_loop">Aturan lain mengembalikan file ini</string>
+    <string name="zip_title">Buat ZIP</string>
+    <string name="zip_done">ZIP dibuat</string>
+    <string name="zip_items">File: %1$d · %2$s</string>
+    <string name="zip_name">Nama ZIP</string>
+    <string name="zip_where">Simpan ke</string>
+    <string name="zip_store">Tanpa kompresi, tercepat</string>
+    <string name="zip_normal">Seimbang</string>
+    <string name="zip_best">Ukuran terkecil</string>
+    <string name="zip_hidden">Sertakan file tersembunyi</string>
+    <string name="zip_protect">Lindungi dengan sandi</string>
+    <string name="zip_note">AES-256. Sebagian aplikasi dasar tak bisa membukanya.</string>
+    <string name="zip_pass">Sandi</string>
+    <string name="zip_again">Ulangi sandi</string>
+    <string name="zip_mismatch">Sandi tidak cocok</string>
+    <string name="zip_show">Tampilkan sandi</string>
+    <string name="zip_suggest">Sarankan sandi kuat dan salin</string>
+    <string name="zip_remove">Buang dari daftar</string>
+    <string name="zip_cancel">Batal</string>
+    <string name="zip_saved">%1$s, %2$d%% lebih kecil</string>
+    <string name="zip_big">Terlalu besar untuk satu ZIP (maks. 4 GB)</string>
+    <string name="zip_failed">Gagal membuat ZIP</string>
+    <string name="zip_short">Kompres</string>
 </resources>

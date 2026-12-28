@@ -77,6 +77,7 @@ fun ActionCard(title: String, subtitle: String, lead: @Composable () -> Unit, ac
 @Composable
 fun FileCard(model: AveFilesViewModel) {
     model.archive?.let { ArchivePage(model, it) }
+    model.zipping?.let { app.avefiles.ui.screens.MakeZipScreen(model, it) { model.zipping = null } }
     val path = model.quick ?: return
     val context = LocalContext.current
     val file = File(path)
@@ -93,6 +94,7 @@ fun FileCard(model: AveFilesViewModel) {
         Act(Words.of(R.string.m_97_open_with), Glyphs.OpenOut) { open() },
     )
     val rest = listOf(
+        Act(Words.of(R.string.zip_title), Glyphs.Archive) { close(); model.zipping = listOf(path) },
         Act(Words.of(R.string.w_info), Glyphs.Info) { model.details = path },
         Act(Words.of(R.string.w_share), Glyphs.Share) { shareFiles(context, listOf(path)) },
         Act(Words.of(R.string.m_110_show_in_folder), Glyphs.Browse) {

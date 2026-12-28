@@ -1289,4 +1289,26 @@
     <string name="fr_duplicate">复制规则</string>
     <string name="fr_create">将创建目标文件夹</string>
     <string name="fr_loop">另一条规则会把这些文件移回</string>
+    <string name="zip_title">制作 ZIP</string>
+    <string name="zip_done">ZIP 已创建</string>
+    <string name="zip_items">文件：%1$d · %2$s</string>
+    <string name="zip_name">ZIP 名称</string>
+    <string name="zip_where">保存到</string>
+    <string name="zip_store">仅打包，最快</string>
+    <string name="zip_normal">均衡</string>
+    <string name="zip_best">体积最小</string>
+    <string name="zip_hidden">包含隐藏文件</string>
+    <string name="zip_protect">密码保护</string>
+    <string name="zip_note">AES-256。部分简易应用无法打开。</string>
+    <string name="zip_pass">密码</string>
+    <string name="zip_again">再次输入密码</string>
+    <string name="zip_mismatch">两次密码不一致</string>
+    <string name="zip_show">显示密码</string>
+    <string name="zip_suggest">生成强密码并复制</string>
+    <string name="zip_remove">移除</string>
+    <string name="zip_cancel">取消</string>
+    <string name="zip_saved">%1$s，缩小 %2$d%%</string>
+    <string name="zip_big">超过单个 ZIP 上限（4 GB）</string>
+    <string name="zip_failed">无法创建 ZIP</string>
+    <string name="zip_short">压缩</string>
 </resources>

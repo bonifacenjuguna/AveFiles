@@ -1309,4 +1309,26 @@
     <string name="fr_duplicate">নিয়মের কপি করুন</string>
     <string name="fr_create">গন্তব্য ফোল্ডার তৈরি হবে</string>
     <string name="fr_loop">আরেকটি নিয়ম ফাইলগুলো ফিরিয়ে আনে</string>
+    <string name="zip_title">ZIP বানান</string>
+    <string name="zip_done">ZIP তৈরি হয়েছে</string>
+    <string name="zip_items">ফাইল: %1$d · %2$s</string>
+    <string name="zip_name">ZIP-এর নাম</string>
+    <string name="zip_where">যেখানে রাখবেন</string>
+    <string name="zip_store">শুধু রাখুন, দ্রুততম</string>
+    <string name="zip_normal">সুষম</string>
+    <string name="zip_best">সবচেয়ে ছোট</string>
+    <string name="zip_hidden">লুকানো ফাইল নিন</string>
+    <string name="zip_protect">পাসওয়ার্ড দিন</string>
+    <string name="zip_note">AES-256। কিছু সাধারণ অ্যাপ খুলতে পারে না।</string>
+    <string name="zip_pass">পাসওয়ার্ড</string>
+    <string name="zip_again">আবার পাসওয়ার্ড</string>
+    <string name="zip_mismatch">পাসওয়ার্ড মিলছে না</string>
+    <string name="zip_show">পাসওয়ার্ড দেখুন</string>
+    <string name="zip_suggest">শক্ত পাসওয়ার্ড বানিয়ে কপি করুন</string>
+    <string name="zip_remove">তালিকা থেকে বাদ দিন</string>
+    <string name="zip_cancel">বাতিল</string>
+    <string name="zip_saved">%1$s, %2$d%% ছোট</string>
+    <string name="zip_big">একটি ZIP-এর জন্য খুব বড় (সীমা 4 GB)</string>
+    <string name="zip_failed">ZIP বানানো যায়নি</string>
+    <string name="zip_short">সংকুচিত</string>
 </resources>

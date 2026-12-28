@@ -1310,4 +1310,26 @@
     <string name="fr_duplicate">Duplicate rule</string>
     <string name="fr_create">The destination folder will be created</string>
     <string name="fr_loop">Another rule moves these files back</string>
+    <string name="zip_title">Make ZIP</string>
+    <string name="zip_done">ZIP created</string>
+    <string name="zip_items">Files: %1$d · %2$s</string>
+    <string name="zip_name">ZIP name</string>
+    <string name="zip_where">Save to</string>
+    <string name="zip_store">Store only, fastest</string>
+    <string name="zip_normal">Balanced</string>
+    <string name="zip_best">Smallest size</string>
+    <string name="zip_hidden">Include hidden files</string>
+    <string name="zip_protect">Password protect</string>
+    <string name="zip_note">AES-256. Some basic ZIP apps cannot open it.</string>
+    <string name="zip_pass">Password</string>
+    <string name="zip_again">Repeat password</string>
+    <string name="zip_mismatch">Passwords do not match</string>
+    <string name="zip_show">Show password</string>
+    <string name="zip_suggest">Suggest a strong password and copy it</string>
+    <string name="zip_remove">Remove</string>
+    <string name="zip_cancel">Cancel</string>
+    <string name="zip_saved">%1$s, %2$d%% smaller</string>
+    <string name="zip_big">Too large for one ZIP (4 GB limit)</string>
+    <string name="zip_failed">Could not create the ZIP</string>
+    <string name="zip_short">Compress</string>
 </resources>

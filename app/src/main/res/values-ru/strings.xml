@@ -1360,4 +1360,26 @@
     <string name="fr_duplicate">Дублировать правило</string>
     <string name="fr_create">Папка назначения будет создана</string>
     <string name="fr_loop">Другое правило возвращает эти файлы</string>
+    <string name="zip_title">Создать ZIP</string>
+    <string name="zip_done">ZIP создан</string>
+    <string name="zip_items">Файлов: %1$d · %2$s</string>
+    <string name="zip_name">Имя ZIP</string>
+    <string name="zip_where">Сохранить в</string>
+    <string name="zip_store">Без сжатия, быстрее всего</string>
+    <string name="zip_normal">Сбалансированное</string>
+    <string name="zip_best">Минимальный размер</string>
+    <string name="zip_hidden">Включать скрытые файлы</string>
+    <string name="zip_protect">Защитить паролем</string>
+    <string name="zip_note">AES-256. Простые программы могут не открыть.</string>
+    <string name="zip_pass">Пароль</string>
+    <string name="zip_again">Повторите пароль</string>
+    <string name="zip_mismatch">Пароли не совпадают</string>
+    <string name="zip_show">Показать пароль</string>
+    <string name="zip_suggest">Придумать надёжный пароль и скопировать</string>
+    <string name="zip_remove">Убрать</string>
+    <string name="zip_cancel">Отмена</string>
+    <string name="zip_saved">%1$s, меньше на %2$d%%</string>
+    <string name="zip_big">Слишком большой объём (не более 4 ГБ)</string>
+    <string name="zip_failed">Не удалось создать ZIP</string>
+    <string name="zip_short">Сжать</string>
 </resources>

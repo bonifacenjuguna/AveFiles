@@ -1260,4 +1260,26 @@
     <string name="fr_duplicate">Duplicar regra</string>
     <string name="fr_create">A pasta de destino será criada</string>
     <string name="fr_loop">Outra regra devolve estes arquivos</string>
+    <string name="zip_title">Criar ZIP</string>
+    <string name="zip_done">ZIP criado</string>
+    <string name="zip_items">Arquivos: %1$d · %2$s</string>
+    <string name="zip_name">Nome do ZIP</string>
+    <string name="zip_where">Salvar em</string>
+    <string name="zip_store">Sem compressão, mais rápido</string>
+    <string name="zip_normal">Equilibrado</string>
+    <string name="zip_best">Menor tamanho</string>
+    <string name="zip_hidden">Incluir arquivos ocultos</string>
+    <string name="zip_protect">Proteger com senha</string>
+    <string name="zip_note">AES-256. Alguns apps simples não abrem.</string>
+    <string name="zip_pass">Senha</string>
+    <string name="zip_again">Repita a senha</string>
+    <string name="zip_mismatch">As senhas não coincidem</string>
+    <string name="zip_show">Mostrar senha</string>
+    <string name="zip_suggest">Sugerir senha forte e copiar</string>
+    <string name="zip_remove">Remover</string>
+    <string name="zip_cancel">Cancelar</string>
+    <string name="zip_saved">%1$s, %2$d%% menor</string>
+    <string name="zip_big">Grande demais para um ZIP (máx. 4 GB)</string>
+    <string name="zip_failed">Não foi possível criar o ZIP</string>
+    <string name="zip_short">Compactar</string>
 </resources>

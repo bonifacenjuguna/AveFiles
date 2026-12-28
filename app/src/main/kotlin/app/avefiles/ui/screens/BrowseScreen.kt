@@ -252,6 +252,7 @@ fun BrowseScreen(model: AveFilesViewModel, backEnabled: Boolean) {
             val hasFolder = shown.any { it.isFolder && it.path in model.selection }
             SelectionBar(
                 canRename = true,
+                onZip = { model.zipping = chosen.sorted() },
                 canShare = !hasFolder,
                 onCopy = { model.startCarry(move = false) },
                 onMove = { model.startCarry(move = true) },

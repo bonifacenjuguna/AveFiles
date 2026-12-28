@@ -1,6 +1,6 @@
-1.65.2 (Folder rules, finishing touches) is delivered, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
+1.66.0 (Make ZIP) is delivered. Password ZIPs cannot yet be opened inside the app, not yet compiled or tried on a phone. Next: fix whatever CI finds, then phone-check the rules (move, undo, check on open, gallery updates after a move, every language). Still open: create ZIP with password from the three-dots menu, delete-rule confirmation, media rescan after moves, and older phone checks.
 
-Current version: 1.65.2
+Current version: 1.66.0
 
 ## Translation rule (applies to every change)
 

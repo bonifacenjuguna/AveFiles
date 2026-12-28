@@ -98,7 +98,7 @@ private fun iconFor(rule: Rule) =
     kinds.firstOrNull { rule.types.substringBefore(',').trim().lowercase() in it.second.split(',') }?.first ?: Glyphs.Folder
 
 @Composable
-private fun Circle(icon: ImageVector, label: String, on: Boolean = true, enabled: Boolean = true, size: Int = 56, click: () -> Unit) {
+internal fun Circle(icon: ImageVector, label: String, on: Boolean = true, enabled: Boolean = true, size: Int = 56, click: () -> Unit) {
     val colors = MaterialTheme.colorScheme
     Box(Modifier.size(size.dp).clip(CircleShape).background(if (on && enabled) colors.onBackground else colors.surfaceVariant)
         .clickable(enabled = enabled, onClick = click), Alignment.Center) {
@@ -108,7 +108,7 @@ private fun Circle(icon: ImageVector, label: String, on: Boolean = true, enabled
 
 /** A page with the app's header, flat content and its actions within thumb reach. */
 @Composable
-private fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = 96, actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
+internal fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = 96, actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
         ScreenHeader(title, back, subtitle, back = true)
         Column(Modifier.weight(1f).fillMaxWidth(), content = body)

@@ -9,7 +9,7 @@ A private Android file manager with built-in media tools.
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Privacy](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 
-Current version: 1.65.2
+Current version: 1.66.0
 
 [Features](#features) · [Install](#install) · [Build](#build) · [Privacy](#privacy) · [Roadmap](ROADMAP.md)
 
@@ -19,7 +19,7 @@ Current version: 1.65.2
 
 | | |
 |---|---|
-| **Files** | Browse, copy, move, batch rename, compare, search, open ZIPs, trash with undo |
+| **Files** | Browse, copy, move, batch rename, compare, search, make and open ZIPs, trash with undo |
 | **Folder rules** | Sort files by type, name, size or age, with preview and undo |
 | **Storage** | Folder sizes, clean-up, duplicates, organise Downloads, apps, home screen widget |
 | **Privacy** | Vault, app lock, hidden files, remove hidden photo details |

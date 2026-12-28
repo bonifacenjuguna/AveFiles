@@ -1320,4 +1320,26 @@
     <string name="fr_duplicate">नियम की प्रति बनाएँ</string>
     <string name="fr_create">गंतव्य फ़ोल्डर बनाया जाएगा</string>
     <string name="fr_loop">दूसरा नियम इन्हें वापस ले जाता है</string>
+    <string name="zip_title">ZIP बनाएँ</string>
+    <string name="zip_done">ZIP बन गई</string>
+    <string name="zip_items">फ़ाइलें: %1$d · %2$s</string>
+    <string name="zip_name">ZIP का नाम</string>
+    <string name="zip_where">कहाँ सहेजें</string>
+    <string name="zip_store">बिना संपीड़न, सबसे तेज़</string>
+    <string name="zip_normal">संतुलित</string>
+    <string name="zip_best">सबसे छोटा आकार</string>
+    <string name="zip_hidden">छिपी फ़ाइलें शामिल करें</string>
+    <string name="zip_protect">पासवर्ड लगाएँ</string>
+    <string name="zip_note">AES-256. कुछ साधारण ऐप इसे नहीं खोलते।</string>
+    <string name="zip_pass">पासवर्ड</string>
+    <string name="zip_again">पासवर्ड दोबारा</string>
+    <string name="zip_mismatch">पासवर्ड मेल नहीं खाते</string>
+    <string name="zip_show">पासवर्ड दिखाएँ</string>
+    <string name="zip_suggest">मज़बूत पासवर्ड बनाकर कॉपी करें</string>
+    <string name="zip_remove">हटाएँ</string>
+    <string name="zip_cancel">रद्द करें</string>
+    <string name="zip_saved">%1$s, %2$d%% छोटा</string>
+    <string name="zip_big">एक ZIP के लिए बहुत बड़ा (सीमा 4 GB)</string>
+    <string name="zip_failed">ZIP नहीं बन सकी</string>
+    <string name="zip_short">संपीड़ित</string>
 </resources>
