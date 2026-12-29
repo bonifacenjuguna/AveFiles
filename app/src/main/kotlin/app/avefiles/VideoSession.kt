@@ -662,7 +662,7 @@ class VideoSession(private val context: Context, private val player: Player) {
             val tool = grabber?.takeIf { it.first == path }?.second ?: MediaMetadataRetriever().also {
                 grabber?.second?.release()
                 grabber = null
-                it.setDataSource(path)
+                runCatching { it.setDataSource(path) }.onFailure { error -> it.release(); throw error }
                 grabber = path to it
             }
             tool.getFrameAtTime(at * 1000L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)?.let {
@@ -711,5 +711,12 @@ class VideoSession(private val context: Context, private val player: Player) {
         session.isActive = false
         queue = emptyList()
         floating = false
+        // Off the main thread: a still may be in the middle of being read.
+        kotlin.concurrent.thread {
+            synchronized(grabbing) {
+                grabber?.second?.release()
+                grabber = null
+            }
+        }
     }
 }

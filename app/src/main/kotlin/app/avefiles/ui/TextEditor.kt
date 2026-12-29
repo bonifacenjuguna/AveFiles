@@ -113,7 +113,9 @@ fun TextEditor(model: AveFilesViewModel, session: TextSession, close: () -> Unit
         scope.launch {
             val target = withContext(Dispatchers.IO) {
                 runCatching {
-                    val to = if (!copy) file else FileNames.free(file.parentFile!!, "${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_copy)}).${file.extension}", false)
+                    // A name with no extension must not end in a dot.
+                    val cut = FileNames.stemLength(file.name, false)
+                    val to = if (!copy) file else FileNames.free(file.parentFile!!, "${file.name.substring(0, cut)} (${app.avefiles.Words.of(app.avefiles.R.string.name_copy)})${file.name.substring(cut)}", false)
                     TextEdit.safeWrite(to, out)
                     to
                 }.getOrNull()

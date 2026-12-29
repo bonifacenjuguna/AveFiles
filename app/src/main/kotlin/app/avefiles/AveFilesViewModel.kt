@@ -347,7 +347,7 @@ class AveFilesViewModel(
             delay(250)
             val asked = smart(text)
             found = withContext(Dispatchers.IO) {
-                File(root).walkTopDown().onEnter { !it.name.startsWith('.') }
+                File(root).walkTopDown().onEnter { it.path == root || !it.name.startsWith('.') }
                     .onEach { ensureActive() }
                     .filter { it.path != root && !it.name.startsWith('.') && asked.matches(it.name, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified()) }
                     .take(200)

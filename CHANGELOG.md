@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.10-alpha]
+
+- Fixed: searching inside a hidden folder found nothing.
+- Fixed: saving a copy of a text file with no extension gave a name ending in a dot.
+- Fixed: the video player kept its seek-bar picture reader open after closing.
+- Not yet built or tested.
+
 ## [1.75.9-alpha]
 
 - Changed: Audio on Home is back to headphones, and Downloads uses arrow-down-to-line.
