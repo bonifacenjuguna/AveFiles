@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.13-alpha]
+
+- Fixed: deleting the paused song or video started the next one.
+- Fixed: a video repaired after a fault turned muted sound and switched-off subtitles back on.
+- Fixed: Cut silence, Loudest 30 s and Normalize used only the part of the song read so far.
+- Fixed: the photo editor saved see-through areas as black in JPG.
+- Fixed: a file sent by another app was opened, and dropped or played, while the app was locked.
+- Fixed: a transfer started as another ended could stay running for ever.
+- Fixed: moving out of the vault could write a second copy if the vault list failed to save.
+- Fixed: SRT subtitles containing "Dialogue:" did not show.
+- Fixed: closing the app while making a ZIP left a hidden partial file.
+- Fixed: a page still loading could carry on after Liked was opened.
+- Not yet built or tested.
+
 ## [1.75.12-alpha]
 
 - Fixed: a full or removed drive could close the app while saving or adding in the video and audio editors.

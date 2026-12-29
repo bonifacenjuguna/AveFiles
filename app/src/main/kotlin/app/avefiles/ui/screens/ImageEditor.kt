@@ -137,7 +137,6 @@ private fun save(
     canvas.scale(s, s)
     canvas.translate(space.left, space.top)
     val mask = edit.cut?.let { cut -> brushed(if (cut.auto) backgroundMask(upright, cut.strength) else solidMask(upright), cut.strokes) }
-    drawFramed(canvas, upright, blocky(upright), edit, mask = mask)
     val original = File(path)
     // JPG cannot hold see-through parts, so those are saved as PNG.
     val seeThrough = edit.cut != null && edit.cut.back == null
@@ -146,6 +145,9 @@ private fun save(
         format == "Auto" -> if (source.hasAlpha()) "png" else "jpg"
         else -> format.lowercase()
     }
+    // See-through parts turn black in a JPG, so it goes on white.
+    if (type == "jpg") canvas.drawColor(android.graphics.Color.WHITE)
+    drawFramed(canvas, upright, blocky(upright), edit, mask = mask)
     @Suppress("DEPRECATION")
     val encoder = when (type) { "png" -> Bitmap.CompressFormat.PNG; "webp" -> Bitmap.CompressFormat.WEBP; else -> Bitmap.CompressFormat.JPEG }
     SafeSave.publish(original.parentFile!!, "${original.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)}).$type", journal) { part ->

@@ -12,6 +12,8 @@ import android.content.Intent
 import android.content.pm.ServiceInfo
 import android.media.MediaScannerConnection
 import android.os.Build
+import android.os.Handler
+import android.os.Looper
 import android.os.IBinder
 import android.os.PowerManager
 import android.os.SystemClock
@@ -184,12 +186,16 @@ class TransferService : Service() {
             TransferRun.seconds = (SystemClock.elapsedRealtime() - began) / 1000
             touched.chunked(500).forEach { MediaScannerConnection.scanFile(this, it.toTypedArray(), null, null) }
             TransferStore.record(this, TransferRun.label, sent, bytes, failed.size)
-            TransferRun.result = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
-            TransferRun.active = false
+            val outcome = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
             if ((!cancelled || timedOut) && !inFront()) announce(sent, bytes, failed.size, lost || timedOut)
-            worker = null
-            ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
-            stopSelf()
+            // Finished on the main thread, so a new run cannot start half way through this one ending.
+            Handler(Looper.getMainLooper()).post {
+                worker = null
+                TransferRun.result = outcome
+                TransferRun.active = false
+                ServiceCompat.stopForeground(this, ServiceCompat.STOP_FOREGROUND_REMOVE)
+                stopSelf()
+            }
         }
     }
 

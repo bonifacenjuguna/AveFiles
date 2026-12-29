@@ -22,7 +22,7 @@ object Subtitles {
     fun parse(source: String): List<Cue> {
         val text = source.removePrefix("\uFEFF")
         val cues = when {
-            "Dialogue:" in text -> ass(text)
+            Regex("(?m)^Dialogue:[^,\\n]*,\\d+:\\d\\d:\\d\\d\\.\\d+,").containsMatchIn(text) -> ass(text)
             text.contains("<SYNC", true) -> open(text.split(Regex("(?i)(?=<SYNC)")).mapNotNull { part ->
                 Regex("(?i)<SYNC\\s+Start\\s*=\\s*\"?(\\d+)[^>]*>").find(part)?.let { it.groupValues[1].toLong() to clean(part.substring(it.range.last + 1)) }
             })

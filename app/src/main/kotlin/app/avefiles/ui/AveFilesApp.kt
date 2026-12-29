@@ -87,7 +87,8 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                     if (granted == true || (granted == false && model.skippedAccess)) Shell(model)
                     if (granted == true) {
                         LaunchedEffect(model.shortcut, model.volumes) { model.runShortcut() }
-                        Incoming(model)
+                        // A file from another app waits until the app is unlocked.
+                        if (!model.lock.locked) Incoming(model)
                         if (!model.lock.locked) ShareIn(model)
                         if (!model.lock.locked) app.avefiles.ui.screens.RulesOnOpen(model)
                     }

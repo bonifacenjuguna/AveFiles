@@ -20,4 +20,9 @@ class SubtitlesTest {
         assertEquals("b", Subtitles.textAt(cues, 1000))
         assertEquals("", Subtitles.textAt(cues, 2000))
     }
+
+    @Test fun dialogueInsideSrtTextIsNotAss() {
+        val cues = Subtitles.parse("1\n00:00:01,000 --> 00:00:02,000\nDialogue: hello\n")
+        assertEquals("Dialogue: hello", cues.single().text)
+    }
 }

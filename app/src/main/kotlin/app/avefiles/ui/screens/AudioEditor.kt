@@ -227,6 +227,8 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
         progress = 0f
         busy(true)
         scope.launch {
+            // Normalize needs the loudest point of the whole song.
+            while (fx.normalize && drawn < BARS && !cancel.get()) delay(100)
             val made = withContext(Dispatchers.IO) {
                 exportAudio(file, start * 1000, end * 1000, fx, peaks.max(), File(context.cacheDir, "preview.m4a"), stop = cancel::get) { progress = it }
             }
@@ -245,6 +247,14 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
         at = start
     }
 
+    /** Runs [act] once the whole song has been read; a partial waveform would give wrong answers. */
+    fun heard(act: () -> Unit) {
+        if (drawn >= BARS) act() else scope.launch {
+            while (drawn < BARS) delay(100)
+            act()
+        }
+    }
+
     var notify by remember { mutableStateOf(false) }
     app.avefiles.AskToNotify(notify)
 
@@ -257,6 +267,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
         val id = app.avefiles.Jobs.begin(context, R.string.m_29_saving, media = true) { cancel.set(true) }
         scope.launch {
             var full = false
+            while (fx.normalize && drawn < BARS && !cancel.get()) delay(100)
             val saved = withContext(Dispatchers.IO) {
                 // A card pulled while saving throws; that is a failed save, not a crash.
                 runCatching {
@@ -407,14 +418,18 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                     }
                     Chips {
                         Chip(stringResource(R.string.ed_cut_silence), Glyphs.Scissors) {
-                            val loud = peaks.indices.filter { peaks[it] > 0.03f }
-                            if (loud.isNotEmpty()) trim(total * loud.first() / BARS, total * (loud.last() + 1) / BARS)
+                            heard {
+                                val loud = peaks.indices.filter { peaks[it] > 0.03f }
+                                if (loud.isNotEmpty()) trim(total * loud.first() / BARS, total * (loud.last() + 1) / BARS)
+                            }
                         }
                         Chip(stringResource(R.string.ed_loudest_30s), Glyphs.Sparkles) {
-                            val wide = (30_000L * BARS / total).toInt().coerceIn(1, BARS)
-                            val best = (0..BARS - wide).maxBy { i -> (i until i + wide).sumOf { peaks[it].toDouble() } }
-                            val from = total * best / BARS
-                            trim(0, total); trim(from, from + 30_000)
+                            heard {
+                                val wide = (30_000L * BARS / total).toInt().coerceIn(1, BARS)
+                                val best = (0..BARS - wide).maxBy { i -> (i until i + wide).sumOf { peaks[it].toDouble() } }
+                                val from = total * best / BARS
+                                trim(0, total); trim(from, from + 30_000)
+                            }
                         }
                         Chip(stringResource(R.string.ed_start_here), Glyphs.PlayLine) { trim(at, end) }
                         Chip(stringResource(R.string.ed_end_here), Glyphs.NextLine) { trim(start, at) }

@@ -121,7 +121,12 @@ class VaultBox(private val folder: File, private val key: ByteArray) {
             throw IOException("Cannot name the file")
         }
         target.setLastModified(item.modified)
-        delete(setOf(item.id))
+        // The file is out. If the list cannot be saved it stays listed too, rather than being
+        // reported as failed and written out a second time.
+        try {
+            delete(setOf(item.id))
+        } catch (_: IOException) {
+        }
         return target
     }
 

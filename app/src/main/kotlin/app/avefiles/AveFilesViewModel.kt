@@ -439,6 +439,7 @@ class AveFilesViewModel(
 
     fun openFavorites() {
         if (needsAccess()) return
+        opening?.cancel()
         viewModelScope.launch {
             val list = withContext(Dispatchers.IO) { favorites.map(::File).filter { it.exists() }.map(::entry) }
             pageLoading = false

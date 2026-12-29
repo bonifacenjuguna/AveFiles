@@ -213,12 +213,19 @@ class VideoSession(private val context: Context, private val player: Player) {
         // The old place is not remembered for a file that has just gone.
         queue = left
         index = left.indexOf(next)
-        if (next != video) fresh()
+        if (next != video) freshKeepingPause()
     }
 
     fun skip(step: Int) {
         if (queue.size < 2) return
         jump((index + step).mod(queue.size))
+    }
+
+    /** A deleted video hands over to the next one without starting a paused player. */
+    private fun freshKeepingPause() {
+        val play = wanted
+        fresh()
+        if (!play) wanted = false
     }
 
     private fun fresh() {
@@ -253,6 +260,7 @@ class VideoSession(private val context: Context, private val player: Player) {
         val start = loopStart
         val end = loopEnd
         val words = subtitleFile
+        val wasMuted = muted
         if (position > 0) resumeAt = position
         val voice = dubUri
         val voiceName = dubName
@@ -267,7 +275,9 @@ class VideoSession(private val context: Context, private val player: Player) {
         panY = keptY
         loopStart = start
         loopEnd = end
-        words?.let(::useSubtitle)
+        // Subtitles that were switched off stay off.
+        if (words != null) useSubtitle(words) else subtitlesOff()
+        muted = wasMuted
         resumedFrom = 0
     }
 
@@ -683,7 +693,7 @@ class VideoSession(private val context: Context, private val player: Player) {
         val at = index
         queue = left
         index = if (gone) at.coerceAtMost(left.lastIndex) else left.indexOfFirst { it.path == now.path }
-        if (gone) fresh()
+        if (gone) freshKeepingPause()
     }
 
     private fun release() {

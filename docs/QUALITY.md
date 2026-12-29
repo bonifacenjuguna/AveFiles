@@ -9,6 +9,15 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.13-alpha
+
+- [ ] Pause a song, then a video, and delete it: the next one stays paused
+- [ ] Open a long song in the editor and tap Cut silence at once: the end is not cut off
+- [ ] Photo editor: save a see-through PNG as JPG: white, not black
+- [ ] With app lock on, open a file from another app: it opens after unlocking
+- [ ] Transfer finishes and notification clears; a second transfer starts
+- [ ] Make a ZIP, with and without a password
+
 ## Phone checklist for 1.75.12-alpha
 
 - [ ] Video editor: save, add a clip, add a picture, freeze and reverse still work

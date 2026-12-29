@@ -36,6 +36,8 @@ import app.avefiles.AveFilesViewModel
 import app.avefiles.R
 import app.avefiles.Words
 import app.avefiles.core.FileNames
+import app.avefiles.core.FileOps
+import app.avefiles.core.OpJournal
 import app.avefiles.core.ZipMaker
 import app.avefiles.data.shareFiles
 import app.avefiles.ui.icons.Glyphs
@@ -108,7 +110,10 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
             var ok: Boolean? = null
             try {
                 val result = withContext(Dispatchers.IO) {
-                    val part = FileNames.free(folder, ".${name.trim()}.zip.part", isFolder = false)
+                    // Journaled under the usual spare name, so a killed app cleans it up next time.
+                    val journal = OpJournal(File(context.filesDir, "operations"))
+                    journal.begin(folder.path)
+                    val part = FileNames.free(folder, FileOps.PART, isFolder = false)
                     try {
                         val ok = ZipMaker.write(part, list, level, if (locked) pass.toCharArray() else null, { !isActive }) { done, file ->
                             val now = done.toFloat() / total.coerceAtLeast(1)
@@ -118,6 +123,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
                         target.takeIf { ok && part.renameTo(it) } ?: error("zip")
                     } finally {
                         part.delete()
+                        journal.end(folder.path)
                     }
                 }
                 made = result

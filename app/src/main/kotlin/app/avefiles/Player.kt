@@ -297,7 +297,13 @@ class Player private constructor(private val context: Context) {
         val next = queue.drop(index).firstOrNull { !gone(it.path) } ?: left.first()
         queue = left
         index = left.indexOf(next)
-        if (next != song) { startAt = 0; fresh() } else publish()
+        if (next != song) {
+            // Deleting a paused song must not start the next one.
+            val play = wanted
+            startAt = 0
+            fresh()
+            if (!play) { wanted = false; publish() }
+        } else publish()
     }
 
     fun skip(step: Int) {
