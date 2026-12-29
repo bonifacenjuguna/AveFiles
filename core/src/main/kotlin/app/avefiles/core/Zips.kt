@@ -67,7 +67,7 @@ object Zips {
                     if (cancelled()) return emptyList()
                     val inside = entry.name.removePrefix(strip)
                     if (inside.isEmpty()) continue
-                    val out = File(target, inside)
+                    var out = File(target, inside)
                     // A crafted name such as "../x" must not escape the new folder.
                     if (!(out.canonicalPath + File.separator).startsWith(root)) throw IOException("Unsafe entry")
                     if (entry.isDirectory) {
@@ -75,6 +75,8 @@ object Zips {
                         continue
                     }
                     out.parentFile?.mkdirs()
+                    // "A.txt" and "a.txt" are one name on shared storage: keep both.
+                    if (out.exists()) out = FileNames.free(out.parentFile ?: target, out.name, false)
                     entry.open().use { input ->
                         out.outputStream().use { output ->
                             while (true) {

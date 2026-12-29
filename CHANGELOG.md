@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.9-alpha]
+
+- Changed: Audio on Home is back to headphones, and Downloads uses arrow-down-to-line.
+- Fixed: unpacking a ZIP with two names that differ only in letter case could keep just one of the files.
+- Fixed: a damaged WebP could make removing picture details run for ever.
+- Not yet built or tested.
+
 ## [1.75.8-alpha]
 
 - Changed: new Lucide icons on Home for Audio, Videos, Downloads and Apps, and for USB drives.

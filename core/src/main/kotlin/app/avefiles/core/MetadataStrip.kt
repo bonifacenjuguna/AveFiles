@@ -70,6 +70,8 @@ object MetadataStrip {
         var i = 12
         while (i + 8 <= d.size) {
             val length = u(d, i + 4) or (u(d, i + 5) shl 8) or (u(d, i + 6) shl 16) or (u(d, i + 7) shl 24)
+            // A length past 2 GB reads as negative and could loop for ever.
+            require(length in 0..d.size)
             val size = 8 + length + (length and 1)
             val type = text(d, i, 4)
             if (type != "EXIF" && type != "XMP ") {

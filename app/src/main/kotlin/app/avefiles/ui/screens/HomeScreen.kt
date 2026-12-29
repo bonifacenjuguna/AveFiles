@@ -124,9 +124,8 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                         ) {
                             Icon(
                                 when (c) {
-                                    Category.AUDIO -> Glyphs.Music2
                                     Category.VIDEOS -> Glyphs.Video
-                                    Category.DOWNLOADS -> Glyphs.FolderDown
+                                    Category.DOWNLOADS -> Glyphs.ArrowDownToLine
                                     Category.APPS -> Glyphs.Blocks
                                     Category.OTHERS -> Glyphs.Layers
                                     else -> Glyphs.of(c.kind)
