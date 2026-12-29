@@ -28,7 +28,7 @@ Every delivery includes:
 
 ## Testing marks
 
-- "Checked on phone." under a release shows "Tested on a phone" in the app. The owner confirmed everything up to 1.75.13-alpha on 29 December 2026.
+- "Checked on phone." under a release shows "Tested on a phone" in the app. The owner confirmed everything up to 1.75.16-alpha on 29 December 2026.
 - A new release says "Not yet built or tested." until the owner confirms it.
 
 ## Design rules (always)

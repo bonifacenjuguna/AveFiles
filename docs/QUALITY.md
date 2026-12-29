@@ -11,22 +11,22 @@
 
 ## Phone checklist for 1.75.16-alpha
 
-- [ ] Changelog: open notes fill the width; the day never covers them
-- [ ] Changelog search: try "vualt", "1.73", "28 dec"; Back closes the search and returns to the same place
+- [x] Changelog: open notes fill the width; the day never covers them
+- [x] Changelog search: try "vualt", "1.73", "28 dec"; Back closes the search and returns to the same place
 
 ## Phone checklist for 1.75.15-alpha
 
-- [ ] Changelog: the day stays in the margin while scrolling and the next day pushes it away
-- [ ] Changelog: scroll handle appears and drags; tap opens and closes a release; light, dark and black
-- [ ] README no longer has Install, Build or Project layout; they are in docs
+- [x] Changelog: the day stays in the margin while scrolling and the next day pushes it away
+- [x] Changelog: scroll handle appears and drags; tap opens and closes a release; light, dark and black
+- [x] README no longer has Install, Build or Project layout; they are in docs
 
 ## Phone checklist for 1.75.14-alpha
 
-- [ ] About: tap the version line: the changelog opens, newest open, the rest closed; the day bars jump
-- [ ] Tags: pick a colour by its tag; search filters show tag badges
-- [ ] Tags: Delete tag and Delete search look like Edit and ask first
-- [ ] Apps: tap opens Android app settings; three dots open the menu
-- [ ] Previews and app icons are sharp; a long gallery scroll stays smooth and does not close the app
+- [x] About: tap the version line: the changelog opens, newest open, the rest closed; the day bars jump
+- [x] Tags: pick a colour by its tag; search filters show tag badges
+- [x] Tags: Delete tag and Delete search look like Edit and ask first
+- [x] Apps: tap opens Android app settings; three dots open the menu
+- [x] Previews and app icons are sharp; a long gallery scroll stays smooth and does not close the app
 
 ## Phone checklist for 1.75.13-alpha
 

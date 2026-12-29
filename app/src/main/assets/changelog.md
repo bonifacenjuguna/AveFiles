@@ -8,13 +8,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 - Added: fuzzy search in the changelog.
 - Changed: open releases use the whole width.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.15-alpha] - 2026-12-29
 
 - Changed: the changelog is redesigned, with each day in the margin and the scroll handle.
 - Removed: the day chart and the dots from the changelog.
 - Changed: setup, build and project layout notes moved from the README into docs.
+- Checked on phone.
 
 ## [1.75.14-alpha] - 2026-12-29
 
@@ -24,6 +25,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Changed: tapping an installed app opens its Android settings; the three dots still open the menu.
 - Changed: sharper previews, app icons, seek-bar pictures and PDF pages.
 - Changed: a new line in About, placed a little lower.
+- Checked on phone.
 
 ## [1.75.13-alpha] - 2026-12-29
 
