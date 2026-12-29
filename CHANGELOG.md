@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.7-alpha]
+
+- Changed: new outline icons for Videos and Others on Home.
+- Changed: the Android robot credit is now only in Open source licenses.
+- Not yet built or tested.
+
 ## [1.75.6-alpha]
 
 - Fixed: Trash opens on the tap and reads its files afterwards.

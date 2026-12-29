@@ -1448,5 +1448,4 @@
     <string name="haptics">触感反馈</string>
     <string name="removed_from_liked">已从喜欢中移除</string>
     <string name="lic_android_robot">应用图标</string>
-    <string name="about_android_credit">“应用”图标改编自 Google 创作并分享的 Android 机器人，依据知识共享署名 3.0 许可使用。</string>
 </resources>

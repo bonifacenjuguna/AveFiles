@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.7-alpha
+
+- [ ] Home: Videos and Others icons match the rest in light, dark and black
+- [ ] About has no icon credit; Open source licenses still lists the Android robot
+
 ## Phone checklist for 1.75.6-alpha
 
 - [ ] Trash from the drawer opens at once, first time and again; closing while it loads keeps it closed

@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.75.6-alpha
+Current version: 1.75.7-alpha
 Last reviewed: 2026-12-29
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.7-alpha: new Videos and Others icons on Home, About credit removed (not yet built)
 - [x] 1.75.6-alpha: Trash opens at once, Android head for Apps on Home (not yet built)
 - [x] 1.75.5-alpha: player layout, Liked page removal, playlist create button (not yet built)
 - [x] 1.75.4-alpha: lint error fixed, Home and Storage figures restored

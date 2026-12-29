@@ -123,7 +123,15 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             if (c == Category.APPS) Icon(androidx.compose.ui.res.painterResource(app.avefiles.R.drawable.ic_apps_android), null, Modifier.size(24.dp), tint = colors.primary)
-                            else Icon(if (c == Category.DOWNLOADS) Glyphs.Download else Glyphs.of(c.kind), null, tint = colors.primary)
+                            else Icon(
+                                when (c) {
+                                    Category.DOWNLOADS -> Glyphs.Download
+                                    Category.VIDEOS -> Glyphs.Clapper
+                                    Category.OTHERS -> Glyphs.Layers
+                                    else -> Glyphs.of(c.kind)
+                                },
+                                null, tint = colors.primary,
+                            )
                             Column(Modifier.padding(start = 18.dp)) {
                                 Text(stringResource(c.title), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold, maxLines = 1, overflow = TextOverflow.Ellipsis)
                                 val bytes = if (c == Category.APPS) model.appBytes else model.sizes[c].takeIf { model.hasAccess == true }
