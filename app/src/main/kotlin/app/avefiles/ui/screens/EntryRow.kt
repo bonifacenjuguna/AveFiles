@@ -92,6 +92,7 @@ fun EntryRow(
             .background(if (selected) SelectionWash else if (target) colors.secondaryContainer else Color.Transparent)
             .border(2.dp, if (target) colors.primary else Color.Transparent, shape)
             .combinedClickable(
+                hapticFeedbackEnabled = app.avefiles.ui.Haptics.on,
                 onClick = { onClick(coordinates?.takeIf { it.isAttached }) },
                 onLongClick = onLongClick,
                 onLongClickLabel = stringResource(R.string.action_select),
@@ -121,7 +122,8 @@ fun EntryRow(
                 maxLines = 1,
             )
         }
-        if (selected) SelectMark(true)
+        // The mark's place is always kept, so a name never re-wraps when it is picked.
+        Box(Modifier.size(44.dp)) { if (selected) SelectMark(true) }
     }
 }
 

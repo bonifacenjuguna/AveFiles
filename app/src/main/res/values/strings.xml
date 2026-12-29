@@ -1467,4 +1467,6 @@
     <string name="m_156_notifications">Notifications</string>
     <string name="m_157_system_settings">System settings</string>
     <string name="used_of_free">used of %1$s · %2$s free</string>
+    <string name="haptics">Haptics</string>
+    <string name="used_label">Used</string>
 </resources>

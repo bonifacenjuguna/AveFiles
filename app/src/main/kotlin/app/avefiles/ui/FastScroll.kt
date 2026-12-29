@@ -18,7 +18,6 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.delay
@@ -102,7 +101,7 @@ private fun Modifier.fastScroll(
     val shown = remember { Animatable(0f) }
     var held by remember { mutableStateOf(false) }
     var target by remember { mutableFloatStateOf(-1f) }
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val floating by rememberUpdatedState(clear)
     val accent = accentBlue()
     val rest = MaterialTheme.colorScheme.onSurfaceVariant

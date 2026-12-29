@@ -83,6 +83,10 @@ fun DrawerContent(model: AveFilesViewModel, progress: () -> Float, onClose: () -
                 }
                 Toggle(R.string.drawer_reduce_motion, model.reduceMotion) { model.chooseReduceMotion(it) }
                 Toggle(R.string.show_hidden, model.showHidden) { model.chooseShowHidden(it) }
+                Toggle(R.string.haptics, app.avefiles.ui.Haptics.on) {
+                    app.avefiles.ui.Haptics.on = it
+                    app.avefiles.data.Preferences(context).haptics = it
+                }
                 // Deliberately found only here, and only once a vault exists.
                 if (VaultStore(context).exists && model.vault.job == null) Text(
                     stringResource(R.string.s_157_reset_vault),

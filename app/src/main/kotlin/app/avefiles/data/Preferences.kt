@@ -21,6 +21,10 @@ class Preferences(private val context: Context) {
         return if (night == Configuration.UI_MODE_NIGHT_YES) ThemeMode.DARK else ThemeMode.LIGHT
     }
 
+    var haptics: Boolean
+        get() = prefs.getBoolean("haptics", true)
+        set(value) = prefs.edit { putBoolean("haptics", value) }
+
     var showSizes: Boolean
         get() = prefs.getBoolean("sizes", false)
         set(value) = prefs.edit { putBoolean("sizes", value) }

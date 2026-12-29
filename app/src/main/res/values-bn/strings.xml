@@ -1466,4 +1466,6 @@
     <string name="m_156_notifications">বিজ্ঞপ্তি</string>
     <string name="m_157_system_settings">সিস্টেম সেটিংস</string>
     <string name="used_of_free">%1$s-এর মধ্যে ব্যবহৃত · %2$s খালি</string>
+    <string name="haptics">হ্যাপটিক্স</string>
+    <string name="used_label">ব্যবহৃত</string>
 </resources>

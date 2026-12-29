@@ -1,5 +1,7 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.rememberHaptics
+import androidx.compose.foundation.layout.heightIn
 import app.avefiles.ui.sortHeading
 
 import app.avefiles.Words
@@ -43,7 +45,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.*
@@ -147,7 +148,7 @@ private fun isInstalled(context: Context, id: String) =
 fun AppsPage(model: AveFilesViewModel) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val pager = rememberPagerState { 2 }
     val apk = pager.currentPage == 1
     var resumed by remember { mutableIntStateOf(0) }
@@ -228,7 +229,7 @@ fun AppsPage(model: AveFilesViewModel) {
     }
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.statusBarsPadding().navigationBarsPadding()) {
-            Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Row(Modifier.heightIn(min = 56.dp).fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
                 WordButton({ if (picked.isEmpty()) model.collection = null else picked = emptySet() }, if (picked.isEmpty()) Glyphs.Back else Glyphs.Close, stringResource(R.string.s_0_back))
                 Column(Modifier.weight(1f).padding(start = 8.dp)) {
                     Text(
@@ -324,6 +325,7 @@ fun AppsPage(model: AveFilesViewModel) {
                         fun toggle() { picked = if (on) picked - row.id else picked + row.id }
                         Row(
                             Modifier.fillMaxWidth().combinedClickable(
+                                hapticFeedbackEnabled = false,
                                 onClick = {
                                     when {
                                         picked.isNotEmpty() -> toggle()

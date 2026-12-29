@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.rememberHaptics
 import app.avefiles.ui.theme.DeleteRed
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.material3.Icon
@@ -49,7 +50,6 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -122,7 +122,7 @@ fun DeleteSheet(model: AveFilesViewModel) {
 private fun Modifier.holdToRun(label: String, fill: Animatable<Float, AnimationVector1D>, onDone: () -> Unit): Modifier {
     val done by rememberUpdatedState(onDone)
     val scope = rememberCoroutineScope()
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     return pointerInput(Unit) {
         detectTapGestures(
             onPress = {

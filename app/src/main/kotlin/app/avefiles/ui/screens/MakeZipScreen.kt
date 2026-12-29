@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.rememberHaptics
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Context
@@ -23,7 +24,6 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.input.KeyboardType
@@ -70,7 +70,7 @@ fun MakeZipScreen(model: AveFilesViewModel, paths: List<String>, close: () -> Un
     var hidden by remember { mutableStateOf(prefs.getBoolean("hidden", false)) }
     var job by remember { mutableStateOf<Job?>(null) }
     val view = LocalView.current
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     DisposableEffect(job != null) {
         view.keepScreenOn = job != null
         onDispose { view.keepScreenOn = false }

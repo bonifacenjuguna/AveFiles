@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.rememberHaptics
 import androidx.compose.foundation.layout.Box
 import app.avefiles.ui.actions.dockRoom
 import app.avefiles.ui.actions.RedCircle
@@ -24,7 +25,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.ui.draw.clip
@@ -293,7 +293,7 @@ private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = dockRoom
     var skipped by remember { mutableStateOf(emptySet<String>()) }
     var busy by remember { mutableStateOf(false) }
     val shown = remember { plan }
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     var same by remember { mutableStateOf(emptySet<String>()) }
     LaunchedEffect(Unit) {
         same = withContext(Dispatchers.IO) {

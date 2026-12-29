@@ -1477,4 +1477,6 @@
     <string name="m_156_notifications">सूचनाएँ</string>
     <string name="m_157_system_settings">सिस्टम सेटिंग</string>
     <string name="used_of_free">%1$s में से उपयोग · %2$s खाली</string>
+    <string name="haptics">हैप्टिक्स</string>
+    <string name="used_label">उपयोग</string>
 </resources>

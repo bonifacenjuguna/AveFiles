@@ -95,6 +95,7 @@ class AveFilesApp : Application() {
         super.onCreate()
         Words.app = this
         AppLanguage.applyLetters(this)
+        CacheJanitor.tidy(this)
     }
 
     override fun onConfigurationChanged(newConfig: android.content.res.Configuration) {

@@ -288,6 +288,7 @@ fun FloatingControls(video: VideoSession, modifier: Modifier) {
     val round = Modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.38f))
     Box(
         modifier.combinedClickable(
+            hapticFeedbackEnabled = app.avefiles.ui.Haptics.on,
             onDoubleClick = { video.floatScale = if (video.floatScale < 0.85f) 0.95f else 0.66f },
             onClick = { shown = !shown },
         ),

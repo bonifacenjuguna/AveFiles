@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.75.2-alpha
+Current version: 1.75.3-alpha
 Last reviewed: 2026-12-28
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.3-alpha: steady selection, haptics switch, free space on Home (not yet built)
 - [x] 1.75.2-alpha: equal delete buttons, message icons, system notifications, Home drive row, tool page redesigns, bottom gaps (not yet built)
 - [x] 1.75.1-alpha: page redesigns, one-tap delete, player and notification fixes (not yet built)
 - [x] 1.75.0-alpha: release signing (tested by the owner)

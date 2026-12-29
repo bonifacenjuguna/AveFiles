@@ -1,5 +1,8 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.rememberHaptics
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.foundation.gestures.detectTapGestures
 import app.avefiles.data.isPhoto
 import app.avefiles.ui.iconFor
 import app.avefiles.ui.selectedSize
@@ -77,7 +80,6 @@ import androidx.compose.ui.layout.LayoutCoordinates
 import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -106,7 +108,7 @@ fun BrowseScreen(model: AveFilesViewModel, backEnabled: Boolean) {
     val stack = model.stack ?: return
     val reduced = LocalReducedMotion.current
     val context = LocalContext.current
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val scope = rememberCoroutineScope()
     val selecting = model.selection.isNotEmpty()
     val carry = model.carry
@@ -222,9 +224,14 @@ fun BrowseScreen(model: AveFilesViewModel, backEnabled: Boolean) {
                         }
                     }
                 }
-                Breadcrumbs(model, stack)
-                if (finding) FindBar(model)
             }
+            // The path and the find bar stay where they are, so selecting moves nothing.
+            Box {
+                Breadcrumbs(model, stack)
+                // Out of use while selecting: leaving the folder would strand the selection.
+                if (selecting) Box(Modifier.matchParentSize().background(MaterialTheme.colorScheme.background.copy(alpha = 0.6f)).pointerInput(Unit) { detectTapGestures { } })
+            }
+            if (finding) FindBar(model)
             AnimatedContent(
                 targetState = stack,
                 contentKey = { it.current.path },
@@ -311,7 +318,7 @@ private fun SelectionHeader(model: AveFilesViewModel) {
     val count = model.selection.size
     var more by remember { mutableStateOf(false) }
     Row(
-        Modifier.fillMaxWidth().heightIn(min = 72.dp).padding(horizontal = 4.dp),
+        Modifier.fillMaxWidth().heightIn(min = 56.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         WordButton(model::clearSelection, Glyphs.Close, stringResource(R.string.action_cancel))
@@ -421,7 +428,7 @@ private fun FolderSheet(
 ) {
     // Where this sheet sits, so a tapped row can be located inside it.
     var sheet by remember { mutableStateOf<LayoutCoordinates?>(null) }
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val editing = model.editing.takeIf { model.stack?.current?.path == path }
     val error = model.editError?.let { stringResource(it) }
 

@@ -305,7 +305,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                 val downloads = title == R.string.place_downloads
                 // Pages holding several types get one row of filters instead of stacked play buttons.
                 val mixed = search || (listed.any { it.kind == FileKind.AUDIO } && listed.any { it.kind == FileKind.VIDEO })
-                if (mixed && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (mixed) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     listOf(
                         FileKind.IMAGE to R.string.only_images, FileKind.VIDEO to R.string.only_videos, FileKind.AUDIO to R.string.only_audio,
                         FileKind.DOCUMENT to R.string.only_docs, FileKind.APP to R.string.apps, FileKind.ARCHIVE to R.string.archives,
@@ -313,7 +313,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                         Pick(kind == type, stringResource(label), Glyphs.of(type)) { kind = if (kind == type) null else type; folder = null }
                     }
                 }
-                if (search && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                if (search) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     if (!idle) {
                         val saved = book.saved(asked)
                         Pick(saved != null, saved?.name ?: stringResource(R.string.tg_save), Glyphs.Save) {
@@ -341,15 +341,15 @@ fun CollectionPage(model: AveFilesViewModel) {
                     }
                 }
                 if (idle) Text(stringResource(R.string.tg_hint), Modifier.padding(horizontal = 20.dp, vertical = 6.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                if (!mixed && !downloads && songs.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ model.player.play(songs, 0) }) { Text(stringResource(R.string.play_all)) }
-                    OutlinedButton({ model.audioPage = AudioPage.Playlists }) { Text(stringResource(R.string.playlists)) }
-                    OutlinedButton({ model.audioPage = AudioPage.History }) { Text(stringResource(R.string.history)) }
+                if (!mixed && !downloads && songs.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button({ model.player.play(songs, 0) }, enabled = !selecting) { Text(stringResource(R.string.play_all)) }
+                    OutlinedButton({ model.audioPage = AudioPage.Playlists }, enabled = !selecting) { Text(stringResource(R.string.playlists)) }
+                    OutlinedButton({ model.audioPage = AudioPage.History }, enabled = !selecting) { Text(stringResource(R.string.history)) }
                 }
-                if (!mixed && !downloads && films.isNotEmpty() && !selecting) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                    Button({ model.video.open(films, 0) }) { Text(stringResource(R.string.play_all)) }
-                    OutlinedButton({ model.video.open(films.shuffled(), 0) }) { Text(stringResource(R.string.shuffle)) }
-                    OutlinedButton({ model.audioPage = AudioPage.Watching }) { Text(stringResource(R.string.continue_watching)) }
+                if (!mixed && !downloads && films.isNotEmpty()) Row(Modifier.horizontalScroll(rememberScrollState()).padding(horizontal = 12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    Button({ model.video.open(films, 0) }, enabled = !selecting) { Text(stringResource(R.string.play_all)) }
+                    OutlinedButton({ model.video.open(films.shuffled(), 0) }, enabled = !selecting) { Text(stringResource(R.string.shuffle)) }
+                    OutlinedButton({ model.audioPage = AudioPage.Watching }, enabled = !selecting) { Text(stringResource(R.string.continue_watching)) }
                 }
                 if (idle && past.isNotEmpty()) Row(Modifier.padding(start = 20.dp, end = 8.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                     Text(stringResource(R.string.history), Modifier.weight(1f), style = MaterialTheme.typography.titleMedium)
@@ -408,6 +408,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                             val selected = entry.path in model.selection
                             val size = Formatter.formatShortFileSize(context, entry.size)
                             val press = Modifier.animateItem().combinedClickable(
+                                hapticFeedbackEnabled = app.avefiles.ui.Haptics.on,
                                 onClick = { open(entry) }, onLongClick = { model.toggle(entry.path) },
                             )
                             if (tiles) {

@@ -293,7 +293,7 @@ private fun ShelfPage(
                         val picked = item.id in chosenIds
                         Box(
                             Modifier.padding(2.dp).aspectRatio(1f).clip(RoundedCornerShape(if (picked) 36.dp else 8.dp))
-                                .combinedClickable(onClick = { if (selecting) toggle(item) else view(item) }, onLongClick = { toggle(item) }),
+                                .combinedClickable(hapticFeedbackEnabled = app.avefiles.ui.Haptics.on, onClick = { if (selecting) toggle(item) else view(item) }, onLongClick = { toggle(item) }),
                         ) {
                             VaultThumb(model, item, Modifier.fillMaxSize())
                             if (picked) SelectMark(true, Modifier.align(Alignment.TopEnd))
@@ -309,7 +309,7 @@ private fun ShelfPage(
                         Row(
                             Modifier.fillMaxWidth()
                                 .background(if (picked) MaterialTheme.colorScheme.secondaryContainer else Color.Transparent)
-                                .combinedClickable(onClick = { if (selecting) toggle(item) else view(item) }, onLongClick = { toggle(item) })
+                                .combinedClickable(hapticFeedbackEnabled = app.avefiles.ui.Haptics.on, onClick = { if (selecting) toggle(item) else view(item) }, onLongClick = { toggle(item) })
                                 .padding(start = 20.dp, end = 4.dp, top = 8.dp, bottom = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {

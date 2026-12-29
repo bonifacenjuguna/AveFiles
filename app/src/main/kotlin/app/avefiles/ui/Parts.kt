@@ -51,7 +51,7 @@ fun SelectMark(on: Boolean, modifier: Modifier = Modifier) {
     val shape = RoundedCornerShape(8.dp)
     val pop by animateFloatAsState(if (on) 1f else 0.9f, Motion.playful(), label = "tick")
     Box(
-        modifier.padding(12.dp).size(24.dp)
+        modifier.padding(10.dp).size(24.dp)
             .graphicsLayer { scaleX = pop; scaleY = pop }
             .background(if (on) colors.primary else colors.surfaceContainerHigh.copy(alpha = 0.7f), shape)
             .border(1.5.dp, if (on) colors.primary else colors.onSurfaceVariant, shape),

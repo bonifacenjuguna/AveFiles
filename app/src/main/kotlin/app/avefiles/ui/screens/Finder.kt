@@ -74,18 +74,26 @@ internal fun decode(path: String, kind: FileKind, max: Int): Bitmap? = runCatchi
 
 private fun thumbKey(entry: FileEntry, max: Int) = "${entry.path}|${entry.modified}|$max|hd"
 
+private val saves = java.util.concurrent.atomic.AtomicInteger()
+
 private fun load(cacheDir: File, entry: FileEntry, max: Int): Bitmap? {
     if (entry.kind != FileKind.IMAGE && entry.kind != FileKind.VIDEO && entry.kind != FileKind.AUDIO) return null
     val key = thumbKey(entry, max)
     // Saved on the phone, so the next launch shows pictures without decoding the originals.
     val folder = File(cacheDir, "thumbs")
     val saved = File(folder, UUID.nameUUIDFromBytes(key.toByteArray()).toString())
-    return (BitmapFactory.decodeFile(saved.path) ?: decode(entry.path, entry.kind, max)?.also { made ->
+    return (BitmapFactory.decodeFile(saved.path)?.also {
+        // The time of last use, which decides what goes when the cache is full.
+        saved.setLastModified(System.currentTimeMillis())
+    } ?: decode(entry.path, entry.kind, max)?.also { made ->
         runCatching {
             folder.mkdirs()
             saved.outputStream().use {
-                made.compress(if (made.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 95, it)
+                // 85 looks the same at these sizes and takes about half the room of 95.
+                made.compress(if (made.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 85, it)
             }
+            // A long scroll through a big gallery is tidied as it goes, not only at the next start.
+            if (saves.incrementAndGet() % 300 == 0) app.avefiles.CacheJanitor.tidy(app.avefiles.Words.app)
         }
     })?.also { cache.put(key, it) }
 }
@@ -143,7 +151,7 @@ private fun PlayBadge() {
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 fun GridCell(entry: FileEntry, selected: Boolean, modifier: Modifier, onClick: () -> Unit, onLongClick: () -> Unit, note: String? = null) {
-    Column(modifier.padding(3.dp).combinedClickable(onClick = onClick, onLongClick = onLongClick)) {
+    Column(modifier.padding(3.dp).combinedClickable(hapticFeedbackEnabled = app.avefiles.ui.Haptics.on, onClick = onClick, onLongClick = onLongClick)) {
         Box(contentAlignment = Alignment.Center) {
             Thumb(entry, Modifier.fillMaxWidth().aspectRatio(1f).clip(RoundedCornerShape(if (selected) 40.dp else 10.dp)))
             app.avefiles.ui.TagDots(entry.path, Modifier.align(Alignment.TopStart))

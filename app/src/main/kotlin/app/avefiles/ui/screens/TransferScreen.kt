@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.rememberHaptics
 import app.avefiles.ui.actions.dockRoom
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
@@ -8,7 +9,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.LocalView
 import android.Manifest
 import android.os.BatteryManager
@@ -146,7 +146,7 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
     val context = LocalContext.current
     fun size(bytes: Long) = Formatter.formatFileSize(context, bytes)
     val volumes = model.volumes
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val view = LocalView.current
     // The screen stays on only while progress is being watched.
     DisposableEffect(TransferRun.active, TransferRun.paused) {

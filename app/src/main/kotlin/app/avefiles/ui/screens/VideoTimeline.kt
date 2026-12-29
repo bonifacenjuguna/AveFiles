@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.rememberHaptics
 import app.avefiles.R
 import app.avefiles.Words
 
@@ -26,7 +27,6 @@ import androidx.compose.ui.graphics.nativeCanvas
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.input.pointer.util.VelocityTracker
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.dp
 import java.io.File
 import kotlin.math.abs
@@ -45,7 +45,7 @@ private enum class Hold { SCRUB, CLIP_START, CLIP_END, TITLE, TITLE_START, TITLE
 @Composable
 internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Long, Bitmap>>>, modifier: Modifier = Modifier) {
     val scope = rememberCoroutineScope()
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     var scale by remember { mutableFloatStateOf(60f) } // dp per second
     var carried by remember { mutableStateOf<Pair<Long, Float>?>(null) } // clip id and finger position
     var dropping by remember { mutableStateOf(false) } // a carried clip is over the layer row

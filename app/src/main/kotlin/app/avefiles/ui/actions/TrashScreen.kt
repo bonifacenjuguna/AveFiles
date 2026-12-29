@@ -294,7 +294,7 @@ private fun Line(
     }
     Row(
         modifier.fillMaxWidth().background(if (chosen) SelectionWash else Color.Transparent)
-            .combinedClickable(onClick = onTap, onLongClick = onHold).padding(horizontal = 20.dp, vertical = 8.dp),
+            .combinedClickable(hapticFeedbackEnabled = app.avefiles.ui.Haptics.on, onClick = onTap, onLongClick = onHold).padding(horizontal = 20.dp, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(contentAlignment = Alignment.Center) {
@@ -306,7 +306,7 @@ private fun Line(
             Text(stringResource(R.string.trash_on_date, date), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
         }
         // While selecting, the mark takes the far end; otherwise a ring runs out as the deadline nears.
-        if (selecting) SelectMark(chosen) else Box(Modifier.size(52.dp), Alignment.Center) {
+        if (selecting) Box(Modifier.size(52.dp), Alignment.Center) { SelectMark(chosen) } else Box(Modifier.size(52.dp), Alignment.Center) {
             val track = colors.outlineVariant
             Canvas(Modifier.fillMaxSize().padding(3.dp)) {
                 drawCircle(track, style = Stroke(3.dp.toPx()))

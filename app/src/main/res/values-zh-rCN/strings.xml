@@ -1446,4 +1446,6 @@
     <string name="m_156_notifications">通知</string>
     <string name="m_157_system_settings">系统设置</string>
     <string name="used_of_free">已用（共 %1$s）· 剩余 %2$s</string>
+    <string name="haptics">触感反馈</string>
+    <string name="used_label">已用</string>
 </resources>

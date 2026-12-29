@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.rememberHaptics
 import app.avefiles.data.shareFiles
 
 import app.avefiles.Loudness
@@ -27,7 +28,6 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.unit.IntOffset
 import kotlin.math.abs
 import kotlin.math.roundToInt
@@ -158,7 +158,7 @@ private fun Disc(player: Player) {
 private fun MiniPlayer(player: Player, lift: MutableFloatState, hide: () -> Unit, open: () -> Unit) {
     val at by ticking(player)
     val shape = RoundedCornerShape(32.dp)
-    val haptics = LocalHapticFeedback.current
+    val haptics = rememberHaptics()
     val highest = with(LocalDensity.current) { (LocalConfiguration.current.screenHeightDp - 220).dp.toPx() }
     val colors = MaterialTheme.colorScheme
     CompositionLocalProvider(LocalContentColor provides colors.onSurface) {

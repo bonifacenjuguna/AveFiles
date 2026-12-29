@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.3-alpha]
+
+- Added: a Haptics switch in the drawer's settings.
+- Changed: the Home dial shows free space; used space takes its place among the changing figures.
+- Fixed: selecting items no longer moves the page.
+- Added: the cache is limited to 200 MB (50 MB when the phone has under 2 GB free). Unused previews go after 30 days, working copies after a day.
+- Changed: saved previews are smaller.
+- Not yet built or tested.
+
 ## [1.75.2-alpha]
 
 - Changed: Cancel and Delete buttons are the same size.
