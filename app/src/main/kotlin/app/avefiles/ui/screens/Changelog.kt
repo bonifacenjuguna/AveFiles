@@ -89,10 +89,10 @@ private fun parse(lines: List<String>): List<Release> {
 }
 
 /** A release as listed. While searching, [hits] are the lines that matched. */
-private class Found(val release: Release, val hits: List<Change>)
+private class Listed(val release: Release, val hits: List<Change>)
 
 /** Every word must be found in the version, the day or a line of the release. */
-private fun search(releases: List<Release>, days: Map<LocalDate, String>, words: List<String>): List<Found> = releases.mapNotNull { r ->
+private fun search(releases: List<Release>, days: Map<LocalDate, String>, words: List<String>): List<Listed> = releases.mapNotNull { r ->
     val day = r.date?.let { days[it] }.orEmpty()
     val all = words.all { typed ->
         val word = typed.removePrefix("v").ifEmpty { typed }
@@ -101,7 +101,7 @@ private fun search(releases: List<Release>, days: Map<LocalDate, String>, words:
             (word.length >= 3 && word.all { it.isDigit() } && word in r.version.substringBefore('-').replace(".", "")) ||
             r.changes.any { Fuzzy.ranges(typed, it.text).isNotEmpty() }
     }
-    if (!all) null else Found(r, r.changes.filter { c -> words.any { Fuzzy.ranges(it, c.text).isNotEmpty() } })
+    if (!all) null else Listed(r, r.changes.filter { c -> words.any { Fuzzy.ranges(it, c.text).isNotEmpty() } })
 }
 
 /**
@@ -120,7 +120,7 @@ internal fun Changelog(close: () -> Unit) {
         val long = DateTimeFormatter.ofPattern("d MMM MMMM yyyy", Words.locale())
         releases.mapNotNull { it.date }.distinct().associateWith { long.format(it) }
     }
-    val shown = remember(words) { if (words.isEmpty()) releases.map { Found(it, emptyList()) } else search(releases, days, words) }
+    val shown = remember(words) { if (words.isEmpty()) releases.map { Listed(it, emptyList()) } else search(releases, days, words) }
     // Results have their own place, so closing the search returns to where the reader was.
     val browse = rememberLazyListState()
     val results = rememberLazyListState()
@@ -171,7 +171,7 @@ private fun SearchTitle(query: String?, type: (String) -> Unit, close: () -> Uni
 
 @Composable
 private fun Ledger(
-    shown: List<Found>, list: LazyListState, words: List<String>, opened: Set<String>, latest: LocalDate?,
+    shown: List<Listed>, list: LazyListState, words: List<String>, opened: Set<String>, latest: LocalDate?,
     startsDay: (Int) -> Boolean, toggle: (String) -> Unit,
 ) {
     val top by remember(list) { derivedStateOf { list.firstVisibleItemIndex } }
@@ -180,7 +180,7 @@ private fun Ledger(
     val deep by remember(list) { derivedStateOf { list.firstVisibleItemScrollOffset > header } }
     var marginHeight by remember { mutableIntStateOf(0) }
     val scope = rememberCoroutineScope()
-    fun isOpen(found: Found) = found.release.version in opened || found.hits.isNotEmpty()
+    fun isOpen(found: Listed) = found.release.version in opened || found.hits.isNotEmpty()
     // The index can be one step behind while the results change.
     val first = shown.getOrNull(top) ?: shown.last()
     Box(Modifier.fillMaxSize().clipToBounds()) {
