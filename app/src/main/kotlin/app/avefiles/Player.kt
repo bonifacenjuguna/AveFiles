@@ -165,6 +165,7 @@ class Player private constructor(private val context: Context) {
     fun jump(at: Int) {
         direction = if (at >= index) 1 else -1
         index = at
+        startAt = 0
         fresh()
     }
 
@@ -303,6 +304,8 @@ class Player private constructor(private val context: Context) {
         if (queue.isEmpty()) return
         direction = step
         index = (index + step).mod(queue.size)
+        // A place asked for in the last song must not carry into this one.
+        if (step != 0) startAt = 0
         fresh()
     }
 

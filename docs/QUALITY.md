@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.11-alpha
+
+- [ ] Apps: Save APK twice gives two files; share two apps at once and both arrive
+- [ ] Music: tap another song, then Next at once: it starts from the beginning
+- [ ] Video with a small .srt or .sub beside it still shows subtitles
+
 ## Phone checklist for 1.75.10-alpha
 
 - [ ] Show hidden files, open a hidden folder and search: results appear

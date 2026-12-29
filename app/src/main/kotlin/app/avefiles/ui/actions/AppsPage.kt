@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.core.FileNames
 import app.avefiles.ui.rememberHaptics
 import androidx.compose.foundation.layout.heightIn
 import app.avefiles.ui.sortHeading
@@ -132,7 +133,10 @@ private fun copyApk(context: Context, row: Row1, keep: Boolean): File? {
     val folder = if (keep) File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "AveFiles")
     else context.externalCacheDir!!
     val name = "${row.name}_${row.version}".replace(Regex("[^A-Za-z0-9._-]"), "_")
-    File(row.source).copyTo(File(folder, "$name.apk"), overwrite = true)
+    // A kept copy never replaces a file. A shared one carries the package name, because two
+    // apps named in another script can both come out as underscores.
+    val target = if (keep) FileNames.free(folder, "$name.apk", isFolder = false) else File(folder, "${name}_${row.id}.apk")
+    File(row.source).copyTo(target, overwrite = !keep)
     }.getOrNull()
 }
 

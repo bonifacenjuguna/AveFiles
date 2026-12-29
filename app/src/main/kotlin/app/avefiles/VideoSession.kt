@@ -383,6 +383,8 @@ class VideoSession(private val context: Context, private val player: Player) {
     fun useSubtitle(file: File) {
         dropEmbedded()
         val parsed = runCatching {
+            // A .sub beside a video may be picture subtitles of hundreds of megabytes.
+            require(file.length() <= 5_000_000)
             val bytes = file.readBytes()
             Subtitles.parse(Subtitles.decode(bytes))
         }.getOrDefault(emptyList())

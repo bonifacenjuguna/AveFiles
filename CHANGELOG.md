@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.11-alpha]
+
+- Fixed: a damaged PNG could make removing picture details run for ever.
+- Fixed: Save APK replaced a file of the same name in Download/AveFiles.
+- Fixed: sharing several apps could send one app twice when their names are not in Latin letters.
+- Fixed: skipping before a song had loaded could start the next one part way through.
+- Fixed: opening a video read a very large subtitle file beside it into memory.
+- Not yet built or tested.
+
 ## [1.75.10-alpha]
 
 - Fixed: searching inside a hidden folder found nothing.

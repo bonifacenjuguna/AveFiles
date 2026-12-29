@@ -56,7 +56,10 @@ object MetadataStrip {
         out.write(d, 0, 8)
         var i = 8
         while (i + 12 <= d.size) {
-            val size = big(d, i) + 12
+            val length = big(d, i)
+            // A damaged length can come out as zero or less for the whole chunk and loop for ever.
+            require(length in 0..d.size)
+            val size = length + 12
             val type = text(d, i + 4, 4)
             if (type !in setOf("eXIf", "tEXt", "zTXt", "iTXt", "tIME")) out.write(d, i, size)
             if (type == "IEND") return out.toByteArray()

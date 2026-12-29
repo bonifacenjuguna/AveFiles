@@ -1,10 +1,14 @@
 # AveFiles Roadmap
 
-Current version: 1.75.10-alpha
+Current version: 1.75.11-alpha
 Last reviewed: 2026-12-29
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.11-alpha: fixes from a code review: PNG, APK copies, skip position, large subtitles (not yet built)
+- [x] 1.75.10-alpha: hidden-folder search, copy names, seek-bar reader (not yet built)
+- [x] 1.75.9-alpha: Home icons, ZIP name case, damaged WebP (not yet built)
+- [x] 1.75.8-alpha: Lucide icons, level pill, Permissions page (not yet built)
 - [x] 1.75.7-alpha: new Videos and Others icons on Home, About credit removed (not yet built)
 - [x] 1.75.6-alpha: Trash opens at once, Android head for Apps on Home (not yet built)
 - [x] 1.75.5-alpha: player layout, Liked page removal, playlist create button (not yet built)
