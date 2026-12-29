@@ -254,6 +254,8 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             item(R.string.history, Glyphs.History) { page(AudioPage.History) }
                             item(R.string.equalizer, Glyphs.Gear) { model.audioPage = AudioPage.Equalizer }
                             item(R.string.edit_audio, Glyphs.Scissors) { shrink(); model.audioEdit = path }
+                            item(R.string.action_rename, Glyphs.Rename) { model.startNaming(path) }
+                            item(R.string.zip_short, Glyphs.Archive) { model.zipping = listOf(path) }
                             item(R.string.share, Glyphs.Share) { shareFiles(context, listOf(path)) }
                             item(R.string.copy_label, Glyphs.Copy) { carry(false) }
                             item(R.string.move_label, Glyphs.Move) { carry(true) }

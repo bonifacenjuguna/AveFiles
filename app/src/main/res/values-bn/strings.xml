@@ -1489,4 +1489,10 @@
     <string name="tg_delete_note">আপনার ফাইল যেখানে আছে সেখানেই থাকবে। এটি আর ফেরানো যাবে না।</string>
     <string name="tg_delete_search_ask">এই অনুসন্ধানটি মুছবেন?</string>
     <string name="tg_delete_search_note">শুধু সংরক্ষিত অনুসন্ধানটি মুছবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="ext_change_title">ফাইলের ধরন বদলাবেন?</string>
+    <string name="ext_change_body">%1$s হয়ে যাবে %2$s। নতুন এক্সটেনশন ফাইলকে রূপান্তর করে না, তাই %1$s ফিরিয়ে না দেওয়া পর্যন্ত এটি নাও খুলতে পারে।</string>
+    <string name="ext_remove_body">%1$s ছাড়া ফোন বুঝতে পারবে না এটি কী ফাইল, তাই এটি ফিরিয়ে না দেওয়া পর্যন্ত নাও খুলতে পারে।</string>
+    <string name="ext_keep">%1$s রাখুন</string>
+    <string name="ext_use">%1$s দিন</string>
+    <string name="ext_remove">সরিয়ে দিন</string>
 </resources>

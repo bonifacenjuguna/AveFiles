@@ -236,17 +236,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                         val chosen = entries.filter { it.path in model.selection }
                         val music = chosen.filter { it.kind == FileKind.AUDIO }
                         var more by remember { mutableStateOf(false) }
-                        fun carry(move: Boolean) {
-                            val paths = chosen.map { it.path }
-                            val first = paths.firstOrNull() ?: return
-                            val root = model.volumes.firstOrNull { first.startsWith(it.path) } ?: return
-                            model.collection = null
-                            model.browse(root.path, File(first).parent ?: root.path)
-                            paths.forEach { model.toggle(it) }
-                            model.startCarry(move)
-                        }
-                        WordButton({ if (!shareFiles(context, model.selection.toList())) model.show(R.string.problem_failed) }, Glyphs.Share, stringResource(R.string.share), words = false)
-                        WordButton(model::askDelete, Glyphs.Trash, stringResource(R.string.action_delete), words = false)
+                        WordButton({ entries.forEach { if (it.path !in model.selection) model.toggle(it.path) } }, Glyphs.SelectAll, stringResource(R.string.action_select_all), words = false)
                         Box {
                             WordButton({ more = true }, Glyphs.More, stringResource(R.string.info))
                             DropdownMenu(more, { more = false }) {
@@ -263,13 +253,9 @@ fun CollectionPage(model: AveFilesViewModel) {
                                     item(R.string.play, Glyphs.Play) { model.clearSelection(); model.player.play(music, 0) }
                                     item(R.string.add_to_playlist, Glyphs.Playlist) { model.clearSelection(); model.audioPage = AudioPage.AddTo(music.map { it.path }) }
                                     item(R.string.play_next, Glyphs.Plus) { model.clearSelection(); model.player.playNext(music) }
-                                    item(R.string.shuffle, Glyphs.Shuffle) { model.clearSelection(); model.player.play(music.shuffled(), 0) }
+                                    if (music.size > 1) item(R.string.shuffle, Glyphs.Shuffle) { model.clearSelection(); model.player.play(music.shuffled(), 0) }
                                 }
                                 item(R.string.tg_tags, Glyphs.Tag) { model.tagging = chosen.map { it.path } }
-                                item(R.string.action_select_all, Glyphs.SelectAll) { entries.forEach { if (it.path !in model.selection) model.toggle(it.path) } }
-                                item(R.string.copy_label, Glyphs.Copy) { carry(false) }
-                                item(R.string.move_label, Glyphs.Move) { carry(true) }
-                                if (chosen.size > 1) item(R.string.batch_rename, Glyphs.Rename) { model.renaming = chosen.map { it.path }.sorted() }
                                 if (chosen.isNotEmpty() && chosen.all { isPhoto(it.path) }) {
                                     listOf(Triple(Words.of(R.string.m_111_resize_convert), Glyphs.Resize, ImageTool.RESIZE), Triple(Words.of(R.string.m_112_make_pdf), Glyphs.Document, ImageTool.PDF), Triple(Words.of(R.string.m_113_remove_details), Glyphs.Wand, ImageTool.CLEAN)).forEach { (label, icon, tool) ->
                                         DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, chosen.map { it.path }) }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
@@ -457,7 +443,8 @@ fun CollectionPage(model: AveFilesViewModel) {
                                                 @Composable
                                                 fun item(label: Int, icon: androidx.compose.ui.graphics.vector.ImageVector, act: () -> Unit) =
                                                     DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
-                                                item(R.string.open_label, Glyphs.Open) { open(entry) }
+                                                item(R.string.action_rename, Glyphs.Rename) { model.startNaming(entry.path) }
+                                                item(R.string.zip_short, Glyphs.Archive) { model.zipping = listOf(entry.path) }
                                                 item(R.string.info, Glyphs.Info) { model.details = entry.path }
                                                 item(R.string.tg_tags, Glyphs.Tag) { model.tagging = listOf(entry.path) }
                                                 if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.setAs = entry.path }
@@ -475,6 +462,30 @@ fun CollectionPage(model: AveFilesViewModel) {
                             }
                         }
                     }
+                }
+                // The same bar as Browse, held clear of the music card.
+                if (selecting) {
+                    val chosen = entries.filter { it.path in model.selection }
+                    val paths = chosen.map { it.path }
+                    fun carry(move: Boolean) {
+                        val first = paths.firstOrNull() ?: return
+                        val root = model.volumes.firstOrNull { first.startsWith(it.path) } ?: return
+                        model.collection = null
+                        model.browse(root.path, File(first).parent ?: root.path)
+                        paths.forEach { model.toggle(it) }
+                        model.startCarry(move)
+                    }
+                    SelectionBar(
+                        canRename = paths.isNotEmpty(),
+                        canShare = chosen.none { it.isFolder },
+                        onCopy = { carry(false) },
+                        onMove = { carry(true) },
+                        onRename = { if (paths.size == 1) model.startNaming(paths.first()) else model.renaming = paths.sorted() },
+                        onShare = { if (!shareFiles(context, paths)) model.show(R.string.problem_failed) },
+                        onDelete = model::askDelete,
+                        onZip = { model.zipping = paths.sorted() },
+                        modifier = Modifier.padding(bottom = dockRoom(96, 0).dp),
+                    )
                 }
                 Spacer(Modifier.navigationBarsPadding())
             }

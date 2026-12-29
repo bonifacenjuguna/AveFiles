@@ -4,6 +4,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.17-alpha] - 2026-12-29
+
+- Added: Rename and Compress on pages, viewers, both players, playlists and archive or app sheets.
+- Added: a warning before a file's ending is changed or removed.
+- Changed: selecting on pages uses the same bottom bar as Browse, so the menu is shorter.
+- Changed: a dragged name cursor stops before the extension; tap to go inside it.
+- Changed: Swipe clean-up sorting is behind the sort button.
+- Fixed: the in-app video window did not become Picture-in-Picture when leaving the app.
+- Fixed: a renamed or moved file dropped out of an open page, queue or playlist.
+- Not yet built or tested.
+
 ## [1.75.16-alpha] - 2026-12-29
 
 - Added: fuzzy search in the changelog.

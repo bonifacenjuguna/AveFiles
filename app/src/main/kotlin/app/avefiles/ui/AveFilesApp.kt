@@ -134,6 +134,8 @@ internal fun rememberAccessRequest(model: AveFilesViewModel): () -> Unit {
 private fun Shell(model: AveFilesViewModel) {
     var drawerOpen by rememberSaveable { mutableStateOf(false) }
     val reduced = LocalReducedMotion.current
+    val small = app.avefiles.ui.video.rememberPictureInPicture(LocalActivity.current as? ComponentActivity)
+    LaunchedEffect(small) { if (small) drawerOpen = false }
 
     // Registered in order of priority: the last enabled handler wins.
     BackHandler(enabled = model.tab != Tab.HOME) { model.select(Tab.HOME) }

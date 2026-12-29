@@ -29,13 +29,13 @@ import app.avefiles.ui.icons.Glyphs
 val ListPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 12.dp)
 
 @Composable
-fun ScreenHeader(title: String, onMenu: () -> Unit, subtitle: String? = null, back: Boolean = false) {
+fun ScreenHeader(title: String, onMenu: () -> Unit, subtitle: String? = null, back: Boolean = false, tools: @Composable () -> Unit = {}) {
     Row(
         Modifier.fillMaxWidth().heightIn(min = 52.dp).padding(horizontal = 4.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         WordButton(onMenu, if (back) Glyphs.Back else Glyphs.Menu, if (back) stringResource(R.string.s_0_back) else stringResource(R.string.open_menu))
-        Column(Modifier.padding(start = 8.dp)) {
+        Column(Modifier.weight(1f).padding(start = 8.dp)) {
             Text(
                 title,
                 style = MaterialTheme.typography.headlineMedium,
@@ -51,6 +51,7 @@ fun ScreenHeader(title: String, onMenu: () -> Unit, subtitle: String? = null, ba
                 )
             }
         }
+        tools()
     }
 }
 

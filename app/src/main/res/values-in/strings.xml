@@ -1486,4 +1486,10 @@
     <string name="tg_delete_note">File Anda tetap di tempatnya. Ini tidak bisa diurungkan.</string>
     <string name="tg_delete_search_ask">Hapus pencarian ini?</string>
     <string name="tg_delete_search_note">Hanya pencarian tersimpan yang dihapus. Ini tidak bisa diurungkan.</string>
+    <string name="ext_change_title">Ubah jenis file?</string>
+    <string name="ext_change_body">%1$s akan menjadi %2$s. Ekstensi baru tidak mengonversi file, jadi file mungkin tidak bisa dibuka sampai %1$s dikembalikan.</string>
+    <string name="ext_remove_body">Tanpa %1$s, ponsel tidak tahu jenis file ini, dan file mungkin tidak bisa dibuka sampai ekstensinya dikembalikan.</string>
+    <string name="ext_keep">Tetap %1$s</string>
+    <string name="ext_use">Pakai %1$s</string>
+    <string name="ext_remove">Hapus saja</string>
 </resources>

@@ -9,6 +9,9 @@ import androidx.core.content.IntentCompat
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
+import android.os.SystemClock
+import android.content.res.Configuration
+import androidx.lifecycle.Lifecycle
 import app.avefiles.data.Preferences
 import app.avefiles.data.ThemeMode
 import androidx.activity.ComponentActivity
@@ -27,6 +30,21 @@ open class MainActivity : ComponentActivity() {
     }
 
     private val model: AveFilesViewModel by viewModels()
+    private var smallSince = 0L
+
+    /** The in-app video window left the app as Picture-in-Picture, or came back. */
+    override fun onPictureInPictureModeChanged(isInPictureInPictureMode: Boolean, newConfig: Configuration) {
+        super.onPictureInPictureModeChanged(isInPictureInPictureMode, newConfig)
+        if (isInPictureInPictureMode) {
+            smallSince = SystemClock.elapsedRealtime()
+        } else if (lifecycle.currentState == Lifecycle.State.CREATED) {
+            model.video.close() // The small window was dismissed.
+        } else if (model.lock.enabled && SystemClock.elapsedRealtime() - smallSince >= model.lock.delaySeconds * 1000L) {
+            // Coming back opens the whole app, so the app lock still applies.
+            model.video.pause()
+            model.lock.lockNow()
+        }
+    }
 
     override fun onDestroy() {
         // Closing a second window must not cut the player off from the first.

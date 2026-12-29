@@ -287,6 +287,17 @@ class Player private constructor(private val context: Context) {
 
     fun toggle() = if (playing) pause() else start()
 
+    /** Keeps the queue on files that were renamed or moved; what is playing carries on. */
+    fun renamed(now: (FileEntry) -> FileEntry) {
+        val was = current ?: return
+        queue = queue.map(now)
+        original = original.map(now)
+        val song = current ?: return
+        if (song.path == was.path) return
+        if (title == was.name.substringBeforeLast('.')) title = song.name.substringBeforeLast('.')
+        publish()
+    }
+
     /** Takes deleted files out of the queue; the next song carries on if the current one went. */
     fun drop(gone: (String) -> Boolean) {
         val song = current ?: return

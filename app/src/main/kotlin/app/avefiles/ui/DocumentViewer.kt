@@ -142,6 +142,8 @@ fun DocumentViewer(model: AveFilesViewModel) {
                                 if (!path.startsWith(context.cacheDir.path)) MenuRow(stringResource(R.string.tg_tags), Glyphs.Tag, pick { model.tagging = listOf(path) })
                                 // A file another app lent us is only a temporary copy here.
                                 if (!path.startsWith(context.cacheDir.path)) {
+                                    MenuRow(stringResource(R.string.action_rename), Glyphs.Rename, pick { model.startNaming(path) })
+                                    MenuRow(stringResource(R.string.zip_short), Glyphs.Archive, pick { model.zipping = listOf(path) })
                                     MenuRow(stringResource(R.string.s_10_move_to_vault), Glyphs.Lock, pick { model.document = null; model.moveToVault(listOf(path)) })
                                     MenuRow(stringResource(R.string.s_11_delete), Glyphs.Trash, pick { model.document = null; model.askDelete(setOf(path)) })
                                 }

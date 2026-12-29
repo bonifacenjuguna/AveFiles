@@ -12,36 +12,27 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.TextRange
-import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.unit.dp
 import app.avefiles.R
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.kindTint
 import app.avefiles.core.FileKind
+import app.avefiles.core.FileKinds
+import app.avefiles.core.FileNames
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.material3.TextButton
 
 /** A name typed exactly where the file is, or where the new folder will appear. */
 @Composable
@@ -54,11 +45,16 @@ fun NameRow(
     onDone: (String) -> Unit,
     onCancel: () -> Unit,
 ) {
-    var value by rememberSaveable(initial, stateSaver = TextFieldValue.Saver) {
-        mutableStateOf(TextFieldValue(initial, TextRange(0, selectTo)))
+    var text by rememberSaveable(initial) { mutableStateOf(initial) }
+    // True while asking whether the new ending is really wanted.
+    var asking by rememberSaveable(initial) { mutableStateOf(false) }
+    val folder = kind == FileKind.FOLDER
+    val old = initial.substring(FileNames.stemLength(initial, folder))
+    val typed = text.trim()
+    val new = typed.substring(FileNames.stemLength(typed, folder))
+    fun submit() {
+        if (old.isNotEmpty() && typed.isNotEmpty() && !new.equals(old, ignoreCase = true)) asking = true else onDone(text)
     }
-    val focus = remember { FocusRequester() }
-    LaunchedEffect(Unit) { focus.requestFocus() }
     val colors = MaterialTheme.colorScheme
     val hint = stringResource(R.string.new_folder_hint)
 
@@ -77,21 +73,44 @@ fun NameRow(
                 Icon(Glyphs.of(kind), contentDescription = null, tint = kindTint(kind))
             }
             Spacer(Modifier.width(14.dp))
-            BasicTextField(
-                value = value,
-                onValueChange = {
-                    value = it
-                    onChange()
+            FileNameField(
+                initial = text,
+                selectTo = selectTo,
+                isFolder = folder,
+                description = hint,
+                onChange = {
+                    if (it != text) {
+                        text = it
+                        asking = false
+                        onChange()
+                    }
                 },
-                singleLine = true,
-                textStyle = MaterialTheme.typography.bodyLarge.copy(color = colors.onSurface),
-                cursorBrush = SolidColor(colors.primary),
-                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-                keyboardActions = KeyboardActions(onDone = { onDone(value.text) }),
-                modifier = Modifier.weight(1f).focusRequester(focus).semantics { contentDescription = hint },
+                onDone = ::submit,
+                modifier = Modifier.weight(1f),
             )
             WordButton(onCancel, Glyphs.Close, stringResource(R.string.action_cancel))
-            WordButton({ onDone(value.text) }, Glyphs.Check, stringResource(R.string.action_confirm), tint = colors.primary, words = false)
+            WordButton(::submit, Glyphs.Check, stringResource(R.string.action_confirm), tint = colors.primary, words = false)
+        }
+        if (asking) {
+            Column(Modifier.padding(horizontal = 8.dp)) {
+                Text(stringResource(R.string.ext_change_title), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.titleSmall)
+                Text(
+                    if (new.isEmpty()) stringResource(R.string.ext_remove_body, old) else stringResource(R.string.ext_change_body, old, new),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = colors.onSurfaceVariant,
+                )
+                Row(Modifier.fillMaxWidth(), Arrangement.End) {
+                    TextButton({
+                        // A known file type replaces the old one; anything else was part of the name.
+                        val base = if (FileKinds.of(typed) == FileKind.OTHER) typed.trimEnd('.') else typed.substring(0, typed.length - new.length)
+                        asking = false
+                        onDone(base + old)
+                    }) { Text(stringResource(R.string.ext_keep, old)) }
+                    TextButton({ asking = false; onDone(text) }) {
+                        Text(if (new.isEmpty()) stringResource(R.string.ext_remove) else stringResource(R.string.ext_use, new))
+                    }
+                }
+            }
         }
         if (error != null) {
             Text(

@@ -28,6 +28,7 @@ import app.avefiles.Notice
 import app.avefiles.OpKind
 import app.avefiles.R
 import app.avefiles.ui.video.VideoScreen
+import androidx.compose.ui.zIndex
 import app.avefiles.core.OpProblem
 
 private class Shown(val id: Int, val text: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val undo: (() -> Unit)?)
@@ -67,7 +68,9 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
         }
         if (model.video.current == null) PlayerDock(model, Modifier.align(Alignment.BottomCenter))
         // Full screen lives in PlayerActivity; only the floating window is drawn here.
-        if (model.video.floating) VideoScreen(model)
+        // In Android's small window the video goes over everything else on this screen.
+        val small = app.avefiles.ui.video.rememberPictureInPicture(androidx.activity.compose.LocalActivity.current as? androidx.activity.ComponentActivity)
+        if (model.video.floating) Box(Modifier.fillMaxSize().zIndex(if (small) 1f else 0f)) { VideoScreen(model) }
         val context = androidx.compose.ui.platform.LocalContext.current
         val path = model.video.current?.path
         androidx.lifecycle.compose.LifecycleResumeEffect(path, model.video.floating, model.lock.locked) {
@@ -160,6 +163,8 @@ fun PlayerOverlay(model: AveFilesViewModel) {
         DetailsSheet(model)
         TagSheets(model)
         DeleteSheet(model)
+        NameSheet(model)
+        model.zipping?.let { app.avefiles.ui.screens.MakeZipScreen(model, it) { model.zipping = null } }
         androidx.activity.compose.BackHandler(enabled = model.confirmingDelete) { model.keepAfterAll() }
         pending?.let { shown ->
             key(shown.id) {

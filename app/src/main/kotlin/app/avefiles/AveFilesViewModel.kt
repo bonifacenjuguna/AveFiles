@@ -156,6 +156,7 @@ class AveFilesViewModel(
     fun follow(moves: List<Pair<String, String>>) {
         if (moves.isEmpty()) return
         TagStore.moved(moves)
+        followOpen(moves)
         val next = favorites.map { TagBook.follow(it, moves) ?: it }.toSet()
         if (next != favorites) {
             favorites = next
@@ -610,6 +611,55 @@ class AveFilesViewModel(
     fun compare(paths: Collection<String>) {
         clearSelection()
         comparing = paths.sorted()
+    }
+
+    /** The one file being renamed from a page, viewer or player. */
+    var naming by mutableStateOf<String?>(null)
+    var namingError by mutableStateOf<Int?>(null)
+
+    fun startNaming(path: String) {
+        namingError = null
+        naming = path
+    }
+
+    fun renameOne(name: String) {
+        val from = File(naming ?: return)
+        val typed = name.trim()
+        FileNames.problem(typed)?.let {
+            namingError = when (it) {
+                NameProblem.EMPTY -> R.string.problem_name_empty
+                NameProblem.BAD_CHARACTER -> R.string.problem_name_chars
+                NameProblem.RESERVED -> R.string.problem_name_reserved
+                NameProblem.TOO_LONG -> R.string.problem_name_long
+            }
+            return
+        }
+        val to = File(from.parentFile, typed)
+        // A change of capitals only is the same file to shared storage.
+        if (to.exists() && !typed.equals(from.name, ignoreCase = true)) {
+            namingError = R.string.problem_taken
+            return
+        }
+        naming = null
+        clearSelection()
+        if (typed != from.name) rename(listOf(from to to), undoable = true)
+    }
+
+    /** Lists, queues and viewers that still hold an old path take the new one. */
+    private fun followOpen(moves: List<Pair<String, String>>) {
+        fun nowPath(path: String) = TagBook.follow(path, moves) ?: path
+        fun nowEntry(entry: FileEntry): FileEntry {
+            val path = nowPath(entry.path)
+            return if (path == entry.path) entry else entry.copy(name = File(path).name, path = path)
+        }
+        collection?.let { (title, list) -> collection = title to list.map { nowEntry(it) } }
+        previewing?.let { (list, at) -> previewing = list.map { nowEntry(it) } to at }
+        document?.let { document = nowPath(it) }
+        details?.let { details = nowPath(it) }
+        player.renamed { nowEntry(it) }
+        player.library.moved { nowPath(it) }
+        video.renamed { nowEntry(it) }
+        VideoStore.get(getApplication()).moved { nowPath(it) }
     }
 
     fun batchRename(rule: RenameRule) {

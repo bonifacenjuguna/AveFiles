@@ -684,6 +684,11 @@ class VideoSession(private val context: Context, private val player: Player) {
     }
 
     /** Files deleted while open drop out of the queue. */
+    /** Keeps the queue on videos that were renamed or moved, before they count as missing. */
+    fun renamed(now: (FileEntry) -> FileEntry) {
+        if (queue.isNotEmpty()) queue = queue.map(now)
+    }
+
     fun dropMissing() {
         val now = current ?: return
         val left = queue.filter { File(it.path).isFile }

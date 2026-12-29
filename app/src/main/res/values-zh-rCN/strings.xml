@@ -1469,4 +1469,10 @@
     <string name="tg_delete_note">文件保留在原处。此操作无法撤销。</string>
     <string name="tg_delete_search_ask">删除此搜索？</string>
     <string name="tg_delete_search_note">仅删除已保存的搜索。此操作无法撤销。</string>
+    <string name="ext_change_title">更改文件类型？</string>
+    <string name="ext_change_body">%1$s 将变为 %2$s。改扩展名不会转换文件，在改回 %1$s 之前它可能无法打开。</string>
+    <string name="ext_remove_body">去掉 %1$s 后，手机无法识别此文件，在改回之前它可能无法打开。</string>
+    <string name="ext_keep">保留 %1$s</string>
+    <string name="ext_use">使用 %1$s</string>
+    <string name="ext_remove">仍然去掉</string>
 </resources>

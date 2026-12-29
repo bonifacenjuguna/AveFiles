@@ -1440,4 +1440,10 @@
     <string name="tg_delete_note">Seus arquivos ficam onde estão. Não é possível desfazer.</string>
     <string name="tg_delete_search_ask">Excluir esta pesquisa?</string>
     <string name="tg_delete_search_note">Só a pesquisa salva é excluída. Não é possível desfazer.</string>
+    <string name="ext_change_title">Mudar o tipo do arquivo?</string>
+    <string name="ext_change_body">%1$s vai virar %2$s. Uma nova extensão não converte o arquivo, então ele pode não abrir até você voltar para %1$s.</string>
+    <string name="ext_remove_body">Sem %1$s, o celular não sabe que arquivo é este, e ele pode não abrir até você colocar de volta.</string>
+    <string name="ext_keep">Manter %1$s</string>
+    <string name="ext_use">Usar %1$s</string>
+    <string name="ext_remove">Tirar mesmo</string>
 </resources>

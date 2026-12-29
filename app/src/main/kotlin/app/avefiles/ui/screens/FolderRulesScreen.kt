@@ -113,9 +113,9 @@ internal fun Circle(icon: ImageVector, label: String, on: Boolean = true, enable
 
 /** A page with the app's header, flat content and its actions within thumb reach. */
 @Composable
-internal fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = dockRoom(), actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
+internal fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = dockRoom(), tools: @Composable () -> Unit = {}, actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
-        ScreenHeader(title, back, subtitle, back = true)
+        ScreenHeader(title, back, subtitle, back = true, tools = tools)
         Column(Modifier.weight(1f).fillMaxWidth(), content = body)
         Row(Modifier.fillMaxWidth().navigationBarsPadding().padding(16.dp, 8.dp, 16.dp, below.dp),
             Arrangement.spacedBy(16.dp, Alignment.CenterHorizontally), content = actions)

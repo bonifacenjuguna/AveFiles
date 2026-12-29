@@ -40,6 +40,7 @@ fun QuickAccess(model: AveFilesViewModel) {
     Preview(model, fromPage = true)
     DocumentViewer(model)
     model.renaming?.let { RenameSheet(model, it) }
+    NameSheet(model)
     model.imageTool?.let { (tool, paths) -> ImageSheet(model, tool, paths) }
     model.comparing?.let { CompareSheet(model, it) }
     DetailsSheet(model)

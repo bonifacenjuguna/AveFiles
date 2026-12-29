@@ -355,22 +355,19 @@ private fun ShelfPage(
     }
 
     renaming?.let { item ->
-        var name by remember(item.id) { mutableStateOf(item.name) }
         var bad by remember(item.id) { mutableStateOf(false) }
-        AlertDialog(
-            onDismissRequest = { renaming = null },
-            title = { Text(stringResource(R.string.ui_rename)) },
-            text = {
-                OutlinedTextField(
-                    name, { name = it; bad = false }, singleLine = true, isError = bad,
-                    supportingText = if (bad) ({ Text(stringResource(R.string.ui_that_name_cannot_be_used)) }) else null,
-                )
-            },
-            confirmButton = {
-                IconAct({ model.vault.rename(item, name) { ok -> if (ok) { renaming = null; chosenIds = emptySet() } else bad = true } }, label = stringResource(R.string.s_84_rename))
-            },
-            dismissButton = { IconAct({ renaming = null }, label = stringResource(R.string.s_22_cancel)) },
-        )
+        app.avefiles.ui.actions.ToolSheet({ renaming = null }) {
+            Text(stringResource(R.string.ui_rename), Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.titleLarge)
+            app.avefiles.ui.screens.NameRow(
+                kind = item.kind,
+                initial = item.name,
+                selectTo = app.avefiles.core.FileNames.stemLength(item.name, false),
+                error = if (bad) stringResource(R.string.ui_that_name_cannot_be_used) else null,
+                onChange = { bad = false },
+                onDone = { name -> model.vault.rename(item, name) { ok -> if (ok) { renaming = null; chosenIds = emptySet() } else bad = true } },
+                onCancel = { renaming = null },
+            )
+        }
     }
     details?.let { item -> Details(item) { details = null } }
 }

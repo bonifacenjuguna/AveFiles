@@ -31,6 +31,24 @@ class VideoStore private constructor(context: Context) {
         version++
     }
 
+    /** Resume points and history follow a renamed video. */
+    fun moved(now: (String) -> String) {
+        val all = prefs.all
+        prefs.edit {
+            all.forEach { (key, value) ->
+                val mark = if (key.startsWith("at:")) "at:" else if (key.startsWith("done:")) "done:" else return@forEach
+                val path = key.removePrefix(mark)
+                val next = now(path)
+                if (next == path) return@forEach
+                remove(key)
+                if (value is Int) putInt(mark + next, value) else if (value is Float) putFloat(mark + next, value)
+            }
+        }
+        val past = history.map(now)
+        if (past != history) keep(past)
+        version++
+    }
+
     fun watched(path: String) = keep((listOf(path) + (history - path)).take(100))
     fun clearHistory() = keep(emptyList())
 

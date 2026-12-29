@@ -62,6 +62,7 @@
 
         <activity
             android:name=".MainActivity"
+            android:supportsPictureInPicture="true"
             android:enableOnBackInvokedCallback="true"
             android:exported="true"
             android:launchMode="singleTask"
@@ -110,6 +111,7 @@
 
         <activity
             android:name=".WindowActivity"
+            android:supportsPictureInPicture="true"
             android:exported="false"
             android:documentLaunchMode="always"
             android:enableOnBackInvokedCallback="true"

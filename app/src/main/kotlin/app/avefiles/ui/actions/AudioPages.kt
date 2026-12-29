@@ -260,6 +260,8 @@ private fun Songs(model: AveFilesViewModel, paths: List<String>, list: String?) 
                             item(R.string.move_up, Glyphs.Sort) { library.moveUp(list, song.path) }
                             item(R.string.remove_label, Glyphs.Close) { library.remove(list, song.path) }
                         }
+                        item(R.string.action_rename, Glyphs.Rename) { model.startNaming(song.path) }
+                        item(R.string.zip_short, Glyphs.Archive) { model.zipping = listOf(song.path) }
                         item(R.string.move_to_vault, Glyphs.Lock) { model.moveToVault(listOf(song.path)) }
                     }
                 }

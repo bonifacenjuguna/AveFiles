@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.75.16-alpha
+Current version: 1.75.17-alpha
 Last reviewed: 2026-12-29
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.17-alpha: rename and compress on every page and player, extension warning, name cursor, PiP from the in-app window (not yet built)
 - [x] 1.75.16-alpha: changelog search, full-width notes (checked on phone)
 - [x] 1.75.15-alpha: changelog redesign, README moved into docs (checked on phone)
 - [x] 1.75.14-alpha: in-app changelog, tag badges, matching tag delete, app tap, HD previews (checked on phone)

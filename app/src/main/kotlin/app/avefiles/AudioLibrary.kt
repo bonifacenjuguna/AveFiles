@@ -48,6 +48,13 @@ class AudioLibrary(context: Context) {
         save(playlists + (name to songs.toList()))
     }
 
+    fun moved(now: (String) -> String) {
+        val lists = playlists.mapValues { (_, songs) -> songs.map(now) }
+        if (lists != playlists) save(lists)
+        val past = history.map(now)
+        if (past != history) keep(past)
+    }
+
     fun played(path: String) = keep((listOf(path) + (history - path)).take(100))
 
     fun clearHistory() = keep(emptyList())

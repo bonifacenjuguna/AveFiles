@@ -1540,4 +1540,10 @@
     <string name="tg_delete_note">Файлы останутся на месте. Это нельзя отменить.</string>
     <string name="tg_delete_search_ask">Удалить этот поиск?</string>
     <string name="tg_delete_search_note">Удалится только сохранённый поиск. Это нельзя отменить.</string>
+    <string name="ext_change_title">Изменить тип файла?</string>
+    <string name="ext_change_body">%1$s сменится на %2$s. Новое расширение не преобразует файл: он может не открываться, пока вы не вернёте %1$s.</string>
+    <string name="ext_remove_body">Без %1$s телефон не поймёт, что это за файл, и он может не открываться, пока вы не вернёте расширение.</string>
+    <string name="ext_keep">Оставить %1$s</string>
+    <string name="ext_use">Взять %1$s</string>
+    <string name="ext_remove">Убрать</string>
 </resources>

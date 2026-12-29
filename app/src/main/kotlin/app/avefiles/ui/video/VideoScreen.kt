@@ -184,10 +184,12 @@ fun VideoScreen(model: AveFilesViewModel) {
 
     val opening = remember { Animatable(if (reduced) 1f else 0f) }
     LaunchedEffect(Unit) { opening.animateTo(1f, Motion.smooth()) }
-    val shrink by animateFloatAsState(
+    val moving by animateFloatAsState(
         if (video.floating && !pip) 1f else 0f,
         if (reduced) Motion.fade() else Motion.smooth(), label = "shrink",
     )
+    // Android's small window is filled at once, with no shrink left over inside it.
+    val shrink = if (pip) 0f else moving
 
     BoxWithConstraints(Modifier.fillMaxSize()) {
         val density = LocalDensity.current
@@ -403,8 +405,10 @@ fun VideoScreen(model: AveFilesViewModel) {
         }
     }
 
-    // A floating window stays inside the app, so only the full player goes outside it.
-    if (!video.floating && video.miniWindow) PictureInPictureSetup(activity, video, pictureAt.takeUnless { pip })
+    // The in-app window goes outside too. Not under a full page, which would be shrunk in its place.
+    val covered = model.lock.locked || model.audioEdit != null || model.videoEdit != null ||
+        model.video.floating && (model.document != null || model.preview != null || model.archive != null || model.zipping != null)
+    if (video.miniWindow && !covered) PictureInPictureSetup(activity, video, pictureAt.takeUnless { pip })
 }
 
 @Composable
@@ -416,7 +420,7 @@ private fun Badge(text: String, modifier: Modifier) = Text(
 )
 
 @Composable
-private fun rememberPictureInPicture(activity: ComponentActivity?): Boolean {
+internal fun rememberPictureInPicture(activity: ComponentActivity?): Boolean {
     var on by remember { mutableStateOf(activity?.isInPictureInPictureMode == true) }
     DisposableEffect(activity) {
         val listener = Consumer<androidx.core.app.PictureInPictureModeChangedInfo> { on = it.isInPictureInPictureMode }
@@ -457,7 +461,8 @@ private fun pictureParams(context: Context, video: VideoSession, from: android.g
 private fun enterPictureInPicture(activity: ComponentActivity?, video: VideoSession, from: android.graphics.Rect?): Boolean {
     if (activity == null || !canPictureInPicture(activity)) return false
     val entered = runCatching { activity.enterPictureInPictureMode(pictureParams(activity, video, from)) }.getOrDefault(false)
-    if (entered) PlayerActivity.enteredPictureInPicture()
+    // The flag is about the full-screen player only.
+    if (entered && activity is PlayerActivity) PlayerActivity.enteredPictureInPicture()
     return entered
 }
 

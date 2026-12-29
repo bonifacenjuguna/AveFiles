@@ -412,7 +412,9 @@ private fun FolderChoice(close: () -> Unit, keptMarks: () -> Set<String>, forget
     BackHandler { up() }
     // Room is kept only for the music pill; with nothing playing the button sits at the bottom.
     val below = dockRoom(80, 0)
-    Page(stringResource(R.string.sw_title), ::up, subtitle = if (folder == root) stringResource(R.string.sw_pick) else folder.name, below = below) {
+    Page(stringResource(R.string.sw_title), ::up, subtitle = if (folder == root) stringResource(R.string.sw_pick) else folder.name, below = below, tools = {
+        app.avefiles.ui.SortButton(orders.map { stringResource(it) }, Sorting.order) { Sorting.order = it }
+    }) {
         if (content == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 24.dp))
         LazyColumn(Modifier.weight(1f)) {
             items(content?.first.orEmpty(), key = { it.path }) { f ->
@@ -427,13 +429,6 @@ private fun FolderChoice(close: () -> Unit, keptMarks: () -> Set<String>, forget
                 1 -> fresh.sortedByDescending { it.size }
                 2 -> fresh.sortedByDescending { it.modified }
                 else -> fresh.sortedBy { it.modified }
-            }
-        }
-        Row(Modifier.fillMaxWidth(), Arrangement.SpaceEvenly) {
-            orders.forEachIndexed { i, label ->
-                TextButton({ Sorting.order = i }) {
-                    Text(stringResource(label), color = if (Sorting.order == i) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant)
-                }
             }
         }
         if (all.size > files.size) TextButton({ forget(); forgot++ }, Modifier.align(Alignment.CenterHorizontally)) {

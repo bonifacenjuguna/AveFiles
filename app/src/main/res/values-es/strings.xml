@@ -1520,4 +1520,10 @@
     <string name="tg_delete_note">Tus archivos se quedan donde están. No se puede deshacer.</string>
     <string name="tg_delete_search_ask">¿Eliminar esta búsqueda?</string>
     <string name="tg_delete_search_note">Solo se borra la búsqueda guardada. No se puede deshacer.</string>
+    <string name="ext_change_title">¿Cambiar el tipo de archivo?</string>
+    <string name="ext_change_body">%1$s pasará a ser %2$s. Una extensión nueva no convierte el archivo; puede que no se abra hasta que vuelvas a poner %1$s.</string>
+    <string name="ext_remove_body">Sin %1$s, el teléfono no sabrá qué es este archivo y puede que no se abra hasta que la repongas.</string>
+    <string name="ext_keep">Conservar %1$s</string>
+    <string name="ext_use">Usar %1$s</string>
+    <string name="ext_remove">Quitarla</string>
 </resources>

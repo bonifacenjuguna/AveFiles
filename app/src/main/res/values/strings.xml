@@ -1490,4 +1490,10 @@
     <string name="tg_delete_note">Your files stay where they are. This can’t be undone.</string>
     <string name="tg_delete_search_ask">Delete this search?</string>
     <string name="tg_delete_search_note">Only the saved search goes. This can’t be undone.</string>
+    <string name="ext_change_title">Change the file type?</string>
+    <string name="ext_change_body">%1$s will become %2$s. A new ending does not convert the file, so it may stop opening until you put %1$s back.</string>
+    <string name="ext_remove_body">Without %1$s your phone cannot tell what this file is, and it may stop opening until you put it back.</string>
+    <string name="ext_keep">Keep %1$s</string>
+    <string name="ext_use">Use %1$s</string>
+    <string name="ext_remove">Remove it</string>
 </resources>

@@ -2,6 +2,11 @@
 
 package app.avefiles.ui.actions
 
+import androidx.compose.runtime.key
+import app.avefiles.core.FileNames
+import app.avefiles.core.FileKinds
+import app.avefiles.core.FileKind
+import app.avefiles.ui.screens.NameRow
 import app.avefiles.Words
 import app.avefiles.ui.IconAct
 import app.avefiles.ui.WordButton
@@ -59,6 +64,27 @@ internal fun Field(value: String, label: String, modifier: Modifier = Modifier.f
     OutlinedTextField(value, change, modifier, singleLine = true, label = { Text(label) }, shape = CircleShape)
 
 private val places get() = listOf(Place.OFF to Words.of(R.string.w_off), Place.BEFORE to Words.of(R.string.w_before), Place.AFTER to Words.of(R.string.w_after))
+
+/** Renames one file from anywhere outside Browse, with the same row Browse uses. */
+@Composable
+fun NameSheet(model: AveFilesViewModel) {
+    val path = model.naming ?: return
+    val file = remember(path) { File(path) }
+    ToolSheet({ model.naming = null }) {
+        Text(stringResource(R.string.action_rename), Modifier.padding(bottom = 8.dp), style = MaterialTheme.typography.titleLarge)
+        key(path) {
+            NameRow(
+                kind = if (file.isDirectory) FileKind.FOLDER else FileKinds.of(file.name),
+                initial = file.name,
+                selectTo = FileNames.stemLength(file.name, file.isDirectory),
+                error = model.namingError?.let { stringResource(it) },
+                onChange = { model.namingError = null },
+                onDone = model::renameOne,
+                onCancel = { model.naming = null },
+            )
+        }
+    }
+}
 
 @Composable
 fun RenameSheet(model: AveFilesViewModel, paths: List<String>) {
