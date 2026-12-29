@@ -320,7 +320,6 @@
     <string name="free_of">свободно из %1$s</string>
     <string name="free_on_card">свободно из %1$s на карте памяти</string>
     <string name="your_files">Ваши файлы · %1$s</string>
-    <string name="copy_of" formatted="false">То же, что %s</string>
     <string name="no_duplicates">Дубликаты не найдены</string>
     <string name="nothing_to_clean">Очищать нечего</string>
     <string name="junk_temporary">Старые временные файлы</string>
@@ -952,7 +951,6 @@
     <string name="m_158_similar_photos">Похожие фото</string>
     <string name="m_159_blurrier">"Размытее · "</string>
     <string name="m_160_lower_resolution">"Ниже разрешение · "</string>
-    <string name="m_161_keeping">"Оставляем "</string>
     <string name="m_162_zips_already_fully_extracted">ZIP-архивы, уже распакованные полностью</string>
     <string name="m_163_empty_files">Пустые файлы</string>
     <string name="m_164_whatsapp_media_you_sent">Отправленные вами медиафайлы WhatsApp</string>
@@ -1233,7 +1231,6 @@
     <string name="z_hidden">%1$s · скрыто %2$s</string>
     <string name="z_camera">камера %1$s</string>
     <string name="z_taken">дата съёмки</string>
-    <string name="z_keeping">Оставляем: %1$s</string>
     <string name="z_layer">▶ Слой</string>
     <string name="z_voice">Голос</string>
     <string name="z_music">Музыка: %1$s</string>
@@ -1546,4 +1543,10 @@
     <string name="ext_keep">Оставить %1$s</string>
     <string name="ext_use">Взять %1$s</string>
     <string name="ext_remove">Убрать</string>
+    <string name="dup_identical">Одинаковые файлы: %1$s</string>
+    <string name="dup_alike">Похожие фото: %1$s</string>
+    <string name="dup_original">Оригинал</string>
+    <string name="dup_best">Лучшее</string>
+    <string name="dup_keep_one">Хотя бы один файл из каждой группы остаётся.</string>
+    <string name="clear_app_cache">Очистить кэш всех приложений</string>
 </resources>

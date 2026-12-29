@@ -303,7 +303,6 @@
     <string name="free_of">%1$s-এর মধ্যে খালি</string>
     <string name="free_on_card">মেমরি কার্ডে %1$s-এর মধ্যে খালি</string>
     <string name="your_files">আপনার ফাইল · %1$s</string>
-    <string name="copy_of" formatted="false">%s-এর অনুরূপ</string>
     <string name="no_duplicates">কোনো ডুপ্লিকেট পাওয়া যায়নি</string>
     <string name="nothing_to_clean">পরিষ্কার করার কিছু নেই</string>
     <string name="junk_temporary">পুরোনো অস্থায়ী ফাইল</string>
@@ -926,7 +925,6 @@
     <string name="m_158_similar_photos">একই রকম ছবি</string>
     <string name="m_159_blurrier">"বেশি ঝাপসা · "</string>
     <string name="m_160_lower_resolution">"কম রেজোলিউশন · "</string>
-    <string name="m_161_keeping">"রাখা হচ্ছে: "</string>
     <string name="m_162_zips_already_fully_extracted">পুরো এক্সট্র্যাক্ট হয়ে যাওয়া ZIP</string>
     <string name="m_163_empty_files">খালি ফাইল</string>
     <string name="m_164_whatsapp_media_you_sent">আপনার পাঠানো WhatsApp মিডিয়া</string>
@@ -1182,7 +1180,6 @@
     <string name="z_hidden">%1$s · লুকানো হয়েছে %2$s</string>
     <string name="z_camera">ক্যামেরা %1$s</string>
     <string name="z_taken">তোলার তারিখ</string>
-    <string name="z_keeping">%1$s রাখা হচ্ছে</string>
     <string name="z_layer">▶ স্তর</string>
     <string name="z_voice">কণ্ঠ</string>
     <string name="z_music">মিউজিক: %1$s</string>
@@ -1495,4 +1492,10 @@
     <string name="ext_keep">%1$s রাখুন</string>
     <string name="ext_use">%1$s দিন</string>
     <string name="ext_remove">সরিয়ে দিন</string>
+    <string name="dup_identical">হুবহু একই ফাইল: %1$s</string>
+    <string name="dup_alike">একই রকম ছবি: %1$s</string>
+    <string name="dup_original">আসল</string>
+    <string name="dup_best">সেরা</string>
+    <string name="dup_keep_one">প্রতিটি সেটে অন্তত একটি ফাইল থাকবে।</string>
+    <string name="clear_app_cache">সব অ্যাপের ক্যাশে সাফ করুন</string>
 </resources>

@@ -308,7 +308,6 @@
     <string name="free_of">libres de %1$s</string>
     <string name="free_on_card">libres de %1$s en la tarjeta de memoria</string>
     <string name="your_files">Tus archivos · %1$s</string>
-    <string name="copy_of" formatted="false">Igual que %s</string>
     <string name="no_duplicates">No hay duplicados</string>
     <string name="nothing_to_clean">No hay nada que limpiar</string>
     <string name="junk_temporary">Archivos temporales antiguos</string>
@@ -937,7 +936,6 @@
     <string name="m_158_similar_photos">Fotos parecidas</string>
     <string name="m_159_blurrier">"Más borrosa · "</string>
     <string name="m_160_lower_resolution">"Menor resolución · "</string>
-    <string name="m_161_keeping">"Se conserva: "</string>
     <string name="m_162_zips_already_fully_extracted">Zips ya extraídos por completo</string>
     <string name="m_163_empty_files">Archivos vacíos</string>
     <string name="m_164_whatsapp_media_you_sent">Multimedia que enviaste por WhatsApp</string>
@@ -1213,7 +1211,6 @@
     <string name="z_hidden">%1$s · ocultado: %2$s</string>
     <string name="z_camera">cámara %1$s</string>
     <string name="z_taken">fecha de la toma</string>
-    <string name="z_keeping">Se conserva %1$s</string>
     <string name="z_layer">▶ Capa</string>
     <string name="z_voice">Voz</string>
     <string name="z_music">Música: %1$s</string>
@@ -1526,4 +1523,10 @@
     <string name="ext_keep">Conservar %1$s</string>
     <string name="ext_use">Usar %1$s</string>
     <string name="ext_remove">Quitarla</string>
+    <string name="dup_identical">Archivos idénticos: %1$s</string>
+    <string name="dup_alike">Fotos parecidas: %1$s</string>
+    <string name="dup_original">Original</string>
+    <string name="dup_best">Mejor</string>
+    <string name="dup_keep_one">Queda al menos un archivo de cada grupo.</string>
+    <string name="clear_app_cache">Borrar la caché de todas las apps</string>
 </resources>

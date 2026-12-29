@@ -303,7 +303,6 @@
     <string name="free_of">boş, toplam %1$s</string>
     <string name="free_on_card">hafıza kartında boş, toplam %1$s</string>
     <string name="your_files">Dosyalarınız · %1$s</string>
-    <string name="copy_of" formatted="false">%s ile aynı</string>
     <string name="no_duplicates">Kopya dosya bulunamadı</string>
     <string name="nothing_to_clean">Temizlenecek bir şey yok</string>
     <string name="junk_temporary">Eski geçici dosyalar</string>
@@ -926,7 +925,6 @@
     <string name="m_158_similar_photos">Benzer fotoğraflar</string>
     <string name="m_159_blurrier">"Daha bulanık · "</string>
     <string name="m_160_lower_resolution">"Daha düşük çözünürlük · "</string>
-    <string name="m_161_keeping">"Saklanan: "</string>
     <string name="m_162_zips_already_fully_extracted">Tamamı zaten çıkarılmış Zip’ler</string>
     <string name="m_163_empty_files">Boş dosyalar</string>
     <string name="m_164_whatsapp_media_you_sent">Gönderdiğiniz WhatsApp medyası</string>
@@ -1182,7 +1180,6 @@
     <string name="z_hidden">%1$s · gizlendi: %2$s</string>
     <string name="z_camera">kamera %1$s</string>
     <string name="z_taken">çekim tarihi</string>
-    <string name="z_keeping">Saklanacak: %1$s</string>
     <string name="z_layer">▶ Katman</string>
     <string name="z_voice">İnsan sesi</string>
     <string name="z_music">Müzik: %1$s</string>
@@ -1495,4 +1492,10 @@
     <string name="ext_keep">%1$s kalsın</string>
     <string name="ext_use">%1$s kullan</string>
     <string name="ext_remove">Uzantıyı kaldır</string>
+    <string name="dup_identical">Birebir aynı dosyalar: %1$s</string>
+    <string name="dup_alike">Benzer fotoğraflar: %1$s</string>
+    <string name="dup_original">Asıl</string>
+    <string name="dup_best">En iyi</string>
+    <string name="dup_keep_one">Her gruptan en az bir dosya kalır.</string>
+    <string name="clear_app_cache">Tüm uygulamaların önbelleğini temizle</string>
 </resources>

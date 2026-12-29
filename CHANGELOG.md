@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.18-alpha] - 2026-12-29
+
+- Added: inside a vault category, adding files shows every file of that kind to choose from.
+- Added: clearing the cache of all apps from Clean up, on Android 11 and later.
+- Changed: Duplicates shows the original beside its ticked copies, and always keeps one.
+- Not yet built or tested.
+
 ## [1.75.17-alpha] - 2026-12-29
 
 - Added: Rename and Compress on pages, viewers, both players, playlists and archive or app sheets.

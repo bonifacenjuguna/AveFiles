@@ -1,5 +1,10 @@
 package app.avefiles.ui.screens
 
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.activity.compose.rememberLauncherForActivityResult
+import android.os.storage.StorageManager
+import android.os.Build
+import android.content.Intent
 import app.avefiles.ui.actions.dockRoom
 import app.avefiles.ui.theme.DeleteRed
 import androidx.compose.material3.ButtonDefaults
@@ -205,7 +210,7 @@ private fun Line(onClick: () -> Unit, content: @Composable RowScope.() -> Unit) 
 }
 
 /** One row of a result list, under [heading] when it starts a group. */
-private data class Found(val item: Candidate, val heading: String?, val note: String, val preselected: Boolean)
+private data class Found(val item: Candidate, val heading: String?, val note: String, val preselected: Boolean, val group: String? = null, val original: Boolean = false)
 
 @Composable
 private fun Duplicates(model: AveFilesViewModel) {
@@ -227,7 +232,6 @@ private fun Duplicates(model: AveFilesViewModel) {
             }
         }
     }
-    val original = stringResource(R.string.copy_of)
     val store = File(LocalContext.current.cacheDir, "photo_marks")
     // A fresh list per mode, so ticks never carry across.
     key(similar) {
@@ -236,10 +240,10 @@ private fun Duplicates(model: AveFilesViewModel) {
         } else {
             Results(model, stringResource(R.string.no_duplicates)) { roots, cancelled ->
                 Care.duplicates(roots, cancelled).flatMap { group ->
-                    group.copies.mapIndexed { i, copy ->
-                        val heading = Words.of(R.string.z_keeping, File(group.original.path).name)
-                        Found(copy, if (i == 0) heading else null, original.format(group.original.path), true)
-                    }
+                    val set = group.original.path
+                    val heading = Words.of(R.string.dup_identical, group.copies.size + 1)
+                    listOf(Found(group.original, heading, Words.of(R.string.dup_original) + "  ·  " + set, false, set, true)) +
+                        group.copies.map { Found(it, null, it.path, true, set) }
                 }
             }
         }
@@ -299,10 +303,14 @@ private fun similarPhotos(store: File, roots: List<File>, cancelled: () -> Boole
     if (!cancelled()) cache.save()
     return PhotoMatch.groups(photos, cancelled).flatMap { group ->
         val (best, bestMark) = group.first()
-        group.drop(1).mapIndexed { i, (file, mark) ->
+        val top = Found(
+            Candidate(best.path, best.length(), best.lastModified()), Words.of(R.string.dup_alike, group.size),
+            Words.of(R.string.dup_best) + "  ·  " + best.path, false, best.path, true,
+        )
+        listOf(top) + group.drop(1).map { (file, mark) ->
             val softer = if (mark.sharpness < bestMark.sharpness * 0.6f) Words.of(R.string.m_159_blurrier) else ""
             val lower = if (mark.pixels < bestMark.pixels * 0.8) Words.of(R.string.m_160_lower_resolution) else ""
-            Found(Candidate(file.path, file.length(), file.lastModified()), if (i == 0) Words.of(R.string.m_161_keeping) + best.name else null, softer + lower + file.path, false)
+            Found(Candidate(file.path, file.length(), file.lastModified()), null, softer + lower + file.path, false, best.path)
         }
     }
 }
@@ -323,6 +331,15 @@ private fun CleanUp(model: AveFilesViewModel) {
         Junk.LARGE to stringResource(R.string.junk_large),
     )
     val context = LocalContext.current
+    // Android lets a file manager ask for this; it shows its own question and does the clearing.
+    val cache = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) { }
+    if (Build.VERSION.SDK_INT >= 30) Column(Modifier.padding(horizontal = 20.dp)) {
+        Line({ runCatching { cache.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE)) }.onFailure { model.show(R.string.problem_failed) } }) {
+            Icon(Glyphs.Trash, null)
+            Text(stringResource(R.string.clear_app_cache), Modifier.weight(1f))
+            Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+        }
+    }
     Results(model, stringResource(R.string.nothing_to_clean)) { roots, cancelled ->
         Care.junk(roots, System.currentTimeMillis(), cancelled).flatMap { (kind, items) ->
             // Only what is certainly safe starts ticked.
@@ -372,6 +389,8 @@ private fun Reclaim(model: AveFilesViewModel) {
 private fun Results(model: AveFilesViewModel, empty: String, scan: (List<File>, () -> Boolean) -> List<Found>) {
     var found by remember { mutableStateOf<List<Found>?>(null) }
     var picked by remember { mutableStateOf(emptySet<String>()) }
+    // Set after a tick that would have left nothing of a set.
+    var held by remember { mutableStateOf(false) }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
     LaunchedEffect(model.volumes.map { it.path }, model.revision) {
         found = null
@@ -411,14 +430,17 @@ private fun Results(model: AveFilesViewModel, empty: String, scan: (List<File>, 
                 }
                 val on = row.item.path in picked
                 Row(
-                    Modifier.fillMaxWidth().toggleable(on) { picked = if (it) picked + row.item.path else picked - row.item.path }
+                    Modifier.fillMaxWidth().toggleable(on) { tick ->
+                        held = tick && row.group != null && list.none { it.group == row.group && it.item.path != row.item.path && it.item.path !in picked }
+                        if (!held) picked = if (tick) picked + row.item.path else picked - row.item.path
+                    }
                         .padding(start = 20.dp, end = 8.dp, top = 10.dp, bottom = 10.dp),
                     Arrangement.spacedBy(12.dp), Alignment.CenterVertically,
                 ) {
                     if (FileKinds.of(File(row.item.path).name) == FileKind.IMAGE) Thumb(row.item.path)
                     Column(Modifier.weight(1f)) {
                         Text(File(row.item.path).name, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(shortNote(row.note, model), style = MaterialTheme.typography.bodySmall, color = muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
+                        Text(shortNote(row.note, model), style = MaterialTheme.typography.bodySmall, color = if (row.original) MaterialTheme.colorScheme.primary else muted, maxLines = 2, overflow = TextOverflow.Ellipsis)
                     }
                     Text(size(row.item.size), color = muted)
                     SelectMark(on)
@@ -426,6 +448,7 @@ private fun Results(model: AveFilesViewModel, empty: String, scan: (List<File>, 
                 HorizontalDivider(Modifier.padding(horizontal = 20.dp), color = MaterialTheme.colorScheme.outlineVariant)
             }
         }
+        if (held) Text(stringResource(R.string.dup_keep_one), Modifier.padding(horizontal = 20.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.error)
         Button(
             onClick = { model.askDelete(picked) },
             enabled = picked.isNotEmpty() && model.busy == null,

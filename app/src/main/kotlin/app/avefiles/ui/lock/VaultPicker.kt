@@ -11,6 +11,12 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.LazyRow
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.ui.draw.clip
+import app.avefiles.ui.SelectMark
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -32,6 +38,84 @@ import kotlinx.coroutines.withContext
 /** Choose files to hide without leaving the vault. With a [kind], only those files are offered. */
 @Composable
 internal fun VaultPicker(model: AveFilesViewModel, kind: FileKind?, close: () -> Unit) {
+    // Inside a category the files are already sorted, so they are only to be chosen.
+    var browsing by remember { mutableStateOf(false) }
+    if (kind != null && !browsing) SortedPicker(model, kind, { browsing = true }, close)
+    else FolderPicker(model, kind, if (kind == null) close else ({ browsing = false }))
+}
+
+@Composable
+private fun SortedPicker(model: AveFilesViewModel, kind: FileKind, browse: () -> Unit, close: () -> Unit) {
+    val context = LocalContext.current
+    var picked by remember { mutableStateOf(emptySet<String>()) }
+    var album by remember { mutableStateOf<String?>(null) }
+    val all by produceState<List<FileEntry>?>(null, kind) { value = model.filesOf(kind) }
+    val albums = remember(all) { all.orEmpty().groupingBy { File(it.path).parent.orEmpty() }.eachCount().entries.sortedByDescending { it.value }.map { it.key } }
+    val shown = remember(all, album) { all.orEmpty().filter { album == null || File(it.path).parent == album } }
+    BackHandler(onBack = close)
+    fun toggle(path: String) {
+        picked = if (path in picked) picked - path else picked + path
+    }
+    Column(Modifier.fillMaxSize()) {
+        VaultBar(stringResource(R.string.s_78_add_files), close, null) {
+            val every = shown.map { it.path }
+            // A second tap lets them all go again.
+            WordButton({ picked = if (picked.containsAll(every)) picked - every.toSet() else picked + every }, Glyphs.SelectAll, stringResource(R.string.s_19_select_all), words = false)
+            WordButton(browse, Glyphs.Folder, stringResource(R.string.tab_browse), words = false)
+        }
+        if (albums.size > 1) LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+            items(listOf<String?>(null) + albums) { path ->
+                FilterChip(album == path, { album = path }, { Text(path?.let { File(it).name } ?: stringResource(R.string.all)) })
+            }
+        }
+        Box(Modifier.weight(1f).fillMaxWidth()) {
+            val visual = kind == FileKind.IMAGE || kind == FileKind.VIDEO
+            when {
+                all == null -> CircularProgressIndicator(Modifier.align(Alignment.Center))
+                shown.isEmpty() -> Text(stringResource(R.string.ui_nothing_to_add_here), Modifier.align(Alignment.Center), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                visual -> LazyVerticalGrid(GridCells.Adaptive(110.dp), contentPadding = PaddingValues(4.dp)) {
+                    items(shown.size, key = { shown[it].path }) { i ->
+                        val entry = shown[i]
+                        val on = entry.path in picked
+                        Box(Modifier.padding(2.dp).aspectRatio(1f).clip(RoundedCornerShape(if (on) 32.dp else 8.dp)).clickable { toggle(entry.path) }) {
+                            Thumb(entry, Modifier.fillMaxSize())
+                            SelectMark(on, Modifier.align(Alignment.BottomEnd))
+                        }
+                    }
+                }
+                else -> LazyColumn {
+                    items(shown, key = { it.path }) { entry ->
+                        Row(
+                            Modifier.fillMaxWidth().clickable { toggle(entry.path) }.padding(start = 20.dp, end = 8.dp, top = 8.dp, bottom = 8.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Thumb(entry, Modifier.size(46.dp))
+                            Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
+                                Text(entry.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                                Text(
+                                    Formatter.formatShortFileSize(context, entry.size),
+                                    style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                            Checkbox(entry.path in picked, { toggle(entry.path) })
+                        }
+                    }
+                }
+            }
+        }
+        Button(
+            {
+                model.moveToVault(picked.toList())
+                close()
+            },
+            Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).height(54.dp),
+            enabled = picked.isNotEmpty(),
+        ) { Text(if (picked.isEmpty()) stringResource(R.string.s_93_choose_files) else Words.of(R.string.m_144_move_to_vault, picked.size)) }
+    }
+}
+
+@Composable
+private fun FolderPicker(model: AveFilesViewModel, kind: FileKind?, close: () -> Unit) {
     val context = LocalContext.current
     val roots = model.volumes
     var folder by remember { mutableStateOf(roots.firstOrNull()?.path) }

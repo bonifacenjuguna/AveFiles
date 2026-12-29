@@ -1,4 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.75.17-alpha (not yet built or tested).
+Read docs/HANDOFF.md first. Current version: 1.75.18-alpha (not yet built or tested).
+Also check: vault category picker, Duplicates keeping one of each set, Clean up cache clearing.
 First: build it and check on phone: name cursor dragging to both ends, the extension warning, Rename/Compress from pages and players, Picture-in-Picture from the in-app window (and app lock on return).
 1.75.16-alpha (29 December 2026) and everything before it is checked on phone.
 The version line in About is a secret door to the changelog: keep it looking like plain text (docs/HANDOFF.md). Work started 24 December 2026; date every release exactly.

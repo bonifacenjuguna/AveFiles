@@ -290,7 +290,6 @@
     <string name="free_of">kosong dari %1$s</string>
     <string name="free_on_card">kosong dari %1$s di kartu memori</string>
     <string name="your_files">File Anda · %1$s</string>
-    <string name="copy_of" formatted="false">Sama dengan %s</string>
     <string name="no_duplicates">Tidak ada duplikat</string>
     <string name="nothing_to_clean">Tidak ada yang perlu dibersihkan</string>
     <string name="junk_temporary">File sementara lama</string>
@@ -913,7 +912,6 @@
     <string name="m_158_similar_photos">Foto mirip</string>
     <string name="m_159_blurrier">"Lebih buram · "</string>
     <string name="m_160_lower_resolution">"Resolusi lebih rendah · "</string>
-    <string name="m_161_keeping">"Dipertahankan: "</string>
     <string name="m_162_zips_already_fully_extracted">ZIP yang sudah diekstrak seluruhnya</string>
     <string name="m_163_empty_files">File kosong</string>
     <string name="m_164_whatsapp_media_you_sent">Media WhatsApp yang Anda kirim</string>
@@ -1179,7 +1177,6 @@
     <string name="z_hidden">%1$s · disembunyikan %2$s</string>
     <string name="z_camera">kamera %1$s</string>
     <string name="z_taken">tanggal pengambilan</string>
-    <string name="z_keeping">Dipertahankan: %1$s</string>
     <string name="z_layer">▶ Lapisan</string>
     <string name="z_voice">Suara</string>
     <string name="z_music">Musik: %1$s</string>
@@ -1492,4 +1489,10 @@
     <string name="ext_keep">Tetap %1$s</string>
     <string name="ext_use">Pakai %1$s</string>
     <string name="ext_remove">Hapus saja</string>
+    <string name="dup_identical">File identik: %1$s</string>
+    <string name="dup_alike">Foto mirip: %1$s</string>
+    <string name="dup_original">Asli</string>
+    <string name="dup_best">Terbaik</string>
+    <string name="dup_keep_one">Minimal satu file di tiap kelompok tetap disimpan.</string>
+    <string name="clear_app_cache">Hapus cache semua aplikasi</string>
 </resources>

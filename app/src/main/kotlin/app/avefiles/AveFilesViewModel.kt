@@ -560,6 +560,16 @@ class AveFilesViewModel(
         }
     }
 
+    /** Every file of one kind, newest first, from the same scan the pages use. */
+    suspend fun filesOf(kind: FileKind): List<FileEntry> {
+        if (index == null) {
+            if (scan?.isActive != true) countCategories()
+            scan?.join()
+        }
+        val category = Category.entries.first { it != Category.DOWNLOADS && it.kind == kind }
+        return withContext(Dispatchers.IO) { index?.get(category).orEmpty().filter { it.exists() }.take(3000).map(::entry) }
+    }
+
     fun openCategory(category: Category) {
         // The Apps page works without file access.
         if (category != Category.APPS && needsAccess()) return
