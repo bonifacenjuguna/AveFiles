@@ -2,6 +2,7 @@
 
 package app.avefiles.ui.actions
 
+import androidx.compose.foundation.layout.width
 import app.avefiles.ui.IconAct
 import app.avefiles.ui.WordButton
 import app.avefiles.ui.screens.DeviceTag
@@ -103,7 +104,7 @@ fun AudioPages(model: AveFilesViewModel) {
     }
 }
 
-private val room = PaddingValues(start = 16.dp, end = 16.dp, bottom = 180.dp)
+private val room get() = PaddingValues(start = 16.dp, end = 16.dp, bottom = dockRoom(180, 16).dp)
 
 @Composable
 private fun Playlists(model: AveFilesViewModel, adding: Boolean, pick: (String) -> Unit) {
@@ -223,9 +224,9 @@ private fun Songs(model: AveFilesViewModel, paths: List<String>, list: String?) 
             IconAct({
                 library.delete(list)
                 model.audioPage = AudioPage.Playlists
-            }, label = stringResource(R.string.delete_label), danger = true)
+            }, label = stringResource(R.string.delete_label), modifier = Modifier.width(120.dp), danger = true)
         },
-        dismissButton = { IconAct({ sure = false }, label = stringResource(R.string.action_cancel)) },
+        dismissButton = { IconAct({ sure = false }, Modifier.width(120.dp), label = stringResource(R.string.action_cancel)) },
     )
     if (songs.isEmpty()) Empty(stringResource(R.string.nothing_yet))
     val rows2 = rememberLazyListState()

@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.actions.dockRoom
 import app.avefiles.Words
 import app.avefiles.ui.Fit
 import app.avefiles.ui.WordButton
@@ -90,7 +91,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
             query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
             placeholder = { Text(stringResource(R.string.ui_find_a_tool)) }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,
         )
-        LazyVerticalGrid(GridCells.Adaptive(84.dp), contentPadding = PaddingValues(12.dp, 8.dp, 12.dp, 120.dp)) {
+        LazyVerticalGrid(GridCells.Adaptive(84.dp), contentPadding = PaddingValues(12.dp, 8.dp, 12.dp, dockRoom().dp)) {
             tools.groupBy { it.group }.forEach { (group, list) ->
                 item(span = { GridItemSpan(maxLineSpan) }) {
                     Text(group, Modifier.padding(start = 4.dp, top = 14.dp, bottom = 6.dp), style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)

@@ -197,7 +197,7 @@ fun TrashScreen(model: AveFilesViewModel) {
                         Arrangement.spacedBy(12.dp),
                     ) {
                         if (selecting) {
-                            FilledTonalButton({ model.restore(picked); stop() }, Modifier.weight(1f), enabled = picked.isNotEmpty()) {
+                            FilledTonalButton({ model.restore(picked); stop() }, Modifier.weight(1f).height(52.dp), enabled = picked.isNotEmpty()) {
                                 Text(stringResource(R.string.restore))
                             }
                             Danger(stringResource(R.string.trash_forever), Modifier.weight(1f), picked.isNotEmpty()) { sheet = TrashSheet.Remove(picked) }
@@ -237,8 +237,8 @@ fun TrashScreen(model: AveFilesViewModel) {
                         Text(stringResource(R.string.trash_from, entry.from.parent.orEmpty()), color = MaterialTheme.colorScheme.onSurfaceVariant)
                         val date = DateFormat.getMediumDateFormat(context).format(Date(Trash.deadline(entry, model.trashDays)))
                         Text(stringResource(R.string.trash_on_date, date))
-                        Button({ model.restore(listOf(entry)); sheet = null }, Modifier.fillMaxWidth()) { Text(stringResource(R.string.restore)) }
-                        FilledTonalButton({ model.keepLonger(listOf(entry)); sheet = null }, Modifier.fillMaxWidth()) {
+                        Button({ model.restore(listOf(entry)); sheet = null }, Modifier.fillMaxWidth().height(52.dp)) { Text(stringResource(R.string.restore)) }
+                        FilledTonalButton({ model.keepLonger(listOf(entry)); sheet = null }, Modifier.fillMaxWidth().height(52.dp)) {
                             Text(stringResource(R.string.trash_keep))
                         }
                         Danger(stringResource(R.string.trash_forever), Modifier.fillMaxWidth(), true) { sheet = TrashSheet.Remove(listOf(entry)) }
@@ -252,12 +252,12 @@ fun TrashScreen(model: AveFilesViewModel) {
                             true,
                         )
                         Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
-                            FilledTonalButton({ sheet = null }, Modifier.weight(1f).height(54.dp)) {
+                            FilledTonalButton({ sheet = null }, Modifier.weight(1f).height(52.dp)) {
                                 Text(stringResource(R.string.action_cancel))
                             }
                             Button(
                                 { sheet = null; leaving = list },
-                                Modifier.weight(1.4f).height(54.dp), enabled = model.busy == null,
+                                Modifier.weight(1f).height(52.dp), enabled = model.busy == null,
                                 colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
                             ) { Text(stringResource(R.string.trash_forever), maxLines = 1) }
                         }

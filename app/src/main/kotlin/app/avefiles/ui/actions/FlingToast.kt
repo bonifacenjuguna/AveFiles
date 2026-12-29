@@ -37,7 +37,7 @@ private const val STRIPS = 16
 
 /** A message that simply appears, can be flicked off either side, and otherwise shreds away. */
 @Composable
-fun FlingToast(message: String, action: String?, onAction: () -> Unit, onGone: () -> Unit) {
+fun FlingToast(message: String, icon: androidx.compose.ui.graphics.vector.ImageVector, action: String?, onAction: () -> Unit, onGone: () -> Unit) {
     // Plain state: the finger writes it directly, so no late update can cancel the way back.
     var x by remember { mutableFloatStateOf(0f) }
     var held by remember { mutableStateOf(false) }
@@ -126,7 +126,7 @@ fun FlingToast(message: String, action: String?, onAction: () -> Unit, onGone: (
         Row(Modifier.padding(start = 10.dp, end = 10.dp).heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
             // The app's black and white circle, as on its tools.
             Box(Modifier.size(36.dp).background(MaterialTheme.colorScheme.onSurface, CircleShape), Alignment.Center) {
-                Icon(Glyphs.Info, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.background)
+                Icon(icon, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.background)
             }
             Spacer(Modifier.width(12.dp))
             Text(message, Modifier.weight(1f, fill = false).padding(vertical = 8.dp))

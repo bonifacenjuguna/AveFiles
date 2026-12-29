@@ -93,7 +93,7 @@ fun LevelPill(visible: Boolean, level: Float, most: Float, light: Boolean, modif
                 ),
             )
             // The same dark track over video and artwork, in every theme.
-            Box(Modifier.size(46.dp, 170.dp).clip(RoundedCornerShape(23.dp)).background(Color.Black.copy(alpha = 0.6f)), Alignment.BottomCenter) {
+            Box(Modifier.size(46.dp, 170.dp).clip(RoundedCornerShape(23.dp)).background(Color.Black.copy(alpha = 0.45f)), Alignment.BottomCenter) {
                 Box(Modifier.fillMaxWidth().fillMaxHeight(fraction).background(color))
                 Crossfade(light, Modifier.padding(bottom = 14.dp), Motion.fade(), label = "icon") { sun ->
                     Icon(if (sun) Glyphs.Sun else Glyphs.Volume, null, Modifier.size(24.dp), tint = if (sun && fraction > 0.2f) Color.Black else Color.White)

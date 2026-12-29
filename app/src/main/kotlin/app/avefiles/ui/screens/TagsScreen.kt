@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.actions.dockRoom
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.Arrangement
@@ -76,7 +77,7 @@ fun TagsScreen(model: AveFilesViewModel) {
     Surface(Modifier.fillMaxSize()) {
         Page(
             stringResource(R.string.tg_title), { model.tagsOpen = false },
-            below = if (model.player.current != null) 96 else 16,
+            below = dockRoom(),
             actions = { Circle(Glyphs.Plus, stringResource(R.string.tg_new)) { making = true } },
         ) {
             LazyColumn(Modifier.fillMaxSize()) {

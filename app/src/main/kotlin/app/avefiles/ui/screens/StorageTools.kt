@@ -1,5 +1,7 @@
 package app.avefiles.ui.screens
 
+import androidx.compose.foundation.selection.toggleable
+import app.avefiles.ui.actions.dockRoom
 import app.avefiles.Words
 import app.avefiles.coreWords
 import androidx.compose.ui.res.stringResource
@@ -25,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import app.avefiles.AveFilesViewModel
 import app.avefiles.ui.IconAct
 import app.avefiles.ui.Pick
+import app.avefiles.ui.SelectMark
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.core.*
 import java.io.File
@@ -52,7 +55,7 @@ fun FolderSizesPage(model: AveFilesViewModel) {
     androidx.activity.compose.BackHandler(enabled = trail.isNotEmpty()) { trail = trail.dropLast(1) }
     var node = tree
     for (path in trail) node = node?.children?.firstOrNull { it.file.path == path } ?: node
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
+    Column(Modifier.fillMaxSize()) {
         if (model.volumes.size > 1) Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
             model.volumes.forEach { Pick(root == it.path, if (it.removable) stringResource(R.string.s_91_external) else stringResource(R.string.s_92_internal)) { volume = it.path } }
         }
@@ -63,32 +66,29 @@ fun FolderSizesPage(model: AveFilesViewModel) {
             return@Column
         }
         Row(verticalAlignment = Alignment.CenterVertically) {
+            Summary(
+                bytes(shown.size),
+                "${if (trail.isEmpty()) Words.of(R.string.m_177_all_files) else shown.file.name} · ${Words.count(R.plurals.file_count, shown.files)}",
+                Modifier.weight(1f),
+            )
             if (trail.isNotEmpty()) IconAct({ trail = trail.dropLast(1) }, label = stringResource(R.string.s_143_up))
-            Column(Modifier.weight(1f)) {
-                Text(bytes(shown.size), style = MaterialTheme.typography.headlineSmall)
-                Text("${if (trail.isEmpty()) Words.of(R.string.m_177_all_files) else shown.file.name} · ${Words.count(R.plurals.file_count, shown.files)}", maxLines = 1, overflow = TextOverflow.Ellipsis, color = colors.onSurfaceVariant)
-            }
             IconAct({ again++ }, label = stringResource(R.string.s_48_refresh))
             IconAct({ model.showInFolder(File(shown.file, ".")) }, label = stringResource(R.string.s_144_open_folder))
         }
         key(shown.file.path) {
-            LazyColumn(contentPadding = PaddingValues(bottom = 120.dp)) {
+            LazyColumn(Modifier.weight(1f), contentPadding = PaddingValues(bottom = dockRoom().dp)) {
                 items(shown.children, key = { it.file.path }) { child ->
                     val folder = child.file.isDirectory
                     val share = if (shown.size > 0) child.size.toFloat() / shown.size else 0f
-                    Row(
-                        Modifier.fillMaxWidth().clickable { if (folder) trail = trail + child.file.path else model.details = child.file.path }.padding(vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                    ) {
-                        Icon(Glyphs.of(if (folder) FileKind.FOLDER else FileKinds.of(child.file.name)), null)
-                        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-                            Text(child.file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
-                            Text("${bytes(child.size)} · ${app.avefiles.Words.percent((share * 100).toInt())}" + if (folder) " · " + Words.count(R.plurals.file_count, child.files) else "", style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                            Box(Modifier.padding(top = 4.dp).fillMaxWidth(share.coerceIn(0.01f, 1f)).height(3.dp).clip(CircleShape).background(colors.primary))
-                        }
-                        IconAct({ model.askDelete(setOf(child.file.path)) }, label = stringResource(R.string.s_11_delete))
-                    }
-                    HorizontalDivider(color = colors.outlineVariant)
+                    FlatRow(
+                        { Mark(Glyphs.of(if (folder) FileKind.FOLDER else FileKinds.of(child.file.name)), on = folder) },
+                        child.file.name,
+                        "${bytes(child.size)} · ${app.avefiles.Words.percent((share * 100).toInt())}" + if (folder) " · " + Words.count(R.plurals.file_count, child.files) else "",
+                        Modifier.clickable { if (folder) trail = trail + child.file.path else model.details = child.file.path },
+                        below = {
+                            Box(Modifier.padding(top = 6.dp).fillMaxWidth(share.coerceIn(0.01f, 1f)).height(4.dp).clip(CircleShape).background(colors.primary))
+                        },
+                    ) { IconAct({ model.askDelete(setOf(child.file.path)) }, label = stringResource(R.string.s_11_delete)) }
                 }
             }
         }
@@ -128,12 +128,35 @@ fun OrganisePage(model: AveFilesViewModel) {
             model.filesMade(last.flatMap { listOf(it.first.path, it.second.path) })
         }
     }
-    Column(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
-        Text(stringResource(R.string.ui_sorts_loose_files_in_downloads_into_fold), color = colors.onSurfaceVariant)
-        said?.let { Text(it, Modifier.padding(top = 8.dp), color = colors.primary) }
-        if (last.isNotEmpty()) Row(verticalAlignment = Alignment.CenterVertically) {
-            Text(Words.count(R.plurals.last_moved, last.size), Modifier.weight(1f))
-            IconAct({
+    Column(Modifier.fillMaxSize()) {
+        Summary(bytes(chosen.values.sumOf { files -> files.sumOf { it.length() } }), Words.count(R.plurals.file_count, count))
+        val pad = Modifier.padding(horizontal = 20.dp)
+        Text(stringResource(R.string.ui_sorts_loose_files_in_downloads_into_fold), pad, color = colors.onSurfaceVariant)
+        said?.let { Text(it, pad.padding(top = 8.dp), color = colors.primary) }
+        if (plan == null || busy) LinearProgressIndicator(pad.fillMaxWidth().padding(top = 8.dp))
+        LazyColumn(Modifier.weight(1f).padding(top = 8.dp)) {
+            plan?.forEach { (name, files) ->
+                item(key = name) {
+                    val on = name !in skipped
+                    FlatRow(
+                        { Mark(Glyphs.of(FileKinds.of(files.firstOrNull()?.name.orEmpty())), on) },
+                        coreWords(name),
+                        Words.count(R.plurals.file_count, files.size) + " · " + bytes(files.sumOf { it.length() }),
+                        Modifier.clickable { open = if (open == name) null else name },
+                    ) {
+                        Box(Modifier.clip(CircleShape).toggleable(on, enabled = !busy) { skipped = if (it) skipped - name else skipped + name }.padding(12.dp)) {
+                            SelectMark(on)
+                        }
+                    }
+                }
+                if (open == name) items(files, key = { it.path }) {
+                    Text(it.name, Modifier.fillMaxWidth().padding(start = 80.dp, end = 20.dp, top = 6.dp, bottom = 6.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis, style = MaterialTheme.typography.bodySmall)
+                }
+            }
+            if (plan?.isEmpty() == true) item { Text(stringResource(R.string.ui_nothing_loose_to_sort), Modifier.padding(20.dp)) }
+        }
+        Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = dockRoom().dp), Arrangement.spacedBy(12.dp)) {
+            if (last.isNotEmpty()) androidx.compose.material3.FilledTonalButton({
                 run {
                     val returned = mutableListOf<Pair<String, String>>()
                     val back = Organise.undo(last) { from, to -> returned += from.path to to.path }
@@ -143,35 +166,15 @@ fun OrganisePage(model: AveFilesViewModel) {
                     last = emptyList()
                     text
                 }
-            }, enabled = !busy, label = stringResource(R.string.s_24_undo))
-        }
-        LazyColumn(Modifier.weight(1f)) {
-            plan?.forEach { (name, files) ->
-                item(key = name) {
-                    Row(Modifier.fillMaxWidth().clickable { open = if (open == name) null else name }.heightIn(min = 56.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(Glyphs.Folder, null)
-                        Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
-                            Text(coreWords(name))
-                            Text(Words.count(R.plurals.file_count, files.size) + " · " + bytes(files.sumOf { it.length() }), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
-                        }
-                        Switch(name !in skipped, { skipped = if (it) skipped - name else skipped + name }, enabled = !busy)
-                    }
-                    HorizontalDivider(color = colors.outlineVariant)
+            }, Modifier.weight(1f).heightIn(min = 52.dp), enabled = !busy) { Text(stringResource(R.string.s_24_undo)) }
+            Button({
+                run {
+                    val moved = Organise.move(downloads, chosen)
+                    model.follow(moved.map { it.first.path to it.second.path })
+                    if (moved.isNotEmpty()) { saveMoves(context, moved); last = moved }
+                    Words.of(R.string.m_180_moved, moved.size) + if (moved.size < count) Words.of(R.string.z_failed, count - moved.size) else ""
                 }
-                if (open == name) items(files, key = { it.path }) {
-                    Text(it.name, Modifier.fillMaxWidth().padding(start = 38.dp, top = 6.dp, bottom = 6.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis, style = MaterialTheme.typography.bodySmall)
-                }
-            }
+            }, Modifier.weight(1f).heightIn(min = 52.dp), enabled = count > 0 && !busy) { Text(Words.count(R.plurals.move_files, count)) }
         }
-        if (plan?.isEmpty() == true) Text(stringResource(R.string.ui_nothing_loose_to_sort), Modifier.padding(vertical = 8.dp))
-        if (busy) LinearProgressIndicator(Modifier.fillMaxWidth())
-        Button({
-            run {
-                val moved = Organise.move(downloads, chosen)
-                model.follow(moved.map { it.first.path to it.second.path })
-                if (moved.isNotEmpty()) { saveMoves(context, moved); last = moved }
-                Words.of(R.string.m_180_moved, moved.size) + if (moved.size < count) Words.of(R.string.z_failed, count - moved.size) else ""
-            }
-        }, Modifier.fillMaxWidth().padding(vertical = 12.dp).height(52.dp), enabled = count > 0 && !busy) { Text(Words.count(R.plurals.move_files, count)) }
     }
 }

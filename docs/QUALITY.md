@@ -9,6 +9,15 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.2-alpha
+
+- [ ] Delete sheets: Cancel and Delete match; no black hole, also when emptying Trash
+- [ ] Messages show fitting icons; notifications show one progress bar
+- [ ] Home with and without a drive, also with large text
+- [ ] Storage headline; level pill; double tap in both players
+- [ ] Organise Downloads, Folder rules, Folder sizes, Hidden files, Remove details, in black and light
+- [ ] Bottom of Tags, Transfer, Swipe clean-up, Folder rules: with music card, bubble and nothing playing
+
 ## Phone checklist for 1.75.1-alpha
 
 - [ ] Tags, Trash, Transfer (with and without a drive), Make ZIP, password and opening a ZIP, in black and light

@@ -57,6 +57,13 @@ import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.Motion
 import kotlinx.coroutines.delay
 
+/** Whether the music card is lying along the bottom. The small bubble needs no room. */
+object MiniDock {
+    var shown by mutableStateOf(false)
+}
+
+fun dockRoom(open: Int = 96, closed: Int = 16) = if (MiniDock.shown) open else closed
+
 /** A floating glass bar that opens into the full player. */
 @Composable
 fun PlayerDock(model: AveFilesViewModel, modifier: Modifier) {
@@ -101,7 +108,13 @@ fun PlayerDock(model: AveFilesViewModel, modifier: Modifier) {
                         .clickable { hidden = false },
                 ) { Disc(player) }
             }
-            else -> MiniPlayer(player, lift, hide = { hidden = true }) { model.playerFull = true }
+            else -> {
+                DisposableEffect(Unit) {
+                    MiniDock.shown = true
+                    onDispose { MiniDock.shown = false }
+                }
+                MiniPlayer(player, lift, hide = { hidden = true }) { model.playerFull = true }
+            }
         }
     }
 }
@@ -306,7 +319,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                     LevelPill(bar, level, loud.most, false, Modifier.align(Alignment.Center))
                     if (hint != 0) Text(
                         app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, if (hint > 0) "+$hint" else "$hint"),
-                        Modifier.align(if (hint > 0) Alignment.TopEnd else Alignment.TopStart).padding(8.dp),
+                        Modifier.align(if (hint > 0) Alignment.CenterEnd else Alignment.CenterStart).padding(8.dp),
                         style = MaterialTheme.typography.titleLarge,
                     )
                 }

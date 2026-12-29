@@ -82,7 +82,7 @@ data class Busy(val kind: OpKind, val fraction: Float)
 
 sealed interface Notice {
     data class Text(val message: Int) : Notice
-    data class Plain(val message: String) : Notice
+    data class Plain(val message: String, val vault: Boolean = false) : Notice
     data class Undo(val message: String, val undo: () -> Unit) : Notice
     data class Finished(val kind: OpKind, val report: OpReport, val undo: (() -> Unit)? = null) : Notice
 }
@@ -857,7 +857,7 @@ class AveFilesViewModel(
         val gone = (vaultLeaving + touched).filter { !File(it).exists() }
         TagStore.forget(gone)
         vaultLeaving.removeAll(gone.toSet())
-        notice = Notice.Plain(message)
+        notice = Notice.Plain(message, vault = true)
         changed(OpReport(touched = touched))
     }
 

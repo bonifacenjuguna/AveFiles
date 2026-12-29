@@ -1,5 +1,7 @@
 package app.avefiles.ui.lock
 
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.heightIn
 import app.avefiles.ui.rememberChoice
 
 import app.avefiles.Words
@@ -107,12 +109,16 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
                         style = MaterialTheme.typography.titleMedium, maxLines = 2, overflow = TextOverflow.Ellipsis,
                     )
                     Text(stringResource(R.string.ui_this_is_permanent_nothing_goes_to_trash), color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    RedButton(stringResource(R.string.w_delete), Modifier.fillMaxWidth()) {
-                        vault.delete(deleting)
-                        deleting = emptyList()
-                        viewing = null
+                    Row(Modifier.fillMaxWidth(), Arrangement.spacedBy(10.dp)) {
+                        androidx.compose.material3.FilledTonalButton({ deleting = emptyList() }, Modifier.weight(1f).heightIn(min = 52.dp)) {
+                            Text(stringResource(R.string.s_22_cancel), style = MaterialTheme.typography.titleMedium, maxLines = 1)
+                        }
+                        RedButton(stringResource(R.string.w_delete), Modifier.weight(1f)) {
+                            vault.delete(deleting)
+                            deleting = emptyList()
+                            viewing = null
+                        }
                     }
-                    IconAct({ deleting = emptyList() }, label = stringResource(R.string.s_22_cancel))
                 }
             }
         }

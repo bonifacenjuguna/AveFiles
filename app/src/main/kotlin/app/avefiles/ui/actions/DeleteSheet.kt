@@ -103,13 +103,13 @@ fun DeleteSheet(model: AveFilesViewModel) {
                     )
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
                         Button(
-                            model::keepAfterAll, Modifier.weight(1f).height(48.dp),
+                            model::keepAfterAll, Modifier.weight(1f).heightIn(min = 52.dp),
                             // Quiet, so it is not mistaken for the red button beside it.
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.08f), contentColor = MaterialTheme.colorScheme.onSurface),
                         ) {
-                            Text(stringResource(R.string.action_cancel))
+                            Text(stringResource(R.string.action_cancel), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                         }
-                        RedButton(stringResource(R.string.w_delete), Modifier.weight(1.4f), model::delete)
+                        RedButton(stringResource(R.string.w_delete), Modifier.weight(1f), model::delete)
                     }
                 }
             }
@@ -171,7 +171,7 @@ fun HoldButton(label: String, modifier: Modifier, onDone: () -> Unit) {
 @Composable
 fun RedButton(label: String, modifier: Modifier, onClick: () -> Unit) {
     Button(
-        onClick, modifier.heightIn(min = 48.dp),
+        onClick, modifier.heightIn(min = 52.dp),
         colors = ButtonDefaults.buttonColors(containerColor = DeleteRed, contentColor = Color.White),
     ) {
         Text(label, style = MaterialTheme.typography.titleMedium, maxLines = 1)

@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.icons.Glyphs
 import app.avefiles.PlayerActivity
 import app.avefiles.coreWords
 import app.avefiles.ui.lock.VaultScreen
@@ -29,7 +30,7 @@ import app.avefiles.R
 import app.avefiles.ui.video.VideoScreen
 import app.avefiles.core.OpProblem
 
-private class Shown(val id: Int, val text: String, val undo: (() -> Unit)?)
+private class Shown(val id: Int, val text: String, val icon: androidx.compose.ui.graphics.vector.ImageVector, val undo: (() -> Unit)?)
 
 /** Progress, result messages and the delete question, above everything else. */
 @Composable
@@ -44,7 +45,7 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
     LaunchedEffect(notice) {
         if (message != null) {
             count++
-            pending = Shown(count, message, (notice as? Notice.Finished)?.undo ?: (notice as? Notice.Undo)?.undo)
+            pending = Shown(count, message, noticeIcon(notice!!), (notice as? Notice.Finished)?.undo ?: (notice as? Notice.Undo)?.undo)
             model.noticeShown()
         }
     }
@@ -96,7 +97,7 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
                         // Lower still on a full page, which has no bottom bar to clear.
                         .padding(bottom = if (raised) 164.dp else if (model.collection != null && model.player.current == null) 24.dp else 88.dp),
                 ) {
-                    FlingToast(shown.text, if (shown.undo != null) undoLabel else null, { shown.undo?.invoke() }) {
+                    FlingToast(shown.text, shown.icon, if (shown.undo != null) undoLabel else null, { shown.undo?.invoke() }) {
                         if (pending?.id == shown.id) pending = null
                     }
                 }
@@ -150,7 +151,7 @@ fun PlayerOverlay(model: AveFilesViewModel) {
     LaunchedEffect(notice) {
         if (message != null) {
             count++
-            pending = Shown(count, message, (notice as? Notice.Finished)?.undo ?: (notice as? Notice.Undo)?.undo)
+            pending = Shown(count, message, noticeIcon(notice!!), (notice as? Notice.Finished)?.undo ?: (notice as? Notice.Undo)?.undo)
             model.noticeShown()
         }
     }
@@ -163,11 +164,35 @@ fun PlayerOverlay(model: AveFilesViewModel) {
         pending?.let { shown ->
             key(shown.id) {
                 Box(Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 24.dp)) {
-                    FlingToast(shown.text, if (shown.undo != null) undoLabel else null, { shown.undo?.invoke() }) {
+                    FlingToast(shown.text, shown.icon, if (shown.undo != null) undoLabel else null, { shown.undo?.invoke() }) {
                         if (pending?.id == shown.id) pending = null
                     }
                 }
             }
         }
+    }
+}
+
+/** Each kind of message has its own mark, so none of them reads as an alarm. */
+private fun noticeIcon(notice: Notice) = when (notice) {
+    is Notice.Finished -> when {
+        notice.report.cancelled || notice.report.failed > 0 -> Glyphs.Close
+        notice.kind == OpKind.COPY -> Glyphs.Copy
+        notice.kind == OpKind.MOVE -> Glyphs.Move
+        else -> Glyphs.Trash
+    }
+    is Notice.Undo -> Glyphs.Rename
+    is Notice.Plain -> if (notice.vault) Glyphs.Lock else Glyphs.Check
+    is Notice.Text -> when (notice.message) {
+        R.string.restored -> Glyphs.Undo
+        R.string.added_to_playlist -> Glyphs.Playlist
+        R.string.edit_saved, R.string.frame_saved, R.string.set_as_allow -> Glyphs.Image
+        R.string.problem_taken -> Glyphs.Rename
+        R.string.repaired -> Glyphs.ShieldCheck
+        R.string.vault_was_reset -> Glyphs.Lock
+        R.string.zip_only -> Glyphs.Archive
+        R.string.no_app_for_file -> Glyphs.Open
+        R.string.problem_failed, R.string.hide_failed, R.string.share_failed -> Glyphs.Close
+        else -> Glyphs.Check
     }
 }

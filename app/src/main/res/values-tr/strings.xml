@@ -1465,4 +1465,5 @@
     <string name="tr_took">Geçen süre: %1$s</string>
     <string name="m_156_notifications">Bildirimler</string>
     <string name="m_157_system_settings">Sistem ayarları</string>
+    <string name="used_of_free">/ %1$s kullanıldı · %2$s boş</string>
 </resources>

@@ -1,5 +1,7 @@
 package app.avefiles.ui.screens
 
+import androidx.compose.foundation.layout.Box
+import app.avefiles.ui.actions.dockRoom
 import app.avefiles.ui.actions.RedCircle
 import android.content.Context
 import android.os.Environment
@@ -111,7 +113,7 @@ internal fun Circle(icon: ImageVector, label: String, on: Boolean = true, enable
 
 /** A page with the app's header, flat content and its actions within thumb reach. */
 @Composable
-internal fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = 96, actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
+internal fun Page(title: String, back: () -> Unit, subtitle: String? = null, below: Int = dockRoom(), actions: @Composable RowScope.() -> Unit = {}, body: @Composable ColumnScope.() -> Unit) {
     Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
         ScreenHeader(title, back, subtitle, back = true)
         Column(Modifier.weight(1f).fillMaxWidth(), content = body)
@@ -185,36 +187,31 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                 LazyColumn {
                     items(rules, key = { it.id }) { rule ->
                         val at = rules.indexOf(rule)
-                        ListItem(
-                            { Text(rule.label()) }, Modifier.animateItem().clickable { editing = rule },
-                            supportingContent = {
-                                Text(Words.of(R.string.fr_route).format(rule.from, rule.to) + " · " + Words.of(R.string.fr_waiting).format(waiting[rule.id] ?: 0))
-                            },
-                            leadingContent = { Circle(iconFor(rule), rule.label(), on = rule.on, size = 44) { editing = rule } },
-                            trailingContent = {
-                                Row(verticalAlignment = Alignment.CenterVertically) {
-                                    if (at > 0) IconButton({ keep(rules.toMutableList().also { it.add(at - 1, it.removeAt(at)) }) }) {
-                                        Icon(Glyphs.Back, Words.of(R.string.fr_up), Modifier.rotate(90f))
-                                    }
-                                    Switch(rule.on, { on -> keep(rules.map { if (it.id == rule.id) it.copy(on = on) else it }) })
-                                }
-                            },
-                        )
-                        HorizontalDivider()
+                        FlatRow(
+                            { Box(Modifier.clip(CircleShape).clickable { editing = rule }) { Mark(iconFor(rule), rule.on) } },
+                            rule.label(),
+                            Words.of(R.string.fr_route).format(rule.from, rule.to) + " · " + Words.of(R.string.fr_waiting).format(waiting[rule.id] ?: 0),
+                            Modifier.animateItem().clickable { editing = rule },
+                        ) {
+                            if (at > 0) IconButton({ keep(rules.toMutableList().also { it.add(at - 1, it.removeAt(at)) }) }) {
+                                Icon(Glyphs.Back, Words.of(R.string.fr_up), Modifier.rotate(90f))
+                            }
+                            Switch(rule.on, { on -> keep(rules.map { if (it.id == rule.id) it.copy(on = on) else it }) })
+                        }
                     }
                     item {
-                        ListItem({ Text(Words.of(R.string.fr_open)) }, supportingContent = { Text(Words.of(R.string.fr_open_sub)) },
-                            trailingContent = { Switch(onOpen, { onOpen = it; store.onOpen = it }) })
-                        Text(Words.of(R.string.fr_templates), Modifier.padding(16.dp, 16.dp, 16.dp, 4.dp),
-                            style = MaterialTheme.typography.titleSmall, color = MaterialTheme.colorScheme.primary)
+                        FlatRow({ Mark(Glyphs.Eye, onOpen) }, Words.of(R.string.fr_open), Words.of(R.string.fr_open_sub)) {
+                            Switch(onOpen, { onOpen = it; store.onOpen = it })
+                        }
+                        Text(Words.of(R.string.fr_templates), Modifier.padding(20.dp, 24.dp, 20.dp, 8.dp),
+                            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
                     items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }.sortedByDescending { ideas[it] ?: 0 }) { t ->
-                        val name = t.label()
                         val count = ideas[t] ?: 0
-                        val waitingFor: (@Composable () -> Unit)? = if (count > 0) { { Text(Words.of(R.string.fr_waiting).format(count)) } } else null
-                        ListItem({ Text(name) }, Modifier.clickable { editing = t.copy(id = System.currentTimeMillis()) },
-                            supportingContent = waitingFor,
-                            leadingContent = { Icon(iconFor(t), null) })
+                        FlatRow(
+                            { Mark(iconFor(t)) }, t.label(), if (count > 0) Words.of(R.string.fr_waiting).format(count) else null,
+                            Modifier.clickable { editing = t.copy(id = System.currentTimeMillis()) },
+                        )
                     }
                 }
             }
@@ -290,7 +287,7 @@ private fun RuleEditor(start: Rule, rules: List<Rule>, close: () -> Unit, copy: 
 }
 
 @Composable
-private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = 96, follow: (List<Pair<String, String>>) -> Unit, done: (Int) -> Unit) {
+private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = dockRoom(), follow: (List<Pair<String, String>>) -> Unit, done: (Int) -> Unit) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var skipped by remember { mutableStateOf(emptySet<String>()) }

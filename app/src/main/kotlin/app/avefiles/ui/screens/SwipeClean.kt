@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.actions.dockRoom
 import app.avefiles.ui.actions.RedButton
 import android.media.MediaScannerConnection
 import android.os.Environment
@@ -66,7 +67,6 @@ private enum class Act { TRASH, KEEP, LATER }
 /** One decision; [binned] is set only for [Act.TRASH]. */
 private data class Decision(val file: FileEntry, val act: Act, val binned: Trashed? = null)
 
-private val LocalPlayerShown = compositionLocalOf { false }
 
 private val orders = listOf(R.string.w_oldest_first, R.string.w_largest_first, R.string.w_newest_first)
 
@@ -211,14 +211,14 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 (slideOutHorizontally(Motion.smooth()) { -it * way / 3 } + fadeOut(Motion.fade()))
         }, label = "stage") { shownStage ->
         when (shownStage) {
-            0 -> CompositionLocalProvider(LocalPlayerShown provides (model.player.current != null)) {
+            0 -> run {
                 FolderChoice(::leave, ::keptMarks, { kept.edit().remove("kept").apply() }) { folder, files ->
                     Sorting.files = files
                     Sorting.folder = folder
                 }
             }
             2 -> Page(
-                stringResource(R.string.sw_done), ::leave, below = if (model.player.current != null) 96 else 16,
+                stringResource(R.string.sw_done), ::leave, below = dockRoom(),
                 actions = {
                     if (Sorting.done.isNotEmpty() && !Sorting.purging) Circle(Glyphs.Undo, stringResource(R.string.undo), enabled = !busy) { undo() }
                     Circle(Glyphs.Folder, stringResource(R.string.sw_again)) { Sorting.reset() }
@@ -277,7 +277,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
 
                 Page(
                     if (Sorting.folder == Environment.getExternalStorageDirectory()) stringResource(R.string.storage_internal) else Sorting.folder?.name.orEmpty(),
-                    { Sorting.reset() }, below = if (model.player.current != null) 96 else 16,
+                    { Sorting.reset() }, below = dockRoom(),
                     subtitle = "${Words.of(R.string.sw_position, index + 1, Sorting.files.size)} · ${sizeText(bytes)}",
                     actions = {
                         Choose(Act.TRASH, Glyphs.Trash, trashLabel) { -offset.value.x / line }
@@ -411,7 +411,7 @@ private fun FolderChoice(close: () -> Unit, keptMarks: () -> Set<String>, forget
     fun up() { if (folder == root) close() else folder = folder.parentFile ?: root }
     BackHandler { up() }
     // Room is kept only for the music pill; with nothing playing the button sits at the bottom.
-    val below = if (LocalPlayerShown.current) 80 else 0
+    val below = dockRoom(80, 0)
     Page(stringResource(R.string.sw_title), ::up, subtitle = if (folder == root) stringResource(R.string.sw_pick) else folder.name, below = below) {
         if (content == null) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 24.dp))
         LazyColumn(Modifier.weight(1f)) {

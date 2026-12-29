@@ -1416,4 +1416,5 @@
     <string name="tr_took">Tempo gasto: %1$s</string>
     <string name="m_156_notifications">Notificações</string>
     <string name="m_157_system_settings">Configurações do sistema</string>
+    <string name="used_of_free">usados de %1$s · %2$s livres</string>
 </resources>

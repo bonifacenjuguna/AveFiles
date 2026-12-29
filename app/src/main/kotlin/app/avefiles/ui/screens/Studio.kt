@@ -1,5 +1,8 @@
 package app.avefiles.ui.screens
 
+import androidx.compose.foundation.verticalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.layout.width
 import app.avefiles.data.shareFiles
 
 import app.avefiles.Words
@@ -105,12 +108,28 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
         onDismissRequest = { clearing = false },
         title = { Text(stringResource(R.string.ui_clear_all_history)) },
         text = { Text(stringResource(R.string.ui_your_saved_files_stay_on_the_phone)) },
-        confirmButton = { IconAct({ forget(context, kind, null); clearing = false; changes++ }, label = stringResource(R.string.s_18_clear), danger = true) },
-        dismissButton = { IconAct({ clearing = false }, label = stringResource(R.string.s_22_cancel)) },
+        confirmButton = { IconAct({ forget(context, kind, null); clearing = false; changes++ }, Modifier.width(120.dp), label = stringResource(R.string.s_18_clear), danger = true) },
+        dismissButton = { IconAct({ clearing = false }, Modifier.width(120.dp), label = stringResource(R.string.s_22_cancel)) },
     )
     about?.let { file ->
         AlertDialog({ about = null }, { TextButton({ about = null }) { Text(stringResource(R.string.ui_close)) } }, title = { Text(file.name) },
             text = { Text("${facts(file)}\n${file.extension.uppercase()}\n${file.parent}") })
+    }
+    if (kind == "clean") {
+        Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
+            Surface(Modifier.fillMaxSize()) {
+                Page(title, close, Words.of(R.string.m_82_share_photos_without_the_priva), below = 24, actions = {
+                    Circle(Glyphs.Plus, stringResource(R.string.ui_import), size = 64) { startWith = ""; open(null) }
+                }) {
+                    Column(Modifier.verticalScroll(rememberScrollState()).padding(top = 12.dp)) {
+                        steps.zip(listOf(Glyphs.Image, Glyphs.EyeOff, Glyphs.Share)).forEach { (step, icon) ->
+                            FlatRow({ Mark(icon) }, step, null)
+                        }
+                    }
+                }
+            }
+        }
+        return
     }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {

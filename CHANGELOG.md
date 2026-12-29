@@ -4,6 +4,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.2-alpha]
+
+- Changed: Cancel and Delete buttons are the same size.
+- Removed: the black hole. Deleting shows the same small panel as copy and move.
+- Changed: each kind of in-app message has its own icon.
+- Changed: progress notifications use Android's own layout with AveFiles' icons.
+- Changed: drives sit at the foot of Home and the tiles keep more height.
+- Changed: the Storage page leads with used space.
+- Changed: Organise Downloads, Folder rules, Folder sizes, Hidden files and Remove details are redesigned with flat rows.
+- Changed: the empty part of the level pill is lighter; the music player's 10 second count sits at mid height.
+- Fixed: pages left an empty band at the bottom.
+- Not yet built or tested.
+
 ## [1.75.1-alpha]
 
 - Changed: Tags, Trash, Transfer, Make ZIP, ZIP password and opening a ZIP are redesigned without cards.

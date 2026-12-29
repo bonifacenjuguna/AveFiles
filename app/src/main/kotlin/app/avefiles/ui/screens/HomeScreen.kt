@@ -2,6 +2,7 @@
 
 package app.avefiles.ui.screens
 
+import androidx.compose.foundation.layout.heightIn
 import app.avefiles.ui.accentBlue
 import app.avefiles.ui.rememberAccessRequest
 
@@ -115,7 +116,7 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { c ->
                         Row(
-                            Modifier.weight(1f).height(if (model.volumes.any { it.removable }) 58.dp else 72.dp).clip(RoundedCornerShape(20.dp))
+                            Modifier.weight(1f).height(if (model.volumes.any { it.removable }) 64.dp else 72.dp).clip(RoundedCornerShape(20.dp))
                                 .background(colors.surfaceContainerLow)
                                 .tapOnly { model.openCategory(c) }
                                 .padding(start = 18.dp, end = 8.dp),
@@ -132,20 +133,23 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                     if (pair.size == 1) Spacer(Modifier.weight(1f))
                 }
             }
-            DeviceCards(model)
         }
         }
+        // Drives sit at the foot, next to the bar, leaving the tiles their room.
+        val drives: @Composable () -> Unit = { Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { DeviceCards(model) } }
         val screen = androidx.compose.ui.platform.LocalConfiguration.current
         if (screen.screenWidthDp >= 600 || screen.screenWidthDp > screen.screenHeightDp) {
             Row(Modifier.weight(1f)) {
                 Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), content = top)
-                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), content = tiles)
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()), content = { tiles(); drives() })
             }
         } else {
             // The dock is measured first and keeps its size; on a short screen the content scrolls.
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState())) {
-                top()
-                tiles()
+            androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
+                Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight), Arrangement.SpaceBetween) {
+                    Column { top(); tiles() }
+                    drives()
+                }
             }
         }
         Dock(wrap = true, modifier = Modifier.align(Alignment.CenterHorizontally), items = listOf(

@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.actions.dockRoom
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -222,7 +223,7 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
         @Composable
         fun Buttons(content: @Composable RowScope.() -> Unit) =
             Row(
-                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = if (model.player.current != null) 96.dp else 16.dp),
+                Modifier.fillMaxWidth().padding(start = 20.dp, end = 20.dp, top = 8.dp, bottom = dockRoom().dp),
                 Arrangement.spacedBy(12.dp), content = content,
             )
 
