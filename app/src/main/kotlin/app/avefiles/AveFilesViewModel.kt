@@ -708,19 +708,43 @@ class AveFilesViewModel(
         TagStore.forget(old.filter { !it.box.exists() }.map { TagStore.stashed(it.box) })
     }
 
+    /** True until the list and its sizes have been read. */
+    var trashLoading by mutableStateOf(false)
+        private set
+    private var trashJob: Job? = null
+    /** The last list read, so the Trash opens with something to show. */
+    private var trashSeen = emptyList<Trashed>()
+
     fun openTrash() {
         if (needsAccess()) return
-        viewModelScope.launch {
+        trashJob?.cancel()
+        // The page opens on the tap; reading the files follows.
+        if (trash == null) trash = trashSeen
+        trashLoading = true
+        trashJob = viewModelScope.launch {
             val days = trashDays
-            trash = withContext(Dispatchers.IO) {
+            val (old, kept) = withContext(Dispatchers.IO) {
                 val now = System.currentTimeMillis()
-                val (old, kept) = sized().partition { Trash.expired(it, days, now) }
-                if (old.isNotEmpty() && busy == null) purgeExpired(old)
-                kept
+                allTrash().partition { Trash.expired(it, days, now) }
             }
+            // Names first: adding up folder sizes can take much longer.
+            val known = trash.orEmpty().associate { it.box.path to it.size }
+            trash = kept.map { it.copy(size = known[it.box.path] ?: 0L) }.sortedByDescending { it.at }
+            val full = withContext(Dispatchers.IO) {
+                if (old.isNotEmpty() && busy == null) purgeExpired(old)
+                kept.map { e ->
+                    ensureActive()
+                    e.copy(size = e.item.walkTopDown().filter { it.isFile }.sumOf { it.length() })
+                }.sortedByDescending { it.at }
+            }
+            trash = full
+            trashSeen = full
+            trashLoading = false
         }
     }
     fun closeTrash() {
+        trashJob?.cancel()
+        trashLoading = false
         trash = null
         trashDone = null
     }

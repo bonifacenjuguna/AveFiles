@@ -1478,4 +1478,6 @@
     <string name="m_157_system_settings">सिस्टम सेटिंग</string>
     <string name="haptics">हैप्टिक्स</string>
     <string name="removed_from_liked">पसंद से हटाया गया</string>
+    <string name="lic_android_robot">ऐप्स का आइकन</string>
+    <string name="about_android_credit">ऐप्स आइकन, Google के बनाए और साझा किए गए Android रोबोट का बदला हुआ रूप है, जिसे Creative Commons 3.0 Attribution लाइसेंस के तहत इस्तेमाल किया गया है।</string>
 </resources>

@@ -66,5 +66,6 @@ Apache License 2.0. Video editor preview and export.
 - LAME 3.100 (LGPL 2), only in builds that include its source.
 - Liberation fonts reserved names: Arimo, Tinos, Cousine (Google, 2010) and Liberation (Red Hat, 2012).
 - Bouncy Castle (MIT), Liberation fonts (SIL OFL 1.1), Adobe CMaps, glyph list and font metrics (BSD 3-Clause) and Unicode data (Unicode licence), all through PdfBox-Android.
+- Android robot head on Home (CC BY 3.0, Google), changed to a one-colour outline. The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License.
 
 Full licence texts are in app/src/main/assets/licenses.

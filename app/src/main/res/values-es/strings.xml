@@ -1498,4 +1498,6 @@
     <string name="m_157_system_settings">Ajustes del sistema</string>
     <string name="haptics">Vibración</string>
     <string name="removed_from_liked">Se quitó de Me gusta</string>
+    <string name="lic_android_robot">Icono de Aplicaciones</string>
+    <string name="about_android_credit">El icono de Aplicaciones es una modificación del robot de Android, creado y compartido por Google y usado según la licencia Creative Commons Atribución 3.0.</string>
 </resources>

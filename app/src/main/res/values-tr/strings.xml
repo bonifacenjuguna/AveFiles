@@ -1467,4 +1467,6 @@
     <string name="m_157_system_settings">Sistem ayarları</string>
     <string name="haptics">Dokunsal geri bildirim</string>
     <string name="removed_from_liked">Beğenilenlerden kaldırıldı</string>
+    <string name="lic_android_robot">Uygulamalar simgesi</string>
+    <string name="about_android_credit">Uygulamalar simgesi, Google tarafından oluşturulup paylaşılan Android robotundan uyarlanmıştır ve Creative Commons Atıf 3.0 Lisansı uyarınca kullanılır.</string>
 </resources>

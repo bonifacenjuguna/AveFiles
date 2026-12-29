@@ -1518,4 +1518,6 @@
     <string name="m_157_system_settings">Системные настройки</string>
     <string name="haptics">Виброотклик</string>
     <string name="removed_from_liked">Удалено из понравившихся</string>
+    <string name="lic_android_robot">Значок приложений</string>
+    <string name="about_android_credit">Значок приложений — изменённая версия робота Android, созданного и опубликованного Google; используется по лицензии Creative Commons Attribution 3.0.</string>
 </resources>

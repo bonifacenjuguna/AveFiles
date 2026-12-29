@@ -41,6 +41,7 @@ private val credits = listOf(
     Credit(R.string.lic_g_fonts, "Adobe CMaps, glyph list and font metrics", R.string.lic_adobe, "Copyright Adobe Systems Incorporated", "BSD-3"),
     Credit(R.string.lic_g_fonts, "Unicode data", R.string.lic_unicode, "Copyright (c) Unicode, Inc.", "Unicode"),
     Credit(R.string.lic_g_icons, "Lucide", R.string.lic_g_icons, "Copyright (c) Lucide Contributors", "ISC"),
+    Credit(R.string.lic_g_icons, "Android robot", R.string.lic_android_robot, "The Android robot is reproduced or modified from work created and shared by Google and used according to terms described in the Creative Commons 3.0 Attribution License. Android is a trademark of Google LLC.", "CC-BY-3.0"),
     Credit(R.string.lic_g_icons, "Feather", R.string.lic_feather, "Copyright (c) 2013-2022 Cole Bemis", "MIT"),
 ) + if (Mp3.ready) listOf(Credit(R.string.lic_g_sound, "LAME 3.100", R.string.lic_lame, "The LAME Project", "LGPL-2")) else emptyList()
 

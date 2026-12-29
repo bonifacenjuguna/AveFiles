@@ -139,7 +139,7 @@ fun TrashScreen(model: AveFilesViewModel) {
                     }
                     // The rule in force, tappable to change it.
                     Column(Modifier.fillMaxWidth().clickable { sheet = TrashSheet.Settings }.padding(horizontal = 20.dp, vertical = 12.dp)) {
-                        Text(amount(entries.sumOf { it.size }), style = MaterialTheme.typography.headlineLarge)
+                        Text(if (model.trashLoading) "\u2026" else amount(entries.sumOf { it.size }), style = MaterialTheme.typography.headlineLarge)
                         Text(pluralStringResource(R.plurals.trash_items, entries.size, entries.size))
                         Text(
                             if (model.trashOn) stringResource(R.string.trash_keeps) + " " + pluralStringResource(R.plurals.trash_days, model.trashDays, model.trashDays)
@@ -154,7 +154,8 @@ fun TrashScreen(model: AveFilesViewModel) {
                         TrashOrder.entries.forEach { Pick(order == it, stringResource(it.label)) { orderAt = it.ordinal } }
                     }
                     Box(Modifier.weight(1f).fillMaxWidth()) {
-                        if (entries.isEmpty()) Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
+                        if (entries.isEmpty() && model.trashLoading) CircularProgressIndicator(Modifier.align(Alignment.Center))
+                        else if (entries.isEmpty()) Column(Modifier.align(Alignment.Center), horizontalAlignment = Alignment.CenterHorizontally) {
                             Icon(Glyphs.Trash, null, Modifier.size(64.dp), tint = MaterialTheme.colorScheme.outline)
                             Text(stringResource(R.string.trash_empty), Modifier.padding(top = 12.dp))
                         }

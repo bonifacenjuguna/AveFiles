@@ -82,6 +82,7 @@ internal fun About(close: () -> Unit) {
                 PolicyLink()
                 // After Privacy, so it is read before anything is allowed or revoked.
                 AccessSwitches()
+                Text(stringResource(R.string.about_android_credit), Modifier.padding(start = 24.dp, end = 24.dp, bottom = 24.dp), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
             }
         }
     }

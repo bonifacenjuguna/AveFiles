@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.6-alpha
+
+- [ ] Trash from the drawer opens at once, first time and again; closing while it loads keeps it closed
+- [ ] Home: the Apps icon matches the others in light, dark and black
+
 ## Phone checklist for 1.75.5-alpha
 
 - [ ] Full player: controls higher, cover larger and square, also while the queue opens and closes

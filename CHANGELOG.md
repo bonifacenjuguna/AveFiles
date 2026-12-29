@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.6-alpha]
+
+- Fixed: Trash opens on the tap and reads its files afterwards.
+- Changed: Apps on Home uses an outline Android head, credited in About and licences.
+- Not yet built or tested.
+
 ## [1.75.5-alpha]
 
 - Changed: the full audio player's controls sit higher, and the cover is larger.

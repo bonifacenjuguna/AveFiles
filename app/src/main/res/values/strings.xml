@@ -1468,4 +1468,6 @@
     <string name="m_157_system_settings">System settings</string>
     <string name="haptics">Haptics</string>
     <string name="removed_from_liked">Removed from Liked</string>
+    <string name="lic_android_robot">Icon for Apps</string>
+    <string name="about_android_credit">The Apps icon is modified from the Android robot, created and shared by Google and used under the Creative Commons 3.0 Attribution License.</string>
 </resources>
