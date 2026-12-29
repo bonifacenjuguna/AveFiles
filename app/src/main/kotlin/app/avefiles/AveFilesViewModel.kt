@@ -428,6 +428,13 @@ class AveFilesViewModel(
     fun toggleFavorite(path: String) {
         favorites = if (path in favorites) favorites - path else favorites + path
         preferences.favorites = favorites
+        // The Liked page holds a list of its own, so an unliked file has to leave it here.
+        val page = collection
+        if (page?.first == R.string.drawer_favorites && path !in favorites) {
+            collection = page.first to page.second.filterNot { it.path == path }
+            selection.filter { it == path }.forEach(::toggle)
+            show(R.string.removed_from_liked)
+        }
     }
 
     fun openFavorites() {

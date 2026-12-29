@@ -313,7 +313,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             },
                             Alignment.Center,
                         ) {
-                            Cover(player, Modifier.squareFit(0.8f).clip(RoundedCornerShape(28.dp)), art)
+                            Cover(player, Modifier.squareFit(1f).clip(RoundedCornerShape(28.dp)), art)
                         }
                     }
                     LevelPill(bar, level, loud.most, false, Modifier.align(Alignment.Center))
@@ -379,6 +379,8 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                     tool(Glyphs.Gauge, "${app.avefiles.Words.number(player.speed)}x") { speeds = true }
                     tool(Glyphs.Moon, if (player.sleepMinutes == 0) stringResource(R.string.sleep) else app.avefiles.Words.of(app.avefiles.R.string.z_unit_minutes, player.sleepMinutes.toString())) { player.nextSleep() }
                 }
+                // Empty room below, so the controls sit higher and nearer the thumb.
+                Spacer(Modifier.height(32.dp))
             }
         }
     }

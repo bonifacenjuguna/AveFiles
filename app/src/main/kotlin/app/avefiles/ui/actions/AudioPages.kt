@@ -119,7 +119,9 @@ private fun Playlists(model: AveFilesViewModel, adding: Boolean, pick: (String) 
         name, { name = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), singleLine = true,
         shape = CircleShape, placeholder = { Text(stringResource(R.string.playlist_name)) },
         leadingIcon = { Icon(Glyphs.Plus, null) },
-        trailingIcon = { IconAct(::create, enabled = name.isNotBlank(), label = stringResource(R.string.create_label)) },
+        trailingIcon = {
+            IconButton(::create, enabled = name.isNotBlank()) { Icon(Glyphs.Plus, stringResource(R.string.create_label)) }
+        },
     )
     val names = library.playlists.keys.sortedWith(app.avefiles.core.Letters.order)
     if (names.isEmpty()) Empty(stringResource(R.string.no_playlists))

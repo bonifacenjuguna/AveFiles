@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.5-alpha
+
+- [ ] Full player: controls higher, cover larger and square, also while the queue opens and closes
+- [ ] Liked: unlike from the row menu, a selection and the player; the file leaves at once with a heart message
+- [ ] Playlists: the create button shows only the icon and still creates
+
 ## Phone checklist for 1.75.4-alpha
 
 - [ ] Home dial shows USED with Free first among the changing figures; Storage leads with free space

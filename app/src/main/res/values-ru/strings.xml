@@ -1517,4 +1517,5 @@
     <string name="m_156_notifications">Уведомления</string>
     <string name="m_157_system_settings">Системные настройки</string>
     <string name="haptics">Виброотклик</string>
+    <string name="removed_from_liked">Удалено из понравившихся</string>
 </resources>

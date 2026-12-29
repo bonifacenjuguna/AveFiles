@@ -1497,4 +1497,5 @@
     <string name="m_156_notifications">Notificaciones</string>
     <string name="m_157_system_settings">Ajustes del sistema</string>
     <string name="haptics">Vibración</string>
+    <string name="removed_from_liked">Se quitó de Me gusta</string>
 </resources>

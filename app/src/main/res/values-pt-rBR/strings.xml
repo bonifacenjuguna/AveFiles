@@ -1417,4 +1417,5 @@
     <string name="m_156_notifications">Notificações</string>
     <string name="m_157_system_settings">Configurações do sistema</string>
     <string name="haptics">Vibração</string>
+    <string name="removed_from_liked">Removido das curtidas</string>
 </resources>

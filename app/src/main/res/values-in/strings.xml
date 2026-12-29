@@ -1463,4 +1463,5 @@
     <string name="m_156_notifications">Notifikasi</string>
     <string name="m_157_system_settings">Setelan sistem</string>
     <string name="haptics">Getaran</string>
+    <string name="removed_from_liked">Dihapus dari Disukai</string>
 </resources>

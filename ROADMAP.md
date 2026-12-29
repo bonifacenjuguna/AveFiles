@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.75.4-alpha
-Last reviewed: 2026-12-28
+Current version: 1.75.5-alpha
+Last reviewed: 2026-12-29
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.5-alpha: player layout, Liked page removal, playlist create button (not yet built)
 - [x] 1.75.4-alpha: lint error fixed, Home and Storage figures restored
 - [x] 1.75.3-alpha: steady selection, haptics switch, free space on Home (not yet built)
 - [x] 1.75.2-alpha: equal delete buttons, message icons, system notifications, Home drive row, tool page redesigns, bottom gaps (not yet built)

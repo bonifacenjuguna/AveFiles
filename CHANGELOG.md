@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.5-alpha]
+
+- Changed: the full audio player's controls sit higher, and the cover is larger.
+- Fixed: an unliked file leaves the Liked page at once, with a message.
+- Fixed: the Liked action on selected files now removes the like when all are liked.
+- Changed: the playlist create button shows only its icon.
+- Not yet built or tested.
+
 ## [1.75.4-alpha]
 
 - Fixed: the Android lint error that stopped the 1.75.3-alpha build.

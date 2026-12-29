@@ -185,6 +185,7 @@ private fun noticeIcon(notice: Notice) = when (notice) {
     is Notice.Plain -> if (notice.vault) Glyphs.Lock else Glyphs.Check
     is Notice.Text -> when (notice.message) {
         R.string.restored -> Glyphs.Undo
+        R.string.removed_from_liked -> Glyphs.Star
         R.string.added_to_playlist -> Glyphs.Playlist
         R.string.edit_saved, R.string.frame_saved, R.string.set_as_allow -> Glyphs.Image
         R.string.problem_taken -> Glyphs.Rename

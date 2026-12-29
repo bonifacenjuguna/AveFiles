@@ -157,6 +157,8 @@ fun CollectionPage(model: AveFilesViewModel) {
         val folders = remember(listed) {
             listed.groupingBy { File(it.path).parent.orEmpty() }.eachCount().entries.sortedByDescending { it.value }
         }
+        // If the last file of the chosen folder leaves, show everything again.
+        LaunchedEffect(folders) { if (folder != null && folders.none { it.key == folder }) folder = null }
         val entries = remember(listed, folder, asked, order, idle, book) {
             val now = System.currentTimeMillis()
             val kept = if (idle) emptyList() else listed.filter {
@@ -253,7 +255,8 @@ fun CollectionPage(model: AveFilesViewModel) {
                                     DropdownMenuItem({ Text(stringResource(label)) }, { more = false; act() }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
                                 val liked = chosen.isNotEmpty() && chosen.all { it.path in model.favorites }
                                 item(if (liked) R.string.starred else R.string.favorite_short, if (liked) Glyphs.StarFilled else Glyphs.Star) {
-                                    chosen.filter { it.path !in model.favorites }.forEach { model.toggleFavorite(it.path) }
+                                    // All liked already: the same button takes the like away.
+                                    chosen.filter { liked || it.path !in model.favorites }.forEach { model.toggleFavorite(it.path) }
                                     model.clearSelection()
                                 }
                                 if (music.isNotEmpty()) {
