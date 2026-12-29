@@ -193,7 +193,7 @@ private fun StorageRing(model: AveFilesViewModel) {
     LaunchedEffect(still) {
         if (!still) { val from = withFrameNanos { it } - (clock * 1e9f).toLong(); while (true) withFrameNanos { clock = (it - from) / 1e9f } }
     }
-    var shown by remember { mutableIntStateOf(0) } // 0 is used space, then each large category in turn
+    var shown by remember { mutableIntStateOf(0) } // 0 is free space, then each large category in turn
     LaunchedEffect(parts.size) { while (true) { delay(3200); shown = (shown + 1) % (minOf(parts.size, 3) + 1) } }
     val lit = (shown - 1).coerceAtMost(parts.lastIndex)
 
@@ -227,30 +227,29 @@ private fun StorageRing(model: AveFilesViewModel) {
                 val window = Path().apply { addOval(androidx.compose.ui.geometry.Rect(center, radius)) }
                 drawCircle(air, radius)
                 clipPath(window) {
-                    val level = center.y + radius - radius * 2 * (1f - used) * rise.value
+                    val level = center.y + radius - radius * 2 * used * rise.value
                     drawPath(water(level, radius, clock * 1.3f), ink, alpha = 0.45f)
                     val front = water(level, radius, clock * -2.1f)
                     drawPath(front, ink)
                 }
             }
             // No backing card: the figures are in the text colour over air and change where the water covers them.
-            // Free and used always add up to a hundred.
-            val figure = ((100 - (used * 100).toInt()) * rise.value).toInt()
+            val figure = (used * 100 * rise.value).toInt()
             val figures: @Composable (Color, Color) -> Unit = { paint, glow ->
                 val soft = androidx.compose.ui.graphics.Shadow(glow, Offset(0f, 2f), 14f)
                 Box(Modifier.fillMaxSize(), Alignment.Center) {
                     Text("$figure", color = paint, style = MaterialTheme.typography.displaySmall.copy(fontWeight = FontWeight.Black, shadow = soft))
                     Text("%", Modifier.offset(x = if (figure >= 100) 43.dp else 31.dp, y = (-7).dp), color = paint, style = MaterialTheme.typography.titleSmall.copy(shadow = soft))
-                    val word = stringResource(R.string.s_112_free).uppercase(app.avefiles.Words.locale())
+                    val used = stringResource(R.string.ui_used)
                     // Spacing suits Latin letters only; it breaks joined scripts such as Devanagari and Bengali.
-                    Text(word, Modifier.offset(y = 27.dp), color = paint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = if (word.all { it.code < 0x250 }) 3.sp else 0.sp, shadow = soft))
+                    Text(used, Modifier.offset(y = 27.dp), color = paint, style = MaterialTheme.typography.labelSmall.copy(letterSpacing = if (used.all { it.code < 0x250 }) 3.sp else 0.sp, shadow = soft))
                 }
             }
             figures(colors.onSurface, air)
             Box(
                 Modifier.fillMaxSize().drawWithContent {
                     val radius = size.width / 2 - 21.dp.toPx()
-                    val level = center.y + radius - radius * 2 * (1f - used) * rise.value
+                    val level = center.y + radius - radius * 2 * used * rise.value
                     clipPath(water(level, radius, clock * -2.1f)) { this@drawWithContent.drawContent() }
                 },
             ) { figures(wetPaint, wetGlow) }
@@ -265,11 +264,11 @@ private fun StorageRing(model: AveFilesViewModel) {
         Crossfade(lit, Modifier.padding(top = 8.dp).height(52.dp).fillMaxWidth(), label = "fact") { n ->
             val part = parts.getOrNull(n)
             Column(Modifier.fillMaxWidth(), horizontalAlignment = Alignment.CenterHorizontally) {
-                Text(Formatter.formatShortFileSize(context, part?.second ?: (total - volume.free)), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
+                Text(Formatter.formatShortFileSize(context, part?.second ?: volume.free), style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Black)
                 Row(verticalAlignment = Alignment.CenterVertically) {
-                    Box(Modifier.size(8.dp).background(if (part == null) colors.onSurface.copy(alpha = 0.35f) else tints[n], CircleShape))
+                    Box(Modifier.size(8.dp).background(if (part == null) colors.onSurface.copy(alpha = 0.25f) else tints[n], CircleShape))
                     Text(
-                        if (part == null) stringResource(R.string.used_label) else stringResource(part.first.title),
+                        if (part == null) stringResource(R.string.s_112_free) else stringResource(part.first.title),
                         Modifier.padding(start = 6.dp), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant, maxLines = 1,
                     )
                 }

@@ -1462,7 +1462,5 @@
     <string name="tr_took">Waktu: %1$s</string>
     <string name="m_156_notifications">Notifikasi</string>
     <string name="m_157_system_settings">Setelan sistem</string>
-    <string name="used_of_free">terpakai dari %1$s · %2$s kosong</string>
     <string name="haptics">Getaran</string>
-    <string name="used_label">Terpakai</string>
 </resources>

@@ -4,6 +4,12 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.4-alpha]
+
+- Fixed: the Android lint error that stopped the 1.75.3-alpha build.
+- Changed: Home shows used space on the dial and Storage leads with free space, as before.
+- Not yet built or tested.
+
 ## [1.75.3-alpha]
 
 - Added: a Haptics switch in the drawer's settings.

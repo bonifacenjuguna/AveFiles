@@ -75,7 +75,8 @@ fun isDark(mode: ThemeMode): Boolean = mode != ThemeMode.LIGHT
 fun AveFilesTheme(dark: Boolean, amoled: Boolean = false, content: @Composable () -> Unit) {
     // Read here because every window of the app starts with its theme.
     val context = androidx.compose.ui.platform.LocalContext.current
-    androidx.compose.runtime.remember { app.avefiles.ui.Haptics.on = app.avefiles.data.Preferences(context).haptics }
+    // The value is returned because lint rejects a remember that gives back nothing.
+    androidx.compose.runtime.remember { app.avefiles.data.Preferences(context).haptics.also { app.avefiles.ui.Haptics.on = it } }
     val base = if (dark) Black else Light
     val blue = if (dark) Color(0xFF6EA8FF) else Color(0xFF1667D9)
     val soft = blue.copy(alpha = 0.18f).compositeOver(base.background)

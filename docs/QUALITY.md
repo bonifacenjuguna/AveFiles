@@ -9,12 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.4-alpha
+
+- [ ] Home dial shows USED with Free first among the changing figures; Storage leads with free space
+- [ ] Haptics switch still remembered after restart
+
 ## Phone checklist for 1.75.3-alpha
 
 - [ ] Long-press in Audio, Videos, Downloads, search, Browse (list and grid), Apps, Trash, Vault: nothing moves
 - [ ] Haptics off: no buzz on long-press, drag, swipe clean-up or in dialogs; still off after restart
 - [ ] Cache: thumbnails still appear after restarting; Android storage settings show the cache staying near 200 MB or less
-- [ ] Home dial shows FREE and the water matches; the figure under it shows Used, then categories
 
 ## Phone checklist for 1.75.2-alpha
 

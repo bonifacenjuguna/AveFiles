@@ -120,9 +120,11 @@ private fun Overview(model: AveFilesViewModel) {
         model.volumes.forEach { volume ->
             Row(Modifier.fillMaxWidth().padding(top = 16.dp), verticalAlignment = Alignment.CenterVertically) {
                 Column(Modifier.weight(1f)) {
-                    // Home leads with what is free; this page leads with what is used.
-                    Text(size(volume.total - volume.free), style = MaterialTheme.typography.displayMedium)
-                    Text(stringResource(R.string.used_of_free, size(volume.total), size(volume.free)), color = muted)
+                    Text(size(volume.free), style = MaterialTheme.typography.displayMedium)
+                    Text(
+                        stringResource(if (volume.removable) R.string.free_on_card else R.string.free_of, size(volume.total)),
+                        color = muted,
+                    )
                 }
                 Button({ model.select(Tab.BROWSE); model.browse(volume.path) }) { Text(stringResource(R.string.tab_browse)) }
             }

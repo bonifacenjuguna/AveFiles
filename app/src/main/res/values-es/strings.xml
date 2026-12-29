@@ -1496,7 +1496,5 @@
     <string name="tr_took">Tiempo empleado: %1$s</string>
     <string name="m_156_notifications">Notificaciones</string>
     <string name="m_157_system_settings">Ajustes del sistema</string>
-    <string name="used_of_free">usados de %1$s · %2$s libres</string>
     <string name="haptics">Vibración</string>
-    <string name="used_label">Usado</string>
 </resources>

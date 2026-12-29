@@ -1516,7 +1516,5 @@
     <string name="tr_took">Затрачено: %1$s</string>
     <string name="m_156_notifications">Уведомления</string>
     <string name="m_157_system_settings">Системные настройки</string>
-    <string name="used_of_free">занято из %1$s · свободно %2$s</string>
     <string name="haptics">Виброотклик</string>
-    <string name="used_label">Занято</string>
 </resources>
