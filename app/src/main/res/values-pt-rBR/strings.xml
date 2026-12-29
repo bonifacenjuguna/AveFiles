@@ -357,7 +357,7 @@
     <string name="ui_create_vault">Criar cofre</string>
     <string name="ui_info">Informações</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">Seus arquivos continuam seus.</string>
+    <string name="ui_your_files_stay_yours">O que é seu nunca sai do seu telefone.</string>
     <string name="ui_privacy">Privacidade</string>
     <string name="ui_your_access">Seu acesso</string>
     <string name="ui_these_open_androids_settings_android_may">Estes itens abrem as configurações do Android. O Android pode reiniciar o AveFiles após uma mudança.</string>
@@ -1310,7 +1310,6 @@
     <string name="tg_rename_search">Renomear busca</string>
     <string name="tg_delete">Excluir etiqueta</string>
     <string name="tg_delete_search">Excluir busca</string>
-    <string name="tg_keep">Os arquivos ficam onde estão</string>
     <string name="tg_any_time">Qualquer data</string>
     <string name="tg_days_7">Últimos 7 dias</string>
     <string name="tg_days_30">Últimos 30 dias</string>
@@ -1431,4 +1430,14 @@
     <string name="perm_fingerprint">Impressão digital</string>
     <string name="perm_fingerprint_body">Desbloqueia o AveFiles com sua impressão digital.</string>
     <string name="perm_always_note">O Android concede estas na instalação e não oferece um botão para desativá-las. Desinstalar o AveFiles as remove.</string>
+    <string name="cl_title">Registro de alterações</string>
+    <string name="cl_added">Adicionado</string>
+    <string name="cl_changed">Alterado</string>
+    <string name="cl_fixed">Corrigido</string>
+    <string name="cl_removed">Removido</string>
+    <string name="cl_tested">Testado em um telefone</string>
+    <string name="tg_delete_ask">Excluir esta etiqueta?</string>
+    <string name="tg_delete_note">Seus arquivos ficam onde estão. Não é possível desfazer.</string>
+    <string name="tg_delete_search_ask">Excluir esta pesquisa?</string>
+    <string name="tg_delete_search_note">Só a pesquisa salva é excluída. Não é possível desfazer.</string>
 </resources>

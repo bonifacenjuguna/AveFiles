@@ -406,7 +406,7 @@
     <string name="ui_create_vault">ভল্ট তৈরি করুন</string>
     <string name="ui_info">তথ্য</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">আপনার ফাইল আপনারই থাকে।</string>
+    <string name="ui_your_files_stay_yours">যা আপনার, তা আপনার ফোন ছেড়ে যায় না।</string>
     <string name="ui_privacy">গোপনীয়তা</string>
     <string name="ui_your_access">আপনার অনুমতি</string>
     <string name="ui_these_open_androids_settings_android_may">এগুলো Android-এর সেটিংস খোলে। কোনো পরিবর্তনের পর Android হয়তো AveFiles আবার চালু করবে।</string>
@@ -1359,7 +1359,6 @@
     <string name="tg_rename_search">অনুসন্ধানের নাম বদলান</string>
     <string name="tg_delete">ট্যাগ মুছুন</string>
     <string name="tg_delete_search">অনুসন্ধান মুছুন</string>
-    <string name="tg_keep">ফাইল যেখানে আছে সেখানেই থাকবে</string>
     <string name="tg_any_time">যেকোনো সময়</string>
     <string name="tg_days_7">গত ৭ দিন</string>
     <string name="tg_days_30">গত ৩০ দিন</string>
@@ -1480,4 +1479,14 @@
     <string name="perm_fingerprint">আঙুলের ছাপ</string>
     <string name="perm_fingerprint_body">আপনার আঙুলের ছাপ দিয়ে AveFiles আনলক করে।</string>
     <string name="perm_always_note">Android ইনস্টলের সময় এগুলো দেয় এবং বন্ধ করার কোনো সুইচ নেই। AveFiles আনইনস্টল করলে এগুলো সরে যায়।</string>
+    <string name="cl_title">পরিবর্তনের তালিকা</string>
+    <string name="cl_added">যোগ হয়েছে</string>
+    <string name="cl_changed">বদলেছে</string>
+    <string name="cl_fixed">ঠিক হয়েছে</string>
+    <string name="cl_removed">সরানো হয়েছে</string>
+    <string name="cl_tested">ফোনে পরীক্ষিত</string>
+    <string name="tg_delete_ask">এই ট্যাগটি মুছবেন?</string>
+    <string name="tg_delete_note">আপনার ফাইল যেখানে আছে সেখানেই থাকবে। এটি আর ফেরানো যাবে না।</string>
+    <string name="tg_delete_search_ask">এই অনুসন্ধানটি মুছবেন?</string>
+    <string name="tg_delete_search_note">শুধু সংরক্ষিত অনুসন্ধানটি মুছবে। এটি আর ফেরানো যাবে না।</string>
 </resources>

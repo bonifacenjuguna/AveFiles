@@ -167,7 +167,7 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
                             if (!many) pick(listOf(File(path))) else chosen = if (path in chosen) chosen - path else chosen + path
                         }) {
                             val file = File(path)
-                            Thumb(FileEntry(file.name, path, false, file.length(), file.lastModified(), null), Modifier.fillMaxSize(), max = 512)
+                            Thumb(FileEntry(file.name, path, false, file.length(), file.lastModified(), null), Modifier.fillMaxSize())
                             // The number is the order they were picked, which becomes the page order.
                             if (path in chosen) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).background(MaterialTheme.colorScheme.primary, CircleShape), Alignment.Center) {
                                 Text("${chosen.indexOf(path) + 1}", color = MaterialTheme.colorScheme.onPrimary, style = MaterialTheme.typography.labelMedium)

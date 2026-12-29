@@ -343,7 +343,7 @@
     <string name="ui_create_vault">वॉल्ट बनाएँ</string>
     <string name="ui_info">जानकारी</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">आपकी फ़ाइलें आपकी ही रहती हैं।</string>
+    <string name="ui_your_files_stay_yours">जो आपका है, वह आपके फ़ोन से बाहर नहीं जाता।</string>
     <string name="ui_privacy">निजता</string>
     <string name="ui_your_access">आपका ऐक्सेस</string>
     <string name="ui_these_open_androids_settings_android_may">ये Android की सेटिंग खोलते हैं। बदलाव के बाद Android AveFiles को फिर शुरू कर सकता है।</string>
@@ -1370,7 +1370,6 @@
     <string name="tg_rename_search">खोज का नाम बदलें</string>
     <string name="tg_delete">टैग हटाएँ</string>
     <string name="tg_delete_search">खोज हटाएँ</string>
-    <string name="tg_keep">फ़ाइलें अपनी जगह रहती हैं</string>
     <string name="tg_any_time">कभी भी</string>
     <string name="tg_days_7">पिछले 7 दिन</string>
     <string name="tg_days_30">पिछले 30 दिन</string>
@@ -1491,4 +1490,14 @@
     <string name="perm_fingerprint">फ़िंगरप्रिंट</string>
     <string name="perm_fingerprint_body">आपके फ़िंगरप्रिंट से AveFiles खोलता है।</string>
     <string name="perm_always_note">Android ये अनुमतियाँ इंस्टॉल के समय देता है और इन्हें बंद करने का कोई स्विच नहीं होता। AveFiles अनइंस्टॉल करने पर ये हट जाती हैं।</string>
+    <string name="cl_title">बदलावों की सूची</string>
+    <string name="cl_added">जोड़ा गया</string>
+    <string name="cl_changed">बदला गया</string>
+    <string name="cl_fixed">ठीक किया गया</string>
+    <string name="cl_removed">हटाया गया</string>
+    <string name="cl_tested">फ़ोन पर जाँचा गया</string>
+    <string name="tg_delete_ask">यह टैग हटाएँ?</string>
+    <string name="tg_delete_note">आपकी फ़ाइलें वहीं रहेंगी। इसे वापस नहीं लाया जा सकता।</string>
+    <string name="tg_delete_search_ask">यह खोज हटाएँ?</string>
+    <string name="tg_delete_search_note">सिर्फ़ सहेजी गई खोज हटेगी। इसे वापस नहीं लाया जा सकता।</string>
 </resources>

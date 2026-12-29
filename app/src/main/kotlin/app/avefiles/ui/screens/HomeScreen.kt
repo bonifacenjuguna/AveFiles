@@ -383,7 +383,7 @@ private fun RecentDeck(model: AveFilesViewModel, modifier: Modifier) {
                             val same = media.filter { it.kind == entry.kind }
                             model.preview = same to same.indexOf(entry)
                         } else Modifier),
-                ) { Thumb(entry, Modifier.fillMaxSize(), 640) }
+                ) { Thumb(entry, Modifier.fillMaxSize(), 1080) }
             }
         }
     }

@@ -257,7 +257,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                 // The next few pictures are decoded ahead, so each one is there the moment it is uncovered.
                 val cacheDir = context.cacheDir
                 LaunchedEffect(index, Sorting.files) {
-                    Sorting.files.drop(index + 1).take(4).forEach { preload(cacheDir, it, 1440) }
+                    Sorting.files.drop(index + 1).take(4).forEach { preload(cacheDir, it, 2048) }
                 }
                 fun choose(act: Act) { if (!busy && leaving == null) leaving = act }
                 fun settle() = scope.launch { offset.animateTo(Offset.Zero, Motion.playful()) }
@@ -310,7 +310,7 @@ internal fun SwipeClean(model: AveFilesViewModel, close: () -> Unit) {
                                     scaleX = 0.94f + 0.06f * away
                                     scaleY = scaleX
                                     alpha = away
-                                }, max = 1440, fit = ContentScale.Fit, plain = true)
+                                }, max = 2048, fit = ContentScale.Fit, plain = true)
                             }
                         }
                         // Held near the bottom, a card tilts the other way, as paper does.

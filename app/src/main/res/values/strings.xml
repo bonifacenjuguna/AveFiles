@@ -407,7 +407,7 @@
     <string name="ui_create_vault">Create vault</string>
     <string name="ui_info">Info</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">Your files stay yours.</string>
+    <string name="ui_your_files_stay_yours">What’s yours never leaves your phone.</string>
     <string name="ui_privacy">Privacy</string>
     <string name="ui_your_access">Your access</string>
     <string name="ui_these_open_androids_settings_android_may">These open Android’s settings. Android may restart AveFiles after a change.</string>
@@ -1360,7 +1360,6 @@
     <string name="tg_rename_search">Rename search</string>
     <string name="tg_delete">Delete tag</string>
     <string name="tg_delete_search">Delete search</string>
-    <string name="tg_keep">Files stay where they are</string>
     <string name="tg_any_time">Any time</string>
     <string name="tg_days_7">Last 7 days</string>
     <string name="tg_days_30">Last 30 days</string>
@@ -1481,4 +1480,14 @@
     <string name="perm_fingerprint">Fingerprint</string>
     <string name="perm_fingerprint_body">Unlocks AveFiles with your fingerprint.</string>
     <string name="perm_always_note">Android grants these on installation and gives no switch to turn them off. Uninstalling AveFiles removes them.</string>
+    <string name="cl_title">Changelog</string>
+    <string name="cl_added">Added</string>
+    <string name="cl_changed">Changed</string>
+    <string name="cl_fixed">Fixed</string>
+    <string name="cl_removed">Removed</string>
+    <string name="cl_tested">Tested on a phone</string>
+    <string name="tg_delete_ask">Delete this tag?</string>
+    <string name="tg_delete_note">Your files stay where they are. This can’t be undone.</string>
+    <string name="tg_delete_search_ask">Delete this search?</string>
+    <string name="tg_delete_search_note">Only the saved search goes. This can’t be undone.</string>
 </resources>

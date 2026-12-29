@@ -678,7 +678,7 @@ class VideoSession(private val context: Context, private val player: Player) {
                 grabber = path to it
             }
             tool.getFrameAtTime(at * 1000L, MediaMetadataRetriever.OPTION_CLOSEST_SYNC)?.let {
-                Bitmap.createScaledBitmap(it, 320, (320f * it.height / it.width).toInt().coerceAtLeast(1), true)
+                Bitmap.createScaledBitmap(it, 720, (720f * it.height / it.width).toInt().coerceAtLeast(1), true)
             }
         }.getOrNull()
     }

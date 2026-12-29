@@ -10,6 +10,25 @@ Every delivery includes:
 4. docs/NEW_CHAT_PROMPT.txt rewritten for the next step.
 5. An honest note of what was tested and what was not.
 
+## Dates (exact days, never "today" or "5 days ago")
+
+- Work started on **Thursday 24 December 2026** (first commit).
+- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.14.
+- The owner gave the start day and asked for the releases to be spread over these days, so days not already logged are an agreed split, not Git history.
+- Every new release heading in CHANGELOG.md is `## [version] - YYYY-MM-DD` with the real day. If unsure of the day, ask.
+
+## The secret version line (never lose this)
+
+- The "Version ..." line in About opens the offline changelog. It is deliberately hidden.
+- It must look like ordinary version text: no button, pill, border, icon, arrow, colour or ripple.
+- In the changelog only the newest release starts open. Closed rows show only version and date, with no expand arrow.
+- The app reads `app/src/main/assets/changelog.md`, an exact copy of CHANGELOG.md. Copy it after every change (`projectChecks` fails if they differ).
+
+## Testing marks
+
+- "Checked on phone." under a release shows "Tested on a phone" in the app. The owner confirmed everything up to 1.75.13-alpha on 29 December 2026.
+- A new release says "Not yet built or tested." until the owner confirms it.
+
 ## Design rules (always)
 
 - No cards (Home's existing cards are the only exception), no gradients, no emoji as icons.

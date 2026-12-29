@@ -427,7 +427,7 @@
     <string name="ui_create_vault">Создать сейф</string>
     <string name="ui_info">Сведения</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">Ваши файлы остаются вашими.</string>
+    <string name="ui_your_files_stay_yours">Ваше никогда не покидает ваш телефон.</string>
     <string name="ui_privacy">Конфиденциальность</string>
     <string name="ui_your_access">Ваши разрешения</string>
     <string name="ui_these_open_androids_settings_android_may">Открываются настройки Android. После изменения Android может перезапустить AveFiles.</string>
@@ -1410,7 +1410,6 @@
     <string name="tg_rename_search">Переименовать поиск</string>
     <string name="tg_delete">Удалить тег</string>
     <string name="tg_delete_search">Удалить поиск</string>
-    <string name="tg_keep">Файлы остаются на месте</string>
     <string name="tg_any_time">За всё время</string>
     <string name="tg_days_7">За 7 дней</string>
     <string name="tg_days_30">За 30 дней</string>
@@ -1531,4 +1530,14 @@
     <string name="perm_fingerprint">Отпечаток пальца</string>
     <string name="perm_fingerprint_body">Разблокирует AveFiles по отпечатку пальца.</string>
     <string name="perm_always_note">Android выдаёт их при установке и не даёт переключателя для отключения. Они исчезают после удаления AveFiles.</string>
+    <string name="cl_title">Список изменений</string>
+    <string name="cl_added">Добавлено</string>
+    <string name="cl_changed">Изменено</string>
+    <string name="cl_fixed">Исправлено</string>
+    <string name="cl_removed">Удалено</string>
+    <string name="cl_tested">Проверено на телефоне</string>
+    <string name="tg_delete_ask">Удалить этот тег?</string>
+    <string name="tg_delete_note">Файлы останутся на месте. Это нельзя отменить.</string>
+    <string name="tg_delete_search_ask">Удалить этот поиск?</string>
+    <string name="tg_delete_search_note">Удалится только сохранённый поиск. Это нельзя отменить.</string>
 </resources>

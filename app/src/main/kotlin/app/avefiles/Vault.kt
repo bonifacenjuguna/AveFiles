@@ -258,12 +258,12 @@ class VaultController(
     private fun thumbnail(file: File): ByteArray? {
         val kind = FileKinds.of(file.name)
         if (kind != FileKind.IMAGE && kind != FileKind.VIDEO && kind != FileKind.AUDIO) return null
-        val picture = decode(file.path, kind, 256) ?: return null
-        val scale = minOf(1f, 384f / maxOf(picture.width, picture.height))
+        val picture = decode(file.path, kind, 720) ?: return null
+        val scale = minOf(1f, 1440f / maxOf(picture.width, picture.height))
         val small = Bitmap.createScaledBitmap(
             picture, (picture.width * scale).toInt().coerceAtLeast(1), (picture.height * scale).toInt().coerceAtLeast(1), true,
         )
-        return ByteArrayOutputStream().also { small.compress(Bitmap.CompressFormat.JPEG, 85, it) }.toByteArray()
+        return ByteArrayOutputStream().also { small.compress(Bitmap.CompressFormat.JPEG, 92, it) }.toByteArray()
     }
 
     private inner class Meter(private val title: String, private val count: Int, private val total: Long) {

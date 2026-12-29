@@ -100,7 +100,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
 
     @Composable
     fun Picture(file: File, shape: Modifier) =
-        Thumb(FileEntry(file.name, file.path, false, file.length(), file.lastModified(), null), shape, max = 512)
+        Thumb(FileEntry(file.name, file.path, false, file.length(), file.lastModified(), null), shape)
 
     fun facts(file: File) = "${size(file.length())} · ${app.avefiles.Words.ago(file.lastModified())}"
 

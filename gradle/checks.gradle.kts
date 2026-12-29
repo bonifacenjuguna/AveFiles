@@ -30,6 +30,10 @@ tasks.register("projectChecks") {
             }
         }
 
+        if (read("app/src/main/assets/changelog.md") != read("CHANGELOG.md")) {
+            problems += "Copy CHANGELOG.md to app/src/main/assets/changelog.md"
+        }
+
         // 2. Privacy: no permission arrives unnoticed.
         val allowed = setOf(
             "android.permission.FOREGROUND_SERVICE",

@@ -81,9 +81,12 @@ private class Row1(
     val status: String = "", val version: String = "", val size: AppSize? = null, val source: String = "", val split: Boolean = false,
 )
 
+/** Sharp on the densest screens, at about 144 kB an app. */
+private const val ICON_PX = 192
+
 private fun bitmap(icon: Drawable?): Bitmap? = icon?.let {
-    Bitmap.createBitmap(96, 96, Bitmap.Config.ARGB_8888).also { b ->
-        it.setBounds(0, 0, 96, 96)
+    Bitmap.createBitmap(ICON_PX, ICON_PX, Bitmap.Config.ARGB_8888).also { b ->
+        it.setBounds(0, 0, ICON_PX, ICON_PX)
         it.draw(Canvas(b))
     }
 }
@@ -333,7 +336,7 @@ fun AppsPage(model: AveFilesViewModel) {
                                 onClick = {
                                     when {
                                         picked.isNotEmpty() -> toggle()
-                                        page == 0 -> card = row
+                                        page == 0 -> AppStats.openInfo(context, row.id)
                                         else -> model.quick = row.id
                                     }
                                 },

@@ -406,7 +406,7 @@
     <string name="ui_create_vault">Kasa oluştur</string>
     <string name="ui_info">Bilgi</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">Dosyalarınız sizin kalır.</string>
+    <string name="ui_your_files_stay_yours">Size ait olan telefonunuzdan hiç çıkmaz.</string>
     <string name="ui_privacy">Gizlilik</string>
     <string name="ui_your_access">Verdiğiniz izinler</string>
     <string name="ui_these_open_androids_settings_android_may">Bunlar Android ayarlarını açar. Android bir değişiklikten sonra AveFiles’ı yeniden başlatabilir.</string>
@@ -1359,7 +1359,6 @@
     <string name="tg_rename_search">Aramayı yeniden adlandır</string>
     <string name="tg_delete">Etiketi sil</string>
     <string name="tg_delete_search">Aramayı sil</string>
-    <string name="tg_keep">Dosyalar yerinde kalır</string>
     <string name="tg_any_time">Tüm zamanlar</string>
     <string name="tg_days_7">Son 7 gün</string>
     <string name="tg_days_30">Son 30 gün</string>
@@ -1480,4 +1479,14 @@
     <string name="perm_fingerprint">Parmak izi</string>
     <string name="perm_fingerprint_body">AveFiles kilidini parmak izinizle açar.</string>
     <string name="perm_always_note">Android bunları yükleme sırasında verir ve kapatmak için bir anahtar sunmaz. AveFiles kaldırılınca silinirler.</string>
+    <string name="cl_title">Değişiklik günlüğü</string>
+    <string name="cl_added">Eklendi</string>
+    <string name="cl_changed">Değiştirildi</string>
+    <string name="cl_fixed">Düzeltildi</string>
+    <string name="cl_removed">Kaldırıldı</string>
+    <string name="cl_tested">Telefonda test edildi</string>
+    <string name="tg_delete_ask">Bu etiket silinsin mi?</string>
+    <string name="tg_delete_note">Dosyalarınız yerinde kalır. Bu işlem geri alınamaz.</string>
+    <string name="tg_delete_search_ask">Bu arama silinsin mi?</string>
+    <string name="tg_delete_search_note">Yalnızca kayıtlı arama silinir. Bu işlem geri alınamaz.</string>
 </resources>

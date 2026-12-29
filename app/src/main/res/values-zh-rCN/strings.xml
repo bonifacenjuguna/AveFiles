@@ -386,7 +386,7 @@
     <string name="ui_create_vault">创建保险箱</string>
     <string name="ui_info">信息</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">您的文件始终属于您。</string>
+    <string name="ui_your_files_stay_yours">属于你的，从不离开你的手机。</string>
     <string name="ui_privacy">隐私</string>
     <string name="ui_your_access">您授予的权限</string>
     <string name="ui_these_open_androids_settings_android_may">将打开 Android 设置。更改后，Android 可能会重启 AveFiles。</string>
@@ -1339,7 +1339,6 @@
     <string name="tg_rename_search">重命名搜索</string>
     <string name="tg_delete">删除标签</string>
     <string name="tg_delete_search">删除搜索</string>
-    <string name="tg_keep">文件保留在原处</string>
     <string name="tg_any_time">不限时间</string>
     <string name="tg_days_7">最近 7 天</string>
     <string name="tg_days_30">最近 30 天</string>
@@ -1460,4 +1459,14 @@
     <string name="perm_fingerprint">指纹</string>
     <string name="perm_fingerprint_body">用指纹解锁 AveFiles。</string>
     <string name="perm_always_note">这些权限在安装时由 Android 授予，没有关闭开关。卸载 AveFiles 后即移除。</string>
+    <string name="cl_title">更新日志</string>
+    <string name="cl_added">新增</string>
+    <string name="cl_changed">更改</string>
+    <string name="cl_fixed">修复</string>
+    <string name="cl_removed">移除</string>
+    <string name="cl_tested">已在手机上测试</string>
+    <string name="tg_delete_ask">删除此标签？</string>
+    <string name="tg_delete_note">文件保留在原处。此操作无法撤销。</string>
+    <string name="tg_delete_search_ask">删除此搜索？</string>
+    <string name="tg_delete_search_note">仅删除已保存的搜索。此操作无法撤销。</string>
 </resources>

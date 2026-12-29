@@ -72,7 +72,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                         val path = paths.orEmpty()[i]
                         Box(Modifier.aspectRatio(1f).padding(1.dp).clickable { chosen = if (path in chosen) chosen - path else chosen + path }) {
                             val file = File(path)
-                            Thumb(FileEntry(file.name, path, false, file.length(), file.lastModified(), null), Modifier.fillMaxSize(), max = 512)
+                            Thumb(FileEntry(file.name, path, false, file.length(), file.lastModified(), null), Modifier.fillMaxSize())
                             if (path in chosen) Box(Modifier.align(Alignment.TopEnd).padding(6.dp).size(26.dp).background(MaterialTheme.colorScheme.primary, CircleShape), Alignment.Center) {
                                 Text("${chosen.indexOf(path) + 1}", color = MaterialTheme.colorScheme.onPrimary)
                             }

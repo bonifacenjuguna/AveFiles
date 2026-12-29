@@ -39,7 +39,7 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-private val cache = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 6).toInt()) {
+private val cache = object : LruCache<String, Bitmap>((Runtime.getRuntime().maxMemory() / 4).toInt()) {
     override fun sizeOf(key: String, value: Bitmap) = value.byteCount
 }
 
@@ -52,18 +52,15 @@ internal fun decode(path: String, kind: FileKind, max: Int): Bitmap? = runCatchi
         while (minOf(o.outWidth, o.outHeight) / (o.inSampleSize * 2) >= max ||
             maxOf(o.outWidth, o.outHeight) / o.inSampleSize > 4096) o.inSampleSize *= 2
         o.inJustDecodeBounds = false
-        return read(o)
+        // Sampling only halves, so finish with a smooth resize: sharp, without wasting memory.
+        return read(o)?.let { fitShortSide(it, max) }
     }
     if (kind == FileKind.IMAGE) return@runCatching image { BitmapFactory.decodeFile(path, it) }?.let { upright(path, it) }
     val media = MediaMetadataRetriever()
     try {
         media.setDataSource(path)
         if (kind == FileKind.VIDEO) {
-            media.frameAtTime?.let {
-                // Sized by the short side, so a cropped square stays sharp.
-                val scale = minOf(1f, max.toFloat() / minOf(it.width, it.height))
-                Bitmap.createScaledBitmap(it, (it.width * scale).toInt(), (it.height * scale).toInt(), true)
-            }
+            media.frameAtTime?.let { fitShortSide(it, max) }
         } else {
             media.embeddedPicture?.let { art -> image { BitmapFactory.decodeByteArray(art, 0, art.size, it) } }
         }
@@ -72,7 +69,16 @@ internal fun decode(path: String, kind: FileKind, max: Int): Bitmap? = runCatchi
     }
 }.getOrNull()
 
-private fun thumbKey(entry: FileEntry, max: Int) = "${entry.path}|${entry.modified}|$max|hd"
+/** Sized by the short side, so a cropped square stays sharp. Never enlarges. */
+private fun fitShortSide(picture: Bitmap, max: Int): Bitmap {
+    val scale = minOf(1f, max.toFloat() / minOf(picture.width, picture.height))
+    if (scale == 1f) return picture
+    return Bitmap.createScaledBitmap(picture, (picture.width * scale).toInt().coerceAtLeast(1), (picture.height * scale).toInt().coerceAtLeast(1), true)
+}
+
+private const val THUMB_PX = 768
+
+private fun thumbKey(entry: FileEntry, max: Int) = "${entry.path}|${entry.modified}|$max|hd2"
 
 private val saves = java.util.concurrent.atomic.AtomicInteger()
 
@@ -89,8 +95,8 @@ private fun load(cacheDir: File, entry: FileEntry, max: Int): Bitmap? {
         runCatching {
             folder.mkdirs()
             saved.outputStream().use {
-                // 85 looks the same at these sizes and takes about half the room of 95.
-                made.compress(if (made.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 85, it)
+                // Near lossless, so a saved preview looks like the original.
+                made.compress(if (made.hasAlpha()) Bitmap.CompressFormat.PNG else Bitmap.CompressFormat.JPEG, 95, it)
             }
             // A long scroll through a big gallery is tidied as it goes, not only at the next start.
             if (saves.incrementAndGet() % 300 == 0) app.avefiles.CacheJanitor.tidy(app.avefiles.Words.app)
@@ -105,7 +111,7 @@ internal suspend fun preload(cacheDir: File, entry: FileEntry, max: Int) {
 
 /** A thumbnail where the file has one, otherwise its glyph. */
 @Composable
-fun Thumb(entry: FileEntry, modifier: Modifier, max: Int = 512, fit: ContentScale = ContentScale.Crop, badge: Boolean = true, plain: Boolean = false) {
+fun Thumb(entry: FileEntry, modifier: Modifier, max: Int = THUMB_PX, fit: ContentScale = ContentScale.Crop, badge: Boolean = true, plain: Boolean = false) {
     val tint = kindTint(entry.kind)
     val key = thumbKey(entry, max)
     val cacheDir = LocalContext.current.cacheDir

@@ -1,12 +1,12 @@
 package app.avefiles.ui.actions
 
+import app.avefiles.ui.TagDot
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.ui.semantics.Role
 import app.avefiles.data.TagStore
 import app.avefiles.core.SavedSearch
 import app.avefiles.ui.TagLine
 import app.avefiles.ui.TagDots
-import app.avefiles.ui.tagColour
 import app.avefiles.ui.screens.SearchAges
 import app.avefiles.ui.screens.describe
 import androidx.compose.material3.LocalContentColor
@@ -482,7 +482,7 @@ fun CollectionPage(model: AveFilesViewModel) {
     }
 }
 
-/** A filter chip that leads with the tag's own colour. */
+/** A filter chip that leads with the tag itself. */
 @Composable
 private fun TagPick(chosen: Boolean, label: String, colour: Int, click: () -> Unit) {
     val colors = MaterialTheme.colorScheme
@@ -493,7 +493,7 @@ private fun TagPick(chosen: Boolean, label: String, colour: Int, click: () -> Un
             .heightIn(min = 36.dp).padding(horizontal = 14.dp),
         Arrangement.Center, Alignment.CenterVertically,
     ) {
-        Box(Modifier.padding(end = 8.dp).size(10.dp).background(tagColour(colour), CircleShape))
+        TagDot(colour, 18.dp, Modifier.padding(end = 8.dp))
         Text(label, color = if (chosen) colors.onPrimary else colors.onSurface, maxLines = 1, softWrap = false, style = MaterialTheme.typography.labelLarge)
     }
 }

@@ -450,7 +450,7 @@ private fun Thumb(path: String) {
                 val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeFile(path, bounds)
                 var sample = 1
-                while (minOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 120) sample *= 2
+                while (minOf(bounds.outWidth, bounds.outHeight) / (sample * 2) >= 320) sample *= 2
                 BitmapFactory.decodeFile(path, BitmapFactory.Options().apply { inSampleSize = sample })
             }.getOrNull()
         }

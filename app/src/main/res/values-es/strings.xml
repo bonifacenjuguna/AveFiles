@@ -413,7 +413,7 @@
     <string name="ui_create_vault">Crear caja fuerte</string>
     <string name="ui_info">Info</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">Tus archivos siguen siendo tuyos.</string>
+    <string name="ui_your_files_stay_yours">Lo tuyo nunca sale de tu teléfono.</string>
     <string name="ui_privacy">Privacidad</string>
     <string name="ui_your_access">Tus permisos</string>
     <string name="ui_these_open_androids_settings_android_may">Estos abren la configuración de Android. Android puede reiniciar AveFiles tras un cambio.</string>
@@ -1390,7 +1390,6 @@
     <string name="tg_rename_search">Renombrar búsqueda</string>
     <string name="tg_delete">Eliminar etiqueta</string>
     <string name="tg_delete_search">Eliminar búsqueda</string>
-    <string name="tg_keep">Los archivos se quedan donde están</string>
     <string name="tg_any_time">Cualquier fecha</string>
     <string name="tg_days_7">Últimos 7 días</string>
     <string name="tg_days_30">Últimos 30 días</string>
@@ -1511,4 +1510,14 @@
     <string name="perm_fingerprint">Huella</string>
     <string name="perm_fingerprint_body">Desbloquea AveFiles con tu huella.</string>
     <string name="perm_always_note">Android los concede al instalar y no ofrece un interruptor para desactivarlos. Se quitan al desinstalar AveFiles.</string>
+    <string name="cl_title">Registro de cambios</string>
+    <string name="cl_added">Añadido</string>
+    <string name="cl_changed">Cambiado</string>
+    <string name="cl_fixed">Corregido</string>
+    <string name="cl_removed">Eliminado</string>
+    <string name="cl_tested">Probado en un teléfono</string>
+    <string name="tg_delete_ask">¿Eliminar esta etiqueta?</string>
+    <string name="tg_delete_note">Tus archivos se quedan donde están. No se puede deshacer.</string>
+    <string name="tg_delete_search_ask">¿Eliminar esta búsqueda?</string>
+    <string name="tg_delete_search_note">Solo se borra la búsqueda guardada. No se puede deshacer.</string>
 </resources>

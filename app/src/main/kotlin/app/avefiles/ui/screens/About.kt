@@ -56,8 +56,8 @@ internal fun About(close: () -> Unit) {
                         Modifier.size(96.dp).clip(RoundedCornerShape(26.dp)).background(Color.White).graphicsLayer { scaleX = 1.3f; scaleY = 1.3f },
                     )
                     Text(stringResource(R.string.ui_avefiles), Modifier.padding(top = 14.dp), style = MaterialTheme.typography.headlineMedium)
-                    Text(Words.of(R.string.m_145_version, version), color = colors.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium)
-                    Text(stringResource(R.string.ui_your_files_stay_yours), Modifier.padding(top = 4.dp, bottom = 28.dp), style = MaterialTheme.typography.bodyLarge)
+                    VersionLine(version.orEmpty())
+                    Text(stringResource(R.string.ui_your_files_stay_yours), Modifier.padding(top = 22.dp, bottom = 32.dp), style = MaterialTheme.typography.bodyLarge)
                 }
                 Column(Modifier.padding(horizontal = 24.dp)) {
                     Text(stringResource(R.string.ui_privacy), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
@@ -85,6 +85,21 @@ internal fun About(close: () -> Unit) {
             }
         }
     }
+}
+
+/**
+ * The secret door to the changelog. It must keep looking like a plain version line:
+ * no pill, border, icon, colour or ripple (docs/HANDOFF.md, "The secret version line").
+ */
+@Composable
+private fun VersionLine(version: String) {
+    var open by remember { mutableStateOf(false) }
+    Text(
+        Words.of(R.string.m_145_version, version),
+        Modifier.clickable(interactionSource = null, indication = null) { open = true }.padding(horizontal = 16.dp, vertical = 2.dp),
+        color = MaterialTheme.colorScheme.onSurfaceVariant, style = MaterialTheme.typography.bodyMedium,
+    )
+    if (open) Changelog { open = false }
 }
 
 /**

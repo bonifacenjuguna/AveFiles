@@ -391,7 +391,7 @@
     <string name="ui_create_vault">Buat brankas</string>
     <string name="ui_info">Info</string>
     <string name="ui_avefiles">AveFiles</string>
-    <string name="ui_your_files_stay_yours">File Anda tetap milik Anda.</string>
+    <string name="ui_your_files_stay_yours">Milik Anda tidak pernah keluar dari ponsel.</string>
     <string name="ui_privacy">Privasi</string>
     <string name="ui_your_access">Akses Anda</string>
     <string name="ui_these_open_androids_settings_android_may">Ini membuka setelan Android. Android mungkin memulai ulang AveFiles setelah ada perubahan.</string>
@@ -1356,7 +1356,6 @@
     <string name="tg_rename_search">Ganti nama pencarian</string>
     <string name="tg_delete">Hapus tag</string>
     <string name="tg_delete_search">Hapus pencarian</string>
-    <string name="tg_keep">File tetap di tempatnya</string>
     <string name="tg_any_time">Kapan saja</string>
     <string name="tg_days_7">7 hari terakhir</string>
     <string name="tg_days_30">30 hari terakhir</string>
@@ -1477,4 +1476,14 @@
     <string name="perm_fingerprint">Sidik jari</string>
     <string name="perm_fingerprint_body">Membuka kunci AveFiles dengan sidik jari Anda.</string>
     <string name="perm_always_note">Android memberikan izin ini saat pemasangan dan tidak menyediakan sakelar untuk mematikannya. Mencopot AveFiles akan menghapusnya.</string>
+    <string name="cl_title">Catatan perubahan</string>
+    <string name="cl_added">Ditambahkan</string>
+    <string name="cl_changed">Diubah</string>
+    <string name="cl_fixed">Diperbaiki</string>
+    <string name="cl_removed">Dihapus</string>
+    <string name="cl_tested">Sudah diuji di ponsel</string>
+    <string name="tg_delete_ask">Hapus tag ini?</string>
+    <string name="tg_delete_note">File Anda tetap di tempatnya. Ini tidak bisa diurungkan.</string>
+    <string name="tg_delete_search_ask">Hapus pencarian ini?</string>
+    <string name="tg_delete_search_note">Hanya pencarian tersimpan yang dihapus. Ini tidak bisa diurungkan.</string>
 </resources>

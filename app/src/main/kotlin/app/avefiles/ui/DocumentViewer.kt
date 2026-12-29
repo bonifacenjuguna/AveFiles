@@ -323,7 +323,7 @@ private fun Pdf(model: AveFilesViewModel, path: String, swipe: Boolean, tone: To
         synchronized(lock) {
             if (closed) return@synchronized null
             pdf.openPage(index).use { page ->
-                val width = 1440
+                val width = 1800
                 val height = (width.toLong() * page.height / page.width).toInt().coerceIn(1, 4096)
                 Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
                     it.eraseColor(Color.WHITE)

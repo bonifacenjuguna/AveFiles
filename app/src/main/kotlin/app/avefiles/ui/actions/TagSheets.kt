@@ -3,6 +3,7 @@
 package app.avefiles.ui.actions
 
 import androidx.activity.compose.BackHandler
+import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -41,7 +42,7 @@ import app.avefiles.ui.TagDot
 import app.avefiles.ui.autoFocus
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.screens.Circle
-import app.avefiles.ui.tagColour
+import app.avefiles.ui.theme.Motion
 import java.io.File
 
 /** The tag sheet and the search-naming sheet, shown over whichever screen asked. */
@@ -156,13 +157,16 @@ private fun ColumnScope.TagForm(tag: Tag?, save: (String, Int) -> Unit) {
         (0 until TagBook.COLOURS).forEach { c ->
             val label = stringResource(TagColourNames[c])
             Box(
-                Modifier.weight(1f).aspectRatio(1f).clip(CircleShape)
+                Modifier.weight(1f).aspectRatio(1f)
                     .selectable(c == colour, role = Role.RadioButton) { colour = c }
-                    .semantics { contentDescription = label }
-                    .padding(3.dp).background(tagColour(c), CircleShape),
+                    .semantics { contentDescription = label },
                 Alignment.Center,
             ) {
-                if (c == colour) Icon(Glyphs.Check, null, Modifier.size(20.dp), tint = androidx.compose.ui.graphics.Color.White)
+                val chosen = c == colour
+                val size by animateDpAsState(if (chosen) 36.dp else 26.dp, Motion.playful(), label = "tag")
+                TagDot(c, size)
+                // Sits on the body of the tag, clear of its hole.
+                if (chosen) Icon(Glyphs.Check, null, Modifier.offset(2.dp, 2.dp).size(18.dp), tint = androidx.compose.ui.graphics.Color.White)
             }
         }
     }

@@ -9,100 +9,108 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.14-alpha
+
+- [ ] About: tap the version line: the changelog opens, newest open, the rest closed; the day bars jump
+- [ ] Tags: pick a colour by its tag; search filters show tag badges
+- [ ] Tags: Delete tag and Delete search look like Edit and ask first
+- [ ] Apps: tap opens Android app settings; three dots open the menu
+- [ ] Previews and app icons are sharp; a long gallery scroll stays smooth and does not close the app
+
 ## Phone checklist for 1.75.13-alpha
 
-- [ ] Pause a song, then a video, and delete it: the next one stays paused
-- [ ] Open a long song in the editor and tap Cut silence at once: the end is not cut off
-- [ ] Photo editor: save a see-through PNG as JPG: white, not black
-- [ ] With app lock on, open a file from another app: it opens after unlocking
-- [ ] Transfer finishes and notification clears; a second transfer starts
-- [ ] Make a ZIP, with and without a password
+- [x] Pause a song, then a video, and delete it: the next one stays paused
+- [x] Open a long song in the editor and tap Cut silence at once: the end is not cut off
+- [x] Photo editor: save a see-through PNG as JPG: white, not black
+- [x] With app lock on, open a file from another app: it opens after unlocking
+- [x] Transfer finishes and notification clears; a second transfer starts
+- [x] Make a ZIP, with and without a password
 
 ## Phone checklist for 1.75.12-alpha
 
-- [ ] Video editor: save, add a clip, add a picture, freeze and reverse still work
-- [ ] Audio editor: save M4A and WAV; save to a card and pull it: a message, no crash
-- [ ] Trim both ends of a clip and a title; also in a video under one second
-- [ ] Images to PDF with the name cleared: the file is visible
+- [x] Video editor: save, add a clip, add a picture, freeze and reverse still work
+- [x] Audio editor: save M4A and WAV; save to a card and pull it: a message, no crash
+- [x] Trim both ends of a clip and a title; also in a video under one second
+- [x] Images to PDF with the name cleared: the file is visible
 
 ## Phone checklist for 1.75.11-alpha
 
-- [ ] Apps: Save APK twice gives two files; share two apps at once and both arrive
-- [ ] Music: tap another song, then Next at once: it starts from the beginning
-- [ ] Video with a small .srt or .sub beside it still shows subtitles
+- [x] Apps: Save APK twice gives two files; share two apps at once and both arrive
+- [x] Music: tap another song, then Next at once: it starts from the beginning
+- [x] Video with a small .srt or .sub beside it still shows subtitles
 
 ## Phone checklist for 1.75.10-alpha
 
-- [ ] Show hidden files, open a hidden folder and search: results appear
-- [ ] Save a copy of a text file with no extension: no dot at the end of the name
-- [ ] Video: drag the seek bar, close the player, open another video and drag again
+- [x] Show hidden files, open a hidden folder and search: results appear
+- [x] Save a copy of a text file with no extension: no dot at the end of the name
+- [x] Video: drag the seek bar, close the player, open another video and drag again
 
 ## Phone checklist for 1.75.9-alpha
 
-- [ ] Home: Audio shows headphones, Downloads shows arrow-down-to-line
-- [ ] Unpack a ZIP holding A.txt and a.txt: both files appear
-- [ ] Remove picture details from a normal WebP still works
+- [x] Home: Audio shows headphones, Downloads shows arrow-down-to-line
+- [x] Unpack a ZIP holding A.txt and a.txt: both files appear
+- [x] Remove picture details from a normal WebP still works
 
 ## Phone checklist for 1.75.8-alpha
 
-- [ ] Home: Videos and Apps show the new icons in light, dark and black; USB drive icon on Home and Transfer
-- [ ] Open source licenses no longer lists the Android robot
-- [ ] Video and audio: percentage inside the pill at 0%, 100% and 200%; readable as yellow reaches the top; large system text
-- [ ] About: Permissions pill opens the page; Back returns to About; each Revoke or Allow opens Android and updates on return
-- [ ] Permissions page in one other language
+- [x] Home: Videos and Apps show the new icons in light, dark and black; USB drive icon on Home and Transfer
+- [x] Open source licenses no longer lists the Android robot
+- [x] Video and audio: percentage inside the pill at 0%, 100% and 200%; readable as yellow reaches the top; large system text
+- [x] About: Permissions pill opens the page; Back returns to About; each Revoke or Allow opens Android and updates on return
+- [x] Permissions page in one other language
 
 ## Phone checklist for 1.75.7-alpha
 
-- [ ] Home: Videos and Others icons match the rest in light, dark and black
-- [ ] About has no icon credit; Open source licenses still lists the Android robot
+- [x] Home: Videos and Others icons match the rest in light, dark and black
+- [x] About has no icon credit; Open source licenses still lists the Android robot
 
 ## Phone checklist for 1.75.6-alpha
 
-- [ ] Trash from the drawer opens at once, first time and again; closing while it loads keeps it closed
-- [ ] Home: the Apps icon matches the others in light, dark and black
+- [x] Trash from the drawer opens at once, first time and again; closing while it loads keeps it closed
+- [x] Home: the Apps icon matches the others in light, dark and black
 
 ## Phone checklist for 1.75.5-alpha
 
-- [ ] Full player: controls higher, cover larger and square, also while the queue opens and closes
-- [ ] Liked: unlike from the row menu, a selection and the player; the file leaves at once with a heart message
-- [ ] Playlists: the create button shows only the icon and still creates
+- [x] Full player: controls higher, cover larger and square, also while the queue opens and closes
+- [x] Liked: unlike from the row menu, a selection and the player; the file leaves at once with a heart message
+- [x] Playlists: the create button shows only the icon and still creates
 
 ## Phone checklist for 1.75.4-alpha
 
-- [ ] Home dial shows USED with Free first among the changing figures; Storage leads with free space
-- [ ] Haptics switch still remembered after restart
+- [x] Home dial shows USED with Free first among the changing figures; Storage leads with free space
+- [x] Haptics switch still remembered after restart
 
 ## Phone checklist for 1.75.3-alpha
 
-- [ ] Long-press in Audio, Videos, Downloads, search, Browse (list and grid), Apps, Trash, Vault: nothing moves
-- [ ] Haptics off: no buzz on long-press, drag, swipe clean-up or in dialogs; still off after restart
-- [ ] Cache: thumbnails still appear after restarting; Android storage settings show the cache staying near 200 MB or less
+- [x] Long-press in Audio, Videos, Downloads, search, Browse (list and grid), Apps, Trash, Vault: nothing moves
+- [x] Haptics off: no buzz on long-press, drag, swipe clean-up or in dialogs; still off after restart
+- [x] Cache: thumbnails still appear after restarting; Android storage settings show the cache staying near 200 MB or less
 
 ## Phone checklist for 1.75.2-alpha
 
-- [ ] Delete sheets: Cancel and Delete match; no black hole, also when emptying Trash
-- [ ] Messages show fitting icons; notifications show one progress bar
-- [ ] Home with and without a drive, also with large text
-- [ ] Storage headline; level pill; double tap in both players
-- [ ] Organise Downloads, Folder rules, Folder sizes, Hidden files, Remove details, in black and light
-- [ ] Bottom of Tags, Transfer, Swipe clean-up, Folder rules: with music card, bubble and nothing playing
+- [x] Delete sheets: Cancel and Delete match; no black hole, also when emptying Trash
+- [x] Messages show fitting icons; notifications show one progress bar
+- [x] Home with and without a drive, also with large text
+- [x] Storage headline; level pill; double tap in both players
+- [x] Organise Downloads, Folder rules, Folder sizes, Hidden files, Remove details, in black and light
+- [x] Bottom of Tags, Transfer, Swipe clean-up, Folder rules: with music card, bubble and nothing playing
 
 ## Phone checklist for 1.75.1-alpha
 
-- [ ] Tags, Trash, Transfer (with and without a drive), Make ZIP, password and opening a ZIP, in black and light
-- [ ] Delete: one tap on the red button; black hole; copy and move panel
-- [ ] Empty trash whirlpool
-- [ ] Notifications for copy, move, delete, ZIP, extract, export and transfer, collapsed and expanded
-- [ ] Tap songs many times, also after watching a video; open from the media card
-- [ ] Collapse and expand the music card after dragging it up
-- [ ] Swipe clean-up: speed, preview size, bottom button
-- [ ] Selected apps show a total with Usage access
+- [x] Tags, Trash, Transfer (with and without a drive), Make ZIP, password and opening a ZIP, in black and light
+- [x] Delete: one tap on the red button; black hole; copy and move panel
+- [x] Empty trash whirlpool
+- [x] Notifications for copy, move, delete, ZIP, extract, export and transfer, collapsed and expanded
+- [x] Tap songs many times, also after watching a video; open from the media card
+- [x] Collapse and expand the music card after dragging it up
+- [x] Swipe clean-up: speed, preview size, bottom button
+- [x] Selected apps show a total with Usage access
 
 ## Phone checklist for 1.75.0-alpha
 
-- [ ] `assembleRelease` finishes and `apksigner verify` accepts the APK
-- [ ] The release APK installs beside the debug one
-- [ ] Release build only (it is shrunk): PDF viewer and tools, video editor export, MP3 export, editor drafts reopen, drives on Home
+- [x] `assembleRelease` finishes and `apksigner verify` accepts the APK
+- [x] The release APK installs beside the debug one
+- [x] Release build only (it is shrunk): PDF viewer and tools, video editor export, MP3 export, editor drafts reopen, drives on Home
 
 ## Phone checklist for 1.74.0-beta
 

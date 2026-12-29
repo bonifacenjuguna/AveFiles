@@ -1,23 +1,24 @@
 # AveFiles Roadmap
 
-Current version: 1.75.13-alpha
+Current version: 1.75.14-alpha
 Last reviewed: 2026-12-29
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
-- [x] 1.75.13-alpha: deeper debug: paused delete, audio editor waveform, JPG transparency, lock and transfer fixes (not yet built)
-- [x] 1.75.12-alpha: editor crash fixes, PDF name (not yet built)
-- [x] 1.75.11-alpha: fixes from a code review: PNG, APK copies, skip position, large subtitles (not yet built)
-- [x] 1.75.10-alpha: hidden-folder search, copy names, seek-bar reader (not yet built)
-- [x] 1.75.9-alpha: Home icons, ZIP name case, damaged WebP (not yet built)
-- [x] 1.75.8-alpha: Lucide icons, level pill, Permissions page (not yet built)
-- [x] 1.75.7-alpha: new Videos and Others icons on Home, About credit removed (not yet built)
-- [x] 1.75.6-alpha: Trash opens at once, Android head for Apps on Home (not yet built)
-- [x] 1.75.5-alpha: player layout, Liked page removal, playlist create button (not yet built)
+- [x] 1.75.14-alpha: in-app changelog, tag badges, matching tag delete, app tap, HD previews (not yet built)
+- [x] 1.75.13-alpha: deeper debug: paused delete, audio editor waveform, JPG transparency, lock and transfer fixes (checked on phone)
+- [x] 1.75.12-alpha: editor crash fixes, PDF name (checked on phone)
+- [x] 1.75.11-alpha: fixes from a code review: PNG, APK copies, skip position, large subtitles (checked on phone)
+- [x] 1.75.10-alpha: hidden-folder search, copy names, seek-bar reader (checked on phone)
+- [x] 1.75.9-alpha: Home icons, ZIP name case, damaged WebP (checked on phone)
+- [x] 1.75.8-alpha: Lucide icons, level pill, Permissions page (checked on phone)
+- [x] 1.75.7-alpha: new Videos and Others icons on Home, About credit removed (checked on phone)
+- [x] 1.75.6-alpha: Trash opens at once, Android head for Apps on Home (checked on phone)
+- [x] 1.75.5-alpha: player layout, Liked page removal, playlist create button (checked on phone)
 - [x] 1.75.4-alpha: lint error fixed, Home and Storage figures restored
-- [x] 1.75.3-alpha: steady selection, haptics switch, free space on Home (not yet built)
-- [x] 1.75.2-alpha: equal delete buttons, message icons, system notifications, Home drive row, tool page redesigns, bottom gaps (not yet built)
-- [x] 1.75.1-alpha: page redesigns, one-tap delete, player and notification fixes (not yet built)
+- [x] 1.75.3-alpha: steady selection, haptics switch, free space on Home (checked on phone)
+- [x] 1.75.2-alpha: equal delete buttons, message icons, system notifications, Home drive row, tool page redesigns, bottom gaps (checked on phone)
+- [x] 1.75.1-alpha: page redesigns, one-tap delete, player and notification fixes (checked on phone)
 - [x] 1.75.0-alpha: release signing (tested by the owner)
 - [x] 1.74.0-beta: red hold-to-delete, access list, drag feel, credits (checked on phone)
 - [x] 1.73.6-beta: Home spacing and dock fix (checked on phone)
