@@ -9,6 +9,14 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.8-alpha
+
+- [ ] Home: Audio, Videos, Downloads and Apps show the new icons in light, dark and black; USB drive icon on Home and Transfer
+- [ ] Open source licenses no longer lists the Android robot
+- [ ] Video and audio: percentage inside the pill at 0%, 100% and 200%; readable as yellow reaches the top; large system text
+- [ ] About: Permissions pill opens the page; Back returns to About; each Revoke or Allow opens Android and updates on return
+- [ ] Permissions page in one other language
+
 ## Phone checklist for 1.75.7-alpha
 
 - [ ] Home: Videos and Others icons match the rest in light, dark and black

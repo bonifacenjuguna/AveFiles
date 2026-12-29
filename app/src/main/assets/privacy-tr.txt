@@ -25,7 +25,7 @@ AveFiles için Android yedeklemesi kapalıdır.
 Parmak izi veya yüz ile kilit açmayı Android yürütür. AveFiles parmak izinizi veya yüzünüzü asla almaz.
 
 ## Seçenekleriniz
-Erişimi “Hakkında ve gizlilik” bölümündeki “Verdiğiniz izinler” kısmından istediğiniz zaman açıp kapatabilirsiniz.
+Erişimi “Hakkında ve gizlilik” bölümündeki “İzinler” kısmından istediğiniz zaman açıp kapatabilirsiniz.
 Uygulamanın sakladıklarını kaldırmak için verilerini temizleyin veya AveFiles’ı kaldırın. Bu işlem kasayı da siler; önce dosyalarınızı dışarı taşıyın. Çöp klasörü dahil, depolamanızda zaten bulunan dosyalar kalır.
 
 ## Değişiklikler ve iletişim

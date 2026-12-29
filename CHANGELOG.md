@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.8-alpha]
+
+- Changed: new Lucide icons on Home for Audio, Videos, Downloads and Apps, and for USB drives.
+- Removed: the Android robot icon, its credit and its licence text.
+- Changed: the volume and light percentage sits inside the pill.
+- Added: a Permissions page, opened from a pill in About, listing every permission.
+- Not yet built or tested.
+
 ## [1.75.7-alpha]
 
 - Changed: new outline icons for Videos and Others on Home.

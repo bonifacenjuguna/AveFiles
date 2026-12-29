@@ -1518,5 +1518,17 @@
     <string name="m_157_system_settings">Системные настройки</string>
     <string name="haptics">Виброотклик</string>
     <string name="removed_from_liked">Удалено из понравившихся</string>
-    <string name="lic_android_robot">Значок приложений</string>
+    <string name="perm_title">Разрешения</string>
+    <string name="perm_always">Выдаются при установке</string>
+    <string name="perm_background">Работа в фоне</string>
+    <string name="perm_background_body">Музыка продолжает играть, копирование и экспорт не прерываются.</string>
+    <string name="perm_awake">Не засыпать</string>
+    <string name="perm_awake_body">Долгое копирование продолжается при выключенном экране.</string>
+    <string name="perm_apps">Список приложений</string>
+    <string name="perm_apps_body">Показывает ваши приложения на странице приложений.</string>
+    <string name="perm_uninstall">Удаление приложений</string>
+    <string name="perm_uninstall_body">Просит Android удалить приложение. Вы подтверждаете каждый раз.</string>
+    <string name="perm_fingerprint">Отпечаток пальца</string>
+    <string name="perm_fingerprint_body">Разблокирует AveFiles по отпечатку пальца.</string>
+    <string name="perm_always_note">Android выдаёт их при установке и не даёт переключателя для отключения. Они исчезают после удаления AveFiles.</string>
 </resources>

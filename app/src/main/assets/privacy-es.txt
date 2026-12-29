@@ -25,7 +25,7 @@ Ni internet, cámara, micrófono, ubicación o contactos. Sin anuncios, analíti
 El desbloqueo con huella o rostro lo gestiona Android. AveFiles nunca recibe tu huella ni tu rostro.
 
 ## Tus opciones
-Activa o desactiva el acceso cuando quieras en Acerca de, en el apartado Tus permisos.
+Activa o desactiva el acceso cuando quieras en Acerca de, en el apartado Permisos.
 Borra los datos de la app o desinstala AveFiles para quitar lo que guardó. Esto también elimina la caja fuerte, así que saca antes tus archivos. Los que ya están en tu almacenamiento, incluida la carpeta de la papelera, se quedan.
 
 ## Cambios y contacto

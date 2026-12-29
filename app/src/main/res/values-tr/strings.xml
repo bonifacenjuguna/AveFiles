@@ -1467,5 +1467,17 @@
     <string name="m_157_system_settings">Sistem ayarları</string>
     <string name="haptics">Dokunsal geri bildirim</string>
     <string name="removed_from_liked">Beğenilenlerden kaldırıldı</string>
-    <string name="lic_android_robot">Uygulamalar simgesi</string>
+    <string name="perm_title">İzinler</string>
+    <string name="perm_always">Yüklemede verilenler</string>
+    <string name="perm_background">Arka planda çalışma</string>
+    <string name="perm_background_body">Müziğin çalmasını, kopyalama ve dışa aktarmanın sürmesini sağlar.</string>
+    <string name="perm_awake">Uyanık tutma</string>
+    <string name="perm_awake_body">Uzun bir kopyalamanın ekran kapalıyken sürmesini sağlar.</string>
+    <string name="perm_apps">Yüklü uygulamaları görme</string>
+    <string name="perm_apps_body">Uygulamalarınızı Uygulamalar sayfasında listeler.</string>
+    <string name="perm_uninstall">Uygulama kaldırma</string>
+    <string name="perm_uninstall_body">Android’den bir uygulamayı kaldırmasını ister. Her seferinde siz onaylarsınız.</string>
+    <string name="perm_fingerprint">Parmak izi</string>
+    <string name="perm_fingerprint_body">AveFiles kilidini parmak izinizle açar.</string>
+    <string name="perm_always_note">Android bunları yükleme sırasında verir ve kapatmak için bir anahtar sunmaz. AveFiles kaldırılınca silinirler.</string>
 </resources>

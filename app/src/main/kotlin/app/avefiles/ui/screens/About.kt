@@ -81,7 +81,7 @@ internal fun About(close: () -> Unit) {
                 }
                 PolicyLink()
                 // After Privacy, so it is read before anything is allowed or revoked.
-                AccessSwitches()
+                PermissionsLink()
             }
         }
     }
@@ -140,6 +140,52 @@ private fun AccessSwitches() {
             }
         }
         Text(stringResource(R.string.ui_these_open_androids_settings_android_may), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+    }
+}
+
+/** A pill that opens every permission on a page of its own. */
+@Composable
+private fun PermissionsLink() {
+    var open by remember { mutableStateOf(false) }
+    Text(
+        stringResource(R.string.perm_title),
+        Modifier.fillMaxWidth().padding(start = 24.dp, end = 24.dp, bottom = 32.dp).clip(CircleShape)
+            .border(1.5.dp, MaterialTheme.colorScheme.outline, CircleShape).clickable { open = true }.padding(vertical = 14.dp),
+        style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold,
+        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+    )
+    if (open) Dialog({ open = false }, DialogProperties(usePlatformDefaultWidth = false)) {
+        Surface(Modifier.fillMaxSize()) {
+            Column(Modifier.safeDrawingPadding().verticalScroll(rememberScrollState())) {
+                WordButton({ open = false }, Glyphs.Back, stringResource(R.string.s_0_back))
+                Text(stringResource(R.string.perm_title), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall)
+                AccessSwitches()
+                InstallPermissions()
+            }
+        }
+    }
+}
+
+/** The rest of the manifest: granted on install, with no switch to take back. Keep in step with it. */
+@Composable
+private fun InstallPermissions() {
+    val colors = MaterialTheme.colorScheme
+    Column(Modifier.padding(start = 24.dp, end = 24.dp, bottom = 32.dp)) {
+        Text(stringResource(R.string.perm_always), style = MaterialTheme.typography.titleSmall, color = colors.onSurfaceVariant)
+        listOf(
+            R.string.perm_background to R.string.perm_background_body,
+            R.string.perm_awake to R.string.perm_awake_body,
+            R.string.perm_apps to R.string.perm_apps_body,
+            R.string.perm_uninstall to R.string.perm_uninstall_body,
+            R.string.perm_fingerprint to R.string.perm_fingerprint_body,
+        ).forEachIndexed { i, (name, body) ->
+            if (i > 0) HorizontalDivider(color = colors.outlineVariant)
+            Column(Modifier.padding(vertical = 14.dp)) {
+                Text(stringResource(name), style = MaterialTheme.typography.titleSmall)
+                Text(stringResource(body), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+            }
+        }
+        Text(stringResource(R.string.perm_always_note), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
     }
 }
 

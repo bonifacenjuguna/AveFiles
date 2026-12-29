@@ -1464,5 +1464,17 @@
     <string name="m_157_system_settings">Setelan sistem</string>
     <string name="haptics">Getaran</string>
     <string name="removed_from_liked">Dihapus dari Disukai</string>
-    <string name="lic_android_robot">Ikon Aplikasi</string>
+    <string name="perm_title">Izin</string>
+    <string name="perm_always">Diberikan saat pemasangan</string>
+    <string name="perm_background">Kerja di latar belakang</string>
+    <string name="perm_background_body">Menjaga musik tetap diputar serta penyalinan dan ekspor tetap berjalan.</string>
+    <string name="perm_awake">Tetap terjaga</string>
+    <string name="perm_awake_body">Membuat penyalinan panjang berlanjut saat layar mati.</string>
+    <string name="perm_apps">Melihat aplikasi terpasang</string>
+    <string name="perm_apps_body">Menampilkan aplikasi Anda di halaman Aplikasi.</string>
+    <string name="perm_uninstall">Menghapus aplikasi</string>
+    <string name="perm_uninstall_body">Meminta Android menghapus aplikasi. Anda mengonfirmasi setiap kali.</string>
+    <string name="perm_fingerprint">Sidik jari</string>
+    <string name="perm_fingerprint_body">Membuka kunci AveFiles dengan sidik jari Anda.</string>
+    <string name="perm_always_note">Android memberikan izin ini saat pemasangan dan tidak menyediakan sakelar untuk mematikannya. Mencopot AveFiles akan menghapusnya.</string>
 </resources>

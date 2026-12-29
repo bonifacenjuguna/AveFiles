@@ -122,11 +122,12 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                                 .padding(start = 18.dp, end = 8.dp),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            if (c == Category.APPS) Icon(androidx.compose.ui.res.painterResource(app.avefiles.R.drawable.ic_apps_android), null, Modifier.size(24.dp), tint = colors.primary)
-                            else Icon(
+                            Icon(
                                 when (c) {
-                                    Category.DOWNLOADS -> Glyphs.Download
-                                    Category.VIDEOS -> Glyphs.Clapper
+                                    Category.AUDIO -> Glyphs.Music2
+                                    Category.VIDEOS -> Glyphs.Video
+                                    Category.DOWNLOADS -> Glyphs.FolderDown
+                                    Category.APPS -> Glyphs.Blocks
                                     Category.OTHERS -> Glyphs.Layers
                                     else -> Glyphs.of(c.kind)
                                 },

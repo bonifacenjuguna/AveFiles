@@ -11,8 +11,6 @@ import androidx.compose.runtime.getValue
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.Motion
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.graphics.Shadow
 import kotlin.math.roundToInt
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectDragGestures
@@ -27,6 +25,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
 import kotlin.math.abs
 
@@ -83,21 +82,19 @@ fun LevelPill(visible: Boolean, level: Float, most: Float, light: Boolean, modif
         val color by animateColorAsState(
             if (light) BrightnessYellow else if (boosted) BoostGreen else VolumeBlue, Motion.quick(), label = "colour",
         )
-        // A fixed width, so the pill stays put while the reading grows from 9% to 200%.
-        Column(Modifier.width(88.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(8.dp)) {
+        // The same dark track over video and artwork, in every theme.
+        Box(Modifier.size(46.dp, 170.dp).clip(RoundedCornerShape(23.dp)).background(Color.Black.copy(alpha = 0.45f)), Alignment.BottomCenter) {
+            Box(Modifier.fillMaxWidth().fillMaxHeight(fraction).background(color))
+            // Inside the pill, and coloured like the icon: dark once the yellow reaches it.
+            // Sized in dp, so large system text cannot push it out of the pill.
+            val size = with(LocalDensity.current) { 12.dp.toSp() }
             Text(
-                app.avefiles.Words.percent(percent), color = Color.White, maxLines = 1, softWrap = false,
-                style = MaterialTheme.typography.titleLarge.copy(
-                    fontWeight = FontWeight.Black, fontStyle = FontStyle.Italic, fontFeatureSettings = "tnum",
-                    shadow = Shadow(if (boosted) BoostGreen else Color.Black, blurRadius = 16f),
-                ),
+                app.avefiles.Words.percent(percent), Modifier.align(Alignment.TopCenter).padding(top = 14.dp),
+                color = if (light && fraction > 0.88f) Color.Black else Color.White, maxLines = 1, softWrap = false,
+                style = MaterialTheme.typography.labelMedium.copy(fontSize = size, fontWeight = FontWeight.Black, fontFeatureSettings = "tnum"),
             )
-            // The same dark track over video and artwork, in every theme.
-            Box(Modifier.size(46.dp, 170.dp).clip(RoundedCornerShape(23.dp)).background(Color.Black.copy(alpha = 0.45f)), Alignment.BottomCenter) {
-                Box(Modifier.fillMaxWidth().fillMaxHeight(fraction).background(color))
-                Crossfade(light, Modifier.padding(bottom = 14.dp), Motion.fade(), label = "icon") { sun ->
-                    Icon(if (sun) Glyphs.Sun else Glyphs.Volume, null, Modifier.size(24.dp), tint = if (sun && fraction > 0.2f) Color.Black else Color.White)
-                }
+            Crossfade(light, Modifier.padding(bottom = 14.dp), Motion.fade(), label = "icon") { sun ->
+                Icon(if (sun) Glyphs.Sun else Glyphs.Volume, null, Modifier.size(24.dp), tint = if (sun && fraction > 0.2f) Color.Black else Color.White)
             }
         }
     }

@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.75.7-alpha.
-1.75.7-alpha is delivered and not yet built: first fix any CI or assembleRelease errors, then work through its phone checklist in docs/QUALITY.md.
+Read docs/HANDOFF.md first. Current version: 1.75.8-alpha.
+1.75.8-alpha is delivered and not yet built: first fix any CI or assembleRelease errors, then work through its phone checklist in docs/QUALITY.md.
 Versions carry -beta unless the owner names another suffix (1.75.x is -alpha).
 Then, only when the owner says go: backup and restore, then storage history.
 Older open items: password ZIP from the three-dots menu, delete-rule confirmation.

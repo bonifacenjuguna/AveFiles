@@ -25,7 +25,7 @@ Tanpa internet, kamera, mikrofon, lokasi, atau kontak. Tanpa iklan, analitik, at
 Buka kunci dengan sidik jari atau wajah ditangani oleh Android. AveFiles tidak pernah menerima sidik jari atau wajah Anda.
 
 ## Pilihan Anda
-Aktifkan atau nonaktifkan akses kapan saja di Tentang dan privasi, pada bagian Akses Anda.
+Aktifkan atau nonaktifkan akses kapan saja di Tentang dan privasi, pada bagian Izin.
 Hapus data aplikasi atau copot AveFiles untuk menghapus yang disimpannya. Ini juga menghapus brankas, jadi keluarkan file Anda lebih dulu. File yang sudah ada di penyimpanan Anda, termasuk folder Sampah, tetap ada.
 
 ## Perubahan dan kontak

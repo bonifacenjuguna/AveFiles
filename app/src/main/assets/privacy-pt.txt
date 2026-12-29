@@ -25,7 +25,7 @@ Nada de internet, câmera, microfone, localização ou contatos. Sem anúncios, 
 O desbloqueio por impressão digital ou rosto é feito pelo Android. O AveFiles nunca recebe sua impressão digital nem seu rosto.
 
 ## Suas escolhas
-Ative ou desative o acesso quando quiser em Sobre, na seção Seu acesso.
+Ative ou desative o acesso quando quiser em Sobre, na seção Permissões.
 Limpe os dados do app ou desinstale o AveFiles para remover o que ele salvou. Isso também exclui o cofre, então tire seus arquivos dele antes. Os arquivos que já estão no seu armazenamento, incluindo a pasta da lixeira, permanecem.
 
 ## Alterações e contato

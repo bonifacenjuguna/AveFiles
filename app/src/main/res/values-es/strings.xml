@@ -1498,5 +1498,17 @@
     <string name="m_157_system_settings">Ajustes del sistema</string>
     <string name="haptics">Vibración</string>
     <string name="removed_from_liked">Se quitó de Me gusta</string>
-    <string name="lic_android_robot">Icono de Aplicaciones</string>
+    <string name="perm_title">Permisos</string>
+    <string name="perm_always">Concedidos al instalar</string>
+    <string name="perm_background">Trabajo en segundo plano</string>
+    <string name="perm_background_body">Mantiene la música sonando y las copias y exportaciones en marcha.</string>
+    <string name="perm_awake">Mantener activo</string>
+    <string name="perm_awake_body">Permite que una copia larga siga con la pantalla apagada.</string>
+    <string name="perm_apps">Ver apps instaladas</string>
+    <string name="perm_apps_body">Muestra tus apps en la página Apps.</string>
+    <string name="perm_uninstall">Desinstalar apps</string>
+    <string name="perm_uninstall_body">Pide a Android que quite una app. Tú confirmas cada vez.</string>
+    <string name="perm_fingerprint">Huella</string>
+    <string name="perm_fingerprint_body">Desbloquea AveFiles con tu huella.</string>
+    <string name="perm_always_note">Android los concede al instalar y no ofrece un interruptor para desactivarlos. Se quitan al desinstalar AveFiles.</string>
 </resources>

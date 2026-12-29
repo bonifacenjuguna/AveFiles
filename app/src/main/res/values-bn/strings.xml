@@ -1467,5 +1467,17 @@
     <string name="m_157_system_settings">সিস্টেম সেটিংস</string>
     <string name="haptics">হ্যাপটিক্স</string>
     <string name="removed_from_liked">পছন্দের তালিকা থেকে সরানো হয়েছে</string>
-    <string name="lic_android_robot">অ্যাপস আইকন</string>
+    <string name="perm_title">অনুমতি</string>
+    <string name="perm_always">ইনস্টলের সময় দেওয়া</string>
+    <string name="perm_background">পটভূমিতে কাজ</string>
+    <string name="perm_background_body">গান চলতে থাকে, কপি ও এক্সপোর্ট চালু থাকে।</string>
+    <string name="perm_awake">সজাগ রাখা</string>
+    <string name="perm_awake_body">স্ক্রিন বন্ধ থাকলেও দীর্ঘ কপি চলতে থাকে।</string>
+    <string name="perm_apps">ইনস্টল করা অ্যাপ দেখা</string>
+    <string name="perm_apps_body">অ্যাপস পাতায় আপনার অ্যাপগুলো দেখায়।</string>
+    <string name="perm_uninstall">অ্যাপ আনইনস্টল</string>
+    <string name="perm_uninstall_body">Android-কে অ্যাপ সরাতে বলে। প্রতিবার আপনি নিশ্চিত করেন।</string>
+    <string name="perm_fingerprint">আঙুলের ছাপ</string>
+    <string name="perm_fingerprint_body">আপনার আঙুলের ছাপ দিয়ে AveFiles আনলক করে।</string>
+    <string name="perm_always_note">Android ইনস্টলের সময় এগুলো দেয় এবং বন্ধ করার কোনো সুইচ নেই। AveFiles আনইনস্টল করলে এগুলো সরে যায়।</string>
 </resources>

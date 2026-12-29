@@ -1478,5 +1478,17 @@
     <string name="m_157_system_settings">सिस्टम सेटिंग</string>
     <string name="haptics">हैप्टिक्स</string>
     <string name="removed_from_liked">पसंद से हटाया गया</string>
-    <string name="lic_android_robot">ऐप्स का आइकन</string>
+    <string name="perm_title">अनुमतियाँ</string>
+    <string name="perm_always">इंस्टॉल के समय दी गईं</string>
+    <string name="perm_background">बैकग्राउंड में काम</string>
+    <string name="perm_background_body">संगीत चलता रहता है और कॉपी व एक्सपोर्ट जारी रहते हैं।</string>
+    <string name="perm_awake">जगाए रखना</string>
+    <string name="perm_awake_body">स्क्रीन बंद होने पर भी लंबी कॉपी चलती रहती है।</string>
+    <string name="perm_apps">इंस्टॉल किए ऐप देखना</string>
+    <string name="perm_apps_body">ऐप्स पेज पर आपके ऐप दिखाता है।</string>
+    <string name="perm_uninstall">ऐप अनइंस्टॉल करना</string>
+    <string name="perm_uninstall_body">Android से ऐप हटाने को कहता है। हर बार आप पुष्टि करते हैं।</string>
+    <string name="perm_fingerprint">फ़िंगरप्रिंट</string>
+    <string name="perm_fingerprint_body">आपके फ़िंगरप्रिंट से AveFiles खोलता है।</string>
+    <string name="perm_always_note">Android ये अनुमतियाँ इंस्टॉल के समय देता है और इन्हें बंद करने का कोई स्विच नहीं होता। AveFiles अनइंस्टॉल करने पर ये हट जाती हैं।</string>
 </resources>

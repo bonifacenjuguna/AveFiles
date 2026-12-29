@@ -1468,5 +1468,17 @@
     <string name="m_157_system_settings">System settings</string>
     <string name="haptics">Haptics</string>
     <string name="removed_from_liked">Removed from Liked</string>
-    <string name="lic_android_robot">Icon for Apps</string>
+    <string name="perm_title">Permissions</string>
+    <string name="perm_always">Granted at install</string>
+    <string name="perm_background">Background work</string>
+    <string name="perm_background_body">Keeps music playing, and copies and exports running.</string>
+    <string name="perm_awake">Keep awake</string>
+    <string name="perm_awake_body">Lets a long copy carry on with the screen off.</string>
+    <string name="perm_apps">See installed apps</string>
+    <string name="perm_apps_body">Lists your apps on the Apps page.</string>
+    <string name="perm_uninstall">Uninstalling apps</string>
+    <string name="perm_uninstall_body">Asks Android to remove an app. You confirm each time.</string>
+    <string name="perm_fingerprint">Fingerprint</string>
+    <string name="perm_fingerprint_body">Unlocks AveFiles with your fingerprint.</string>
+    <string name="perm_always_note">Android grants these on installation and gives no switch to turn them off. Uninstalling AveFiles removes them.</string>
 </resources>

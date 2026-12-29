@@ -1447,5 +1447,17 @@
     <string name="m_157_system_settings">系统设置</string>
     <string name="haptics">触感反馈</string>
     <string name="removed_from_liked">已从喜欢中移除</string>
-    <string name="lic_android_robot">应用图标</string>
+    <string name="perm_title">权限</string>
+    <string name="perm_always">安装时授予</string>
+    <string name="perm_background">后台运行</string>
+    <string name="perm_background_body">让音乐持续播放，复制和导出继续进行。</string>
+    <string name="perm_awake">保持唤醒</string>
+    <string name="perm_awake_body">熄屏时长时间复制仍可继续。</string>
+    <string name="perm_apps">查看已安装应用</string>
+    <string name="perm_apps_body">在应用页面列出您的应用。</string>
+    <string name="perm_uninstall">卸载应用</string>
+    <string name="perm_uninstall_body">请求 Android 移除应用，每次都需您确认。</string>
+    <string name="perm_fingerprint">指纹</string>
+    <string name="perm_fingerprint_body">用指纹解锁 AveFiles。</string>
+    <string name="perm_always_note">这些权限在安装时由 Android 授予，没有关闭开关。卸载 AveFiles 后即移除。</string>
 </resources>

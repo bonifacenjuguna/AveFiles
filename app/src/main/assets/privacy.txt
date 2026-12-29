@@ -23,7 +23,7 @@ No internet, camera, microphone, location or contacts. No ads, analytics or trac
 Fingerprint or face unlock is handled by Android. AveFiles never receives your fingerprint or face.
 
 ## Your choices
-Turn access on or off at any time in About, under Your access.
+Turn access on or off at any time in About, under Permissions.
 Clear the app’s data or uninstall AveFiles to remove what it saved. This also deletes the vault, so move your files out first. Files already on your storage, including the trash folder, stay.
 
 ## Changes and contact
