@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.10-alpha
+
+- [ ] Show hidden files, open a hidden folder and search: results appear
+- [ ] Save a copy of a text file with no extension: no dot at the end of the name
+- [ ] Video: drag the seek bar, close the player, open another video and drag again
+
 ## Phone checklist for 1.75.9-alpha
 
 - [ ] Home: Audio shows headphones, Downloads shows arrow-down-to-line
