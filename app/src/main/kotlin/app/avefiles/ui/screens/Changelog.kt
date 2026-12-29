@@ -1,5 +1,17 @@
 package app.avefiles.ui.screens
 
+import androidx.activity.compose.BackHandler
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.input.ImeAction
+import app.avefiles.core.Fuzzy
+import app.avefiles.ui.autoFocus
+import kotlinx.coroutines.launch
 import androidx.compose.animation.animateContentSize
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
@@ -12,6 +24,8 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.graphics.Color
+import androidx.compose.foundation.lazy.LazyListState
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.unit.IntOffset
 import app.avefiles.ui.fastScroll
@@ -74,47 +88,133 @@ private fun parse(lines: List<String>): List<Release> {
     return releases
 }
 
+/** A release as listed. While searching, [hits] are the lines that matched. */
+private class Found(val release: Release, val hits: List<Change>)
+
+/** Every word must be found in the version, the day or a line of the release. */
+private fun search(releases: List<Release>, days: Map<LocalDate, String>, words: List<String>): List<Found> = releases.mapNotNull { r ->
+    val day = r.date?.let { days[it] }.orEmpty()
+    val all = words.all { typed ->
+        val word = typed.removePrefix("v").ifEmpty { typed }
+        Fuzzy.ranges(word, r.version).isNotEmpty() || Fuzzy.ranges(typed, day).isNotEmpty() ||
+            // "1754" for 1.75.4.
+            (word.length >= 3 && word.all { it.isDigit() } && word in r.version.substringBefore('-').replace(".", "")) ||
+            r.changes.any { Fuzzy.ranges(typed, it.text).isNotEmpty() }
+    }
+    if (!all) null else Found(r, r.changes.filter { c -> words.any { Fuzzy.ranges(it, c.text).isNotEmpty() } })
+}
+
 /**
  * A ledger of releases: the day stands in the margin and stays while its releases pass,
- * the versions run beside it. Only the newest starts open; a tap opens or closes any other.
+ * the versions run beside it, and an open release uses the whole width under them.
  */
 @Composable
 internal fun Changelog(close: () -> Unit) {
     val context = LocalContext.current
     val releases = remember { parse(context.assets.open("changelog.md").bufferedReader().use { it.readLines() }) }
     var opened by remember { mutableStateOf(setOfNotNull(releases.firstOrNull()?.version)) }
-    val list = rememberLazyListState()
-    val top by remember { derivedStateOf { list.firstVisibleItemIndex } }
-    var marginHeight by remember { mutableIntStateOf(0) }
-    fun startsDay(i: Int) = i == 0 || releases[i].date != releases[i - 1].date
+    var query by remember { mutableStateOf<String?>(null) }
+    val words = Fuzzy.tokens(query.orEmpty())
+    // Days can be searched by number, short month or full month.
+    val days = remember {
+        val long = DateTimeFormatter.ofPattern("d MMM MMMM yyyy", Words.locale())
+        releases.mapNotNull { it.date }.distinct().associateWith { long.format(it) }
+    }
+    val shown = remember(words) { if (words.isEmpty()) releases.map { Found(it, emptyList()) } else search(releases, days, words) }
+    // Results have their own place, so closing the search returns to where the reader was.
+    val browse = rememberLazyListState()
+    val results = rememberLazyListState()
+    val list = if (words.isEmpty()) browse else results
+    LaunchedEffect(words) { results.scrollToItem(0) }
+    fun startsDay(i: Int) = i == 0 || shown[i].release.date != shown[i - 1].release.date
+    fun closeSearch() { query = null }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
+            BackHandler(enabled = query != null) { closeSearch() }
             Column(Modifier.safeDrawingPadding()) {
                 WordButton(close, Glyphs.Back, stringResource(R.string.s_0_back))
-                Text(stringResource(R.string.cl_title), Modifier.padding(start = 24.dp, end = 24.dp, bottom = 12.dp), style = MaterialTheme.typography.headlineMedium)
+                SearchTitle(query, { query = it }, ::closeSearch)
                 HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
-                Box(Modifier.fillMaxSize().clipToBounds()) {
-                    LazyColumn(Modifier.fillMaxSize().fastScroll(list), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
-                        itemsIndexed(releases, key = { _, r -> r.version }) { i, release ->
-                            if (i > 0 && startsDay(i)) HorizontalDivider(Modifier.padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.outlineVariant)
-                            ReleaseRow(
-                                release, newest = i == 0, open = release.version in opened,
-                                // The pinned copy stands in for the day at the top.
-                                dayStart = startsDay(i), showDay = i > top, latest = releases.first().date,
-                            ) { opened = if (release.version in opened) opened - release.version else opened + release.version }
-                        }
-                    }
-                    releases.getOrNull(top)?.date?.let { date ->
-                        DayMark(
-                            date, releases.first().date,
-                            // The next day pushes this one out as it arrives.
-                            Modifier.offset {
-                                val next = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index > top && startsDay(it.index) }
-                                IntOffset(0, if (next == null) 0 else minOf(0, next.offset - marginHeight))
-                            }.onSizeChanged { marginHeight = it.height }.padding(start = 24.dp, top = ROW_TOP),
-                        )
-                    }
+                if (shown.isEmpty()) Text(
+                    stringResource(R.string.ui_nothing_found), Modifier.padding(24.dp),
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                )
+                else Ledger(shown, list, words, opened, releases.first().date, ::startsDay) { version ->
+                    opened = if (version in opened) opened - version else opened + version
                 }
+            }
+        }
+    }
+}
+
+/** The page name with a search button, which turns into a search pill. */
+@Composable
+private fun SearchTitle(query: String?, type: (String) -> Unit, close: () -> Unit) {
+    val focus = LocalFocusManager.current
+    Row(
+        Modifier.fillMaxWidth().heightIn(min = 68.dp).padding(start = 24.dp, end = 12.dp, bottom = 8.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        if (query == null) {
+            Text(stringResource(R.string.cl_title), Modifier.weight(1f), style = MaterialTheme.typography.headlineMedium)
+            WordButton({ type("") }, Glyphs.Search, stringResource(R.string.find), words = false)
+        } else OutlinedTextField(
+            query, type, Modifier.weight(1f).padding(end = 12.dp).autoFocus(), singleLine = true, shape = CircleShape,
+            placeholder = { Text(stringResource(R.string.find)) },
+            leadingIcon = { Icon(Glyphs.Search, null, Modifier.size(20.dp)) },
+            trailingIcon = { IconButton(close) { Icon(Glyphs.Close, stringResource(R.string.close), Modifier.size(20.dp)) } },
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+            keyboardActions = KeyboardActions(onSearch = { focus.clearFocus() }),
+        )
+    }
+}
+
+@Composable
+private fun Ledger(
+    shown: List<Found>, list: LazyListState, words: List<String>, opened: Set<String>, latest: LocalDate?,
+    startsDay: (Int) -> Boolean, toggle: (String) -> Unit,
+) {
+    val top by remember(list) { derivedStateOf { list.firstVisibleItemIndex } }
+    val header = with(LocalDensity.current) { HEADER.roundToPx() }
+    // True once the top release's own version line has gone and only its notes are left.
+    val deep by remember(list) { derivedStateOf { list.firstVisibleItemScrollOffset > header } }
+    var marginHeight by remember { mutableIntStateOf(0) }
+    val scope = rememberCoroutineScope()
+    fun isOpen(found: Found) = found.release.version in opened || found.hits.isNotEmpty()
+    // The index can be one step behind while the results change.
+    val first = shown.getOrNull(top) ?: shown.last()
+    Box(Modifier.fillMaxSize().clipToBounds()) {
+        LazyColumn(Modifier.fillMaxSize().fastScroll(list), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
+            itemsIndexed(shown, key = { _, f -> f.release.version }) { i, found ->
+                if (i > 0 && startsDay(i)) HorizontalDivider(Modifier.padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                val full = found.release.version in opened
+                ReleaseRow(
+                    found.release, newest = words.isEmpty() && i == 0, open = full,
+                    lines = if (full) found.release.changes else found.hits, words = words,
+                    // The pinned copy stands in for the day at the top, unless that release is open.
+                    dayStart = startsDay(i), showDay = i > top || isOpen(found), latest = latest,
+                ) { toggle(found.release.version) }
+            }
+        }
+        val date = first.release.date
+        if (date != null && !isOpen(first)) DayMark(
+            date, latest,
+            // The next day, or the next open release's notes, push the day out of the way.
+            Modifier.offset {
+                val next = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index > top && it.index < shown.size && (startsDay(it.index) || isOpen(shown[it.index])) }
+                val edge = next?.let { it.offset + if (startsDay(it.index)) 0 else header }
+                IntOffset(0, if (edge == null) 0 else minOf(0, edge - marginHeight))
+            }.onSizeChanged { marginHeight = it.height }.padding(start = 24.dp, top = ROW_TOP),
+        )
+        // Deep inside long notes, a slim line says whose they are. A tap returns to the top of them.
+        if (isOpen(first) && deep) Surface(Modifier.fillMaxWidth().clickable { scope.launch { list.animateScrollToItem(top) } }) {
+            Column {
+                Row(Modifier.padding(horizontal = 24.dp, vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Text(first.release.version, Modifier.weight(1f), style = MaterialTheme.typography.titleSmall, fontWeight = FontWeight.Bold)
+                    val brief = remember { DateTimeFormatter.ofPattern("d MMM", Words.locale()) }
+                    Text(date?.let(brief::format).orEmpty(), style = MaterialTheme.typography.labelMedium, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                }
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
             }
         }
     }
@@ -122,6 +222,8 @@ internal fun Changelog(close: () -> Unit) {
 
 private val ROW_TOP = 16.dp
 private val MARGIN = 56.dp
+// How tall a release is when closed.
+private val HEADER = 64.dp
 
 /** The day, large, with its month under it, and the year once it differs from the newest. */
 @Composable
@@ -136,17 +238,24 @@ private fun DayMark(date: LocalDate, latest: LocalDate?, modifier: Modifier) {
 }
 
 @Composable
-private fun ReleaseRow(release: Release, newest: Boolean, open: Boolean, dayStart: Boolean, showDay: Boolean, latest: LocalDate?, toggle: () -> Unit) {
+private fun ReleaseRow(
+    release: Release, newest: Boolean, open: Boolean, lines: List<Change>, words: List<String>,
+    dayStart: Boolean, showDay: Boolean, latest: LocalDate?, toggle: () -> Unit,
+) {
     val colors = MaterialTheme.colorScheme
     val number = release.version.substringBefore('-')
     val stage = release.version.substringAfter('-', "")
-    Row(Modifier.fillMaxWidth().clickable(onClick = toggle).padding(start = 24.dp, end = 32.dp, top = ROW_TOP, bottom = ROW_TOP)) {
-        // Hidden rather than removed, so a screen reader still hears each day.
-        val date = release.date
-        if (date != null && dayStart) DayMark(date, latest, Modifier.alpha(if (showDay) 1f else 0f))
-        else Spacer(Modifier.width(MARGIN))
-        Column(Modifier.weight(1f).padding(start = 12.dp).animateContentSize(Motion.smooth())) {
-            Row {
+    Column(
+        Modifier.fillMaxWidth().clickable(onClick = toggle).animateContentSize(Motion.smooth())
+            // The extra room on the right is the scroll handle's.
+            .padding(start = 24.dp, end = 32.dp, top = ROW_TOP, bottom = ROW_TOP),
+    ) {
+        Row {
+            // Hidden rather than removed, so the row keeps its height and is still read out.
+            val date = release.date
+            if (date != null && dayStart) DayMark(date, latest, Modifier.alpha(if (showDay) 1f else 0f))
+            else Spacer(Modifier.width(MARGIN))
+            Row(Modifier.padding(start = 12.dp)) {
                 Text(
                     number, Modifier.alignByBaseline(),
                     style = if (newest) MaterialTheme.typography.displaySmall else MaterialTheme.typography.titleLarge,
@@ -157,25 +266,32 @@ private fun ReleaseRow(release: Release, newest: Boolean, open: Boolean, dayStar
                     style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant,
                 )
             }
-            if (open) {
-                release.changes.groupBy { it.kind }.toSortedMap().forEach { (kind, changes) ->
-                    val (icon, name) = when (kind) {
-                        ChangeKind.ADDED -> Glyphs.Plus to R.string.cl_added
-                        ChangeKind.CHANGED -> Glyphs.Edit to R.string.cl_changed
-                        ChangeKind.FIXED -> Glyphs.Check to R.string.cl_fixed
-                        ChangeKind.REMOVED -> Glyphs.Trash to R.string.cl_removed
-                    }
-                    Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
-                        Icon(icon, null, Modifier.size(16.dp), tint = colors.primary)
-                        Text(stringResource(name), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleSmall, color = colors.primary)
-                    }
-                    changes.forEach { Text(it.text, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium) }
-                }
-                if (release.tested) Text(
-                    stringResource(R.string.cl_tested), Modifier.padding(top = 18.dp),
-                    style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant,
-                )
-            }
         }
+        // Notes start at the left edge and run the whole width.
+        lines.groupBy { it.kind }.toSortedMap().forEach { (kind, changes) ->
+            val (icon, name) = when (kind) {
+                ChangeKind.ADDED -> Glyphs.Plus to R.string.cl_added
+                ChangeKind.CHANGED -> Glyphs.Edit to R.string.cl_changed
+                ChangeKind.FIXED -> Glyphs.Check to R.string.cl_fixed
+                ChangeKind.REMOVED -> Glyphs.Trash to R.string.cl_removed
+            }
+            Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                Icon(icon, null, Modifier.size(16.dp), tint = colors.primary)
+                Text(stringResource(name), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleSmall, color = colors.primary)
+            }
+            changes.forEach { Text(marked(it.text, words, colors.primary), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium) }
+        }
+        if (open && release.tested) Text(
+            stringResource(R.string.cl_tested), Modifier.padding(top = 18.dp),
+            style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant,
+        )
+    }
+}
+
+/** The searched words stand out in the line. */
+private fun marked(text: String, words: List<String>, colour: Color) = buildAnnotatedString {
+    append(text)
+    words.forEach { word ->
+        Fuzzy.ranges(word, text).forEach { addStyle(SpanStyle(color = colour, fontWeight = FontWeight.Bold), it.first, it.last + 1) }
     }
 }

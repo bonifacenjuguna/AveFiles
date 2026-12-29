@@ -9,7 +9,7 @@ A private Android file manager with built-in media tools.
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
 ![Privacy](https://img.shields.io/badge/internet%20permission-none-2ea44f)
 
-Current version: 1.75.15-alpha
+Current version: 1.75.16-alpha
 
 [Features](#features) · [Privacy](#privacy) · [Roadmap](ROADMAP.md) · [Setup](docs/SETUP.md) · [Architecture](docs/ARCHITECTURE.md)
 

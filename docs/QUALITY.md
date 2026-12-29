@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.16-alpha
+
+- [ ] Changelog: open notes fill the width; the day never covers them
+- [ ] Changelog search: try "vualt", "1.73", "28 dec"; Back closes the search and returns to the same place
+
 ## Phone checklist for 1.75.15-alpha
 
 - [ ] Changelog: the day stays in the margin while scrolling and the next day pushes it away
