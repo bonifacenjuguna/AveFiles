@@ -188,11 +188,11 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         Hold.KEY -> key?.let { keyAt = editor.moveKey(keyAt, snap(it.first + shift)) }
                         Hold.CLIP_START -> clip?.let { c ->
                             val wanted = c.from + (shift * c.speed).toLong()
-                            editor.live(c.copy(from = limit(wanted, wanted.coerceIn(0, c.to - 200))))
+                            editor.live(c.copy(from = limit(wanted, wanted.coerceIn(0, (c.to - 200).coerceAtLeast(0)))))
                         }
                         Hold.CLIP_END -> clip?.let { c ->
                             val wanted = c.to + (shift * c.speed).toLong()
-                            editor.live(c.copy(to = limit(wanted, wanted.coerceIn(c.from + 200, c.length))))
+                            editor.live(c.copy(to = limit(wanted, wanted.coerceIn(minOf(c.from + 200, c.length), c.length))))
                         }
                         Hold.TITLE -> title?.let { t ->
                             val wide = t.end - t.start
@@ -202,7 +202,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         Hold.TITLE_START -> title?.let {
                             // A layer's front trims into its video, and cannot go back past the file's start.
                             val earliest = if (it.from >= 0) (it.start - it.from).coerceAtLeast(0) else 0L
-                            val start = snap(it.start + shift).coerceIn(earliest, it.end - 300)
+                            val start = snap(it.start + shift).coerceIn(earliest, maxOf(earliest, it.end - 300))
                             editor.live(it.copy(start = start, from = if (it.from >= 0) it.from + start - it.start else it.from))
                         }
                         Hold.TITLE_END -> title?.let { editor.live(it.copy(end = snap(it.end + shift).coerceIn(it.start + 300, maxOf(editor.project.duration, it.start + 300)))) }

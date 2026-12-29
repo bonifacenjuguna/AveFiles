@@ -258,20 +258,23 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
         scope.launch {
             var full = false
             val saved = withContext(Dispatchers.IO) {
-                val clean = name.replace('/', '_').ifBlank { Words.of(R.string.w_untitled) }
-                val folder = file.parentFile!!
-                val seconds = (end - start) / 1000.0 / fx.speed
-                val perSecond = if (type == "m4a" || type == "mp3") kbps * 125 else 176_400
-                if (folder.usableSpace < seconds * perSecond * 1.1) {
-                    full = true
-                    null
-                } else SafeSave.publish(folder, "$clean.$type", OpJournal(File(context.filesDir, "operations"))) { part ->
-                    val made = exportAudio(file, start * 1000, end * 1000, fx, peaks.max(), part, clean, type, kbps, cancel::get) { progress = it; app.avefiles.Jobs.progress(id, it) }
-                    made?.also {
-                        val tags = Tags(title, artist, album, cover)
-                        runCatching { if (type == "m4a") writeTags(it, tags) else if (type == "mp3") tagMp3(it, tags) }
-                    } != null
-                }
+                // A card pulled while saving throws; that is a failed save, not a crash.
+                runCatching {
+                    val clean = name.replace('/', '_').ifBlank { Words.of(R.string.w_untitled) }
+                    val folder = file.parentFile!!
+                    val seconds = (end - start) / 1000.0 / fx.speed
+                    val perSecond = if (type == "m4a" || type == "mp3") kbps * 125 else 176_400
+                    if (folder.usableSpace < seconds * perSecond * 1.1) {
+                        full = true
+                        null
+                    } else SafeSave.publish(folder, "$clean.$type", OpJournal(File(context.filesDir, "operations"))) { part ->
+                        val made = exportAudio(file, start * 1000, end * 1000, fx, peaks.max(), part, clean, type, kbps, cancel::get) { progress = it; app.avefiles.Jobs.progress(id, it) }
+                        made?.also {
+                            val tags = Tags(title, artist, album, cover)
+                            runCatching { if (type == "m4a") writeTags(it, tags) else if (type == "mp3") tagMp3(it, tags) }
+                        } != null
+                    }
+                }.getOrNull()
             }
             app.avefiles.Jobs.end(id, if (cancel.get()) null else saved != null)
             progress = null

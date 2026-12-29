@@ -282,7 +282,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
     var notify by remember { mutableStateOf(false) }
     app.avefiles.AskToNotify(notify)
 
-    fun work(label: String, job: suspend CoroutineScope.() -> Unit) {
+    fun work(label: String, failure: Int = R.string.problem_failed, job: suspend CoroutineScope.() -> Unit) {
         if (progress != null) return
         editor.playing = false
         busy = label
@@ -291,6 +291,13 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
         saving(scope.launch {
             try {
                 job()
+            } catch (e: kotlinx.coroutines.CancellationException) {
+                throw e
+            } catch (_: Exception) {
+                // A full or pulled drive must end this job, not the app.
+                message = Words.of(failure)
+            } catch (_: OutOfMemoryError) {
+                message = Words.of(failure)
             } finally {
                 progress = null
             }
@@ -303,7 +310,7 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
         val heard = done.withLayerSound()
         val (w, h) = frameSize(if (done.ratio > 0) done.ratio else shape, short)
         notify = true
-        work(Words.of(R.string.m_28_preparing)) {
+        work(Words.of(R.string.m_28_preparing), R.string.m_32_could_not_save_this_video) {
             val self = coroutineContext[kotlinx.coroutines.Job]!!
             val id = app.avefiles.Jobs.begin(context, R.string.m_29_saving, media = true) { self.cancel() }
             var ok = false
@@ -403,9 +410,11 @@ private fun VideoEditor(model: AveFilesViewModel, path: String, close: () -> Uni
     val addPicture = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri ->
         if (uri != null) scope.launch {
             val file = withContext(Dispatchers.IO) {
-                readPhoto(context, uri, 1280)?.let { photo ->
-                    File(madeFolder(context), "layer-${System.nanoTime()}.png").also { into -> into.outputStream().use { photo.compress(Bitmap.CompressFormat.PNG, 100, it) } }
-                }
+                runCatching {
+                    readPhoto(context, uri, 1280)?.let { photo ->
+                        File(madeFolder(context), "layer-${System.nanoTime()}.png").also { into -> into.outputStream().use { photo.compress(Bitmap.CompressFormat.PNG, 100, it) } }
+                    }
+                }.getOrNull()
             }
             if (file == null) message = Words.of(R.string.m_34_that_picture_cannot_be_read) else {
                 val p = editor.project

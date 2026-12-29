@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.75.11-alpha
+Current version: 1.75.12-alpha
 Last reviewed: 2026-12-29
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.12-alpha: editor crash fixes, PDF name (not yet built)
 - [x] 1.75.11-alpha: fixes from a code review: PNG, APK copies, skip position, large subtitles (not yet built)
 - [x] 1.75.10-alpha: hidden-folder search, copy names, seek-bar reader (not yet built)
 - [x] 1.75.9-alpha: Home icons, ZIP name case, damaged WebP (not yet built)

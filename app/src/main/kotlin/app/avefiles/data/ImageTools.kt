@@ -164,6 +164,6 @@ fun savePdf(context: Context, files: List<File>, rule: PdfRule, step: (Int) -> B
             val h = (height * fit).roundToInt().toFloat()
             PDPageContentStream(document, page).use { it.drawImage(image, (paper.width - w) / 2, (paper.height - h) / 2, w, h) }
         }
-        save(files.first().parentFile!!, "${rule.name.trim()}.pdf") { document.save(it) }
+        save(files.first().parentFile!!, "${rule.name.trim().ifEmpty { Words.of(R.string.z_c0) }}.pdf") { document.save(it) }
     }
 }

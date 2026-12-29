@@ -286,9 +286,13 @@ private fun Pdf(model: AveFilesViewModel, path: String, swipe: Boolean, tone: To
         PasswordField(if (wrong) stringResource(R.string.s_13_wrong_password_or_a_damaged_fi) else stringResource(R.string.s_14_this_pdf_needs_a_password), stringResource(R.string.s_15_unlock)) { typed ->
             scope.launch {
                 opened = withContext(Dispatchers.IO) {
-                    val plain = File.createTempFile("unlocked", ".pdf", context.cacheDir)
+                    var plain: File? = null
                     // The unlocked copy is removed at once; the open file stays readable until closed.
-                    runCatching { rewrite(context, source, typed, null, plain); renderer(plain) }.getOrNull().also { plain.delete() }
+                    runCatching {
+                        val copy = File.createTempFile("unlocked", ".pdf", context.cacheDir).also { plain = it }
+                        rewrite(context, source, typed, null, copy)
+                        renderer(copy)
+                    }.getOrNull().also { plain?.delete() }
                 }
                 password = typed
                 wrong = opened == null

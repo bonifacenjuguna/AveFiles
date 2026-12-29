@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.12-alpha]
+
+- Fixed: a full or removed drive could close the app while saving or adding in the video and audio editors.
+- Fixed: trimming a clip or title in a very short video could close the app.
+- Fixed: Images to PDF with an empty name saved a hidden file.
+- Fixed: unlocking a PDF with no free space could close the app.
+- Not yet built or tested.
+
 ## [1.75.11-alpha]
 
 - Fixed: a damaged PNG could make removing picture details run for ever.

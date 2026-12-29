@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.12-alpha
+
+- [ ] Video editor: save, add a clip, add a picture, freeze and reverse still work
+- [ ] Audio editor: save M4A and WAV; save to a card and pull it: a message, no crash
+- [ ] Trim both ends of a clip and a title; also in a video under one second
+- [ ] Images to PDF with the name cleared: the file is visible
+
 ## Phone checklist for 1.75.11-alpha
 
 - [ ] Apps: Save APK twice gives two files; share two apps at once and both arrive
