@@ -1,25 +1,22 @@
 package app.avefiles.ui.screens
 
 import androidx.compose.animation.animateContentSize
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.itemsIndexed
 import androidx.compose.foundation.lazy.rememberLazyListState
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.drawBehind
-import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.unit.IntOffset
+import app.avefiles.ui.fastScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
@@ -31,8 +28,6 @@ import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.Motion
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
-import java.time.format.FormatStyle
-import kotlinx.coroutines.launch
 
 private enum class ChangeKind { ADDED, CHANGED, FIXED, REMOVED }
 
@@ -79,107 +74,108 @@ private fun parse(lines: List<String>): List<Release> {
     return releases
 }
 
-/** Every release on a timeline. Only the newest starts open; a tap opens or closes any other. */
+/**
+ * A ledger of releases: the day stands in the margin and stays while its releases pass,
+ * the versions run beside it. Only the newest starts open; a tap opens or closes any other.
+ */
 @Composable
 internal fun Changelog(close: () -> Unit) {
     val context = LocalContext.current
     val releases = remember { parse(context.assets.open("changelog.md").bufferedReader().use { it.readLines() }) }
     var opened by remember { mutableStateOf(setOfNotNull(releases.firstOrNull()?.version)) }
     val list = rememberLazyListState()
-    val scope = rememberCoroutineScope()
-    val dates = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.MEDIUM).withLocale(Words.locale()) }
+    val top by remember { derivedStateOf { list.firstVisibleItemIndex } }
+    var marginHeight by remember { mutableIntStateOf(0) }
+    fun startsDay(i: Int) = i == 0 || releases[i].date != releases[i - 1].date
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 WordButton(close, Glyphs.Back, stringResource(R.string.s_0_back))
-                Text(stringResource(R.string.cl_title), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineMedium)
-                BuildDays(releases) { index -> scope.launch { list.animateScrollToItem(index) } }
-                LazyColumn(Modifier.fillMaxSize(), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
-                    itemsIndexed(releases, key = { _, r -> r.version }) { i, release ->
-                        ReleaseRow(
-                            release, release.date?.format(dates).orEmpty(), release.version in opened,
-                            newest = i == 0, last = i == releases.lastIndex,
-                        ) { opened = if (release.version in opened) opened - release.version else opened + release.version }
-                    }
-                }
-            }
-        }
-    }
-}
-
-/** One bar for each day of work, taller for more releases. A tap jumps to that day. */
-@Composable
-private fun BuildDays(releases: List<Release>, jump: (Int) -> Unit) {
-    val days = remember(releases) { releases.mapNotNull { it.date }.distinct().sorted().takeLast(10) }
-    if (days.isEmpty()) return
-    val counts = remember(releases) { releases.groupingBy { it.date }.eachCount() }
-    val most = days.maxOf { counts[it] ?: 0 }
-    val colors = MaterialTheme.colorScheme
-    val spoken = remember { DateTimeFormatter.ofLocalizedDate(FormatStyle.LONG).withLocale(Words.locale()) }
-    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 16.dp), Arrangement.spacedBy(8.dp), Alignment.Bottom) {
-        days.forEach { day ->
-            val count = counts[day] ?: 0
-            val label = "${day.format(spoken)}, $count"
-            Column(
-                Modifier.weight(1f).clip(CircleShape).clickable { jump(releases.indexOfFirst { it.date == day }) }
-                    .semantics(mergeDescendants = true) { contentDescription = label },
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Text("$count", style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
-                Box(Modifier.padding(vertical = 4.dp).width(8.dp).height((8 + 40 * count / most).dp).background(colors.primary, CircleShape))
-                Text("${day.dayOfMonth}", style = MaterialTheme.typography.labelLarge)
-            }
-        }
-    }
-    HorizontalDivider(color = colors.outlineVariant)
-}
-
-@Composable
-private fun ReleaseRow(release: Release, date: String, open: Boolean, newest: Boolean, last: Boolean, toggle: () -> Unit) {
-    val colors = MaterialTheme.colorScheme
-    Column(
-        Modifier.fillMaxWidth()
-            // The thread joins one release to the next; the newest has a filled knot.
-            .drawBehind {
-                val x = 30.dp.toPx()
-                val y = 26.dp.toPx()
-                drawLine(colors.outlineVariant, Offset(x, if (newest) y else 0f), Offset(x, if (last) y else size.height), 2.dp.toPx())
-                if (newest) {
-                    drawCircle(colors.primary.copy(alpha = 0.22f), 11.dp.toPx(), Offset(x, y))
-                    drawCircle(colors.primary, 6.dp.toPx(), Offset(x, y))
-                } else drawCircle(if (open) colors.primary else colors.outline, 4.5.dp.toPx(), Offset(x, y))
-            }
-            .clickable(interactionSource = null, indication = null, onClick = toggle)
-            .animateContentSize(Motion.smooth())
-            .padding(start = 56.dp, end = 24.dp, top = 14.dp, bottom = 14.dp),
-    ) {
-        Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.CenterVertically) {
-            Text(
-                release.version, Modifier.weight(1f),
-                style = if (newest) MaterialTheme.typography.titleLarge else MaterialTheme.typography.titleSmall,
-                fontWeight = if (newest) FontWeight.Bold else FontWeight.Medium,
-            )
-            Text(date, style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-        }
-        if (open) {
-            release.changes.forEach { change ->
-                Row(Modifier.padding(top = 10.dp)) {
-                    Box(Modifier.size(24.dp).border(1.dp, colors.outlineVariant, CircleShape), Alignment.Center) {
-                        val (icon, name) = when (change.kind) {
-                            ChangeKind.ADDED -> Glyphs.Plus to R.string.cl_added
-                            ChangeKind.CHANGED -> Glyphs.Edit to R.string.cl_changed
-                            ChangeKind.FIXED -> Glyphs.Check to R.string.cl_fixed
-                            ChangeKind.REMOVED -> Glyphs.Trash to R.string.cl_removed
+                Text(stringResource(R.string.cl_title), Modifier.padding(start = 24.dp, end = 24.dp, bottom = 12.dp), style = MaterialTheme.typography.headlineMedium)
+                HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
+                Box(Modifier.fillMaxSize().clipToBounds()) {
+                    LazyColumn(Modifier.fillMaxSize().fastScroll(list), state = list, contentPadding = PaddingValues(bottom = 32.dp)) {
+                        itemsIndexed(releases, key = { _, r -> r.version }) { i, release ->
+                            if (i > 0 && startsDay(i)) HorizontalDivider(Modifier.padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.outlineVariant)
+                            ReleaseRow(
+                                release, newest = i == 0, open = release.version in opened,
+                                // The pinned copy stands in for the day at the top.
+                                dayStart = startsDay(i), showDay = i > top, latest = releases.first().date,
+                            ) { opened = if (release.version in opened) opened - release.version else opened + release.version }
                         }
-                        Icon(icon, stringResource(name), Modifier.size(13.dp))
                     }
-                    Text(change.text, Modifier.padding(start = 12.dp, top = 2.dp), style = MaterialTheme.typography.bodyMedium)
+                    releases.getOrNull(top)?.date?.let { date ->
+                        DayMark(
+                            date, releases.first().date,
+                            // The next day pushes this one out as it arrives.
+                            Modifier.offset {
+                                val next = list.layoutInfo.visibleItemsInfo.firstOrNull { it.index > top && startsDay(it.index) }
+                                IntOffset(0, if (next == null) 0 else minOf(0, next.offset - marginHeight))
+                            }.onSizeChanged { marginHeight = it.height }.padding(start = 24.dp, top = ROW_TOP),
+                        )
+                    }
                 }
             }
-            if (release.tested) Text(
-                stringResource(R.string.cl_tested), Modifier.padding(start = 36.dp, top = 10.dp),
-                style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant,
-            )
+        }
+    }
+}
+
+private val ROW_TOP = 16.dp
+private val MARGIN = 56.dp
+
+/** The day, large, with its month under it, and the year once it differs from the newest. */
+@Composable
+private fun DayMark(date: LocalDate, latest: LocalDate?, modifier: Modifier) {
+    val month = remember(date) { DateTimeFormatter.ofPattern("LLL", Words.locale()).format(date) }
+    Column(modifier.width(MARGIN)) {
+        Text("${date.dayOfMonth}", style = MaterialTheme.typography.headlineMedium, fontWeight = FontWeight.Light)
+        val soft = MaterialTheme.colorScheme.onSurfaceVariant
+        Text(month, style = MaterialTheme.typography.labelMedium, color = soft)
+        if (date.year != latest?.year) Text("${date.year}", style = MaterialTheme.typography.labelSmall, color = soft)
+    }
+}
+
+@Composable
+private fun ReleaseRow(release: Release, newest: Boolean, open: Boolean, dayStart: Boolean, showDay: Boolean, latest: LocalDate?, toggle: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    val number = release.version.substringBefore('-')
+    val stage = release.version.substringAfter('-', "")
+    Row(Modifier.fillMaxWidth().clickable(onClick = toggle).padding(start = 24.dp, end = 32.dp, top = ROW_TOP, bottom = ROW_TOP)) {
+        // Hidden rather than removed, so a screen reader still hears each day.
+        val date = release.date
+        if (date != null && dayStart) DayMark(date, latest, Modifier.alpha(if (showDay) 1f else 0f))
+        else Spacer(Modifier.width(MARGIN))
+        Column(Modifier.weight(1f).padding(start = 12.dp).animateContentSize(Motion.smooth())) {
+            Row {
+                Text(
+                    number, Modifier.alignByBaseline(),
+                    style = if (newest) MaterialTheme.typography.displaySmall else MaterialTheme.typography.titleLarge,
+                    fontWeight = if (newest || open) FontWeight.Bold else FontWeight.Normal,
+                )
+                if (stage.isNotEmpty()) Text(
+                    stage, Modifier.alignByBaseline().padding(start = 6.dp),
+                    style = MaterialTheme.typography.labelLarge, color = colors.onSurfaceVariant,
+                )
+            }
+            if (open) {
+                release.changes.groupBy { it.kind }.toSortedMap().forEach { (kind, changes) ->
+                    val (icon, name) = when (kind) {
+                        ChangeKind.ADDED -> Glyphs.Plus to R.string.cl_added
+                        ChangeKind.CHANGED -> Glyphs.Edit to R.string.cl_changed
+                        ChangeKind.FIXED -> Glyphs.Check to R.string.cl_fixed
+                        ChangeKind.REMOVED -> Glyphs.Trash to R.string.cl_removed
+                    }
+                    Row(Modifier.padding(top = 18.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, Modifier.size(16.dp), tint = colors.primary)
+                        Text(stringResource(name), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleSmall, color = colors.primary)
+                    }
+                    changes.forEach { Text(it.text, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.bodyMedium) }
+                }
+                if (release.tested) Text(
+                    stringResource(R.string.cl_tested), Modifier.padding(top = 18.dp),
+                    style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant,
+                )
+            }
         }
     }
 }

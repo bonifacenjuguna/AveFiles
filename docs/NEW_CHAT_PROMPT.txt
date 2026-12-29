@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.75.14-alpha.
-1.75.13 and earlier are checked on phone. 1.75.14-alpha (29 December 2026) is delivered and not yet built: first fix any CI or assembleRelease errors, then work through its phone checklist in docs/QUALITY.md.
+Read docs/HANDOFF.md first. Current version: 1.75.15-alpha.
+1.75.13 and earlier are checked on phone. 1.75.15-alpha (29 December 2026) is delivered and not yet built: first fix any CI or assembleRelease errors, then work through its phone checklist in docs/QUALITY.md.
 The version line in About is a secret door to the changelog: keep it looking like plain text (docs/HANDOFF.md). Work started 24 December 2026; date every release exactly.
 Versions carry -beta unless the owner names another suffix (1.75.x is -alpha).
 Then, only when the owner says go: backup and restore, then storage history.

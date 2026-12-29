@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.15-alpha
+
+- [ ] Changelog: the day stays in the margin while scrolling and the next day pushes it away
+- [ ] Changelog: scroll handle appears and drags; tap opens and closes a release; light, dark and black
+- [ ] README no longer has Install, Build or Project layout; they are in docs
+
 ## Phone checklist for 1.75.14-alpha
 
 - [ ] About: tap the version line: the changelog opens, newest open, the rest closed; the day bars jump

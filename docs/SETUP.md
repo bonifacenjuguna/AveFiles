@@ -1,5 +1,14 @@
 # Setting up
 
+## Install the latest build
+
+1. On GitHub, open **Actions** and choose the latest **CI** run.
+2. Download **AveFiles-debug-apk** and unzip it.
+3. Install the APK on your phone.
+
+> Each CI run signs with a new debug key, so uninstall the older debug build first.
+> Uninstalling erases everything in the vault, so move those files out before you do.
+
 ## Path A: build in the cloud (no Android tools on your computer)
 
 You need Git and a GitHub account.
@@ -29,6 +38,12 @@ setx JAVA_HOME "C:\Program Files\Android\Android Studio\jbr"
 
 ```powershell
 .\gradlew.bat :app:assembleDebug
+```
+
+To run every check that CI runs:
+
+```powershell
+.\gradlew.bat projectChecks :core:test :app:lintDebug :app:assembleDebug
 ```
 
 ## Signed release build

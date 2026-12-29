@@ -18,6 +18,16 @@ app  (Android, Compose)  ->  core  (plain Kotlin, no Android)
 | `app/ui/screens` | Home, Browse, Tools, access |
 | `app/ui/theme` | Colours and the only three springs |
 
+## Project layout
+
+| Path | Contents |
+|---|---|
+| `core/` | Plain Kotlin logic and tests |
+| `app/` | Android app in Jetpack Compose |
+| `docs/` | Product, architecture, setup, quality and hand-off |
+| `tools/` | Translation checks |
+| `.github/` | CI, releases and dependency updates |
+
 ## Decisions
 
 - **No navigation library yet.** Three tabs and a folder stack are plain state.
