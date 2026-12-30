@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.77.6-alpha
+
+- [ ] Player: swipe the song name left and right; the song changes.
+- [ ] Playlists: New playlist opens a window; Create adds it; a taken name is refused.
+- [ ] OTG and card tiles: one line for space, bar at the foot, also in Russian and with large text.
+- [ ] Tap sync: finish all lines, then stop early, then let the song end; the taps stay and save beside the song.
+- [ ] Reset: change AMOLED Black, text size and Trash, hold, and see them return with a message.
+- [ ] Use device theme is on for a fresh install; choosing Light or Dark turns it off.
+- [ ] Photo and audio studios show the Import pill, then their circles.
+
 ## Phone checklist for 1.77.4-alpha
 
 - [ ] Lyrics: top and bottom lines fade fully, long lines, both scroll directions, reduced motion, smallest and largest size

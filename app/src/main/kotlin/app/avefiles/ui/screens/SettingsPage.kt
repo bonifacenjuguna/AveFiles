@@ -103,6 +103,7 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
     var page by rememberSaveable { mutableStateOf<Group?>(null) }
     var sheet by rememberSaveable { mutableStateOf<Group?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
+    var wasReset by rememberSaveable { mutableStateOf(false) }
     val choice = AppLanguage.choice(context)
     val reduced = LocalReducedMotion.current
     // Kept out here, so the front page is where it was left when a page closes.
@@ -163,12 +164,13 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                         model.vaultPage = VaultPage.RESET
                     }
                     Group.STORAGE -> Saved()
-                    Group.FRESH -> Fresh(model) { sheet = null }
+                    Group.FRESH -> Fresh(model) { sheet = null; wasReset = true }
                     else -> Unit
                 }
             }
         }
     }
+    if (wasReset) Outcome(R.string.set_reset_done, null) { wasReset = false }
     if (language) LanguagePage(choice, { tag -> activity?.let { AppLanguage.choose(it, tag) } }) { language = false }
 }
 
@@ -594,7 +596,7 @@ private fun Backup(model: AveFilesViewModel) {
 @Composable
 private fun Outcome(title: Int, detail: String?, close: () -> Unit) = ToolSheet(close) {
     Column(Modifier.fillMaxWidth().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-        Mark(if (title == R.string.snap_done || title == R.string.rewind_done) Glyphs.Check else Glyphs.Close)
+        Mark(if (title == R.string.snap_done || title == R.string.rewind_done || title == R.string.set_reset_done) Glyphs.Check else Glyphs.Close)
         Text(stringResource(title), Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleLarge)
         if (detail != null) Text(detail, Modifier.padding(top = 4.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
         Button(close, Modifier.fillMaxWidth().padding(top = 20.dp)) { Text(stringResource(R.string.snap_close)) }
@@ -614,6 +616,8 @@ private fun Fresh(model: AveFilesViewModel, done: () -> Unit) {
         Options.reset()
         model.chooseReduceMotion(false)
         model.chooseShowHidden(false)
+        model.chooseAmoled(false)
+        model.chooseTrash(true, 30)
         Haptics.on = true
         Preferences(context).haptics = true
     }

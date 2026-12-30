@@ -325,7 +325,7 @@
     <string name="extracted">Arşivin yanına çıkarıldı</string>
     <string name="extract_failed">Çıkarılamadı. Arşiv bozuk, kilitli veya çok büyük olabilir.</string>
     <string name="zip_only">Şimdilik yalnızca .zip dosyaları görüntülenebilir veya çıkarılabilir</string>
-    <string name="no_playlists">Henüz oynatma listesi yok. Başlamak için yukarıya bir ad yazın.</string>
+    <string name="no_playlists">Henüz çalma listesi yok. Başlamak için Yeni çalma listesi’ne dokunun.</string>
     <string name="hide">Gizle</string>
     <string name="edit_audio">Sesi düzenle</string>
     <string name="hidden_files">Gizli dosyalar</string>
@@ -1554,8 +1554,8 @@
     <string name="set_theme">Tema</string>
     <string name="set_amoled">AMOLED Siyah</string>
     <string name="set_amoled_body">Uygulama koyuyken tam siyah.</string>
-    <string name="set_follow">Telefona uy</string>
-    <string name="set_follow_body">Açık veya koyu tema telefonla değişir.</string>
+    <string name="set_follow">Cihaz temasını kullan</string>
+    <string name="set_follow_body">Açık veya koyu, cihazınıza göre.</string>
     <string name="set_text">Metin boyutu</string>
     <string name="set_small">Küçük</string>
     <string name="set_feel">Hareket ve dokunma</string>
@@ -1632,4 +1632,7 @@
     <string name="lyrics_replace_ask">Bir söz dosyası zaten var. Değiştirmek için tekrar dokunun.</string>
     <string name="lyrics_delete_ask">Silmek için tekrar dokunun</string>
     <string name="lyrics_size_reset">Boyutu sıfırla</string>
+    <string name="free_of_total">%2$s alanın %1$s kadarı boş</string>
+    <string name="new_playlist">Yeni çalma listesi</string>
+    <string name="set_reset_done">Ayarlar sıfırlandı</string>
 </resources>

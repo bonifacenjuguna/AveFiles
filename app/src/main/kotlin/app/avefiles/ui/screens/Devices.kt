@@ -71,21 +71,19 @@ internal fun DeviceCards(model: AveFilesViewModel) {
             pair.forEach { volume ->
                 Column(
                     Modifier.weight(1f).fillMaxHeight().clip(RoundedCornerShape(20.dp)).background(colors.surfaceContainerLow)
-                        .clickable { model.browse(volume.path) }.padding(start = 18.dp, end = 14.dp, top = 8.dp, bottom = 8.dp),
+                        .clickable { model.browse(volume.path) }.padding(start = 14.dp, end = 12.dp, top = 10.dp, bottom = 8.dp),
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
                         Icon(icon(volume), null, tint = colors.primary)
-                        Column(Modifier.padding(start = 18.dp)) {
-                            Text(title(volume), style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
-                            Text(
-                                Formatter.formatFileSize(context, volume.free), style = MaterialTheme.typography.bodySmall,
-                                fontWeight = androidx.compose.ui.text.font.FontWeight.Medium, color = colors.onSurfaceVariant,
-                            )
-                        }
+                        Text(title(volume), Modifier.padding(start = 12.dp), style = MaterialTheme.typography.titleSmall, fontWeight = androidx.compose.ui.text.font.FontWeight.Bold)
                     }
-                    LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 6.dp, bottom = 2.dp).height(3.dp))
-                    // Uses the whole tile width, so the total is never cut short.
-                    Text(Words.of(R.string.free_of, Formatter.formatFileSize(context, volume.total)), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant)
+                    Text(
+                        Words.of(R.string.free_of_total, Formatter.formatFileSize(context, volume.free), Formatter.formatFileSize(context, volume.total)),
+                        Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, color = colors.onSurfaceVariant, maxLines = 2,
+                    )
+                    // Pushed to the foot of the tile.
+                    Spacer(Modifier.weight(1f))
+                    LinearProgressIndicator({ volume.usedFraction }, Modifier.fillMaxWidth().padding(top = 6.dp).height(3.dp))
                 }
             }
             if (pair.size == 1) Spacer(Modifier.weight(1f))

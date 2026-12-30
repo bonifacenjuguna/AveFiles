@@ -22,7 +22,7 @@ class Preferences(private val context: Context) {
         set(value) = prefs.edit { putBoolean("amoled", value) }
 
     var followPhone: Boolean
-        get() = prefs.getBoolean("follow_phone", false)
+        get() = prefs.getBoolean("follow_phone", true)
         set(value) = prefs.edit { putBoolean("follow_phone", value) }
 
     private fun phoneTheme(): ThemeMode {

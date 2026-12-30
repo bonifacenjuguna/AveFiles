@@ -310,7 +310,7 @@
     <string name="extracted">Diekstrak di sebelah arsip</string>
     <string name="extract_failed">Tidak bisa diekstrak. Mungkin rusak, terkunci, atau terlalu besar.</string>
     <string name="zip_only">Untuk saat ini hanya file .zip yang bisa dilihat atau diekstrak</string>
-    <string name="no_playlists">Belum ada playlist. Beri nama di atas untuk memulai.</string>
+    <string name="no_playlists">Belum ada playlist. Ketuk Playlist baru untuk memulai.</string>
     <string name="hide">Sembunyikan</string>
     <string name="edit_audio">Edit audio</string>
     <string name="hidden_files">File tersembunyi</string>
@@ -1551,8 +1551,8 @@
     <string name="set_theme">Tema</string>
     <string name="set_amoled">Hitam AMOLED</string>
     <string name="set_amoled_body">Hitam pekat saat aplikasi gelap.</string>
-    <string name="set_follow">Ikuti ponsel</string>
-    <string name="set_follow_body">Terang atau gelap mengikuti ponsel.</string>
+    <string name="set_follow">Gunakan tema perangkat</string>
+    <string name="set_follow_body">Terang atau gelap mengikuti perangkat Anda.</string>
     <string name="set_text">Ukuran teks</string>
     <string name="set_small">Kecil</string>
     <string name="set_feel">Gerakan dan sentuhan</string>
@@ -1629,4 +1629,7 @@
     <string name="lyrics_replace_ask">File lirik sudah ada. Ketuk lagi untuk menggantinya.</string>
     <string name="lyrics_delete_ask">Ketuk lagi untuk menghapus</string>
     <string name="lyrics_size_reset">Atur ulang ukuran</string>
+    <string name="free_of_total">%1$s kosong dari %2$s</string>
+    <string name="new_playlist">Playlist baru</string>
+    <string name="set_reset_done">Setelan telah direset</string>
 </resources>

@@ -305,7 +305,7 @@
     <string name="extracted">已解压到压缩包所在位置</string>
     <string name="extract_failed">无法解压。文件可能已损坏、加密或过大。</string>
     <string name="zip_only">目前仅支持查看和解压 .zip 文件</string>
-    <string name="no_playlists">还没有播放列表。在上方输入名称即可创建。</string>
+    <string name="no_playlists">还没有播放列表。点按“新建播放列表”开始。</string>
     <string name="hide">隐藏</string>
     <string name="edit_audio">编辑音频</string>
     <string name="hidden_files">隐藏的文件</string>
@@ -1534,8 +1534,8 @@
     <string name="set_theme">主题</string>
     <string name="set_amoled">AMOLED 纯黑</string>
     <string name="set_amoled_body">应用为深色时使用纯黑。</string>
-    <string name="set_follow">跟随手机</string>
-    <string name="set_follow_body">浅色或深色随手机切换。</string>
+    <string name="set_follow">使用设备主题</string>
+    <string name="set_follow_body">浅色或深色跟随您的设备。</string>
     <string name="set_text">文字大小</string>
     <string name="set_small">小</string>
     <string name="set_feel">动效与触感</string>
@@ -1612,4 +1612,7 @@
     <string name="lyrics_replace_ask">已有歌词文件。再次点按即可替换。</string>
     <string name="lyrics_delete_ask">再次点按即可删除</string>
     <string name="lyrics_size_reset">重置文字大小</string>
+    <string name="free_of_total">%2$s 中有 %1$s 可用</string>
+    <string name="new_playlist">新建播放列表</string>
+    <string name="set_reset_done">设置已重置</string>
 </resources>

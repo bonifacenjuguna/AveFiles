@@ -326,7 +326,7 @@
     <string name="extracted">Extracted next to the archive</string>
     <string name="extract_failed">Could not extract. It may be damaged, locked or too big.</string>
     <string name="zip_only">Only .zip files can be viewed or extracted for now</string>
-    <string name="no_playlists">No playlists yet. Name one above to start.</string>
+    <string name="no_playlists">No playlists yet. Tap New playlist to start.</string>
     <string name="hide">Hide</string>
     <string name="edit_audio">Edit audio</string>
     <string name="hidden_files">Hidden files</string>
@@ -1555,8 +1555,8 @@
     <string name="set_theme">Theme</string>
     <string name="set_amoled">AMOLED Black</string>
     <string name="set_amoled_body">Pure black when the app is dark.</string>
-    <string name="set_follow">Match the phone</string>
-    <string name="set_follow_body">Light or dark changes with your phone.</string>
+    <string name="set_follow">Use device theme</string>
+    <string name="set_follow_body">Light or dark follows your device.</string>
     <string name="set_text">Text size</string>
     <string name="set_small">Small</string>
     <string name="set_feel">Movement and touch</string>
@@ -1633,4 +1633,7 @@
     <string name="lyrics_replace_ask">A lyrics file is already there. Tap again to replace it.</string>
     <string name="lyrics_delete_ask">Tap again to delete</string>
     <string name="lyrics_size_reset">Reset text size</string>
+    <string name="free_of_total">%1$s free of %2$s</string>
+    <string name="new_playlist">New playlist</string>
+    <string name="set_reset_done">Settings have been reset</string>
 </resources>

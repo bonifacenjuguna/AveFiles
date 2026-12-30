@@ -161,19 +161,18 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                                 else -> Words.of(R.string.m_82_share_photos_without_the_priva)
                             }, color = colors.primary)
                         }
-                        // Photo and audio: one row of the app's black and white circles, no blocks.
-                        if (kind == "photo" || kind == "audio") Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 16.dp)) {
-                            @Composable
-                            fun RowScope.act(name: String, icon: androidx.compose.ui.graphics.vector.ImageVector, main: Boolean, click: () -> Unit) =
-                                Column(Modifier.weight(1f), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
-                                    Circle(icon, name, on = main, size = 60, click = click)
-                                    Text(name, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
-                                }
-                            act(stringResource(R.string.ui_import), Glyphs.Plus, true) { start(null) }
-                            shortcuts.forEach { (name, action) -> act(name, toolIcon(action), false) { start(null, action) } }
-                        } else Button({ startWith = ""; open(null) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(52.dp)) {
+                        // Every tool has the same Import pill; photo and audio keep their extra actions under it.
+                        Button({ startWith = ""; open(null) }, Modifier.fillMaxWidth().padding(horizontal = 20.dp, vertical = 12.dp).height(52.dp)) {
                             Icon(Glyphs.Plus, null)
                             Text(stringResource(R.string.ui_import), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+                        }
+                        if (shortcuts.isNotEmpty()) Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 8.dp)) {
+                            shortcuts.forEach { (name, action) ->
+                                Column(Modifier.weight(1f), horizontalAlignment = androidx.compose.ui.Alignment.CenterHorizontally) {
+                                    Circle(toolIcon(action), name, on = false, size = 60) { start(null, action) }
+                                    Text(name, Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelMedium, textAlign = androidx.compose.ui.text.style.TextAlign.Center)
+                                }
+                            }
                         }
                         steps.forEachIndexed { n, step ->
                             Row(Modifier.padding(horizontal = 20.dp, vertical = 10.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {

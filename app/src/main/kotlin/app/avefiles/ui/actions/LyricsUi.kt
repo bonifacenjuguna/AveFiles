@@ -108,9 +108,21 @@ class SongLyrics(private val own: File, private val song: File) {
     /** An empty file of our own also hides a lyrics file lying beside the song. */
     fun delete() = replace(emptyList())
 
-    fun startSync() { before = lines; held = null; syncing = 0 }
+    private var total = 0
 
-    /** Leaving early keeps what was there: half-timed words would lose lines. */
+    fun startSync(length: Int) { before = lines; total = length; held = null; syncing = 0 }
+
+    /** Stopping early keeps every tap; lines not reached follow the last one, a few seconds apart. */
+    fun finishSync() {
+        val done = syncing
+        if (done < 0) return
+        if (done == 0) { cancelSync(); return }
+        val last = lines[done - 1].at
+        val step = ((total - last) / (lines.size - done + 1)).coerceIn(0, 4000)
+        replace(lines.mapIndexed { n, line -> if (n < done) line else line.copy(at = last + (n - done + 1) * step) })
+    }
+
+    /** With nothing tapped, the words stay as they were. */
     fun cancelSync() { lines = before; syncing = -1 }
 
     fun tap(position: Int) {
@@ -251,7 +263,7 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
     }
 
     if (lyrics.syncing >= 0) {
-        ModalBottomSheet({ lyrics.cancelSync() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+        ModalBottomSheet({ lyrics.finishSync() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
             val i = lyrics.syncing
             Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("${i + 1} / ${lyrics.lines.size}", style = MaterialTheme.typography.labelLarge)
@@ -263,6 +275,7 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
                     Text(stringResource(R.string.lyrics_tap), Modifier.padding(start = 12.dp))
                 }
                 TextButton({ player.seek(lyrics.undoTap()) }, enabled = i > 0) { Text(stringResource(R.string.lyrics_undo)) }
+                TextButton({ lyrics.finishSync() }, enabled = i > 0) { Text(stringResource(R.string.s_23_done)) }
             }
         }
     } else if (open) {
@@ -359,7 +372,7 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
                         IconButton({ Options.lyricsSize = 27f }, enabled = Options.lyricsSize != 27f) { Icon(Glyphs.History, stringResource(R.string.lyrics_size_reset)) }
                     }
                     HorizontalDivider()
-                    row(R.string.lyrics_sync, Glyphs.Tap) { player.seek(0); lyrics.startSync() }
+                    row(R.string.lyrics_sync, Glyphs.Tap) { player.seek(0); if (!player.playing) player.toggle(); lyrics.startSync(length) }
                     var state by remember(lyrics.lines, lyrics.delay, lyrics.speed) { mutableIntStateOf(lyrics.saved(length)) }
                     if (state == 1) row(R.string.lyrics_remove_file, Glyphs.Close) {
                         if (lyrics.unsave()) { state = 0; note = null }

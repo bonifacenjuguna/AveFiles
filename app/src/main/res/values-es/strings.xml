@@ -332,7 +332,7 @@
     <string name="extracted">Extraído junto al comprimido</string>
     <string name="extract_failed">No se pudo extraer. Puede estar dañado, protegido o ser demasiado grande.</string>
     <string name="zip_only">Por ahora solo se pueden ver o extraer archivos .zip</string>
-    <string name="no_playlists">Aún no hay listas. Ponle nombre a una arriba para empezar.</string>
+    <string name="no_playlists">Aún no hay listas. Toca Nueva lista para empezar.</string>
     <string name="hide">Ocultar</string>
     <string name="edit_audio">Editar audio</string>
     <string name="hidden_files">Archivos ocultos</string>
@@ -1585,8 +1585,8 @@
     <string name="set_theme">Tema</string>
     <string name="set_amoled">Negro AMOLED</string>
     <string name="set_amoled_body">Negro puro cuando la app está en oscuro.</string>
-    <string name="set_follow">Igual que el teléfono</string>
-    <string name="set_follow_body">El tema claro u oscuro cambia con el teléfono.</string>
+    <string name="set_follow">Usar el tema del dispositivo</string>
+    <string name="set_follow_body">Claro u oscuro según tu dispositivo.</string>
     <string name="set_text">Tamaño del texto</string>
     <string name="set_small">Pequeño</string>
     <string name="set_feel">Movimiento y tacto</string>
@@ -1663,4 +1663,7 @@
     <string name="lyrics_replace_ask">Ya hay un archivo de letra. Toca otra vez para reemplazarlo.</string>
     <string name="lyrics_delete_ask">Toca otra vez para eliminar</string>
     <string name="lyrics_size_reset">Restablecer tamaño</string>
+    <string name="free_of_total">%1$s libres de %2$s</string>
+    <string name="new_playlist">Nueva lista</string>
+    <string name="set_reset_done">Ajustes restablecidos</string>
 </resources>

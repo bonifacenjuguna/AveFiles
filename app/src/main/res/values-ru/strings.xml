@@ -346,7 +346,7 @@
     <string name="extracted">Распаковано рядом с архивом</string>
     <string name="extract_failed">Не удалось распаковать. Возможно, архив повреждён, защищён или слишком велик.</string>
     <string name="zip_only">Пока можно просматривать и распаковывать только файлы .zip</string>
-    <string name="no_playlists">Плейлистов пока нет. Чтобы начать, введите название выше.</string>
+    <string name="no_playlists">Плейлистов пока нет. Нажмите «Новый плейлист».</string>
     <string name="hide">Скрыть</string>
     <string name="edit_audio">Изменить аудио</string>
     <string name="hidden_files">Скрытые файлы</string>
@@ -1605,8 +1605,8 @@
     <string name="set_theme">Тема</string>
     <string name="set_amoled">Чёрный AMOLED</string>
     <string name="set_amoled_body">Чистый чёрный в тёмной теме приложения.</string>
-    <string name="set_follow">Как на телефоне</string>
-    <string name="set_follow_body">Светлая или тёмная тема меняется вместе с телефоном.</string>
+    <string name="set_follow">Тема устройства</string>
+    <string name="set_follow_body">Светлая или тёмная тема, как на устройстве.</string>
     <string name="set_text">Размер текста</string>
     <string name="set_small">Мелкий</string>
     <string name="set_feel">Анимация и отклик</string>
@@ -1683,4 +1683,7 @@
     <string name="lyrics_replace_ask">Файл текста уже есть. Коснитесь ещё раз для замены.</string>
     <string name="lyrics_delete_ask">Коснитесь ещё раз для удаления</string>
     <string name="lyrics_size_reset">Сбросить размер</string>
+    <string name="free_of_total">Свободно %1$s из %2$s</string>
+    <string name="new_playlist">Новый плейлист</string>
+    <string name="set_reset_done">Настройки сброшены</string>
 </resources>

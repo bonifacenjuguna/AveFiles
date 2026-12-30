@@ -325,7 +325,7 @@
     <string name="extracted">আর্কাইভের পাশে এক্সট্র্যাক্ট করা হয়েছে</string>
     <string name="extract_failed">এক্সট্র্যাক্ট করা যায়নি। ফাইলটি নষ্ট, লক করা বা খুব বড় হতে পারে।</string>
     <string name="zip_only">আপাতত শুধু .zip ফাইল দেখা বা এক্সট্র্যাক্ট করা যায়</string>
-    <string name="no_playlists">এখনও কোনো প্লেলিস্ট নেই। শুরু করতে উপরে একটির নাম দিন।</string>
+    <string name="no_playlists">এখনও কোনো প্লেলিস্ট নেই। শুরু করতে নতুন প্লেলিস্টে ট্যাপ করুন।</string>
     <string name="hide">লুকান</string>
     <string name="edit_audio">অডিও সম্পাদনা করুন</string>
     <string name="hidden_files">লুকানো ফাইল</string>
@@ -1554,8 +1554,8 @@
     <string name="set_theme">থিম</string>
     <string name="set_amoled">AMOLED কালো</string>
     <string name="set_amoled_body">অ্যাপ ডার্ক থাকলে খাঁটি কালো।</string>
-    <string name="set_follow">ফোনের সঙ্গে মিলিয়ে</string>
-    <string name="set_follow_body">ফোন অনুযায়ী লাইট বা ডার্ক বদলায়।</string>
+    <string name="set_follow">ডিভাইসের থিম ব্যবহার করুন</string>
+    <string name="set_follow_body">আপনার ডিভাইস অনুযায়ী লাইট বা ডার্ক হয়।</string>
     <string name="set_text">লেখার আকার</string>
     <string name="set_small">ছোট</string>
     <string name="set_feel">নড়াচড়া ও স্পর্শ</string>
@@ -1632,4 +1632,7 @@
     <string name="lyrics_replace_ask">কথার ফাইল আগে থেকেই আছে। বদলাতে আবার ট্যাপ করুন।</string>
     <string name="lyrics_delete_ask">মুছতে আবার ট্যাপ করুন</string>
     <string name="lyrics_size_reset">আকার রিসেট করুন</string>
+    <string name="free_of_total">%2$s-এর মধ্যে %1$s খালি</string>
+    <string name="new_playlist">নতুন প্লেলিস্ট</string>
+    <string name="set_reset_done">সেটিংস রিসেট করা হয়েছে</string>
 </resources>

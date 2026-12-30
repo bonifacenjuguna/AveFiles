@@ -116,7 +116,7 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { c ->
                         Row(
-                            Modifier.weight(1f).height(if (model.volumes.any { it.removable }) 64.dp else 72.dp).clip(RoundedCornerShape(20.dp))
+                            Modifier.weight(1f).height(if (model.volumes.any { it.removable }) 68.dp else 72.dp).clip(RoundedCornerShape(20.dp))
                                 .background(colors.surfaceContainerLow)
                                 .tapOnly { model.openCategory(c) }
                                 .padding(start = 18.dp, end = 8.dp),

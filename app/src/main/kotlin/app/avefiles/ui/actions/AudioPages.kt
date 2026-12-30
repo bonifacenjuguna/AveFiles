@@ -115,13 +115,19 @@ private fun Playlists(model: AveFilesViewModel, adding: Boolean, pick: (String) 
         if (name.isBlank()) return
         if (library.create(name)) name = "" else model.show(R.string.problem_taken)
     }
-    OutlinedTextField(
-        name, { name = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), singleLine = true,
-        shape = CircleShape, placeholder = { Text(stringResource(R.string.playlist_name)) },
-        leadingIcon = { Icon(Glyphs.Plus, null) },
-        trailingIcon = {
-            IconButton(::create, enabled = name.isNotBlank()) { Icon(Glyphs.Plus, stringResource(R.string.create_label)) }
+    var naming by remember { mutableStateOf(false) }
+    Button({ name = ""; naming = true }, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp).height(52.dp)) {
+        Icon(Glyphs.Plus, null)
+        Text(stringResource(R.string.new_playlist), Modifier.padding(start = 8.dp), style = MaterialTheme.typography.titleMedium)
+    }
+    if (naming) AlertDialog(
+        onDismissRequest = { naming = false },
+        title = { Text(stringResource(R.string.new_playlist)) },
+        text = {
+            OutlinedTextField(name, { name = it }, Modifier.fillMaxWidth(), singleLine = true, shape = CircleShape, placeholder = { Text(stringResource(R.string.playlist_name)) })
         },
+        confirmButton = { TextButton({ create(); if (name.isEmpty()) naming = false }, enabled = name.isNotBlank()) { Text(stringResource(R.string.create_label)) } },
+        dismissButton = { TextButton({ naming = false }) { Text(stringResource(R.string.action_cancel)) } },
     )
     val names = library.playlists.keys.sortedWith(app.avefiles.core.Letters.order)
     if (names.isEmpty()) Empty(stringResource(R.string.no_playlists))

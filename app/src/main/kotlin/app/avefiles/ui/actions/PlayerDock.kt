@@ -211,6 +211,8 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
     val lyrics = rememberLyrics(path)
     var words by remember { mutableStateOf(false) }
     LyricsPanel(lyrics, player, words) { words = false }
+    // Taps made so far are kept if the song changes or the player closes.
+    DisposableEffect(lyrics) { onDispose { lyrics.finishSync() } }
     var scrub by remember { mutableStateOf<Float?>(null) }
     var at by ticking(player)
     var list by remember { mutableStateOf(false) }
@@ -328,7 +330,11 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                         style = MaterialTheme.typography.titleLarge,
                     )
                 }
-                Column(Modifier.fillMaxWidth().padding(top = 16.dp)) {
+                // The name swipes to the next or last song, as the cover does.
+                Column(Modifier.fillMaxWidth().pointerInput(Unit) {
+                    var x = 0f
+                    detectHorizontalDragGestures(onDragStart = { x = 0f }, onDragEnd = { if (abs(x) > 100f) player.skip(if (x < 0) 1 else -1) }) { _, d -> x += d }
+                }.padding(top = 16.dp, bottom = 8.dp)) {
                     AnimatedContent(
                         player.title,
                         transitionSpec = {

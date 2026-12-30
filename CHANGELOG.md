@@ -4,6 +4,21 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.6-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Changed
+- Playlists are made with one New playlist button, in place of the two plus signs.
+- Drive and card tiles on Home are shorter, with free and total space on one line.
+- "Match the phone" is now "Use device theme" and is on unless you have chosen Light or Dark.
+- Photo and audio studios have the same Import button as the other tools.
+
+### Fixed
+- Swiping the song name in the player changes the song.
+- Lines synced by tapping are kept if the song ends or the window is closed early.
+- Reset now also restores AMOLED Black and Trash, and says when it is done.
+
 ## [1.77.5-alpha] - 2026-12-30
 
 Not yet built or tested.

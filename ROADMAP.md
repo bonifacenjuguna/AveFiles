@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.77.5-alpha
+Current version: 1.77.6-alpha
 Last reviewed: 2026-12-30
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.77.6-alpha: phone-testing fixes (not yet built)
 - [x] 1.77.5-alpha: README redesign
 - [x] 1.77.4-alpha: lyrics font and fading, studio circles (not yet built)
 - [x] 1.77.3-alpha: flat lyrics window, all lines, paste, slimmer side lines (not yet built)

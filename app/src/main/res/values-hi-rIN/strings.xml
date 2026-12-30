@@ -262,7 +262,7 @@
     <string name="extracted">आर्काइव के पास ही निकाल दिया गया</string>
     <string name="extract_failed">निकाला नहीं जा सका। फ़ाइल खराब, लॉक या बहुत बड़ी हो सकती है।</string>
     <string name="zip_only">अभी सिर्फ़ .zip फ़ाइलें देखी या निकाली जा सकती हैं</string>
-    <string name="no_playlists">अभी कोई प्लेलिस्ट नहीं है। शुरू करने के लिए ऊपर नाम दें।</string>
+    <string name="no_playlists">अभी कोई प्लेलिस्ट नहीं है। शुरू करने के लिए नई प्लेलिस्ट पर टैप करें।</string>
     <string name="hide">छिपाएँ</string>
     <string name="edit_audio">ऑडियो में बदलाव करें</string>
     <string name="hidden_files">छिपी फ़ाइलें</string>
@@ -1565,8 +1565,8 @@
     <string name="set_theme">थीम</string>
     <string name="set_amoled">AMOLED ब्लैक</string>
     <string name="set_amoled_body">ऐप डार्क होने पर पूरा काला।</string>
-    <string name="set_follow">फ़ोन के अनुसार</string>
-    <string name="set_follow_body">लाइट या डार्क फ़ोन के साथ बदलता है।</string>
+    <string name="set_follow">डिवाइस की थीम इस्तेमाल करें</string>
+    <string name="set_follow_body">लाइट या डार्क आपके डिवाइस के अनुसार।</string>
     <string name="set_text">टेक्स्ट का आकार</string>
     <string name="set_small">छोटा</string>
     <string name="set_feel">गति और स्पर्श</string>
@@ -1643,4 +1643,7 @@
     <string name="lyrics_replace_ask">बोल की फ़ाइल पहले से है। बदलने के लिए फिर टैप करें।</string>
     <string name="lyrics_delete_ask">हटाने के लिए फिर टैप करें</string>
     <string name="lyrics_size_reset">आकार रीसेट करें</string>
+    <string name="free_of_total">%2$s में से %1$s खाली</string>
+    <string name="new_playlist">नई प्लेलिस्ट</string>
+    <string name="set_reset_done">सेटिंग रीसेट हो गई हैं</string>
 </resources>
