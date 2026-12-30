@@ -1,45 +1,96 @@
 <div align="center">
 
-# AveFiles
+<img src="docs/assets/banner.svg" width="100%" alt="AveFiles: a private file manager for Android">
 
-**Manage, access and experience your files.**<br>
-A private Android file manager with built-in media tools.
+<br>
 
-![Android](https://img.shields.io/badge/Android-app-3DDC84?logo=android&logoColor=white)
-![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-7F52FF?logo=kotlin&logoColor=white)
-![Privacy](https://img.shields.io/badge/internet%20permission-none-2ea44f)
+![Android 8+](https://img.shields.io/badge/Android-8.0%2B-1E1F29?style=for-the-badge&logo=android&logoColor=FFB547)
+![Kotlin and Compose](https://img.shields.io/badge/Kotlin-Compose-1E1F29?style=for-the-badge&logo=kotlin&logoColor=FFB547)
+![Offline](https://img.shields.io/badge/Internet-none-FFB547?style=for-the-badge&labelColor=1E1F29)
 
-Current version: 1.77.4-alpha
+Current version: 1.77.5-alpha
 
-[Features](#features) · [Privacy](#privacy) · [Roadmap](ROADMAP.md) · [Setup](docs/SETUP.md) · [Architecture](docs/ARCHITECTURE.md)
+[**Features**](#one-app-six-jobs) &nbsp;·&nbsp; [**Privacy**](#private-by-design) &nbsp;·&nbsp; [**Changelog**](CHANGELOG.md) &nbsp;·&nbsp; [**Roadmap**](ROADMAP.md) &nbsp;·&nbsp; [**Setup**](docs/SETUP.md)
 
 </div>
 
-## Features
+<br>
 
-| | |
-|---|---|
-| **Files** | Browse, copy, move, batch rename, compare, search by name, type, size or day, make and open ZIPs, trash with undo |
-| **Transfer** | Phone, memory card and USB drive: check first, skip duplicates, verified move, two-way sync, routines |
-| **Tags** | Coloured tags for files and folders, saved searches and search filters |
-| **Folder rules** | Sort files by type, name, size or age, with preview and undo |
-| **Storage** | Swipe clean-up, folder sizes, clean-up, duplicates, organise Downloads, apps, home screen widget |
-| **Privacy** | Vault, app lock, hidden files, remove hidden photo details |
-| **Viewers** | Pictures, documents, Markdown and web pages |
-| **Players** | Audio with playlists and equalizer, video with subtitles |
-| **Editors** | Photo, audio, video and text |
-| **Tools** | Resize and convert pictures, make PDFs |
+## ▍One app, six jobs
 
-## Languages
+<table>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/files.svg" width="44" alt="">
+<h3>Browse</h3>
+<b>Find anything, fast.</b><br><br>
+Smart search · Tags · Saved searches<br>Batch rename · Compare · ZIP
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/move.svg" width="44" alt="">
+<h3>Move</h3>
+<b>Phone, memory card, USB.</b><br><br>
+Checked before copying · Skips duplicates<br>Verified move · Two-way sync · Routines
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/tidy.svg" width="44" alt="">
+<h3>Tidy</h3>
+<b>Get your space back.</b><br><br>
+Swipe clean-up · Folder rules · Duplicates<br>Folder sizes · App manager · Widget
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/private.svg" width="44" alt="">
+<h3>Protect</h3>
+<b>Yours stays yours.</b><br><br>
+Encrypted vault · App lock · Hidden files<br>Strip photo details · Trash with undo
+</td>
+</tr>
+<tr>
+<td width="50%" valign="top">
+<img src="docs/assets/play.svg" width="44" alt="">
+<h3>Enjoy</h3>
+<b>Built-in players and viewers.</b><br><br>
+Synced lyrics · Playlists · Equalizer<br>Subtitles · Pictures · Documents · Markdown
+</td>
+<td width="50%" valign="top">
+<img src="docs/assets/create.svg" width="44" alt="">
+<h3>Create</h3>
+<b>Edit without leaving.</b><br><br>
+Photo · Audio · Video · Text editors<br>Convert · Resize · Images to PDF
+</td>
+</tr>
+</table>
 
-English (United Kingdom) · English (United States) · 简体中文 · हिन्दी · বাংলা · Português (Brasil) · Español · Bahasa Indonesia · Русский · Türkçe
+## ▍Private by design
 
-Want to add one? See the [translation guide](docs/TRANSLATING.md).
+> **No internet permission.** Your files cannot be uploaded by an app that has no way to connect.
 
-## Privacy
+No analytics. No ads. No account. The project checks fail if an unapproved permission appears.
 
-No internet permission, no analytics, no ads. The build fails if a new permission appears without being approved.
+## ▍Speaks your language
 
-## Licence
+<div align="center">
 
-No licence has been chosen yet, so all rights are reserved by the author.
+`English (UK)` `English (US)` `简体中文` `हिन्दी` `বাংলা`<br>
+`Português (Brasil)` `Español` `Bahasa Indonesia` `Русский` `Türkçe`
+
+[Add yours →](docs/TRANSLATING.md)
+
+</div>
+
+## ▍Under the hood
+
+```text
+app/    screens, players, editors       Jetpack Compose
+core/   file logic with no Android      tested on its own
+```
+
+[Architecture](docs/ARCHITECTURE.md) · [Design rules](docs/PRODUCT.md) · [Quality](docs/QUALITY.md) · [Credits](docs/THIRD_PARTY.md)
+
+---
+
+<div align="center">
+<sub><b>Alpha:</b> expect rough edges, and keep a backup of anything important.<br>No licence has been chosen yet, so all rights are reserved by the author.</sub>
+</div>

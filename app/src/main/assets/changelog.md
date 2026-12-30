@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.5-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Changed
+- A redesigned README with the current features.
+
 ## [1.77.4-alpha] - 2026-12-30
 
 Not yet built or tested.
