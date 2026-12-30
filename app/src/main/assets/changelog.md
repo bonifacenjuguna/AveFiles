@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.5-alpha] - 2026-12-30
+
+- Changed: saving, restoring and resetting settings are now Snapshot, Rewind and Fresh start, each with its own screen.
+- Added: choosing snapshot parts and automatic snapshots (look only for now).
+- Fixed: the burst plays after a delete finishes, out of the progress panel when there is one.
+- Added: copy a location from file details.
+- Added: paste a full path into search to jump to it.
+- Not yet built or tested.
+
 ## [1.76.4-alpha] - 2026-12-30
 
 - Fixed: the build stopped with a syntax error in the theme settings code.

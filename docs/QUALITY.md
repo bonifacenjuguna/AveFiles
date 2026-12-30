@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.5-alpha
+
+- [ ] Snapshot, replace prompt, Rewind with and without a snapshot, Fresh start
+- [ ] Delete one small file: burst low, as before. Delete a big folder: ring fills, then burst from the middle
+- [ ] Cancel a slow delete: no burst
+- [ ] Copy a location, paste into both searches: folder, file, deleted path
+
 ## Phone checklist for 1.76.4-alpha
 
 - [ ] Debug and release APKs build and open; then run the 1.76.3-alpha list

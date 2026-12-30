@@ -14,6 +14,11 @@ object SettingsFile {
         file().apply { parentFile?.mkdirs() }.outputStream().use { saved.store(it, "AveFiles settings") }
     }.isSuccess
 
+    /** When the snapshot was written, or null when there is none. */
+    fun savedAt(): Long? = file().takeIf { it.isFile }?.lastModified()
+
+    val name: String get() = file().name
+
     /** Null when there is no file, or it cannot be read. */
     fun read(): Map<String, String>? = runCatching {
         val saved = Properties()

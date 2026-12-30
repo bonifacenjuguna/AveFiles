@@ -68,6 +68,8 @@ fun DetailsSheet(model: AveFilesViewModel) {
                     Row {
                         Text(stringResource(label), Modifier.width(88.dp), color = colors.onSurfaceVariant)
                         Text(value, Modifier.weight(1f))
+                        // Exactly what is shown goes to the clipboard; the search field understands it.
+                        if (label == R.string.info_location && !path.startsWith(context.cacheDir.path)) CopyPath(value)
                     }
                 }
                 if (!path.startsWith(context.cacheDir.path)) {
@@ -87,5 +89,24 @@ fun DetailsSheet(model: AveFilesViewModel) {
                 }
             }
         }
+    }
+}
+
+@Composable
+private fun CopyPath(path: String) {
+    val context = LocalContext.current
+    var copied by remember(path) { mutableStateOf(false) }
+    LaunchedEffect(copied) {
+        if (copied) {
+            kotlinx.coroutines.delay(1500)
+            copied = false
+        }
+    }
+    FilledTonalIconButton({
+        context.getSystemService(android.content.ClipboardManager::class.java)
+            ?.setPrimaryClip(android.content.ClipData.newPlainText(path, path))
+        copied = true
+    }) {
+        Icon(if (copied) Glyphs.Check else Glyphs.Copy, stringResource(if (copied) R.string.path_copied else R.string.copy_path), Modifier.size(20.dp))
     }
 }

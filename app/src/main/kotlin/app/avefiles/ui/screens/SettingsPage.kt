@@ -50,6 +50,7 @@ import app.avefiles.data.SettingsFile
 import app.avefiles.data.ThemeMode
 import app.avefiles.data.VaultStore
 import app.avefiles.ui.Haptics
+import app.avefiles.ui.IconAct
 import app.avefiles.ui.Pick
 import app.avefiles.ui.actions.HoldButton
 import app.avefiles.ui.actions.ToolSheet
@@ -70,6 +71,9 @@ private enum class Group(val title: Int, val icon: ImageVector, val section: Int
     SAFETY(R.string.set_safety, Glyphs.ShieldCheck, R.string.set_privacy),
     STORAGE(R.string.opt_storage, Glyphs.Pie, R.string.set_privacy),
     LOOK(R.string.set_look, Glyphs.Brush, R.string.set_app, page = true),
+    SNAPSHOT(R.string.snap, Glyphs.Save, R.string.keep_section, page = true),
+    REWIND(R.string.rewind, Glyphs.History, R.string.keep_section, page = true),
+    FRESH(R.string.fresh, Glyphs.Sparkles, R.string.keep_section),
 }
 
 /** Where search finds each setting. */
@@ -84,6 +88,7 @@ private val index = listOf(
     R.string.opt_start to Group.START, R.string.opt_reopen to Group.START, R.string.opt_back_twice to Group.START,
     R.string.trash_use to Group.SAFETY, R.string.set_hold to Group.SAFETY, R.string.opt_screens to Group.SAFETY,
     R.string.opt_thumbs to Group.STORAGE, R.string.set_limit to Group.STORAGE,
+    R.string.snap to Group.SNAPSHOT, R.string.rewind to Group.REWIND, R.string.fresh to Group.FRESH,
 )
 
 /**
@@ -98,7 +103,6 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
     var language by rememberSaveable { mutableStateOf(false) }
     var page by rememberSaveable { mutableStateOf<Group?>(null) }
     var sheet by rememberSaveable { mutableStateOf<Group?>(null) }
-    var resetting by rememberSaveable { mutableStateOf(false) }
     var query by rememberSaveable { mutableStateOf("") }
     val choice = AppLanguage.choice(context)
     val reduced = LocalReducedMotion.current
@@ -134,7 +138,9 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                             Group.LOOK -> Look(model)
                             Group.LISTS -> Lists(model)
                             Group.PLAYBACK -> Playback()
-                            else -> Hub(model, query, { query = it }, languageLabel(choice), ::open, { language = true }) { resetting = true }
+                            Group.SNAPSHOT -> Snapshot(model)
+                            Group.REWIND -> Rewind(model) { page = Group.SNAPSHOT }
+                            else -> Hub(model, query, { query = it }, languageLabel(choice), ::open) { language = true }
                         }
                     }
                 }
@@ -156,21 +162,10 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                         model.vaultPage = VaultPage.RESET
                     }
                     Group.STORAGE -> Saved()
+                    Group.FRESH -> Fresh(model) { sheet = null }
                     else -> Unit
                 }
             }
-        }
-    }
-    if (resetting) ToolSheet({ resetting = false }) {
-        Text(stringResource(R.string.opt_reset), Modifier.padding(8.dp), style = MaterialTheme.typography.titleLarge)
-        Text(stringResource(R.string.opt_reset_body), Modifier.padding(start = 8.dp, bottom = 16.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
-        HoldButton(stringResource(R.string.set_reset_hold), Modifier.fillMaxWidth()) {
-            resetting = false
-            Options.reset()
-            model.chooseReduceMotion(false)
-            model.chooseShowHidden(false)
-            Haptics.on = true
-            Preferences(context).haptics = true
         }
     }
     if (language) LanguagePage(choice, { tag -> activity?.let { AppLanguage.choose(it, tag) } }) { language = false }
@@ -183,7 +178,7 @@ internal fun shortNumber(value: Number): String = NumberFormat.getInstance(Words
 @Composable
 private fun Hub(
     model: AveFilesViewModel, query: String, type: (String) -> Unit, language: String,
-    open: (Group) -> Unit, openLanguage: () -> Unit, reset: () -> Unit,
+    open: (Group) -> Unit, openLanguage: () -> Unit,
 ) {
     OutlinedTextField(
         query, type, Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp),
@@ -200,73 +195,21 @@ private fun Hub(
         found.forEach { (label, place, group) ->
             FlatRow({ Mark(group.icon) }, label, place, Modifier.clickable { open(group) })
         }
-        val keep = listOf(R.string.set_save, R.string.set_restore, R.string.opt_reset)
-            .map { stringResource(it) }.any { label -> words.all { Fuzzy.ranges(it, label).isNotEmpty() } }
-        if (keep) Backup(model, reset)
-        if (found.isEmpty() && !tongue && !keep) Text(stringResource(R.string.set_none), Modifier.padding(horizontal = 24.dp, vertical = 16.dp))
+        if (found.isEmpty() && !tongue) Text(stringResource(R.string.set_none), Modifier.padding(horizontal = 24.dp, vertical = 16.dp))
         return
     }
-    Group.entries.groupBy { it.section }.forEach { (section, groups) ->
+    val (keeping, rest) = Group.entries.partition { it.section == R.string.keep_section }
+    val row: @Composable (Group) -> Unit = { group ->
+        FlatRow({ Mark(group.icon) }, stringResource(group.title), summary(model, group), Modifier.clickable { open(group) })
+    }
+    rest.groupBy { it.section }.forEach { (section, groups) ->
         Heading(section)
-        groups.forEach { group ->
-            FlatRow({ Mark(group.icon) }, stringResource(group.title), summary(model, group), Modifier.clickable { open(group) })
-        }
+        groups.forEach { row(it) }
     }
     FlatRow({ Mark(Glyphs.Globe) }, stringResource(R.string.language), language, Modifier.clickable(onClick = openLanguage))
     HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
-    Heading(R.string.set_backup)
-    Backup(model, reset)
-}
-
-/** Save, bring back, or start over. */
-@Composable
-private fun Backup(model: AveFilesViewModel, reset: () -> Unit) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val phoneDark = isSystemInDarkTheme()
-    var said by rememberSaveable { mutableStateOf<Int?>(null) }
-    Line(R.string.set_save, stringResource(R.string.set_save_body)) {
-        val values = Options.export() + mapOf(
-            "dark" to (model.themeMode != ThemeMode.LIGHT).toString(),
-            "amoled" to model.amoled.toString(),
-            "follow_phone" to model.followPhone.toString(),
-            "haptics" to Haptics.on.toString(),
-            "reduce_motion" to model.reduceMotion.toString(),
-            "show_hidden" to model.showHidden.toString(),
-        )
-        scope.launch {
-            val done = withContext(Dispatchers.IO) { SettingsFile.write(values) }
-            said = if (done) R.string.set_saved else R.string.set_failed
-        }
-    }
-    Line(R.string.set_restore, stringResource(R.string.set_restore_body)) {
-        scope.launch {
-            val saved = withContext(Dispatchers.IO) { SettingsFile.read() }
-            if (saved == null) {
-                said = R.string.set_missing
-                return@launch
-            }
-            Options.restore(saved)
-            fun flag(key: String) = saved[key]?.toBooleanStrictOrNull()
-            flag("amoled")?.let { model.chooseAmoled(it) }
-            flag("dark")?.let { model.chooseDark(it) }
-            flag("follow_phone")?.let {
-                model.chooseFollowPhone(it)
-                model.matchPhone(phoneDark)
-            }
-            flag("haptics")?.let {
-                Haptics.on = it
-                Preferences(context).haptics = it
-            }
-            flag("reduce_motion")?.let { model.chooseReduceMotion(it) }
-            flag("show_hidden")?.let { model.chooseShowHidden(it) }
-            said = R.string.set_restored
-        }
-    }
-    said?.let {
-        Text(stringResource(it), Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
-    }
-    Line(R.string.opt_reset, stringResource(R.string.opt_reset_body), click = reset)
+    Heading(R.string.keep_section)
+    keeping.forEach { row(it) }
 }
 
 /** How a group stands now, in a few words. */
@@ -296,6 +239,9 @@ private fun summary(model: AveFilesViewModel, group: Group): String? = when (gro
         stringResource(R.string.opt_screens).takeIf { Options.blockScreenshots },
     )
     Group.STORAGE -> listOf(stringResource(R.string.set_limit) + ": " + megabytes(Options.previewLimit))
+    Group.SNAPSHOT -> listOf(stringResource(R.string.snap_body))
+    Group.REWIND -> listOf(stringResource(R.string.rewind_body))
+    Group.FRESH -> listOf(stringResource(R.string.fresh_body))
 }.joinToString(" · ")
 
 @Composable
@@ -519,5 +465,161 @@ private fun <T> Choice(title: Int, items: List<Pair<T, String>>, chosen: T, choo
         FlowRow(Modifier.padding(top = 6.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items.forEach { (value, label) -> Pick(value == chosen, label) { choose(value) } }
         }
+    }
+}
+
+/** The groups a snapshot is made of. */
+private val parts = listOf(Group.LOOK, Group.LISTS, Group.START, Group.PLAYBACK, Group.SAFETY)
+
+/** When the snapshot was taken, in the person's own date style. */
+@Composable
+private fun snapshotTime(at: Long): String {
+    val context = LocalContext.current
+    return android.text.format.DateFormat.getMediumDateFormat(context).format(java.util.Date(at)) + " \u00b7 " +
+        android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(at))
+}
+
+@Composable
+private fun Snapshot(model: AveFilesViewModel) {
+    val scope = rememberCoroutineScope()
+    // How the choosing will look; what is chosen here is not read yet.
+    var left by remember { mutableStateOf(emptySet<Group>()) }
+    var every by rememberSaveable { mutableIntStateOf(0) }
+    var asking by rememberSaveable { mutableStateOf(false) }
+    var result by rememberSaveable { mutableStateOf<Int?>(null) }
+    var at by remember { mutableStateOf<Long?>(null) }
+    LaunchedEffect(Unit) { at = withContext(Dispatchers.IO) { SettingsFile.savedAt() } }
+    val context = LocalContext.current
+    fun take() {
+        val values = Options.export() + mapOf(
+            "dark" to (model.themeMode != ThemeMode.LIGHT).toString(),
+            "amoled" to model.amoled.toString(),
+            "follow_phone" to model.followPhone.toString(),
+            "haptics" to Preferences(context).haptics.toString(),
+            "reduce_motion" to model.reduceMotion.toString(),
+            "show_hidden" to model.showHidden.toString(),
+        )
+        scope.launch {
+            val done = withContext(Dispatchers.IO) { SettingsFile.write(values) }
+            at = withContext(Dispatchers.IO) { SettingsFile.savedAt() }
+            result = if (done) R.string.snap_done else R.string.set_failed
+        }
+    }
+    Summary(shortNumber(parts.size - left.size), stringResource(R.string.snap_parts))
+    parts.forEach { group ->
+        val on = group !in left
+        FlatRow(
+            { Mark(group.icon, on) }, stringResource(group.title), null,
+            Modifier.toggleable(on, role = Role.Switch) { left = if (it) left - group else left + group },
+            end = { Switch(checked = on, onCheckedChange = null) },
+        )
+    }
+    Choice(
+        R.string.snap_auto,
+        listOf(0 to stringResource(R.string.snap_off), 1 to stringResource(R.string.snap_weekly), 2 to stringResource(R.string.snap_monthly)),
+        every,
+    ) { every = it }
+    Text(stringResource(R.string.snap_soon), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Button({ if (at != null) asking = true else take() }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp).heightIn(min = 52.dp)) {
+        Icon(Glyphs.Save, null, Modifier.size(20.dp))
+        Text(stringResource(R.string.snap_take), Modifier.padding(start = 8.dp))
+    }
+    if (asking) AlertDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.snap_replace)) },
+        text = { Text(stringResource(R.string.snap_replace_body)) },
+        confirmButton = { IconAct({ asking = false; take() }, label = stringResource(R.string.snap_replace_yes)) },
+        dismissButton = { IconAct({ asking = false }, label = stringResource(R.string.action_cancel)) },
+    )
+    result?.let { said ->
+        Outcome(said, if (said == R.string.snap_done) stringResource(R.string.snap_where, SettingsFile.name) else null) { result = null }
+    }
+}
+
+@Composable
+private fun Rewind(model: AveFilesViewModel, takeOne: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val phoneDark = isSystemInDarkTheme()
+    var asking by rememberSaveable { mutableStateOf(false) }
+    var result by rememberSaveable { mutableStateOf<Int?>(null) }
+    // Zero means there is none; null means still looking.
+    val at by produceState<Long?>(null) { value = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L } }
+    fun bringBack() {
+        scope.launch {
+            val saved = withContext(Dispatchers.IO) { SettingsFile.read() }
+            if (saved == null) {
+                result = R.string.snap_none
+                return@launch
+            }
+            Options.restore(saved)
+            fun flag(key: String) = saved[key]?.toBooleanStrictOrNull()
+            flag("amoled")?.let { model.chooseAmoled(it) }
+            flag("dark")?.let { model.chooseDark(it) }
+            flag("follow_phone")?.let {
+                model.chooseFollowPhone(it)
+                model.matchPhone(phoneDark)
+            }
+            flag("haptics")?.let {
+                Haptics.on = it
+                Preferences(context).haptics = it
+            }
+            flag("reduce_motion")?.let { model.chooseReduceMotion(it) }
+            flag("show_hidden")?.let { model.chooseShowHidden(it) }
+            result = R.string.rewind_done
+        }
+    }
+    val found = at ?: return
+    if (found == 0L) {
+        Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+            Mark(Glyphs.History, on = false)
+            Text(stringResource(R.string.snap_none), Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.titleLarge)
+            Button(takeOne) { Text(stringResource(R.string.snap_take)) }
+        }
+    } else {
+        FlatRow({ Mark(Glyphs.Save) }, stringResource(R.string.snap_last), snapshotTime(found))
+        Heading(R.string.snap_parts)
+        parts.forEach { group -> FlatRow({ Mark(group.icon, on = false) }, stringResource(group.title), null) }
+        Button({ asking = true }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).heightIn(min = 52.dp)) {
+            Icon(Glyphs.History, null, Modifier.size(20.dp))
+            Text(stringResource(R.string.rewind), Modifier.padding(start = 8.dp))
+        }
+    }
+    if (asking) AlertDialog(
+        onDismissRequest = { asking = false },
+        title = { Text(stringResource(R.string.rewind_ask)) },
+        text = { Text(stringResource(R.string.rewind_ask_body)) },
+        confirmButton = { IconAct({ asking = false; bringBack() }, label = stringResource(R.string.rewind)) },
+        dismissButton = { IconAct({ asking = false }, label = stringResource(R.string.action_cancel)) },
+    )
+    result?.let { Outcome(it, null) { result = null } }
+}
+
+/** What happened, in a docked window with its mark. */
+@Composable
+private fun Outcome(title: Int, detail: String?, close: () -> Unit) = ToolSheet(close) {
+    Column(Modifier.fillMaxWidth().padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        Mark(if (title == R.string.snap_done || title == R.string.rewind_done) Glyphs.Check else Glyphs.Close)
+        Text(stringResource(title), Modifier.padding(top = 16.dp), style = MaterialTheme.typography.titleLarge)
+        if (detail != null) Text(detail, Modifier.padding(top = 4.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+        Button(close, Modifier.fillMaxWidth().padding(top = 20.dp)) { Text(stringResource(R.string.snap_close)) }
+    }
+}
+
+/** Says what goes and what stays before the held press. */
+@Composable
+private fun Fresh(model: AveFilesViewModel, done: () -> Unit) {
+    val context = LocalContext.current
+    Heading(R.string.fresh_goes)
+    Text(parts.map { stringResource(it.title) }.joinToString(" \u00b7 "), Modifier.padding(horizontal = 24.dp))
+    Heading(R.string.fresh_stays)
+    Text(stringResource(R.string.fresh_files), Modifier.padding(horizontal = 24.dp))
+    HoldButton(stringResource(R.string.set_reset_hold), Modifier.fillMaxWidth().padding(top = 20.dp)) {
+        done()
+        Options.reset()
+        model.chooseReduceMotion(false)
+        model.chooseShowHidden(false)
+        Haptics.on = true
+        Preferences(context).haptics = true
     }
 }

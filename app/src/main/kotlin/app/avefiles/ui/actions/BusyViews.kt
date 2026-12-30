@@ -1,5 +1,7 @@
 package app.avefiles.ui.actions
 
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
@@ -25,7 +27,8 @@ fun BusyView(busy: Busy, paused: Boolean, onPause: () -> Unit, onCancel: () -> U
         view.keepScreenOn = true
         onDispose { view.keepScreenOn = false }
     }
-    val percent = Words.percent((busy.fraction * 100).roundToInt())
+    val ring by animateFloatAsState(busy.fraction.coerceIn(0f, 1f), tween(250), label = "ring")
+    val percent = Words.percent((ring * 100).roundToInt())
     Box(Modifier.fillMaxSize(), Alignment.Center) {
         Surface(
             Modifier.padding(horizontal = 40.dp).widthIn(max = 360.dp).fillMaxWidth(),
@@ -34,7 +37,7 @@ fun BusyView(busy: Busy, paused: Boolean, onPause: () -> Unit, onCancel: () -> U
             Row(Modifier.padding(10.dp), verticalAlignment = Alignment.CenterVertically) {
                 Box(Modifier.size(56.dp), Alignment.Center) {
                     CircularProgressIndicator(
-                        { busy.fraction.coerceIn(0f, 1f) }, Modifier.fillMaxSize(), strokeWidth = 3.dp,
+                        { ring }, Modifier.fillMaxSize(), strokeWidth = 3.dp,
                         trackColor = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.12f),
                     )
                     Text(percent, style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"))

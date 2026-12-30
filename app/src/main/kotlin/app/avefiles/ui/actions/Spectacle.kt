@@ -23,7 +23,7 @@ import kotlin.random.Random
 
 /** Embers and a shockwave when items go to the trash. */
 @Composable
-fun EmberBurst(trigger: Int) {
+fun EmberBurst(trigger: Int, centre: Boolean = false) {
     if (LocalReducedMotion.current) return
     val time = remember { Animatable(1f) }
     var seen by remember { mutableIntStateOf(trigger) }
@@ -41,7 +41,7 @@ fun EmberBurst(trigger: Int) {
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         if (t >= 1f) return@Canvas
-        val origin = Offset(size.width / 2, size.height * 0.75f)
+        val origin = Offset(size.width / 2, size.height * if (centre) 0.5f else 0.75f)
         val out = 1f - (1f - t).pow(3)
         drawCircle(colors[0], size.width * out, origin, (1f - t) * 0.5f,
             androidx.compose.ui.graphics.drawscope.Stroke(10.dp.toPx() * (1f - t)))

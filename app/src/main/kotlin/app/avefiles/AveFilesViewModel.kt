@@ -273,6 +273,12 @@ class AveFilesViewModel(
     var notice by mutableStateOf<Notice?>(null)
         private set
     private var cancelFlag = AtomicBoolean(false)
+    /** A delete shows its panel only once it has taken long enough to need one. */
+    var deletePanel by mutableStateOf(false)
+        private set
+    /** Whether the next burst comes out of that panel, in the middle. */
+    var burstCentre by mutableStateOf(false)
+        private set
 
     var query by mutableStateOf("")
         private set
@@ -361,7 +367,7 @@ class AveFilesViewModel(
         found = emptyList()
         searching?.cancel()
         val root = stack?.current?.path ?: return
-        if (text.isBlank()) return
+        if (text.isBlank() || app.avefiles.core.PathText.of(text) != null) return
         searching = viewModelScope.launch {
             delay(250)
             val asked = smart(text)
@@ -1092,7 +1098,13 @@ class AveFilesViewModel(
         val binned = mutableListOf<Trashed>()
         val keep = trashOn
         val back: (() -> Unit)? = if (keep) ({ restore(binned.toList()) }) else null
-        perform(OpKind.DELETE, undo = back) { cancelled, progress ->
+        val burstAfter: (OpReport) -> Unit = { report ->
+            if (report.done > 0 && !report.cancelled) {
+                burstCentre = deletePanel
+                burst++
+            }
+        }
+        perform(OpKind.DELETE, onDone = burstAfter, undo = back) { cancelled, progress ->
             val touched = mutableListOf<String>()
             var failed = 0
             var removed = 0
@@ -1119,7 +1131,6 @@ class AveFilesViewModel(
             }
             OpReport(done = binned.size + removed, failed = failed, touched = touched, cancelled = cancelled())
         }
-        burst++
     }
 
     fun cancelOperation() = cancelFlag.set(true)
@@ -1226,6 +1237,11 @@ class AveFilesViewModel(
         paused = false
         pauseFlag.set(false)
         busy = Busy(kind, 0f)
+        deletePanel = false
+        val reveal = viewModelScope.launch {
+            delay(350)
+            deletePanel = true
+        }
         val title = when (kind) {
             OpKind.COPY -> R.string.busy_copy
             OpKind.MOVE -> R.string.busy_move
@@ -1247,7 +1263,15 @@ class AveFilesViewModel(
                 }
             }
             app.avefiles.Jobs.end(job, if (flag.get()) null else report.failed == 0)
-            busy = null
+            reveal.cancel()
+            val panel = kind == OpKind.DELETE && deletePanel
+            // Let the ring close before the panel leaves.
+            if (panel && !flag.get() && report.done > 0) {
+                busy = Busy(kind, 1f)
+                delay(500)
+            }
+            // Another operation may have started while the ring was closing.
+            if (cancelFlag === flag) busy = null
             follow(report.moved)
             onDone(report)
             val back = undo ?: report.moved.takeIf { undoable && it.isNotEmpty() }?.let { { undoMove(it) } }
@@ -1351,6 +1375,21 @@ class AveFilesViewModel(
         updateStack(open)
         load(path)
         select(Tab.BROWSE)
+    }
+
+    /** Opens a folder by its full path, with every step above it in the trail. */
+    fun goTo(folder: String) {
+        val root = volumes.map { it.path }.firstOrNull { folder == it || folder.startsWith("$it/") } ?: return
+        var open = FolderStack.at(root)
+        var path = root
+        folder.removePrefix(root).split('/').filter { it.isNotEmpty() }.forEach {
+            path = "$path/$it"
+            open = open.open(path)
+        }
+        collection = null
+        select(Tab.BROWSE)
+        updateStack(open)
+        load(folder)
     }
 
     fun load(path: String) {
