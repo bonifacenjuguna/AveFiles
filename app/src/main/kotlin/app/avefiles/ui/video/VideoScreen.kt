@@ -1,5 +1,6 @@
 package app.avefiles.ui.video
 
+import app.avefiles.data.Options
 import app.avefiles.Loudness
 
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -312,7 +313,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                                 if (!locked) when (zone) {
                                     Zone.MIDDLE -> { if (video.zoom > 1f) video.resetPosition() else { video.zoom = 2f } }
                                     else -> {
-                                        val step = if (zone == Zone.RIGHT) 10 else -10
+                                        val step = if (zone == Zone.RIGHT) Options.jumpSeconds else -Options.jumpSeconds
                                         video.seekBy(step * 1000)
                                         jump = if (jump * step > 0) jump + step else step
                                     }
@@ -328,7 +329,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                                 swipe = 0f
                             },
                             vertical = { change, left ->
-                                if (!locked) {
+                                if (!locked && Options.videoSwipes) {
                                     jump = 0
                                     if (left) {
                                         val window = activity?.window
@@ -372,7 +373,7 @@ fun VideoScreen(model: AveFilesViewModel) {
                     Modifier.align(if (swipe < 0) Alignment.CenterEnd else Alignment.CenterStart).padding(32.dp),
                 )
                 // Same spot and size as the double tap card.
-                if (holding) Badge("2x", Modifier.align(Alignment.CenterEnd).padding(32.dp))
+                if (holding) Badge(app.avefiles.ui.screens.shortNumber(Options.holdSpeed) + "x", Modifier.align(Alignment.CenterEnd).padding(32.dp))
                 if (video.zoom != 1f && controls && !locked) TextButton(
                     { video.resetPosition() },
                     Modifier.align(Alignment.TopCenter).statusBarsPadding().padding(top = 64.dp),

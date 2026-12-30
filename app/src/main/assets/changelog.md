@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.0-alpha] - 2026-12-30
+
+- Changed: Settings opens on a page of its own, grouped under headings.
+- Added: choose the tab the app opens on.
+- Added: press Back twice to leave.
+- Added: Browse can reopen the last folder.
+- Added: hide file endings, previews or dates in Browse.
+- Added: switch off resuming videos, or the light and volume swipes.
+- Added: choose the double-tap jump and the speed while holding a video.
+- Added: block screenshots in the whole app.
+- Added: see and clear the saved previews.
+- Added: reset settings.
+- Not yet built or tested.
+
 ## [1.75.22-alpha] - 2026-12-30
 
 - Fixed: the app could close when a new folder or a new name was confirmed, or left by Back or by opening something else.
@@ -12,7 +26,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Fixed: picking a folder and a file inside it for copy, move or delete handled the file twice.
 - Fixed: Browse lost its place when a folder it was inside was renamed.
 - Fixed: search results and files picked up to move kept old or deleted names.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.21-alpha] - 2026-12-30
 
@@ -26,7 +40,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Changed: a long name wraps while renaming, so the cursor reaches its end.
 - Changed: extract an archive here or choose where.
 - Changed: the vault says APK files instead of Apps.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.20-alpha] - 2026-12-30
 
@@ -36,7 +50,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Added: Storage in Tools.
 - Changed: the music player's menu is shorter and grouped.
 - Changed: the "Resumed at" message is redesigned.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.19-alpha] - 2026-12-29
 
@@ -44,14 +58,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Fixed: a batch rename that swapped or shifted names could lose video resume points.
 - Fixed: ticking a folder and a file inside it for the vault tried to move the file twice.
 - Fixed: the translation check failed on "Original" in Spanish and Portuguese.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.18-alpha] - 2026-12-29
 
 - Added: inside a vault category, adding files shows every file of that kind to choose from.
 - Added: clearing the cache of all apps from Clean up, on Android 11 and later.
 - Changed: Duplicates shows the original beside its ticked copies, and always keeps one.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.17-alpha] - 2026-12-29
 
@@ -62,7 +76,7 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 - Changed: Swipe clean-up sorting is behind the sort button.
 - Fixed: the in-app video window did not become Picture-in-Picture when leaving the app.
 - Fixed: a renamed or moved file dropped out of an open page, queue or playlist.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.16-alpha] - 2026-12-29
 

@@ -17,6 +17,7 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import app.avefiles.data.AppStats
 import app.avefiles.data.Preferences
+import app.avefiles.data.Options
 import app.avefiles.ui.actions.AudioPage
 import app.avefiles.data.StorageAccess
 import app.avefiles.data.TagStore
@@ -200,7 +201,7 @@ class AveFilesViewModel(
     var askedForAccess by mutableStateOf(saved.get<Boolean>(KEY_ASKED) ?: false)
         private set
 
-    var tab by mutableStateOf(Tab.entries[saved.get<Int>(KEY_TAB) ?: 0])
+    var tab by mutableStateOf(Tab.entries[saved.get<Int>(KEY_TAB) ?: startTab()])
         private set
     var volumes by mutableStateOf(emptyList<Volume>())
         private set
@@ -231,9 +232,10 @@ class AveFilesViewModel(
         viewModelScope.launch {
             volumes = withContext(Dispatchers.IO) { StorageVolumes.list(getApplication()) }
             sweepTrash()
-            val open = stack?.takeIf { File(it.current.path).exists() } ?: volumes.firstOrNull()?.let { FolderStack.at(it.path) } ?: return@launch
+            val open = stack?.takeIf { File(it.current.path).exists() } ?: lastStack()
+                ?: volumes.firstOrNull()?.let { FolderStack.at(it.path) } ?: return@launch
             updateStack(open)
-            load(open.current.path)
+            open.levels.forEach { load(it.path) }
             // Read ahead, so Home, the category pages and storage roots are ready before they are opened.
             volumes.filter { it.path != open.current.path }.forEach { load(it.path) }
             countCategories()
@@ -1378,7 +1380,23 @@ class AveFilesViewModel(
 
     private fun updateStack(new: FolderStack) {
         stack = new
+        Options.lastFolder = new.current.path
         saved[KEY_PATHS] = ArrayList(new.levels.map { it.path })
+    }
+
+    /** Stays within what Settings offers, whatever was saved. */
+    private fun startTab() = listOf(Tab.HOME, Tab.BROWSE, Tab.TOOLS).firstOrNull { it.name == Options.startTab }?.ordinal ?: 0
+
+    /** The folder Browse was left in, with the way up to its storage, if that is wanted and still there. */
+    private fun lastStack(): FolderStack? {
+        if (!Options.reopenFolder) return null
+        val last = File(Options.lastFolder)
+        val root = volumes.firstOrNull { last.path == it.path || last.path.startsWith(it.path + "/") } ?: return null
+        if (!last.isDirectory) return null
+        val way = generateSequence(last) { it.parentFile }.takeWhile { it.path != root.path }.toList().asReversed()
+        // A hidden folder stays out of sight once hidden files are switched off.
+        if (!showHidden && way.any { it.name.startsWith(".") }) return null
+        return way.fold(FolderStack.at(root.path)) { open, folder -> open.open(folder.path) }
     }
 
     private fun restoreStack(): FolderStack? {

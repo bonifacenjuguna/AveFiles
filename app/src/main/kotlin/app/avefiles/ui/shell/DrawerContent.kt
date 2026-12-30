@@ -1,11 +1,9 @@
 package app.avefiles.ui.shell
 
-import app.avefiles.ui.screens.languageLabel
-
-import app.avefiles.AppLanguage
 import app.avefiles.ui.screens.About
-import app.avefiles.ui.screens.LanguagePage
 import app.avefiles.ui.screens.Licenses
+import app.avefiles.ui.screens.SettingsPage
+import androidx.compose.ui.graphics.vector.ImageVector
 
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.foundation.layout.size
@@ -15,27 +13,20 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import android.text.format.Formatter
-import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.selection.toggleable
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import app.avefiles.AveFilesViewModel
 import app.avefiles.R
 import app.avefiles.data.ThemeMode
-import app.avefiles.data.VaultStore
-import app.avefiles.VaultPage
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.lock.AppLockScreen
 import app.avefiles.core.Trash
@@ -52,11 +43,6 @@ fun DrawerContent(model: AveFilesViewModel, progress: () -> Float, onClose: () -
     var about by rememberSaveable { mutableStateOf(false) }
     var licences by rememberSaveable { mutableStateOf(false) }
     if (licences) Licenses { licences = false }
-    var language by rememberSaveable { mutableStateOf(false) }
-    val choice = AppLanguage.choice(context)
-    if (language) LanguagePage(
-        choice, { tag -> (context as? android.app.Activity)?.let { AppLanguage.choose(it, tag) } },
-    ) { language = false }
     var appLock by rememberSaveable { mutableStateOf(false) }
     val trashBytes by produceState<Long?>(null, model.volumes, model.revision, model.trash) {
         value = withContext(Dispatchers.IO) {
@@ -73,27 +59,7 @@ fun DrawerContent(model: AveFilesViewModel, progress: () -> Float, onClose: () -
         Line(Glyphs.Tag, R.string.tg_tags, null) { onClose(); model.openTags() }
         Line(Glyphs.Lock, R.string.lock_app, stringResource(if (model.lock.enabled) R.string.lock_state_on else R.string.lock_state_off)) { appLock = true }
         HorizontalDivider(Modifier.padding(horizontal = 12.dp, vertical = 8.dp), color = colors.outlineVariant)
-        Line(Glyphs.Gear, R.string.settings, null) { settings = !settings }
-        AnimatedVisibility(settings) {
-            Column(Modifier.padding(horizontal = 8.dp)) {
-                Row(Modifier.fillMaxWidth().clickable { language = true }.padding(vertical = 14.dp), verticalAlignment = Alignment.CenterVertically) {
-                    Icon(Glyphs.Globe, null, Modifier.padding(end = 12.dp).size(22.dp), tint = colors.primary)
-                    Text(stringResource(R.string.language), Modifier.weight(1f))
-                    Text(languageLabel(choice), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)
-                }
-                Toggle(R.string.drawer_reduce_motion, model.reduceMotion) { model.chooseReduceMotion(it) }
-                Toggle(R.string.show_hidden, model.showHidden) { model.chooseShowHidden(it) }
-                Toggle(R.string.haptics, app.avefiles.ui.Haptics.on) {
-                    app.avefiles.ui.Haptics.on = it
-                    app.avefiles.data.Preferences(context).haptics = it
-                }
-                // Deliberately found only here, and only once a vault exists.
-                if (VaultStore(context).exists && model.vault.job == null) Text(
-                    stringResource(R.string.s_157_reset_vault),
-                    Modifier.fillMaxWidth().clickable { onClose(); model.vaultPage = VaultPage.RESET }.padding(vertical = 12.dp),
-                )
-            }
-        }
+        Line(Glyphs.Gear, R.string.settings, null) { settings = true }
         }
         Line(Glyphs.Info, R.string.about) { about = true }
         Line(Glyphs.Document, R.string.open_source, null) { licences = true }
@@ -108,28 +74,7 @@ fun DrawerContent(model: AveFilesViewModel, progress: () -> Float, onClose: () -
     }
     if (appLock) AppLockScreen(model) { appLock = false }
     if (about) About { about = false }
-}
-
-@Composable
-private fun Item(icon: ImageVector, label: Int, detail: String?, modifier: Modifier, onClick: () -> Unit) {
-    Row(
-        modifier.fillMaxWidth().heightIn(min = 52.dp).clip(CircleShape).clickable(onClick = onClick).padding(horizontal = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, null, tint = MaterialTheme.colorScheme.primary)
-        Column(Modifier.padding(start = 20.dp)) {
-            Text(stringResource(label), style = MaterialTheme.typography.titleMedium)
-            if (detail != null) Text(detail, style = MaterialTheme.typography.bodyMedium)
-        }
-    }
-}
-
-@Composable
-private fun Toggle(label: Int, on: Boolean, change: (Boolean) -> Unit) {
-    Row(Modifier.fillMaxWidth().toggleable(on, role = Role.Switch, onValueChange = change).padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {
-        Text(stringResource(label), Modifier.weight(1f))
-        Switch(checked = on, onCheckedChange = null)
-    }
+    if (settings) SettingsPage(model, { settings = false }) { settings = false; onClose() }
 }
 
 @Composable

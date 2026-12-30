@@ -13,7 +13,7 @@ Every delivery includes:
 ## Dates (exact days, never "today" or "5 days ago")
 
 - Work started on **Thursday 24 December 2026** (first commit).
-- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.75.22.
+- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.0.
 - The owner gave the start day and asked for the releases to be spread over these days, so days not already logged are an agreed split, not Git history.
 - Every new release heading in CHANGELOG.md is `## [version] - YYYY-MM-DD` with the real day. If unsure of the day, ask.
 
@@ -28,7 +28,7 @@ Every delivery includes:
 
 ## Testing marks
 
-- "Checked on phone." under a release shows "Tested on a phone" in the app. The owner confirmed everything up to 1.75.16-alpha on 29 December 2026.
+- "Checked on phone." under a release shows "Tested on a phone" in the app. The owner confirmed everything up to 1.75.22-alpha on 30 December 2026.
 - A new release says "Not yet built or tested." until the owner confirms it.
 
 ## Design rules (always)
@@ -36,6 +36,11 @@ Every delivery includes:
 - No cards (Home's existing cards are the only exception), no gradients, no emoji as icons.
 - Change only the pages that were asked for.
 - The full list is in docs/PRODUCT.md, "Design rules".
+
+## Settings page
+
+- Opened from the drawer (`ui/screens/SettingsPage.kt`). New choices live in `data/Options.kt`.
+- The owner asked for new settings only: do not move items from the drawer or other pages into it unless asked.
 
 ## Credits (always)
 

@@ -134,7 +134,8 @@ private fun BlockScreenshots() {
     val window = LocalActivity.current?.window ?: return
     DisposableEffect(window) {
         window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
+        // The Settings switch keeps the block on after the vault is left.
+        onDispose { if (!app.avefiles.data.Options.blockScreenshots) window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
 }
 

@@ -1,6 +1,9 @@
 package app.avefiles.ui
 
 import app.avefiles.data.ThemeMode
+import app.avefiles.data.Options
+import app.avefiles.R
+import kotlinx.coroutines.delay
 import app.avefiles.ui.screens.StorageScreen
 import app.avefiles.ui.screens.VideoEditorWindow
 import app.avefiles.ui.screens.WatchStorage
@@ -101,6 +104,7 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                     if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
                     if (!model.lock.locked) model.videoEdit?.let { VideoEditorWindow(model, it) { model.videoEdit = null } }
 
+                    ScreenGuard()
                     LockGate(model)
                 }
             }
@@ -139,6 +143,18 @@ private fun Shell(model: AveFilesViewModel) {
     LaunchedEffect(model.lock.locked) { if (!model.lock.locked) model.video.resumeHeld() }
 
     // Registered in order of priority: the last enabled handler wins.
+    // The first Back on Home only warns; for two seconds the next one is left to Android.
+    var leaving by remember { mutableStateOf(false) }
+    LaunchedEffect(leaving) {
+        if (leaving) {
+            delay(2000)
+            leaving = false
+        }
+    }
+    BackHandler(enabled = Options.backTwice && model.tab == Tab.HOME && !leaving) {
+        leaving = true
+        model.show(R.string.opt_back_again)
+    }
     BackHandler(enabled = model.tab != Tab.HOME) { model.select(Tab.HOME) }
 
     DeckDrawer(

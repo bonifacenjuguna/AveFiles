@@ -274,7 +274,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             bar = true
                             touched++
                         },
-                        onDoubleTap = { player.seekBy(if (it) 10_000 else -10_000); val step = if (it) 10 else -10; hint = if (hint * step > 0) hint + step else step; touched++ },
+                        onDoubleTap = { val jump = app.avefiles.data.Options.jumpSeconds; val step = if (it) jump else -jump; player.seekBy(step * 1000); hint = if (hint * step > 0) hint + step else step; touched++ },
                     ),
                     Alignment.Center,
                 ) {

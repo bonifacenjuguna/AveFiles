@@ -50,6 +50,9 @@ import app.avefiles.ui.theme.Motion
 import app.avefiles.ui.theme.kindTint
 import app.avefiles.core.FileEntry
 import app.avefiles.core.Format
+import app.avefiles.data.Options
+import app.avefiles.ui.icons.Glyphs
+import androidx.compose.material3.Icon
 
 /**
  * One file or folder. Selected rows lift; a row under the carry stack grows and
@@ -106,13 +109,16 @@ fun EntryRow(
                 Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
                 contentAlignment = Alignment.Center,
             ) {
-                Thumb(entry, Modifier.fillMaxSize())
+                if (Options.rowPreviews) Thumb(entry, Modifier.fillMaxSize())
+                else Box(Modifier.fillMaxSize().background(tint.copy(alpha = 0.14f)), contentAlignment = Alignment.Center) {
+                    Icon(Glyphs.of(entry.kind), null, tint = tint)
+                }
             }
         }
         Spacer(Modifier.width(14.dp))
         Column(Modifier.weight(1f)) {
-            if (playing) NowPlayingName(entry.name, Modifier.fillMaxWidth())
-            else Text(entry.name, maxLines = 2, overflow = TextOverflow.Ellipsis)
+            if (playing) NowPlayingName(shownName(entry), Modifier.fillMaxWidth())
+            else Text(shownName(entry), maxLines = 2, overflow = TextOverflow.Ellipsis)
             DeviceTag(entry.path)
             TagLine(entry.path)
             Text(
@@ -127,6 +133,11 @@ fun EntryRow(
     }
 }
 
+/** The name as lists show it. Renaming always shows the whole of it. */
+internal fun shownName(entry: FileEntry): String =
+    if (Options.showEndings || entry.isFolder) entry.name
+    else entry.name.substringBeforeLast('.').ifEmpty { entry.name }
+
 @Composable
 private fun details(entry: FileEntry): String {
     val first = if (!entry.isFolder) {
@@ -138,7 +149,7 @@ private fun details(entry: FileEntry): String {
             else -> pluralStringResource(R.plurals.item_count, count, count)
         }
     }
-    if (entry.modified <= 0L) return first
+    if (entry.modified <= 0L || !Options.rowDates) return first
     val date = remember(entry.modified) { app.avefiles.Words.date(entry.modified) }
     return "$first  ·  $date"
 }

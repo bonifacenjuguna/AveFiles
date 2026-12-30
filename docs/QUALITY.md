@@ -9,13 +9,28 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.0-alpha
+
+- [ ] Drawer: Settings opens its page; Back returns to the drawer
+- [ ] Language still changes and Settings stays open; Reduce motion, Haptics, hidden files and Reset vault work
+- [ ] Open the app on Browse, then Tools: close it fully and open again; also without file access
+- [ ] Back twice on Home: one Back only warns; Back still closes the drawer, search and pages first
+- [ ] Reopen last folder: restart, then Back goes up one folder at a time; also after removing that drive or folder
+- [ ] File endings, previews and dates in Browse, list and grid
+- [ ] Videos: resume off and on, each double-tap jump (music too), each hold speed, swipes off
+- [ ] Block screenshots: app, Settings, both video windows; still on after leaving the vault; off again when switched off
+- [ ] Saved previews: the size shows, Clear empties it and pictures come back
+- [ ] Reset settings needs two taps; language and theme stay
+- [ ] Settings in every language, large text, light, dark and black
+- [ ] App lock: leave with Settings open and come back; the lock must be on top
+
 ## Phone checklist for 1.75.22-alpha
 
-- [ ] New folder: confirm with keyboard Done, then with the tick: no crash
-- [ ] New folder and rename: leave by Cancel, Back, opening another folder, another tab
-- [ ] Rename, then change the filter or search while the name is open
-- [ ] Delete and move small folders several times in a row, with Trash on and off
-- [ ] While moving: New folder, then Drop inside it
+- [x] New folder: confirm with keyboard Done, then with the tick: no crash
+- [x] New folder and rename: leave by Cancel, Back, opening another folder, another tab
+- [x] Rename, then change the filter or search while the name is open
+- [x] Delete and move small folders several times in a row, with Trash on and off
+- [x] While moving: New folder, then Drop inside it
 
 ## Phone checklist for 1.75.16-alpha
 

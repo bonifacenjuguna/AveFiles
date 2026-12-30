@@ -94,6 +94,7 @@ class AveFilesApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Words.app = this
+        app.avefiles.data.Options.load(this)
         AppLanguage.applyLetters(this)
         CacheJanitor.tidy(this)
     }

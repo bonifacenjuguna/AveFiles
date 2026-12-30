@@ -319,7 +319,7 @@ class VideoSession(private val context: Context, private val player: Player) {
             volume()
             duration = it.duration.coerceAtLeast(0)
             readTracks(it)
-            val left = if (resumeAt > 0) resumeAt else store.position(entry.path)
+            val left = if (resumeAt > 0) resumeAt else if (app.avefiles.data.Options.videoResume) store.position(entry.path) else 0
             resumeAt = 0
             if (left in 1 until duration) {
                 seek(left)
@@ -499,7 +499,7 @@ class VideoSession(private val context: Context, private val player: Player) {
         runCatching {
             val at = position - audioDelay
             val inside = at >= 0 && at < d.duration
-            val rate = if (boosted) 2f else speed
+            val rate = if (boosted) app.avefiles.data.Options.holdSpeed else speed
             if (inside && (jump || kotlin.math.abs(d.currentPosition - at) > 300)) d.seekTo(at.toLong(), MediaPlayer.SEEK_CLOSEST)
             if (inside && playing && !ended) {
                 if (!d.isPlaying || d.playbackParams.speed != rate) {
@@ -535,7 +535,7 @@ class VideoSession(private val context: Context, private val player: Player) {
             ended = false
             m.seekTo(0L, MediaPlayer.SEEK_CLOSEST)
         }
-        runCatching { m.playbackParams = m.playbackParams.setSpeed(if (boosted) 2f else speed) }
+        runCatching { m.playbackParams = m.playbackParams.setSpeed(if (boosted) app.avefiles.data.Options.holdSpeed else speed) }
         m.start()
         playing = true
         syncDub(true)
@@ -593,7 +593,7 @@ class VideoSession(private val context: Context, private val player: Player) {
         if (playing) play()
     }
 
-    /** Double speed for as long as a finger is held down. */
+    /** The speed chosen in Settings for as long as a finger is held down. */
     fun boost(on: Boolean) {
         if (boosted == on) return
         boosted = on

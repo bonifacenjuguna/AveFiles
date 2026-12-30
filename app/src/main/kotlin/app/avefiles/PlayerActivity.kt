@@ -99,6 +99,7 @@ class PlayerActivity : ComponentActivity() {
             AveFilesTheme(true, true) {
                 CompositionLocalProvider(LocalReducedMotion provides model.reduceMotion) {
                     val video = model.video
+                    app.avefiles.ui.ScreenGuard()
                     LaunchedEffect(video.current == null, video.floating, model.lock.locked) {
                         if (video.current == null) {
                             // Alone in its task, as after Picture-in-Picture: Back must still lead into the app.

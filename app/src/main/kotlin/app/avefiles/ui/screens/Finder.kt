@@ -165,7 +165,7 @@ fun GridCell(entry: FileEntry, selected: Boolean, modifier: Modifier, onClick: (
                 SelectMark(true, Modifier.align(Alignment.TopEnd))
             }
         }
-        Text(entry.name, style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
+        Text(shownName(entry), style = MaterialTheme.typography.bodySmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
         note?.let { Text(it, style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1) }
     }
 }
