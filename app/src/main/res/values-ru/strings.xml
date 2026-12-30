@@ -1677,4 +1677,10 @@
     <string name="lyrics_undo">Отменить касание</string>
     <string name="lyrics_remove_file">Убрать сохранённый файл</string>
     <string name="lyrics_update_file">Обновить сохранённый файл</string>
+    <string name="lyrics_paste">Вставить</string>
+    <string name="lyrics_no_clip">В буфере нет текста песни</string>
+    <string name="lyrics_lines">Все строки</string>
+    <string name="lyrics_replace_ask">Файл текста уже есть. Коснитесь ещё раз для замены.</string>
+    <string name="lyrics_delete_ask">Коснитесь ещё раз для удаления</string>
+    <string name="lyrics_size_reset">Сбросить размер</string>
 </resources>

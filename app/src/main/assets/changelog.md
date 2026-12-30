@@ -4,6 +4,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.3-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Added
+- All lines view with tap to play, paste lyrics, and text size reset.
+
+### Changed
+- Flat lyrics window, slimmer lines around the current one, a hand icon for tapping.
+
+### Fixed
+- The lyrics window shaking while scrolling, and saving when a lyrics file already exists.
+
 ## [1.77.2-alpha] - 2026-12-30
 
 Not yet built or tested.

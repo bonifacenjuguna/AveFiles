@@ -1,5 +1,12 @@
 package app.avefiles.ui.actions
 
+import androidx.compose.ui.unit.Velocity
+import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.input.nestedscroll.NestedScrollSource
+import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.animation.core.animateIntAsState
+import android.content.ClipboardManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.core.animateFloatAsState
@@ -119,18 +126,13 @@ class SongLyrics(private val own: File, private val song: File) {
     fun saved(length: Int): Int = runCatching {
         if (!beside.isFile) return 0
         val there = beside.readText()
-        val mark = File(own.path + ".saved")
-        if (there == export(length)) 1 else if (mark.isFile && mark.readText() == there) 2 else 0
+        if (there == export(length)) 1 else 2
     }.getOrDefault(0)
 
-    /** Never writes over a file that someone else made. */
+    /** The panel asks before this replaces a file. */
     fun save(length: Int): Boolean = runCatching {
-        if (beside.exists() && saved(length) == 0) false else {
-            val text = export(length)
-            beside.writeText(text)
-            own.parentFile?.mkdirs(); File(own.path + ".saved").writeText(text)
-            true
-        }
+        beside.writeText(export(length))
+        true
     }.getOrDefault(false)
 
     fun unsave(): Boolean {
@@ -172,20 +174,21 @@ fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
             reverseLayout = down,
             userScrollEnabled = false,
             contentPadding = PaddingValues(vertical = maxHeight * 0.38f),
-            verticalArrangement = Arrangement.spacedBy(14.dp),
+            verticalArrangement = Arrangement.spacedBy(6.dp),
         ) {
             itemsIndexed(lines) { i, line ->
                 val away = kotlin.math.abs(i - at)
                 val speed = if (still) 0 else 350
                 val shade by animateFloatAsState(when (away) { 0 -> 1f; 1 -> 0.5f; 2 -> 0.25f; else -> 0.1f }, tween(speed), label = "shade")
-                val size by animateFloatAsState(if (away == 0) 1f else 0.74f, tween(speed), label = "size")
+                val size by animateFloatAsState(if (away == 0) 1f else 0.68f, tween(speed), label = "size")
+                val weight by animateIntAsState(if (away == 0) 800 else 300, tween(speed), label = "weight")
                 Text(
                     line.text.ifEmpty { "\u2022  \u2022  \u2022" },
                     Modifier.fillMaxWidth().graphicsLayer { alpha = shade; scaleX = size; scaleY = size },
                     color = colors.onBackground,
                     fontSize = Options.lyricsSize.sp,
                     lineHeight = (Options.lyricsSize * 1.25f).sp,
-                    fontWeight = FontWeight.ExtraBold,
+                    fontWeight = FontWeight(weight),
                     textAlign = TextAlign.Center,
                 )
             }
@@ -231,41 +234,76 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
             }
         }
     } else if (open) {
-        ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+        var all by remember { mutableStateOf(false) }
+        var ask by remember { mutableIntStateOf(0) }
+        // A list reaching its end must not start dragging the window, which made it shake.
+        val steady = remember {
+            object : NestedScrollConnection {
+                override fun onPostScroll(consumed: Offset, available: Offset, source: NestedScrollSource) = available
+                override suspend fun onPostFling(consumed: Velocity, available: Velocity) = available
+            }
+        }
+        ToolSheet(close) {
+            val has = lyrics.lines.isNotEmpty()
+            val length = player.duration
+            Text(stringResource(if (all) R.string.lyrics_lines else R.string.lyrics), Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.titleLarge)
+            Text(player.title, Modifier.padding(horizontal = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+            note?.let { Text(stringResource(it), Modifier.padding(8.dp), color = MaterialTheme.colorScheme.primary) }
+
+            @Composable
+            fun RowScope.tool(label: Int, icon: ImageVector, act: () -> Unit) =
+                Column(Modifier.weight(1f).clickable(onClick = act).padding(vertical = 12.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                    Icon(icon, null)
+                    Text(stringResource(label), Modifier.padding(top = 4.dp), style = MaterialTheme.typography.labelSmall, textAlign = TextAlign.Center)
+                }
+            Row(Modifier.fillMaxWidth(), verticalAlignment = Alignment.Top) {
+                tool(R.string.lyrics_add, Glyphs.Plus) { pick.launch(arrayOf("*/*")) }
+                tool(R.string.lyrics_paste, Glyphs.Clipboard) {
+                    val clip = context.getSystemService(ClipboardManager::class.java).primaryClip
+                    val text = clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString().orEmpty()
+                    val found = Lyrics.parse(text.take(SongLyrics.LIMIT))
+                    if (found.isEmpty()) note = R.string.lyrics_no_clip
+                    else { lyrics.replace(found); Options.lyricsShow = true; note = null }
+                }
+                if (has) {
+                    tool(if (all) R.string.lyrics else R.string.lyrics_lines, if (all) Glyphs.Sliders else Glyphs.Lyrics) { all = !all }
+                    tool(if (Options.lyricsShow) R.string.lyrics_hide else R.string.lyrics_show, if (Options.lyricsShow) Glyphs.EyeOff else Glyphs.Eye) { Options.lyricsShow = !Options.lyricsShow }
+                    tool(if (lyrics.held == null) R.string.lyrics_hold else R.string.lyrics_follow, if (lyrics.held == null) Glyphs.Pause else Glyphs.Play) {
+                        lyrics.held = if (lyrics.held == null) lyrics.shown(length).indexOfLast { it.at <= player.position }.coerceAtLeast(0) else null
+                    }
+                }
+            }
+            if (has) HorizontalDivider()
+
+            if (has && all) {
+                // Every line: tap one to play from there.
+                val shown = lyrics.shown(length)
+                val now by produceState(player.position, player) { while (true) { value = player.position; delay(250) } }
+                val current = shown.indexOfLast { it.at <= now }
+                val rows = rememberLazyListState((current - 2).coerceAtLeast(0))
+                LazyColumn(Modifier.heightIn(max = 420.dp).nestedScroll(steady), state = rows) {
+                    itemsIndexed(shown) { i, line ->
+                        Row(Modifier.fillMaxWidth().clickable { lyrics.held = null; player.seek(line.at) }.padding(horizontal = 8.dp, vertical = 12.dp)) {
+                            Text("%d:%02d".format(Words.locale(), line.at / 60000, line.at / 1000 % 60), Modifier.width(52.dp), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                            Text(line.text, fontWeight = if (i == current) FontWeight.Bold else FontWeight.Light)
+                        }
+                    }
+                }
+            } else Column(Modifier.nestedScroll(steady).verticalScroll(rememberScrollState())) {
                 @Composable
                 fun row(label: Int, icon: ImageVector, tint: Color = LocalContentColor.current, act: () -> Unit) =
-                    Row(Modifier.fillMaxWidth().clickable(onClick = act).heightIn(min = 56.dp).padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+                    Row(Modifier.fillMaxWidth().clickable(onClick = act).heightIn(min = 52.dp).padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                         Icon(icon, null, tint = tint)
                         Text(stringResource(label), Modifier.padding(start = 20.dp), color = tint)
                     }
-                Text(stringResource(R.string.lyrics), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall)
-                Text(player.title, Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                note?.let { Text(stringResource(it), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.primary) }
-                if (lyrics.lines.isNotEmpty()) {
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
-                        @Composable
-                        fun RowScope.big(label: Int, icon: ImageVector, act: () -> Unit) =
-                            FilledTonalButton(act, Modifier.weight(1f).heightIn(min = 64.dp), shape = RoundedCornerShape(20.dp), contentPadding = PaddingValues(8.dp)) {
-                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
-                                    Icon(icon, null)
-                                    Text(stringResource(label), textAlign = TextAlign.Center)
-                                }
-                            }
-                        big(if (Options.lyricsShow) R.string.lyrics_hide else R.string.lyrics_show, if (Options.lyricsShow) Glyphs.EyeOff else Glyphs.Eye) { Options.lyricsShow = !Options.lyricsShow; close() }
-                        big(if (lyrics.held == null) R.string.lyrics_hold else R.string.lyrics_follow, if (lyrics.held == null) Glyphs.Pause else Glyphs.Play) {
-                            lyrics.held = if (lyrics.held == null) lyrics.shown(player.duration).indexOfLast { it.at <= player.position } else null
-                            close()
-                        }
-                    }
-                    val length = player.duration
+                if (has) {
                     @Composable
                     fun stepper(label: Int, value: String, less: () -> Unit, more: () -> Unit) =
-                        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 8.dp), verticalAlignment = Alignment.CenterVertically) {
                             Text(stringResource(label), Modifier.weight(1f))
-                            FilledTonalButton(less) { Text("\u2212") }
+                            TextButton(less) { Text("\u2212", fontSize = 22.sp) }
                             Text(value, Modifier.widthIn(min = 64.dp), textAlign = TextAlign.Center)
-                            FilledTonalButton(more) { Text("+") }
+                            TextButton(more) { Text("+", fontSize = 22.sp) }
                         }
                     val late = (if (lyrics.delay > 0) "+" else "") + shortNumber(lyrics.delay / 1000.0)
                     stepper(R.string.lyrics_timing, Words.of(R.string.z_unit_seconds, late), { lyrics.time(lyrics.delay - 500, lyrics.speed) }, { lyrics.time(lyrics.delay + 500, lyrics.speed) })
@@ -277,25 +315,29 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
                         val line = shown.getOrNull(shown.indexOfLast { it.at <= now } + if (next) 1 else 0) ?: return
                         lyrics.time(lyrics.delay + now - line.at, lyrics.speed)
                     }
-                    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        OutlinedButton({ match(false) }, Modifier.weight(1f)) { Text(stringResource(R.string.lyrics_this_now), textAlign = TextAlign.Center) }
-                        OutlinedButton({ match(true) }, Modifier.weight(1f)) { Text(stringResource(R.string.lyrics_next_now), textAlign = TextAlign.Center) }
+                    Row(Modifier.fillMaxWidth()) {
+                        TextButton({ match(false) }, Modifier.weight(1f)) { Text(stringResource(R.string.lyrics_this_now), textAlign = TextAlign.Center) }
+                        TextButton({ match(true) }, Modifier.weight(1f)) { Text(stringResource(R.string.lyrics_next_now), textAlign = TextAlign.Center) }
                     }
-                    TextButton({ lyrics.time(0, 1f) }, Modifier.align(Alignment.CenterHorizontally), enabled = lyrics.delay != 0 || lyrics.speed != 1f) { Text(stringResource(R.string.lyrics_reset)) }
-                    Text(stringResource(R.string.lyrics_size), Modifier.padding(horizontal = 24.dp))
-                    Slider(Options.lyricsSize, { Options.lyricsSize = it }, Modifier.padding(horizontal = 24.dp), valueRange = 18f..36f)
-                    HorizontalDivider(Modifier.padding(vertical = 4.dp))
-                }
-                row(R.string.lyrics_add, Glyphs.Plus) { pick.launch(arrayOf("*/*")) }
-                if (lyrics.lines.isNotEmpty()) {
-                    row(R.string.lyrics_sync, Glyphs.History) { player.seek(0); lyrics.startSync() }
-                    var state by remember(lyrics.lines, lyrics.delay, lyrics.speed) { mutableIntStateOf(lyrics.saved(player.duration)) }
+                    if (lyrics.delay != 0 || lyrics.speed != 1f) row(R.string.lyrics_reset, Glyphs.History) { lyrics.time(0, 1f) }
+                    HorizontalDivider()
+                    Row(Modifier.padding(start = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Text(stringResource(R.string.lyrics_size))
+                        Slider(Options.lyricsSize, { Options.lyricsSize = it }, Modifier.weight(1f).padding(horizontal = 16.dp), valueRange = 18f..36f)
+                        IconButton({ Options.lyricsSize = 27f }, enabled = Options.lyricsSize != 27f) { Icon(Glyphs.History, stringResource(R.string.lyrics_size_reset)) }
+                    }
+                    HorizontalDivider()
+                    row(R.string.lyrics_sync, Glyphs.Tap) { player.seek(0); lyrics.startSync() }
+                    var state by remember(lyrics.lines, lyrics.delay, lyrics.speed) { mutableIntStateOf(lyrics.saved(length)) }
                     if (state == 1) row(R.string.lyrics_remove_file, Glyphs.Close) {
                         if (lyrics.unsave()) { state = 0; note = null }
                     } else row(if (state == 2) R.string.lyrics_update_file else R.string.lyrics_save, Glyphs.Save) {
-                        if (lyrics.save(player.duration)) { state = 1; note = R.string.lyrics_saved } else note = R.string.lyrics_not_saved
+                        if (state == 2 && ask != 1) { ask = 1; note = R.string.lyrics_replace_ask }
+                        else if (lyrics.save(length)) { state = 1; ask = 0; note = R.string.lyrics_saved } else note = R.string.lyrics_not_saved
                     }
-                    row(R.string.lyrics_delete, Glyphs.Trash, MaterialTheme.colorScheme.error) { lyrics.delete(); close() }
+                    row(R.string.lyrics_delete, Glyphs.Trash, MaterialTheme.colorScheme.error) {
+                        if (ask != 2) { ask = 2; note = R.string.lyrics_delete_ask } else { lyrics.delete(); note = null; close() }
+                    }
                 }
             }
         }

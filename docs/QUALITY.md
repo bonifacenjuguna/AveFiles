@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.77.3-alpha
+
+- [ ] Scroll and swipe the lyrics window to both ends: no shaking; small screen and large text
+- [ ] All lines: tap plays from there; paste; replace and delete ask first
+
 ## Phone checklist for 1.77.2-alpha
 
 - [ ] Timing, speed, line buttons and reset, timed and plain lyrics; kept after restart

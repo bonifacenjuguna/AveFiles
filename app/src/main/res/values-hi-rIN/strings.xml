@@ -1637,4 +1637,10 @@
     <string name="lyrics_undo">पिछला टैप वापस लें</string>
     <string name="lyrics_remove_file">सहेजी फ़ाइल हटाएँ</string>
     <string name="lyrics_update_file">सहेजी फ़ाइल अपडेट करें</string>
+    <string name="lyrics_paste">चिपकाएँ</string>
+    <string name="lyrics_no_clip">क्लिपबोर्ड में बोल नहीं हैं</string>
+    <string name="lyrics_lines">सभी पंक्तियाँ</string>
+    <string name="lyrics_replace_ask">बोल की फ़ाइल पहले से है। बदलने के लिए फिर टैप करें।</string>
+    <string name="lyrics_delete_ask">हटाने के लिए फिर टैप करें</string>
+    <string name="lyrics_size_reset">आकार रीसेट करें</string>
 </resources>

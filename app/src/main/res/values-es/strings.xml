@@ -1657,4 +1657,10 @@
     <string name="lyrics_undo">Deshacer último toque</string>
     <string name="lyrics_remove_file">Quitar el archivo guardado</string>
     <string name="lyrics_update_file">Actualizar el archivo guardado</string>
+    <string name="lyrics_paste">Pegar</string>
+    <string name="lyrics_no_clip">No hay letra en el portapapeles</string>
+    <string name="lyrics_lines">Todos los versos</string>
+    <string name="lyrics_replace_ask">Ya hay un archivo de letra. Toca otra vez para reemplazarlo.</string>
+    <string name="lyrics_delete_ask">Toca otra vez para eliminar</string>
+    <string name="lyrics_size_reset">Restablecer tamaño</string>
 </resources>
