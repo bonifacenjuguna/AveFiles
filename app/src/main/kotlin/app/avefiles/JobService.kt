@@ -37,6 +37,8 @@ object Jobs {
     private var next = 0
     private var app: Context? = null
     private var service: JobService? = null
+    /** Starts Android has not delivered yet. Stopping while one is open closes the app. */
+    private var owed = 0
 
     /** Returns the number to report progress and the end with. */
     @Synchronized
@@ -46,7 +48,7 @@ object Jobs {
         running[++next] = Job(title, media, cancel)
         // If Android refuses the service, the job still runs, only unprotected.
         // Asked every time, so that the service takes on the type of each new job.
-        runCatching { ContextCompat.startForegroundService(on, Intent(on, JobService::class.java)) }
+        if (runCatching { ContextCompat.startForegroundService(on, Intent(on, JobService::class.java)) }.isSuccess) owed++
         return next
     }
 
@@ -68,6 +70,8 @@ object Jobs {
         val long = SystemClock.elapsedRealtime() - job.began > QUIET
         if (ok != null && long && !inFront()) announce(on, job.title, ok)
         if (running.isEmpty()) {
+            // A start still on its way stops the service itself once it has arrived.
+            if (owed > 0) return
             service?.stopSelf()
             // A job that begins before the service is gone must start it again.
             service = null
@@ -98,7 +102,13 @@ object Jobs {
     internal fun cancelAll() = running.values.toList().forEach { it.cancel() }
 
     @Synchronized
-    internal fun idle() = running.isEmpty()
+    internal fun answered() {
+        if (owed > 0) owed--
+    }
+
+    /** Nothing running and no start on its way. */
+    @Synchronized
+    internal fun idle() = running.isEmpty() && owed == 0
 
     @Synchronized
     internal fun notification(context: Context): Notification {
@@ -166,6 +176,7 @@ class JobService : Service() {
             else startForeground(Jobs.ID, Jobs.notification(this))
         }.isSuccess
         Jobs.attach(this)
+        Jobs.answered()
         if (!started || Jobs.idle()) {
             stopSelf()
         } else if (awake == null) {

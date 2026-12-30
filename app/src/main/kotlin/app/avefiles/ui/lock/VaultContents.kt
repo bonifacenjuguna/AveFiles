@@ -364,7 +364,7 @@ private fun ShelfPage(
                 selectTo = app.avefiles.core.FileNames.stemLength(item.name, false),
                 error = if (bad) stringResource(R.string.ui_that_name_cannot_be_used) else null,
                 onChange = { bad = false },
-                onDone = { name -> model.vault.rename(item, name) { ok -> if (ok) { renaming = null; chosenIds = emptySet() } else bad = true } },
+                onDone = { name -> model.vault.rename(item, name) { ok -> if (ok) { app.avefiles.ui.screens.releaseNameField(); renaming = null; chosenIds = emptySet() } else bad = true } },
                 onCancel = { renaming = null },
             )
         }

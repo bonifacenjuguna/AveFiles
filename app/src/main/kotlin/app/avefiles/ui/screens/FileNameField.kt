@@ -13,6 +13,22 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.doAfterTextChanged
+import java.lang.ref.WeakReference
+
+/** The name fields made so far; the dead ones are swept as new ones arrive. */
+private val fields = mutableListOf<WeakReference<EditText>>()
+
+/**
+ * Call before anything removes a name field. A field removed while it still has the focus
+ * can close the app, and clearing the focus alone hands it straight back to the same field.
+ */
+internal fun releaseNameField() {
+    fields.mapNotNull { it.get() }.filter { it.hasFocus() }.forEach { field ->
+        field.context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(field.windowToken, 0)
+        field.isFocusable = false
+        field.clearFocus()
+    }
+}
 
 /**
  * A field for a file or folder name. It is Android's own field, for its cursor handles;
@@ -60,9 +76,13 @@ internal fun FileNameField(
                     if (action == EditorInfo.IME_ACTION_DONE) done.invoke()
                     action == EditorInfo.IME_ACTION_DONE
                 }
+                fields.removeAll { it.get() == null }
+                fields.add(WeakReference(this))
                 requestFocus()
                 // A sheet's window needs a moment before it will take the keyboard.
                 postDelayed({
+                    // Let go in the meantime: leave it that way.
+                    if (!isFocusable) return@postDelayed
                     requestFocus()
                     context.getSystemService(InputMethodManager::class.java).showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
                 }, 200)

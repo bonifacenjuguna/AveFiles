@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.75.21-alpha
-Last reviewed: 2026-12-29
+Current version: 1.75.22-alpha
+Last reviewed: 2026-12-30
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.22-alpha: crash and bug fixes in folder create, rename, move and delete (not yet built)
 - [x] 1.75.18-alpha: vault category picker, originals shown in Duplicates, app cache clearing (not yet built)
 - [x] 1.75.17-alpha: rename and compress on every page and player, extension warning, name cursor, PiP from the in-app window (not yet built)
 - [x] 1.75.16-alpha: changelog search, full-width notes (checked on phone)

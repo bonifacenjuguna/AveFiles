@@ -1,6 +1,7 @@
-Read docs/HANDOFF.md first. Current version: 1.75.21-alpha (not yet built or tested).
+Read docs/HANDOFF.md first. Current version: 1.75.22-alpha (not yet built or tested).
+First: build it and check the folder crash on phone: new folder by keyboard Done, by the tick, by Cancel and by Back; open another folder or tab while naming; rename by Done; quick delete and move several times in a row. If it still closes, ask the owner which button was pressed last, or for the crash report.
 Also check: PiP on this phone (enter, expand, Back, lock, unlock), cancel new folder, extract to a chosen folder. app lock after leaving a video by Home or PiP (also after closing the small window), one AveFiles card in Recents, Back from storage tools, music menu, resume message. batch rename that swaps or renumbers watched videos (resume points stay), vault: tick a folder and a file inside it, vault category picker, Duplicates keeping one of each set, Clean up cache clearing.
-First: build it and check on phone: name cursor dragging to both ends, the extension warning, Rename/Compress from pages and players, Picture-in-Picture from the in-app window (and app lock on return).
+Then check: name cursor dragging to both ends, the extension warning, Rename/Compress from pages and players, Picture-in-Picture from the in-app window (and app lock on return).
 1.75.16-alpha (29 December 2026) and everything before it is checked on phone.
 The version line in About is a secret door to the changelog: keep it looking like plain text (docs/HANDOFF.md). Work started 24 December 2026; date every release exactly.
 Versions carry -beta unless the owner names another suffix (1.75.x is -alpha).

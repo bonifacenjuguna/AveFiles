@@ -9,6 +9,14 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.22-alpha
+
+- [ ] New folder: confirm with keyboard Done, then with the tick: no crash
+- [ ] New folder and rename: leave by Cancel, Back, opening another folder, another tab
+- [ ] Rename, then change the filter or search while the name is open
+- [ ] Delete and move small folders several times in a row, with Trash on and off
+- [ ] While moving: New folder, then Drop inside it
+
 ## Phone checklist for 1.75.16-alpha
 
 - [x] Changelog: open notes fill the width; the day never covers them

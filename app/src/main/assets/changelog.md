@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.22-alpha] - 2026-12-30
+
+- Fixed: the app could close when a new folder or a new name was confirmed, or left by Back or by opening something else.
+- Fixed: a quick copy, move or delete could close the app.
+- Fixed: an unexpected fault during a file job now shows a message instead of closing the app.
+- Fixed: picking a folder and a file inside it for copy, move or delete handled the file twice.
+- Fixed: Browse lost its place when a folder it was inside was renamed.
+- Fixed: search results and files picked up to move kept old or deleted names.
+- Not yet built or tested.
+
 ## [1.75.21-alpha] - 2026-12-30
 
 - Fixed: the unlock prompt could stay away until Unlock was tapped.

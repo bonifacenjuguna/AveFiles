@@ -3,6 +3,7 @@ package app.avefiles
 import app.avefiles.R
 import app.avefiles.Words
 import app.avefiles.ui.TextSession
+import app.avefiles.ui.screens.releaseNameField
 
 import android.app.Application
 import android.media.MediaScannerConnection
@@ -281,7 +282,14 @@ class AveFilesViewModel(
     /** Goes up with every new sort, so lists start again from the top. */
     var sortTurn by mutableStateOf(0)
         private set
-    var only by mutableStateOf<FileKind?>(null)
+    private var onlyState by mutableStateOf<FileKind?>(null)
+    var only: FileKind?
+        get() = onlyState
+        set(value) {
+            // The row being renamed may be filtered away.
+            if (value != onlyState && editing is Editing.Rename) stopEditing()
+            onlyState = value
+        }
     /** Words.of(R.string.m_83_not_now) was chosen, so the app opens without file access from then on. */
     var skippedAccess by mutableStateOf(choices.getBoolean("access_later", false))
         private set
@@ -342,6 +350,7 @@ class AveFilesViewModel(
 
     /** Searches this folder and everything inside it, up to 200 matches. */
     fun search(text: String) {
+        if (editing is Editing.Rename) stopEditing()
         query = text
         found = emptyList()
         searching?.cancel()
@@ -425,6 +434,7 @@ class AveFilesViewModel(
     fun chooseShowHidden(show: Boolean) {
         showHidden = show
         preferences.showHidden = show
+        stopEditing()
         listings.clear()
         stack?.let { load(it.current.path) }
     }
@@ -627,7 +637,13 @@ class AveFilesViewModel(
     }
 
     /** The one file being renamed from a page, viewer or player. */
-    var naming by mutableStateOf<String?>(null)
+    private var namingState by mutableStateOf<String?>(null)
+    var naming: String?
+        get() = namingState
+        set(value) {
+            if (value == null && namingState != null) releaseNameField()
+            namingState = value
+        }
     var namingError by mutableStateOf<Int?>(null)
 
     fun startNaming(path: String) {
@@ -666,6 +682,8 @@ class AveFilesViewModel(
             return if (path == entry.path) entry else entry.copy(name = File(path).name, path = path)
         }
         collection?.let { (title, list) -> collection = title to list.map { nowEntry(it) } }
+        found = found.map { nowEntry(it) }
+        carry?.let { held -> carry = held.copy(paths = held.paths.map { nowPath(it) }) }
         previewing?.let { (list, at) -> previewing = list.map { nowEntry(it) } to at }
         document?.let { document = nowPath(it) }
         details?.let { details = nowPath(it) }
@@ -673,6 +691,19 @@ class AveFilesViewModel(
         player.library.moved { nowPath(it) }
         video.renamed { nowEntry(it) }
         VideoStore.get(getApplication()).moved { nowPath(it) }
+    }
+
+    /** A renamed folder may be one Browse is inside; it stays there under the new name. */
+    private fun followStack(moves: List<Pair<String, String>>) {
+        val open = stack ?: return
+        val levels = open.levels.map { it.copy(path = TagBook.follow(it.path, moves) ?: it.path) }
+        if (levels != open.levels) updateStack(FolderStack(levels))
+    }
+
+    /** Without what already travels inside another picked folder. */
+    private fun topOnly(paths: Collection<String>): List<String> {
+        val all = paths.toHashSet()
+        return paths.filter { path -> generateSequence(File(path).parentFile) { it.parentFile }.none { it.path in all } }
     }
 
     fun batchRename(rule: RenameRule) {
@@ -692,7 +723,9 @@ class AveFilesViewModel(
                 touched = before + done.flatMap { (_, to) -> to.walkTopDown().map { it.path }.toList() }
                 done
             }
-            follow(done.map { (from, to) -> from.path to to.path })
+            val renames = done.map { (from, to) -> from.path to to.path }
+            follow(renames)
+            followStack(renames)
             changed(OpReport(touched = touched))
             val failed = moves.size - done.size
             val text = (if (undoable) Words.of(R.string.m_84_renamed, done.size) else Words.of(R.string.m_85_put_back, done.size)) + if (failed > 0) Words.of(R.string.z_failed, failed.toString()) else ""
@@ -720,7 +753,7 @@ class AveFilesViewModel(
 
     fun startCarry(move: Boolean) {
         if (selection.isEmpty()) return
-        carry = Carry(selection.toList(), move)
+        carry = Carry(topOnly(selection), move)
         clearSelection()
     }
 
@@ -832,7 +865,9 @@ class AveFilesViewModel(
         if (busy != null) return
         viewModelScope.launch {
             val back = withContext(Dispatchers.IO) {
-                entries.mapNotNull { entry -> Trash.restore(entry)?.also { TagStore.moved(listOf(TagStore.stashed(entry.box) to it.path)) } }
+                entries.mapNotNull { entry ->
+                    runCatching { Trash.restore(entry) }.getOrNull()?.also { TagStore.moved(listOf(TagStore.stashed(entry.box) to it.path)) }
+                }
             }
             notice = Notice.Text(if (back.size == entries.size) R.string.restored else R.string.problem_failed)
             if (trash != null) {
@@ -902,7 +937,7 @@ class AveFilesViewModel(
         clash = null
         if (skipClashes == true) held = held.copy(paths = held.paths - clashing.toSet())
         carry = null
-        editing = null
+        stopEditing()
         val kind = if (held.move) OpKind.MOVE else OpKind.COPY
         perform(kind, onDone = { report ->
             // Nothing happened because of where it was dropped: keep holding it.
@@ -1040,7 +1075,7 @@ class AveFilesViewModel(
 
     fun delete() {
         if (busy != null || !confirmingDelete) return
-        val targets = selection.map(::File)
+        val targets = topOnly(selection).map(::File)
         val roots = volumes.map { it.path }
         clearSelection()
         fun gone(path: String) = targets.any { path == it.path || path.startsWith(it.path + "/") }
@@ -1084,7 +1119,7 @@ class AveFilesViewModel(
     fun cancelOperation() = cancelFlag.set(true)
 
     fun startNewFolder() {
-        editError = null
+        stopEditing()
         editSession++
         editing = Editing.NewFolder
     }
@@ -1092,12 +1127,13 @@ class AveFilesViewModel(
     fun startRename() {
         val path = selection.singleOrNull() ?: return
         clearSelection()
-        editError = null
+        stopEditing()
         editSession++
         editing = Editing.Rename(path)
     }
 
     fun stopEditing() {
+        if (editing != null) releaseNameField()
         editing = null
         editError = null
     }
@@ -1120,29 +1156,46 @@ class AveFilesViewModel(
             }
             return
         }
+        // Done and the tick pressed together must not run it twice.
+        if (committing) return
+        committing = true
+        val session = editSession
         viewModelScope.launch {
             val report = withContext(Dispatchers.IO) {
-                when (current) {
-                    Editing.NewFolder -> FileOps.createFolder(File(folder), typed)
-                    is Editing.Rename -> journaled(folder) { FileOps.rename(File(current.path), typed) }
+                try {
+                    when (current) {
+                        Editing.NewFolder -> FileOps.createFolder(File(folder), typed)
+                        is Editing.Rename -> journaled(folder) { FileOps.rename(File(current.path), typed) }
+                    }
+                } catch (_: Exception) {
+                    OpReport(failed = 1, problem = OpProblem.FAILED)
                 }
             }
+            // The row may have been left, or replaced, while the work ran.
+            val open = editing != null && session == editSession
             when (report.problem) {
                 null -> {
-                    if (current is Editing.Rename && report.done > 0) follow(listOf(current.path to File(File(current.path).parentFile, typed).path))
-                    stopEditing()
+                    if (open) stopEditing()
+                    if (current is Editing.Rename && report.done > 0) {
+                        val renames = listOf(current.path to File(File(current.path).parentFile, typed).path)
+                        follow(renames)
+                        followStack(renames)
+                    }
                     changed(report)
                     // While copying or moving, step into the new folder.
-                    if (current == Editing.NewFolder && carry != null) openFolder(File(folder, typed).path, 0f, 0f)
+                    if (open && current == Editing.NewFolder && carry != null) openFolder(File(folder, typed).path, 0f, 0f)
                 }
-                OpProblem.NAME_TAKEN -> editError = R.string.problem_taken
+                OpProblem.NAME_TAKEN -> if (open) editError = R.string.problem_taken else show(R.string.problem_taken)
                 else -> {
-                    stopEditing()
+                    if (open) stopEditing()
                     notice = Notice.Text(R.string.problem_failed)
                 }
             }
+            committing = false
         }
     }
+
+    private var committing = false
 
     /** Unsaved text survives the screen being rebuilt. */
     var editor by mutableStateOf<TextSession?>(null)
@@ -1182,7 +1235,8 @@ class AveFilesViewModel(
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
                     }, { fraction -> busy = Busy(kind, fraction); app.avefiles.Jobs.progress(job, fraction) })
-                } catch (_: SecurityException) {
+                } catch (_: Exception) {
+                    // A drive pulled out mid-way must end in a message, not close the app.
                     OpReport(failed = 1, problem = OpProblem.FAILED)
                 }
             }
@@ -1205,6 +1259,12 @@ class AveFilesViewModel(
         val current = stack?.current?.path
         listings.keys.filter { it != current }.forEach { listings.remove(it) }
         current?.let(::load)
+        // Search results and held files that are gone must not linger.
+        found = found.filter { File(it.path).exists() }
+        carry?.let { held ->
+            val left = held.paths.filter { File(it).exists() }
+            if (left.size != held.paths.size) carry = if (left.isEmpty()) null else held.copy(paths = left)
+        }
         revision++
         refreshVolumes()
     }
@@ -1290,10 +1350,18 @@ class AveFilesViewModel(
     fun load(path: String) {
         loading[path]?.cancel()
         loading[path] = viewModelScope.launch {
-            listings[path] = withContext(Dispatchers.IO) { FolderReader.read(File(path), showHidden).let { result ->
+            val read = withContext(Dispatchers.IO) { FolderReader.read(File(path), showHidden).let { result ->
                     if (result !is FolderResult.Success) result
                     else result.copy(entries = result.entries.filter { it.name != ".avefiles-trash" })
                 } }
+            // Let go of the name field first if this reading takes its row away.
+            val edit = editing
+            if (edit != null && stack?.current?.path == path) {
+                val lost = read !is FolderResult.Success ||
+                    (edit is Editing.Rename && File(edit.path).parent == path && read.entries.none { it.path == edit.path })
+                if (lost) stopEditing()
+            }
+            listings[path] = read
         }
     }
 

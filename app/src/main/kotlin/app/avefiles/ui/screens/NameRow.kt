@@ -22,8 +22,6 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import android.view.inputmethod.InputMethodManager
-import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
@@ -60,11 +58,8 @@ fun NameRow(
     }
     // A focused field must let go before its row is removed.
     val view = LocalView.current
-    val focus = LocalFocusManager.current
     fun cancel() {
-        view.findFocus()?.clearFocus()
-        focus.clearFocus(force = true)
-        view.context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(view.windowToken, 0)
+        releaseNameField()
         view.post { onCancel() }
     }
     val colors = MaterialTheme.colorScheme
