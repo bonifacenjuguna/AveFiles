@@ -553,6 +553,23 @@ class VideoSession(private val context: Context, private val player: Player) {
 
     fun toggle() = if (playing) pause() else play()
 
+    /** Paused only because the app locked; [resumeHeld] carries on after the unlock. */
+    private var held = false
+
+    fun hold() {
+        if (playing) {
+            held = true
+            pause()
+        }
+    }
+
+    fun resumeHeld() {
+        if (held) {
+            held = false
+            play()
+        }
+    }
+
     fun seek(to: Int) {
         val m = media ?: return
         if (!ready) return
@@ -720,6 +737,7 @@ class VideoSession(private val context: Context, private val player: Player) {
     }
 
     fun close() {
+        held = false
         remember()
         release()
         main.removeCallbacks(sleep)

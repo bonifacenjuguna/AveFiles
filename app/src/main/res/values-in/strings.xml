@@ -365,7 +365,7 @@
     <string name="ui_replace_with">Ganti dengan</string>
     <string name="ui_go_to_line">Ke baris</string>
     <string name="ui_unsaved_changes">Perubahan belum disimpan</string>
-    <string name="ui_extract_here">Ekstrak di sini</string>
+    <string name="ui_extract_here">Ekstrak</string>
     <string name="ui_see_real_app_sizes">Lihat ukuran asli aplikasi</string>
     <string name="ui_choose_avefiles_allow_usage_access_then_c">Pilih AveFiles, izinkan akses penggunaan, lalu kembali.</string>
     <string name="ui_delete_playlist">Hapus playlist?</string>
@@ -1495,4 +1495,7 @@
     <string name="dup_best">Terbaik</string>
     <string name="dup_keep_one">Minimal satu file di tiap kelompok tetap disimpan.</string>
     <string name="clear_app_cache">Hapus cache semua aplikasi</string>
+    <string name="extract_to">Pilih tempat ekstrak</string>
+    <string name="extract_into">Ekstrak ke folder ini</string>
+    <string name="extracted_to">Diekstrak ke %1$s</string>
 </resources>

@@ -20,10 +20,11 @@ fun phoneIsSecured(context: Context): Boolean =
 
 /** Asks with the phone's own screen: fingerprint or face, or the phone's PIN, pattern or password. */
 @Composable
-fun rememberPhoneUnlock(onResult: (Boolean) -> Unit): () -> Unit {
+fun rememberPhoneUnlock(onInterrupted: (() -> Unit)? = null, onResult: (Boolean) -> Unit): () -> Unit {
     val context = LocalContext.current
     val title = stringResource(R.string.lock_title)
     val result by rememberUpdatedState(onResult)
+    val interrupted by rememberUpdatedState(onInterrupted)
     // Android 9 and older cannot offer the phone password inside the fingerprint prompt.
     val older = rememberLauncherForActivityResult(ActivityResultContracts.StartActivityForResult()) {
         result(it.resultCode == Activity.RESULT_OK)
@@ -45,7 +46,10 @@ fun rememberPhoneUnlock(onResult: (Boolean) -> Unit): () -> Unit {
                 executor,
                 object : BiometricPrompt.AuthenticationCallback() {
                     override fun onAuthenticationSucceeded(r: BiometricPrompt.AuthenticationResult) = result(true)
-                    override fun onAuthenticationError(code: Int, message: CharSequence) = result(false)
+                    override fun onAuthenticationError(code: Int, message: CharSequence) {
+                        val again = interrupted
+                        if (code == BiometricPrompt.BIOMETRIC_ERROR_CANCELED && again != null) again() else result(false)
+                    }
                 },
             )
         } else {

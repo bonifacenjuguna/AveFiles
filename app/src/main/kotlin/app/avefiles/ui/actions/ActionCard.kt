@@ -78,6 +78,12 @@ fun ActionCard(title: String, subtitle: String, lead: @Composable () -> Unit, ac
 @Composable
 fun FileCard(model: AveFilesViewModel) {
     model.archive?.let { ArchivePage(model, it) }
+    model.extractChoosing?.let { zip ->
+        app.avefiles.ui.screens.FilePicker(
+            stringResource(R.string.extract_to), false, { false }, { model.extractChoosing = null },
+            open = File(zip).parentFile, places = model.volumes.map { File(it.path) to it.removable }, here = stringResource(R.string.extract_into),
+        ) { model.extractChoosing = null; model.extract(zip, into = it.first()) }
+    }
     model.unlocking?.let { app.avefiles.ui.screens.UnlockZip(model, it) }
     model.zipping?.let { app.avefiles.ui.screens.MakeZipScreen(model, it) { model.zipping = null } }
     val path = model.quick ?: return
@@ -92,7 +98,8 @@ fun FileCard(model: AveFilesViewModel) {
     val first = if (apk) listOf(Act(Words.of(R.string.w_install), Glyphs.Download) { open() })
     else listOf(
         Act(Words.of(R.string.m_108_view_contents), Glyphs.Eye) { if (zip) model.archive = path else model.show(R.string.zip_only) },
-        Act(Words.of(R.string.m_109_extract_here), Glyphs.Extract) { if (zip) model.extract(path) else model.show(R.string.zip_only) },
+        Act(Words.of(if (model.besideBrowse(path)) R.string.m_109_extract_here else R.string.ui_extract_here), Glyphs.Extract) { if (zip) model.extract(path) else model.show(R.string.zip_only) },
+        Act(Words.of(R.string.extract_to), Glyphs.Folder) { if (zip) { close(); model.extractChoosing = path } else model.show(R.string.zip_only) },
         Act(Words.of(R.string.m_97_open_with), Glyphs.OpenOut) { open() },
     )
     val rest = listOf(
@@ -183,8 +190,12 @@ private fun ArchivePage(model: AveFilesViewModel, path: String) {
                 }
                 Button(
                     { model.archive = null; model.extract(path) },
-                    Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = list != null,
-                ) { Text(stringResource(R.string.ui_extract_here)) }
+                    Modifier.fillMaxWidth().padding(start = 16.dp, end = 16.dp, top = 8.dp).height(52.dp), enabled = list != null,
+                ) { Text(stringResource(if (model.besideBrowse(path)) R.string.m_109_extract_here else R.string.ui_extract_here)) }
+                TextButton(
+                    { model.archive = null; model.extractChoosing = path },
+                    Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 4.dp), enabled = list != null,
+                ) { Text(stringResource(R.string.extract_to)) }
             }
         }
     }

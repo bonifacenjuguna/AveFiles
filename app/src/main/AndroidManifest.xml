@@ -55,9 +55,7 @@
         <activity
             android:name=".PlayerActivity"
             android:exported="false"
-            android:taskAffinity="${applicationId}.player"
-            android:excludeFromRecents="true"
-            android:launchMode="singleTask"
+            android:launchMode="singleTop"
             android:supportsPictureInPicture="true"
             android:configChanges="orientation|screenSize|screenLayout|smallestScreenSize|keyboardHidden" />
 

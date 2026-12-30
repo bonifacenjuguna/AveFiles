@@ -62,7 +62,7 @@ internal enum class Shelf(val titleId: Int, val kind: FileKind) {
     VIDEOS(R.string.w_videos, FileKind.VIDEO),
     AUDIO(R.string.w_audio, FileKind.AUDIO),
     DOCUMENTS(R.string.w_documents, FileKind.DOCUMENT),
-    APPS(R.string.w_apps, FileKind.APP),
+    APPS(R.string.apk_files, FileKind.APP),
     ARCHIVES(R.string.w_archives, FileKind.ARCHIVE),
     OTHER(R.string.w_other, FileKind.OTHER);
     val title: String get() = Words.of(titleId)

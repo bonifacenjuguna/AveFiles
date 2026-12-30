@@ -114,7 +114,8 @@ fun VideoScreen(model: AveFilesViewModel) {
         }
     }
     // Leaving the app pauses; Picture-in-Picture does not count as leaving.
-    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { video.pause() }
+    // A player handing its video on to the app's window must not pause it on the way out.
+    LifecycleEventEffect(Lifecycle.Event.ON_STOP) { if ((activity as? PlayerActivity)?.handedOver != true) video.pause() }
 
     DisposableEffect(video.playing) {
         view.keepScreenOn = video.playing
@@ -384,9 +385,10 @@ fun VideoScreen(model: AveFilesViewModel) {
                     onPanel = { panel = it; controls = true },
                     onTouch = { touched++ },
                     onPip = {
-                        PlayerActivity.sendAppBack?.invoke()
+                        // Enter first: moving the app back would otherwise take this screen with it.
                         // Switched off in the phone's settings: use the in-app window instead.
-                        if (!enterPictureInPicture(activity, video, pictureAt)) video.floating = true
+                        if (enterPictureInPicture(activity, video, pictureAt)) PlayerActivity.leaveBehind()
+                        else video.floating = true
                     },
                 )
                 VideoPanel(model, panel, texture) { panel = Panel.NONE }

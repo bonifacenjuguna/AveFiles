@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.21-alpha] - 2026-12-30
+
+- Fixed: the unlock prompt could stay away until Unlock was tapped.
+- Fixed: a video in Picture-in-Picture was lost when the app locked; it now waits in the app window.
+- Fixed: Back after Picture-in-Picture left the app.
+- Fixed: the video player could still show as a second window in Recents.
+- Fixed: Storage flashed when going back to Tools.
+- Fixed: cancelling a new folder could close the app.
+- Fixed: a new folder's name field kept the previous name.
+- Changed: a long name wraps while renaming, so the cursor reaches its end.
+- Changed: extract an archive here or choose where.
+- Changed: the vault says APK files instead of Apps.
+- Not yet built or tested.
+
 ## [1.75.20-alpha] - 2026-12-30
 
 - Fixed: leaving a video through Picture-in-Picture did not arm the app lock.

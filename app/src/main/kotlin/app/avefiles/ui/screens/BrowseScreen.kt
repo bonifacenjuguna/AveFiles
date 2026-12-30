@@ -60,6 +60,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
+import androidx.compose.runtime.key
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
@@ -477,16 +478,18 @@ private fun FolderSheet(
                         modifier = Modifier.fillMaxSize().fastScroll(list),
                     ) {
                         if (editing == Editing.NewFolder) {
-                            item(key = "new-folder", span = { GridItemSpan(maxLineSpan) }) {
-                                NameRow(
-                                    kind = FileKind.FOLDER,
-                                    initial = "",
-                                    selectTo = 0,
-                                    error = error,
-                                    onChange = model::nameChanged,
-                                    onDone = model::commitName,
-                                    onCancel = model::stopEditing,
-                                )
+                            item(key = "new-folder-${model.editSession}", span = { GridItemSpan(maxLineSpan) }) {
+                                key(model.editSession) {
+                                    NameRow(
+                                        kind = FileKind.FOLDER,
+                                        initial = "",
+                                        selectTo = 0,
+                                        error = error,
+                                        onChange = model::nameChanged,
+                                        onDone = model::commitName,
+                                        onCancel = model::stopEditing,
+                                    )
+                                }
                             }
                         }
                         // One unbroken list: Browse sorts but never splits into headed groups.
@@ -505,15 +508,17 @@ private fun FolderSheet(
                                 return@items
                             }
                             if (editing is Editing.Rename && editing.path == entry.path) {
-                                NameRow(
-                                    kind = entry.kind,
-                                    initial = entry.name,
-                                    selectTo = FileNames.stemLength(entry.name, entry.isFolder),
-                                    error = error,
-                                    onChange = model::nameChanged,
-                                    onDone = model::commitName,
-                                    onCancel = model::stopEditing,
-                                )
+                                key(model.editSession) {
+                                    NameRow(
+                                        kind = entry.kind,
+                                        initial = entry.name,
+                                        selectTo = FileNames.stemLength(entry.name, entry.isFolder),
+                                        error = error,
+                                        onChange = model::nameChanged,
+                                        onDone = model::commitName,
+                                        onCancel = model::stopEditing,
+                                    )
+                                }
                                 return@items
                             }
                             if (entry.isFolder) {

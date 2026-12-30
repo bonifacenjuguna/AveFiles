@@ -401,7 +401,7 @@
     <string name="ui_replace_with">Заменить на</string>
     <string name="ui_go_to_line">Перейти к строке</string>
     <string name="ui_unsaved_changes">Несохранённые изменения</string>
-    <string name="ui_extract_here">Распаковать сюда</string>
+    <string name="ui_extract_here">Распаковать</string>
     <string name="ui_see_real_app_sizes">Точные размеры приложений</string>
     <string name="ui_choose_avefiles_allow_usage_access_then_c">Выберите AveFiles, разрешите доступ к статистике использования и вернитесь.</string>
     <string name="ui_delete_playlist">Удалить плейлист?</string>
@@ -1549,4 +1549,7 @@
     <string name="dup_best">Лучшее</string>
     <string name="dup_keep_one">Хотя бы один файл из каждой группы остаётся.</string>
     <string name="clear_app_cache">Очистить кэш всех приложений</string>
+    <string name="extract_to">Выбрать, куда распаковать</string>
+    <string name="extract_into">Распаковать в эту папку</string>
+    <string name="extracted_to">Распаковано в %1$s</string>
 </resources>

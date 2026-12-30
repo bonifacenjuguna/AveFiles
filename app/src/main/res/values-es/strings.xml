@@ -387,7 +387,7 @@
     <string name="ui_replace_with">Reemplazar con</string>
     <string name="ui_go_to_line">Ir a la línea</string>
     <string name="ui_unsaved_changes">Cambios sin guardar</string>
-    <string name="ui_extract_here">Extraer aquí</string>
+    <string name="ui_extract_here">Extraer</string>
     <string name="ui_see_real_app_sizes">Ver el tamaño real de las apps</string>
     <string name="ui_choose_avefiles_allow_usage_access_then_c">Elige AveFiles, permite el acceso al uso y vuelve.</string>
     <string name="ui_delete_playlist">¿Eliminar la lista?</string>
@@ -1529,4 +1529,7 @@
     <string name="dup_best">Mejor</string>
     <string name="dup_keep_one">Queda al menos un archivo de cada grupo.</string>
     <string name="clear_app_cache">Borrar la caché de todas las apps</string>
+    <string name="extract_to">Elegir dónde extraer</string>
+    <string name="extract_into">Extraer en esta carpeta</string>
+    <string name="extracted_to">Extraído en %1$s</string>
 </resources>

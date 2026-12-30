@@ -256,6 +256,9 @@ class AveFilesViewModel(
         private set
     var editError by mutableStateOf<Int?>(null)
         private set
+    /** Counts name rows, so that a new one never restores what was typed into the last. */
+    var editSession = 0
+        private set
     var confirmingDelete by mutableStateOf(false)
         private set
     var busy by mutableStateOf<Busy?>(null)
@@ -980,8 +983,18 @@ class AveFilesViewModel(
     var unlocking by mutableStateOf<String?>(null)
     var zipping by mutableStateOf<List<String>?>(null)
 
-    fun extract(path: String, password: CharArray? = null) {
+    /** The archive whose destination is being chosen. */
+    var extractChoosing by mutableStateOf<String?>(null)
+    /** Kept while a password is asked for. */
+    private var extractInto: File? = null
+
+    /** Whether [path] sits in the folder that Browse is showing, where "here" means something. */
+    fun besideBrowse(path: String) = tab == Tab.BROWSE && collection == null && stack?.current?.path == File(path).parent
+
+    fun extract(path: String, password: CharArray? = null, into: File? = null) {
         if (busy != null) return
+        if (password == null) extractInto = into
+        val to = extractInto
         if (password == null && app.avefiles.core.ZipLock.locked(File(path))) {
             unlocking = path
             return
@@ -998,12 +1011,15 @@ class AveFilesViewModel(
                     Zips.extract(File(path), {
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { busy = Busy(OpKind.COPY, it); app.avefiles.Jobs.progress(job, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password)
+                    }, { busy = Busy(OpKind.COPY, it); app.avefiles.Jobs.progress(job, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password, to)
                 }
             }
             app.avefiles.Jobs.end(job, if (flag.get()) null else made.isSuccess)
             busy = null
-            if (!flag.get()) show(if (made.isSuccess) R.string.extracted else R.string.extract_failed)
+            if (!flag.get()) {
+                if (made.isSuccess && to != null) notice = Notice.Plain(app.avefiles.Words.of(app.avefiles.R.string.extracted_to, to.name))
+                else show(if (made.isSuccess) R.string.extracted else R.string.extract_failed)
+            }
             changed(OpReport(touched = made.getOrNull().orEmpty().map { it.path }))
         }.invokeOnCompletion { app.avefiles.Jobs.end(job, null) }
     }
@@ -1069,6 +1085,7 @@ class AveFilesViewModel(
 
     fun startNewFolder() {
         editError = null
+        editSession++
         editing = Editing.NewFolder
     }
 
@@ -1076,6 +1093,7 @@ class AveFilesViewModel(
         val path = selection.singleOrNull() ?: return
         clearSelection()
         editError = null
+        editSession++
         editing = Editing.Rename(path)
     }
 
@@ -1228,8 +1246,11 @@ class AveFilesViewModel(
     fun select(newTab: Tab) {
         if ((newTab == Tab.BROWSE || newTab == Tab.STORAGE) && needsAccess()) return
         leaveModes()
-        storagePage = null
-        storageFromTools = false
+        // Cleared on the way in only: the screen being left is still drawn while it slides out.
+        if (newTab == Tab.STORAGE) {
+            storagePage = null
+            storageFromTools = false
+        }
         tagsOpen = false
         transfer = null
         tab = newTab

@@ -380,7 +380,7 @@
     <string name="ui_replace_with">যা দিয়ে বদলাবেন</string>
     <string name="ui_go_to_line">লাইনে যান</string>
     <string name="ui_unsaved_changes">সেভ না করা পরিবর্তন</string>
-    <string name="ui_extract_here">এখানে এক্সট্র্যাক্ট করুন</string>
+    <string name="ui_extract_here">এক্সট্র্যাক্ট করুন</string>
     <string name="ui_see_real_app_sizes">অ্যাপের আসল আকার দেখুন</string>
     <string name="ui_choose_avefiles_allow_usage_access_then_c">AveFiles বেছে নিন, ব্যবহারের অ্যাক্সেস দিন, তারপর ফিরে আসুন।</string>
     <string name="ui_delete_playlist">প্লেলিস্ট মুছবেন?</string>
@@ -1498,4 +1498,7 @@
     <string name="dup_best">সেরা</string>
     <string name="dup_keep_one">প্রতিটি সেটে অন্তত একটি ফাইল থাকবে।</string>
     <string name="clear_app_cache">সব অ্যাপের ক্যাশে সাফ করুন</string>
+    <string name="extract_to">কোথায় এক্সট্র্যাক্ট হবে বেছে নিন</string>
+    <string name="extract_into">এই ফোল্ডারে এক্সট্র্যাক্ট করুন</string>
+    <string name="extracted_to">%1$s-এ এক্সট্র্যাক্ট হয়েছে</string>
 </resources>

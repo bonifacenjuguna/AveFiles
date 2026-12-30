@@ -23,9 +23,9 @@ import java.io.File
 
 /** Our own browser for choosing files: folders first, then whatever [accept] lets through. */
 @Composable
-internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean, close: () -> Unit, start: File = Environment.getExternalStorageDirectory(), pick: (List<File>) -> Unit) {
-    val root = remember { start }
-    var folder by remember { mutableStateOf(root) }
+internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean, close: () -> Unit, start: File = Environment.getExternalStorageDirectory(), open: File? = null, places: List<Pair<File, Boolean>> = emptyList(), here: String? = null, pick: (List<File>) -> Unit) {
+    var root by remember { mutableStateOf(places.firstOrNull { open?.path?.startsWith(it.first.path + "/") == true || open == it.first }?.first ?: start) }
+    var folder by remember { mutableStateOf(open ?: root) }
     var chosen by remember { mutableStateOf(listOf<File>()) }
     val files = remember(folder) {
         folder.listFiles()?.filter { !it.isHidden && (it.isDirectory || accept(it)) }
@@ -38,6 +38,11 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
                     Text(if (chosen.isEmpty()) title else Words.count(R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge)
+                }
+                if (places.size > 1) Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
+                    places.forEach { (place, removable) ->
+                        FilterChip(root == place, { root = place; folder = place }, { Text(stringResource(if (removable) R.string.s_91_external else R.string.s_92_internal)) })
+                    }
                 }
                 LazyColumn(Modifier.weight(1f)) {
                     if (folder != root) item { ListItem({ Text("..") }, Modifier.clickable { folder = folder.parentFile ?: root }, leadingContent = { Icon(Glyphs.Folder, null) }) }
@@ -54,6 +59,8 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
                         )
                     }
                 }
+                // Choosing a folder rather than files in it.
+                if (here != null) Button({ pick(listOf(folder)) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp)) { Text(here) }
                 if (multi) Button({ pick(chosen) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = chosen.isNotEmpty()) { Text(Words.of(R.string.m_156_add, chosen.size)) }
             }
         }

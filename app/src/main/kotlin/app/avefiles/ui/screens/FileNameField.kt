@@ -15,8 +15,8 @@ import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.widget.doAfterTextChanged
 
 /**
- * A field for a file or folder name. It is Android's own field, because that one scrolls to
- * both ends while the cursor handle is dragged.
+ * A field for a file or folder name. It is Android's own field, for its cursor handles;
+ * a long name wraps onto more lines.
  */
 @Composable
 internal fun FileNameField(
@@ -39,11 +39,20 @@ internal fun FileNameField(
             EditText(context).apply {
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 imeOptions = EditorInfo.IME_ACTION_DONE or EditorInfo.IME_FLAG_NO_EXTRACT_UI
-                setSingleLine()
+                // A long name wraps instead of scrolling sideways, so every letter can be reached at once.
+                setHorizontallyScrolling(false)
+                maxLines = 8
                 background = null
                 val room = (10 * resources.displayMetrics.density).toInt()
                 setPadding(0, room, 0, room)
                 textSize = 16f
+                // Set once: replacing a handle while it is being dragged makes it jump.
+                if (Build.VERSION.SDK_INT >= 29) {
+                    textCursorDrawable = textCursorDrawable?.mutate()?.apply { setTint(accent) }
+                    textSelectHandle?.mutate()?.apply { setTint(accent) }?.let { setTextSelectHandle(it) }
+                    textSelectHandleLeft?.mutate()?.apply { setTint(accent) }?.let { setTextSelectHandleLeft(it) }
+                    textSelectHandleRight?.mutate()?.apply { setTint(accent) }?.let { setTextSelectHandleRight(it) }
+                }
                 setText(initial)
                 setSelection(0, selectTo.coerceIn(0, initial.length))
                 doAfterTextChanged { changed.invoke(it.toString()) }
@@ -63,12 +72,6 @@ internal fun FileNameField(
             view.contentDescription = description
             view.setTextColor(ink)
             view.highlightColor = (accent and 0x00FFFFFF) or 0x55000000
-            if (Build.VERSION.SDK_INT >= 29) {
-                view.textCursorDrawable = view.textCursorDrawable?.mutate()?.apply { setTint(accent) }
-                view.textSelectHandle?.mutate()?.apply { setTint(accent) }?.let { view.setTextSelectHandle(it) }
-                view.textSelectHandleLeft?.mutate()?.apply { setTint(accent) }?.let { view.setTextSelectHandleLeft(it) }
-                view.textSelectHandleRight?.mutate()?.apply { setTint(accent) }?.let { view.setTextSelectHandleRight(it) }
-            }
         },
     )
 }

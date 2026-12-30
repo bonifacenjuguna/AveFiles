@@ -41,7 +41,7 @@ open class MainActivity : ComponentActivity() {
             model.video.close() // The small window was dismissed.
         } else if (model.lock.enabled && SystemClock.elapsedRealtime() - smallSince >= model.lock.delaySeconds * 1000L) {
             // Coming back opens the whole app, so the app lock still applies.
-            model.video.pause()
+            model.video.hold()
             model.lock.lockNow()
         }
     }

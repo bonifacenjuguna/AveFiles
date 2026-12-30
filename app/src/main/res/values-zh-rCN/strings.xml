@@ -360,7 +360,7 @@
     <string name="ui_replace_with">替换为</string>
     <string name="ui_go_to_line">跳转到行</string>
     <string name="ui_unsaved_changes">有未保存的更改</string>
-    <string name="ui_extract_here">解压到此处</string>
+    <string name="ui_extract_here">解压</string>
     <string name="ui_see_real_app_sizes">查看应用实际大小</string>
     <string name="ui_choose_avefiles_allow_usage_access_then_c">选择 AveFiles，允许使用情况访问权限，然后返回。</string>
     <string name="ui_delete_playlist">删除播放列表？</string>
@@ -1478,4 +1478,7 @@
     <string name="dup_best">最佳</string>
     <string name="dup_keep_one">每组至少保留一个文件。</string>
     <string name="clear_app_cache">清除所有应用的缓存</string>
+    <string name="extract_to">选择解压位置</string>
+    <string name="extract_into">解压到此文件夹</string>
+    <string name="extracted_to">已解压到 %1$s</string>
 </resources>

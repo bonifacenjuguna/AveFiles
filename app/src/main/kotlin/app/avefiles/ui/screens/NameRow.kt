@@ -22,6 +22,9 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import android.view.inputmethod.InputMethodManager
+import androidx.compose.ui.platform.LocalFocusManager
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -55,6 +58,15 @@ fun NameRow(
     fun submit() {
         if (old.isNotEmpty() && typed.isNotEmpty() && !new.equals(old, ignoreCase = true)) asking = true else onDone(text)
     }
+    // A focused field must let go before its row is removed.
+    val view = LocalView.current
+    val focus = LocalFocusManager.current
+    fun cancel() {
+        view.findFocus()?.clearFocus()
+        focus.clearFocus(force = true)
+        view.context.getSystemService(InputMethodManager::class.java).hideSoftInputFromWindow(view.windowToken, 0)
+        view.post { onCancel() }
+    }
     val colors = MaterialTheme.colorScheme
     val hint = stringResource(R.string.new_folder_hint)
 
@@ -87,7 +99,10 @@ fun NameRow(
                 onDone = ::submit,
                 modifier = Modifier.weight(1f),
             )
-            WordButton(onCancel, Glyphs.Close, stringResource(R.string.action_cancel))
+        }
+        // Under the name, so the whole of it, ending included, has the full width.
+        Row(Modifier.fillMaxWidth(), Arrangement.End, Alignment.CenterVertically) {
+            WordButton(::cancel, Glyphs.Close, stringResource(R.string.action_cancel))
             WordButton(::submit, Glyphs.Check, stringResource(R.string.action_confirm), tint = colors.primary, words = false)
         }
         if (asking) {

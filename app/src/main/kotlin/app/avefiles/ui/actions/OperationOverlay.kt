@@ -71,14 +71,14 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
         // In Android's small window the video goes over everything else on this screen.
         val small = app.avefiles.ui.video.rememberPictureInPicture(androidx.activity.compose.LocalActivity.current as? androidx.activity.ComponentActivity)
         if (model.video.floating) Box(Modifier.fillMaxSize().zIndex(if (small) 1f else 0f)) { VideoScreen(model) }
-        val context = androidx.compose.ui.platform.LocalContext.current
+        val host = androidx.activity.compose.LocalActivity.current
         val path = model.video.current?.path
         androidx.lifecycle.compose.LifecycleResumeEffect(path, model.video.floating, model.lock.locked) {
             // While locked the player would close at once and wake this screen again, forever.
-            if (path != null && !model.video.floating && !model.lock.locked) {
+            if (path != null && !model.video.floating && !model.lock.locked && !PlayerActivity.settling) {
                 // Back inside the app: the small system window becomes the in-app one.
                 if (PlayerActivity.pip) model.video.floating = true
-                else context.startActivity(android.content.Intent(context, PlayerActivity::class.java).addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+                else host?.startActivity(android.content.Intent(host, PlayerActivity::class.java))
             }
             onPauseOrDispose { }
         }

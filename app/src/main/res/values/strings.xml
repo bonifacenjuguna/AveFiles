@@ -381,7 +381,7 @@
     <string name="ui_replace_with">Replace with</string>
     <string name="ui_go_to_line">Go to line</string>
     <string name="ui_unsaved_changes">Unsaved changes</string>
-    <string name="ui_extract_here">Extract here</string>
+    <string name="ui_extract_here">Extract</string>
     <string name="ui_see_real_app_sizes">See real app sizes</string>
     <string name="ui_choose_avefiles_allow_usage_access_then_c">Choose AveFiles, allow usage access, then come back.</string>
     <string name="ui_delete_playlist">Delete playlist?</string>
@@ -1499,4 +1499,7 @@
     <string name="dup_best">Best</string>
     <string name="dup_keep_one">At least one file in each set stays.</string>
     <string name="clear_app_cache">Clear the cache of all apps</string>
+    <string name="extract_to">Choose where to extract</string>
+    <string name="extract_into">Extract into this folder</string>
+    <string name="extracted_to">Extracted to %1$s</string>
 </resources>

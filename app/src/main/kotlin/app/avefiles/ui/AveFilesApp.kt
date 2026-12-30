@@ -136,6 +136,7 @@ private fun Shell(model: AveFilesViewModel) {
     val reduced = LocalReducedMotion.current
     val small = app.avefiles.ui.video.rememberPictureInPicture(LocalActivity.current as? ComponentActivity)
     LaunchedEffect(small) { if (small) drawerOpen = false }
+    LaunchedEffect(model.lock.locked) { if (!model.lock.locked) model.video.resumeHeld() }
 
     // Registered in order of priority: the last enabled handler wins.
     BackHandler(enabled = model.tab != Tab.HOME) { model.select(Tab.HOME) }

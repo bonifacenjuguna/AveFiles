@@ -42,11 +42,11 @@ object Zips {
     }
 
     /**
-     * Unpacks into a new folder beside the archive and never overwrites. A failed or
+     * Unpacks into a new folder, beside the archive unless [into] is given, and never overwrites. A failed or
      * cancelled run removes that folder, so no half-written files remain.
      */
-    fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit, unnamed: String = "Extracted", password: CharArray? = null): List<File> {
-        val parent = zip.absoluteFile.parentFile ?: throw IOException("No parent folder")
+    fun extract(zip: File, cancelled: () -> Boolean, progress: (Float) -> Unit, unnamed: String = "Extracted", password: CharArray? = null, into: File? = null): List<File> {
+        val parent = into ?: zip.absoluteFile.parentFile ?: throw IOException("No parent folder")
         (if (password == null) open(zip) else null).use { file ->
             val entries = if (file == null) ZipLock.items(zip).map { item -> Part(item.name, item.size, item.folder) { ZipLock.open(zip, item, password) } }
             else file.entries().asSequence().map { e -> Part(e.name, e.size, e.isDirectory) { file.getInputStream(e) } }.toList()
