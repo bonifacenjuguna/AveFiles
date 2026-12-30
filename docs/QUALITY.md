@@ -9,6 +9,11 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.2-alpha
+
+- [ ] Release APK builds, installs and opens; About shows 1.76.2-alpha
+- [ ] Saved previews: the size limit still applies after browsing many pictures
+
 ## Phone checklist for 1.76.1-alpha
 
 - [ ] Settings: each row opens a page or a docked window; Back closes one step at a time

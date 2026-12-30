@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.76.1-alpha
+Current version: 1.76.2-alpha
 Last reviewed: 2026-12-30
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.76.2-alpha: build fix for the 1.76.1-alpha compile error (not yet built)
 - [x] 1.76.1-alpha: deeper Settings with search and new settings, Storage rows without arrows (not yet built)
 - [x] 1.76.0-alpha: Settings on its own page, with new settings (not yet built)
 - [x] 1.75.22-alpha: crash and bug fixes in folder create, rename, move and delete (checked on phone)

@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.2-alpha] - 2026-12-30
+
+- Fixed: the release build stopped with a compile error in the cache tidy-up.
+- Not yet built or tested.
+
 ## [1.76.1-alpha] - 2026-12-30
 
 - Changed: Settings is one short page with search; lists and playback open as pages, the rest in docked windows.
