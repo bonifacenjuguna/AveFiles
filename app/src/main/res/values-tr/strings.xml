@@ -1626,4 +1626,10 @@
     <string name="lyrics_undo">Son dokunuşu geri al</string>
     <string name="lyrics_remove_file">Kaydedilen dosyayı kaldır</string>
     <string name="lyrics_update_file">Kaydedilen dosyayı güncelle</string>
+    <string name="lyrics_paste">Yapıştır</string>
+    <string name="lyrics_no_clip">Panoda söz yok</string>
+    <string name="lyrics_lines">Tüm satırlar</string>
+    <string name="lyrics_replace_ask">Bir söz dosyası zaten var. Değiştirmek için tekrar dokunun.</string>
+    <string name="lyrics_delete_ask">Silmek için tekrar dokunun</string>
+    <string name="lyrics_size_reset">Boyutu sıfırla</string>
 </resources>

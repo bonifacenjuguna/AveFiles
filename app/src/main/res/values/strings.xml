@@ -1627,4 +1627,10 @@
     <string name="lyrics_undo">Undo last tap</string>
     <string name="lyrics_remove_file">Remove the saved file</string>
     <string name="lyrics_update_file">Update the saved file</string>
+    <string name="lyrics_paste">Paste</string>
+    <string name="lyrics_no_clip">No lyrics in the clipboard</string>
+    <string name="lyrics_lines">All lines</string>
+    <string name="lyrics_replace_ask">A lyrics file is already there. Tap again to replace it.</string>
+    <string name="lyrics_delete_ask">Tap again to delete</string>
+    <string name="lyrics_size_reset">Reset text size</string>
 </resources>

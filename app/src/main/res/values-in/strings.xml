@@ -1623,4 +1623,10 @@
     <string name="lyrics_undo">Urungkan ketukan</string>
     <string name="lyrics_remove_file">Hapus file tersimpan</string>
     <string name="lyrics_update_file">Perbarui file tersimpan</string>
+    <string name="lyrics_paste">Tempel</string>
+    <string name="lyrics_no_clip">Tidak ada lirik di papan klip</string>
+    <string name="lyrics_lines">Semua baris</string>
+    <string name="lyrics_replace_ask">File lirik sudah ada. Ketuk lagi untuk menggantinya.</string>
+    <string name="lyrics_delete_ask">Ketuk lagi untuk menghapus</string>
+    <string name="lyrics_size_reset">Atur ulang ukuran</string>
 </resources>

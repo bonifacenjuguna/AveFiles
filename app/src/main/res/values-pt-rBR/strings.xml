@@ -1577,4 +1577,10 @@
     <string name="lyrics_undo">Desfazer último toque</string>
     <string name="lyrics_remove_file">Remover o arquivo salvo</string>
     <string name="lyrics_update_file">Atualizar o arquivo salvo</string>
+    <string name="lyrics_paste">Colar</string>
+    <string name="lyrics_no_clip">Não há letra na área de transferência</string>
+    <string name="lyrics_lines">Todos os versos</string>
+    <string name="lyrics_replace_ask">Já existe um arquivo de letra. Toque de novo para substituir.</string>
+    <string name="lyrics_delete_ask">Toque de novo para excluir</string>
+    <string name="lyrics_size_reset">Redefinir tamanho</string>
 </resources>

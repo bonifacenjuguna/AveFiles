@@ -1626,4 +1626,10 @@
     <string name="lyrics_undo">শেষ ট্যাপ বাতিল</string>
     <string name="lyrics_remove_file">সংরক্ষিত ফাইল সরান</string>
     <string name="lyrics_update_file">সংরক্ষিত ফাইল হালনাগাদ করুন</string>
+    <string name="lyrics_paste">পেস্ট</string>
+    <string name="lyrics_no_clip">ক্লিপবোর্ডে কোনো কথা নেই</string>
+    <string name="lyrics_lines">সব লাইন</string>
+    <string name="lyrics_replace_ask">কথার ফাইল আগে থেকেই আছে। বদলাতে আবার ট্যাপ করুন।</string>
+    <string name="lyrics_delete_ask">মুছতে আবার ট্যাপ করুন</string>
+    <string name="lyrics_size_reset">আকার রিসেট করুন</string>
 </resources>

@@ -1606,4 +1606,10 @@
     <string name="lyrics_undo">撤销上次点按</string>
     <string name="lyrics_remove_file">移除已保存的文件</string>
     <string name="lyrics_update_file">更新已保存的文件</string>
+    <string name="lyrics_paste">粘贴</string>
+    <string name="lyrics_no_clip">剪贴板中没有歌词</string>
+    <string name="lyrics_lines">全部歌词行</string>
+    <string name="lyrics_replace_ask">已有歌词文件。再次点按即可替换。</string>
+    <string name="lyrics_delete_ask">再次点按即可删除</string>
+    <string name="lyrics_size_reset">重置文字大小</string>
 </resources>
