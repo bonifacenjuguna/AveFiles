@@ -966,8 +966,10 @@ class AveFilesViewModel(
         if (player.current?.path?.let(::leaving) == true) player.stop()
         clearSelection()
         vaultPage = VaultPage.OPEN
-        vaultLeaving += paths
-        vault.queue(paths)
+        // A folder takes what is inside it, so a file ticked there as well is not moved twice.
+        val top = paths.filterNot { path -> paths.any { path.startsWith("$it/") } }
+        vaultLeaving += top
+        vault.queue(top)
     }
 
     /** The ZIP whose contents are on screen. */

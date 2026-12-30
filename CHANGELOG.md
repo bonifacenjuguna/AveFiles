@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.19-alpha] - 2026-12-29
+
+- Changed: a dragged name cursor goes to the very end of the name, extension included.
+- Fixed: a batch rename that swapped or shifted names could lose video resume points.
+- Fixed: ticking a folder and a file inside it for the vault tried to move the file twice.
+- Fixed: the translation check failed on "Original" in Spanish and Portuguese.
+- Not yet built or tested.
+
 ## [1.75.18-alpha] - 2026-12-29
 
 - Added: inside a vault category, adding files shows every file of that kind to choose from.

@@ -76,7 +76,6 @@ fun NameRow(
             FileNameField(
                 initial = text,
                 selectTo = selectTo,
-                isFolder = folder,
                 description = hint,
                 onChange = {
                     if (it != text) {
