@@ -1,5 +1,8 @@
 package app.avefiles.ui.video
 
+import kotlinx.coroutines.launch
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.animation.core.Animatable
 import app.avefiles.ui.IconAct
 import app.avefiles.ui.WordButton
 
@@ -139,7 +142,7 @@ fun VideoControls(
             }
         }
         if (!locked) {
-            if (video.resumedFrom > 0) Resumed(video, Modifier.align(Alignment.BottomStart).navigationBarsPadding().padding(start = 16.dp, bottom = 150.dp))
+            if (video.resumedFrom > 0) Resumed(video, Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(bottom = 150.dp))
             if (video.ended) Ended(video, Modifier.align(Alignment.Center))
         }
     }
@@ -221,11 +224,28 @@ private fun Timeline(video: VideoSession, onTouch: () -> Unit) {
 
 @Composable
 private fun Resumed(video: VideoSession, modifier: Modifier) {
-    LaunchedEffect(video.current?.path) { delay(5000); video.resumedFrom = 0 }
-    Surface(modifier = modifier, shape = CircleShape, color = MaterialTheme.colorScheme.surfaceContainerHigh) {
-        Row(Modifier.padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text(stringResource(R.string.resumed_at, clock(video.resumedFrom)), style = MaterialTheme.typography.bodyMedium)
-            IconAct({ video.seek(0); video.resumedFrom = 0 }, label = stringResource(R.string.start_over))
+    val path = video.current?.path
+    // The line under the words drains as the message's time runs out.
+    val left = remember(path) { Animatable(1f) }
+    LaunchedEffect(path) {
+        launch { left.animateTo(0f, tween(5000, easing = LinearEasing)) }
+        delay(5000)
+        video.resumedFrom = 0
+    }
+    val accent = MaterialTheme.colorScheme.primary
+    Row(
+        modifier.clip(CircleShape).background(Color.Black.copy(alpha = 0.75f))
+            .drawBehind {
+                val inset = size.height / 2
+                drawRect(accent, Offset(inset, size.height - 2.dp.toPx()), Size((size.width - inset * 2) * left.value, 2.dp.toPx()))
+            }
+            .padding(start = 20.dp, end = 6.dp),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(stringResource(R.string.resumed_at, clock(video.resumedFrom)), color = Color.White, style = MaterialTheme.typography.labelLarge)
+        TextButton({ video.seek(0); video.resumedFrom = 0 }, Modifier.padding(start = 8.dp)) {
+            Icon(Glyphs.Undo, null, Modifier.size(18.dp))
+            Text(stringResource(R.string.start_over), Modifier.padding(start = 6.dp))
         }
     }
 }

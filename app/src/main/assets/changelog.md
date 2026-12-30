@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.20-alpha] - 2026-12-30
+
+- Fixed: leaving a video through Picture-in-Picture did not arm the app lock.
+- Fixed: the video player showed as a second window in Recents.
+- Fixed: Back from a storage tool went to Storage instead of Tools.
+- Added: Storage in Tools.
+- Changed: the music player's menu is shorter and grouped.
+- Changed: the "Resumed at" message is redesigned.
+- Not yet built or tested.
+
 ## [1.75.19-alpha] - 2026-12-29
 
 - Changed: a dragged name cursor goes to the very end of the name, extension included.

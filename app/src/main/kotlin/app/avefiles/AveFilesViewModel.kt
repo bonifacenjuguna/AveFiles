@@ -941,6 +941,9 @@ class AveFilesViewModel(
     }
 
     var storagePage by mutableStateOf<StoragePage?>(null)
+    /** Set when Tools opened Storage; [toolPage] is the page it opened, and Back from there returns. */
+    var storageFromTools by mutableStateOf(false)
+    var toolPage: StoragePage? = null
 
     var vaultPage by mutableStateOf<VaultPage?>(null)
 
@@ -1226,6 +1229,7 @@ class AveFilesViewModel(
         if ((newTab == Tab.BROWSE || newTab == Tab.STORAGE) && needsAccess()) return
         leaveModes()
         storagePage = null
+        storageFromTools = false
         tagsOpen = false
         transfer = null
         tab = newTab

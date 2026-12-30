@@ -209,15 +209,6 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
     val path = player.current?.path ?: return
     var menu by remember { mutableStateOf(false) }
     var scrub by remember { mutableStateOf<Float?>(null) }
-    fun carry(move: Boolean) {
-        val file = java.io.File(path)
-        val root = model.volumes.firstOrNull { path.startsWith(it.path) } ?: return
-        back()
-        model.collection = null
-        model.browse(root.path, file.parent ?: root.path)
-        model.toggle(path)
-        model.startCarry(move)
-    }
     var at by ticking(player)
     var list by remember { mutableStateOf(false) }
     var drag by remember { mutableFloatStateOf(0f) }
@@ -243,28 +234,26 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                         Control(if (path in model.favorites) Glyphs.StarFilled else Glyphs.Star, if (path in model.favorites) R.string.starred else R.string.favorite, words = false) { model.toggleFavorite(path) }
                     }
                     Box {
-                        Control(Glyphs.More, R.string.info) { menu = true }
+                        Control(Glyphs.More, R.string.more_label) { menu = true }
                         DropdownMenu(menu, { menu = false }) {
                             @Composable
                             fun item(label: Int, icon: ImageVector, act: () -> Unit) =
                                 DropdownMenuItem({ Text(stringResource(label)) }, { menu = false; act() }, leadingIcon = { Icon(icon, null) })
                             fun page(to: AudioPage) { shrink(); model.audioPage = to }
-                            item(R.string.add_to_playlist, Glyphs.Playlist) { page(AudioPage.AddTo(listOf(path))) }
+                            // Only what is wanted while listening; file chores stay in the song lists.
+                            item(R.string.add_to_playlist, Glyphs.Plus) { page(AudioPage.AddTo(listOf(path))) }
                             item(R.string.playlists, Glyphs.Playlist) { page(AudioPage.Playlists) }
-                            item(R.string.history, Glyphs.History) { page(AudioPage.History) }
-                            item(R.string.equalizer, Glyphs.Gear) { model.audioPage = AudioPage.Equalizer }
-                            item(R.string.edit_audio, Glyphs.Scissors) { shrink(); model.audioEdit = path }
-                            item(R.string.action_rename, Glyphs.Rename) { model.startNaming(path) }
-                            item(R.string.zip_short, Glyphs.Archive) { model.zipping = listOf(path) }
+                            item(R.string.equalizer, Glyphs.Sliders) { model.audioPage = AudioPage.Equalizer }
+                            HorizontalDivider()
                             item(R.string.share, Glyphs.Share) { shareFiles(context, listOf(path)) }
-                            item(R.string.copy_label, Glyphs.Copy) { carry(false) }
-                            item(R.string.move_label, Glyphs.Move) { carry(true) }
-                            item(R.string.move_to_vault, Glyphs.Lock) { shrink(); model.moveToVault(listOf(path)) }
-                            item(R.string.delete_label, Glyphs.Trash) { model.clearSelection(); model.toggle(path); model.askDelete() }
-                            item(R.string.info, Glyphs.Info) { model.details = path }
-                            item(R.string.tg_tags, Glyphs.Tag) { model.tagging = listOf(path) }
                             if (FileKinds.of(path) == FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = path }
+                            item(R.string.edit_audio, Glyphs.Scissors) { shrink(); model.audioEdit = path }
+                            item(R.string.tg_tags, Glyphs.Tag) { model.tagging = listOf(path) }
+                            item(R.string.info, Glyphs.Info) { model.details = path }
+                            HorizontalDivider()
                             item(R.string.stop_label, Glyphs.Close) { player.stop() }
+                            // Last, away from the everyday choices.
+                            item(R.string.delete_label, Glyphs.Trash) { model.clearSelection(); model.toggle(path); model.askDelete() }
                         }
                     }
                 }

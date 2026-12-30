@@ -18,8 +18,9 @@ import app.avefiles.ui.theme.AveFilesTheme
 import app.avefiles.ui.video.VideoScreen
 
 /**
- * The full-screen video player, in a task of its own. Picture-in-Picture then takes only
- * the player, and the rest of the app stays in Recents.
+ * The full-screen video player, in a task of its own, so that Picture-in-Picture takes only
+ * the player. The task is kept out of Recents: AveFiles shows there once, and opening it
+ * brings the video back.
  */
 class PlayerActivity : ComponentActivity() {
     override fun attachBaseContext(newBase: Context) {
@@ -51,6 +52,7 @@ class PlayerActivity : ComponentActivity() {
         fun enteredPictureInPicture() {
             pip = true
             showing = false
+            shared?.lock?.away()
         }
     }
 
@@ -67,6 +69,12 @@ class PlayerActivity : ComponentActivity() {
         addOnPictureInPictureModeChangedListener {
             pip = it.isInPictureInPictureMode
             showing = !pip
+            if (pip) model.lock.away()
+            else if (lifecycle.currentState != Lifecycle.State.CREATED) {
+                // Back to full screen from the small window is coming back to the app.
+                model.lock.comeBack()
+                if (model.lock.locked) startActivity(Intent(this, MainActivity::class.java).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK))
+            }
             // Leaving the small window while stopped means it was dismissed.
             if (!pip && !model.video.floating && lifecycle.currentState == Lifecycle.State.CREATED) {
                 model.video.close()
@@ -99,6 +107,7 @@ class PlayerActivity : ComponentActivity() {
     override fun onStart() {
         super.onStart()
         showing = !isInPictureInPictureMode
+        if (!isInPictureInPictureMode) shared?.lock?.comeBack()
     }
 
     override fun onPause() {

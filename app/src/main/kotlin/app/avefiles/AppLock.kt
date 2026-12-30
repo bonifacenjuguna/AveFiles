@@ -27,7 +27,12 @@ class AppLock(context: Context) {
 
     fun leave() {
         if (!enabled || locked || confirming) return
-        if (delaySeconds == 0) locked = true else leftAt = SystemClock.elapsedRealtime()
+        if (delaySeconds == 0) locked = true else if (leftAt == null) leftAt = SystemClock.elapsedRealtime()
+    }
+
+    /** Left through Picture-in-Picture: locking now would close it, so lock on the way back. */
+    fun away() {
+        if (enabled && !locked && leftAt == null) leftAt = SystemClock.elapsedRealtime()
     }
 
     fun comeBack() {

@@ -51,9 +51,11 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var choosingVideo by remember { mutableStateOf(false) }
     var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
-    fun storage(page: StoragePage) {
+    fun storage(page: StoragePage?) {
         model.select(Tab.STORAGE)
         model.storagePage = page
+        model.toolPage = page
+        model.storageFromTools = true
     }
     val tools = listOf(
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_182_photo_editor), Glyphs.PhotoStudio) { studio = "photo" },
@@ -62,7 +64,8 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
-        ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Pie) { storage(StoragePage.RECLAIM) },
+        ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.storage_title), Glyphs.Pie) { storage(null) },
+        ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Sparkles) { storage(StoragePage.RECLAIM) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.sw_title), Glyphs.Swipe) { swiping = true },

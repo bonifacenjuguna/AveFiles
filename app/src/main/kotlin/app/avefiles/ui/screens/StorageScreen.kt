@@ -69,7 +69,13 @@ import kotlinx.coroutines.withContext
 @Composable
 fun StorageScreen(model: AveFilesViewModel) {
     val page = model.storagePage
-    val leave = { if (page == null) model.select(Tab.HOME) else model.storagePage = null }
+    val leave = {
+        when {
+            model.storageFromTools && page == model.toolPage -> model.select(Tab.TOOLS)
+            page == null -> model.select(Tab.HOME)
+            else -> model.storagePage = null
+        }
+    }
     // Sheets and pages drawn above this screen register later, so they get Back first.
     BackHandler { if (model.confirmingDelete) model.keepAfterAll() else leave() }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
