@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.76.2-alpha (fixes the 1.76.1-alpha compile error; not yet built or tested; 1.76.0 built and was seen on the phone).
-First: build it (projectChecks, core tests, lint, APK) and fix anything the compiler reports. Then run the 1.76.2-alpha, 1.76.1-alpha and 1.76.0-alpha checklists in docs/QUALITY.md on the phone.
+Read docs/HANDOFF.md first. Current version: 1.76.3-alpha (new Look and feel and settings; not yet built or tested; 1.76.0 built and was seen on the phone).
+First: build it (projectChecks, core tests, lint, APK) and fix anything the compiler reports. Then run the 1.76.3-alpha, 1.76.2-alpha, 1.76.1-alpha and 1.76.0-alpha checklists in docs/QUALITY.md on the phone.
 Settings is a page of its own, opened from the drawer. It is one short page that goes deep (docs/HANDOFF.md). Add new settings to a group; do not move items from other places unless the owner asks.
 1.75.22-alpha (30 December 2026) and everything before it is checked on phone.
 The version line in About is a secret door to the changelog: keep it looking like plain text (docs/HANDOFF.md). Work started 24 December 2026; date every release exactly.

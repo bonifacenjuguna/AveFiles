@@ -26,7 +26,6 @@
     <string name="drawer_favorites">पसंद की गई</string>
     <string name="drawer_trash">ट्रैश</string>
     <string name="theme_light">लाइट</string>
-    <string name="theme_black">ब्लैक</string>
     <string name="drawer_reduce_motion">ऐनिमेशन कम करें</string>
     <string name="new_folder">नया फ़ोल्डर</string>
     <string name="new_folder_hint">फ़ोल्डर का नाम</string>
@@ -1544,13 +1543,6 @@
     <string name="set_start">शुरुआत और वापसी</string>
     <string name="set_safety">सुरक्षा और निजता</string>
     <string name="set_both">वीडियो और संगीत</string>
-    <string name="set_accent">खास रंग</string>
-    <string name="set_default">डिफ़ॉल्ट</string>
-    <string name="set_blue">नीला</string>
-    <string name="set_green">हरा</string>
-    <string name="set_rose">गुलाबी</string>
-    <string name="set_violet">बैंगनी</string>
-    <string name="set_amber">अंबर</string>
     <string name="set_message">संदेश कितनी देर रहें</string>
     <string name="set_normal">सामान्य</string>
     <string name="set_long">ज़्यादा</string>
@@ -1572,4 +1564,24 @@
     <string name="set_limit">सहेजी झलकियों की जगह</string>
     <string name="set_reset_hold">रीसेट करने के लिए दबाए रखें</string>
     <string name="storage_system_locked">यह जगह Android अपने पास रखता है, इसलिए इसे खोला नहीं जा सकता।</string>
+    <string name="set_theme">थीम</string>
+    <string name="set_amoled">AMOLED ब्लैक</string>
+    <string name="set_amoled_body">ऐप डार्क होने पर पूरा काला।</string>
+    <string name="set_follow">फ़ोन के अनुसार</string>
+    <string name="set_follow_body">लाइट या डार्क फ़ोन के साथ बदलता है।</string>
+    <string name="set_text">टेक्स्ट का आकार</string>
+    <string name="set_small">छोटा</string>
+    <string name="set_feel">गति और स्पर्श</string>
+    <string name="set_browsing">ब्राउज़िंग</string>
+    <string name="set_privacy">निजता और जगह</string>
+    <string name="set_app">ऐप</string>
+    <string name="set_backup">आपकी सेटिंग</string>
+    <string name="set_save">मेरी सेटिंग सहेजें</string>
+    <string name="set_save_body">Download में एक छोटी फ़ाइल बनाता है।</string>
+    <string name="set_restore">मेरी सेटिंग वापस लाएँ</string>
+    <string name="set_restore_body">सहेजी गई फ़ाइल पढ़ता है। भाषा वही रहती है।</string>
+    <string name="set_saved">सेटिंग सहेजी गई</string>
+    <string name="set_restored">सेटिंग वापस लाई गई</string>
+    <string name="set_missing">कोई सहेजी गई सेटिंग नहीं मिली</string>
+    <string name="set_failed">सहेजा नहीं जा सका। फ़ाइल ऐक्सेस जाँचें।</string>
 </resources>

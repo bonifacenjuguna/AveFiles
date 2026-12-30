@@ -191,6 +191,10 @@ class AveFilesViewModel(
     }
 
     var themeMode by mutableStateOf(preferences.themeMode)
+    var amoled by mutableStateOf(preferences.amoled)
+        private set
+    var followPhone by mutableStateOf(preferences.followPhone)
+        private set
         private set
     var reduceMotion by mutableStateOf(preferences.reduceMotion)
         private set
@@ -1367,7 +1371,31 @@ class AveFilesViewModel(
         }
     }
 
-    fun chooseTheme(mode: ThemeMode) {
+    /** Light or dark, by hand. Choosing stops the app following the phone. */
+    fun chooseDark(dark: Boolean) {
+        chooseFollowPhone(false)
+        paintTheme(dark)
+    }
+
+    fun chooseAmoled(on: Boolean) {
+        amoled = on
+        preferences.amoled = on
+        // Switching it on by hand shows it at once, unless the phone is deciding.
+        paintTheme(themeMode != ThemeMode.LIGHT || (on && !followPhone))
+    }
+
+    fun chooseFollowPhone(on: Boolean) {
+        followPhone = on
+        preferences.followPhone = on
+    }
+
+    /** Called when the phone turns light or dark while the app follows it. */
+    fun matchPhone(dark: Boolean) {
+        if (followPhone) paintTheme(dark)
+    }
+
+    private fun paintTheme(dark: Boolean) {
+        val mode = if (!dark) ThemeMode.LIGHT else if (amoled) ThemeMode.BLACK else ThemeMode.DARK
         themeMode = mode
         preferences.themeMode = mode
         player.restyle()

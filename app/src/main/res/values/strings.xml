@@ -37,7 +37,6 @@
     <string name="drawer_favorites">Liked</string>
     <string name="drawer_trash">Trash</string>
     <string name="theme_light">Light</string>
-    <string name="theme_black">Black</string>
     <string name="drawer_reduce_motion">Reduce motion</string>
 
     <string name="new_folder">New folder</string>
@@ -1534,13 +1533,6 @@
     <string name="set_start">Start and Back</string>
     <string name="set_safety">Safety and privacy</string>
     <string name="set_both">Video and music</string>
-    <string name="set_accent">Accent colour</string>
-    <string name="set_default">Default</string>
-    <string name="set_blue">Blue</string>
-    <string name="set_green">Green</string>
-    <string name="set_rose">Rose</string>
-    <string name="set_violet">Violet</string>
-    <string name="set_amber">Amber</string>
     <string name="set_message">Messages stay for</string>
     <string name="set_normal">Normal</string>
     <string name="set_long">Long</string>
@@ -1562,4 +1554,24 @@
     <string name="set_limit">Space for saved previews</string>
     <string name="set_reset_hold">Hold to reset</string>
     <string name="storage_system_locked">Android keeps this space to itself, so it can’t be opened.</string>
+    <string name="set_theme">Theme</string>
+    <string name="set_amoled">AMOLED Black</string>
+    <string name="set_amoled_body">Pure black when the app is dark.</string>
+    <string name="set_follow">Match the phone</string>
+    <string name="set_follow_body">Light or dark changes with your phone.</string>
+    <string name="set_text">Text size</string>
+    <string name="set_small">Small</string>
+    <string name="set_feel">Movement and touch</string>
+    <string name="set_browsing">Browsing</string>
+    <string name="set_privacy">Privacy and space</string>
+    <string name="set_app">App</string>
+    <string name="set_backup">Your settings</string>
+    <string name="set_save">Save my settings</string>
+    <string name="set_save_body">Writes a small file to Download.</string>
+    <string name="set_restore">Restore my settings</string>
+    <string name="set_restore_body">Reads the saved file. Language stays.</string>
+    <string name="set_saved">Settings saved</string>
+    <string name="set_restored">Settings restored</string>
+    <string name="set_missing">No saved settings found</string>
+    <string name="set_failed">Could not save. Check file access.</string>
 </resources>

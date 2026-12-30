@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.3-alpha
+
+- [ ] Someone already on Black stays on AMOLED Black after the update
+- [ ] Drawer: only Light and Dark, same animation; Dark is black while AMOLED Black is on
+- [ ] Match the phone: switch the phone's theme; tapping the drawer turns it off
+- [ ] Text size: Small and Large on every tab, docked windows and Settings
+- [ ] Save settings, change some, restore; also with no saved file
+- [ ] Use Trash off and on: delete wording follows
+- [ ] Settings order, search (including "restore") and every language
+
 ## Phone checklist for 1.76.2-alpha
 
 - [ ] Release APK builds, installs and opens; About shows 1.76.2-alpha

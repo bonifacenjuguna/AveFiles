@@ -34,7 +34,6 @@
     <string name="drawer_favorites">Disukai</string>
     <string name="drawer_trash">Sampah</string>
     <string name="theme_light">Terang</string>
-    <string name="theme_black">Hitam</string>
     <string name="drawer_reduce_motion">Kurangi gerakan</string>
 
     <string name="new_folder">Folder baru</string>
@@ -1530,13 +1529,6 @@
     <string name="set_start">Mulai dan Kembali</string>
     <string name="set_safety">Keamanan dan privasi</string>
     <string name="set_both">Video dan musik</string>
-    <string name="set_accent">Warna aksen</string>
-    <string name="set_default">Default</string>
-    <string name="set_blue">Biru</string>
-    <string name="set_green">Hijau</string>
-    <string name="set_rose">Merah muda</string>
-    <string name="set_violet">Ungu</string>
-    <string name="set_amber">Kuning ambar</string>
     <string name="set_message">Lama pesan tampil</string>
     <string name="set_normal">Normal</string>
     <string name="set_long">Lama</string>
@@ -1558,4 +1550,24 @@
     <string name="set_limit">Ruang untuk pratinjau tersimpan</string>
     <string name="set_reset_hold">Tahan untuk mereset</string>
     <string name="storage_system_locked">Android menyimpan ruang ini untuk dirinya, jadi tidak bisa dibuka.</string>
+    <string name="set_theme">Tema</string>
+    <string name="set_amoled">Hitam AMOLED</string>
+    <string name="set_amoled_body">Hitam pekat saat aplikasi gelap.</string>
+    <string name="set_follow">Ikuti ponsel</string>
+    <string name="set_follow_body">Terang atau gelap mengikuti ponsel.</string>
+    <string name="set_text">Ukuran teks</string>
+    <string name="set_small">Kecil</string>
+    <string name="set_feel">Gerakan dan sentuhan</string>
+    <string name="set_browsing">Penjelajahan</string>
+    <string name="set_privacy">Privasi dan ruang</string>
+    <string name="set_app">Aplikasi</string>
+    <string name="set_backup">Setelan Anda</string>
+    <string name="set_save">Simpan setelan saya</string>
+    <string name="set_save_body">Menulis file kecil ke Download.</string>
+    <string name="set_restore">Pulihkan setelan saya</string>
+    <string name="set_restore_body">Membaca file tersimpan. Bahasa tetap.</string>
+    <string name="set_saved">Setelan disimpan</string>
+    <string name="set_restored">Setelan dipulihkan</string>
+    <string name="set_missing">Tidak ada setelan tersimpan</string>
+    <string name="set_failed">Gagal menyimpan. Periksa akses file.</string>
 </resources>

@@ -16,6 +16,15 @@ class Preferences(private val context: Context) {
             ?: phoneTheme().also { themeMode = it }
         set(value) = prefs.edit { putString("theme", value.name) }
 
+    /** Whether dark means pure black. Someone who already chose Black keeps it. */
+    var amoled: Boolean
+        get() = if (prefs.contains("amoled")) prefs.getBoolean("amoled", false) else (themeMode == ThemeMode.BLACK).also { amoled = it }
+        set(value) = prefs.edit { putBoolean("amoled", value) }
+
+    var followPhone: Boolean
+        get() = prefs.getBoolean("follow_phone", false)
+        set(value) = prefs.edit { putBoolean("follow_phone", value) }
+
     private fun phoneTheme(): ThemeMode {
         val night = context.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK
         return if (night == Configuration.UI_MODE_NIGHT_YES) ThemeMode.DARK else ThemeMode.LIGHT

@@ -15,7 +15,7 @@ Every delivery includes:
 ## Dates (exact days, never "today" or "5 days ago")
 
 - Work started on **Thursday 24 December 2026** (first commit).
-- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.2.
+- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.3.
 - The owner gave the start day and asked for the releases to be spread over these days, so days not already logged are an agreed split, not Git history.
 - Every new release heading in CHANGELOG.md is `## [version] - YYYY-MM-DD` with the real day. If unsure of the day, ask.
 
@@ -44,6 +44,9 @@ Every delivery includes:
 - Opened from the drawer (`ui/screens/SettingsPage.kt`). New choices live in `data/Options.kt`.
 - One page that goes deep (owner): large groups open as pages, small ones as docked windows. Add a new setting to a group and to `index` for search; do not lengthen the front page.
 - The owner asked for new settings only: do not move items from the drawer or other pages into it unless asked.
+
+- Accent colours were removed by the owner: do not bring them back.
+- AMOLED Black is a switch in Look and feel. The drawer shows only Light and Dark.
 
 ## Credits (always)
 

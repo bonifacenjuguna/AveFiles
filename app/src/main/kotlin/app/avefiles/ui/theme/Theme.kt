@@ -1,7 +1,6 @@
 package app.avefiles.ui.theme
 
-import androidx.compose.runtime.CompositionLocalProvider
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.compositeOver
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,16 +16,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import app.avefiles.data.ThemeMode
 import app.avefiles.core.FileKind
-
-/** The accent colours, light then dark. The first is the theme's own. */
-val Accents: List<Pair<Color, Color>?> = listOf(
-    null,
-    Color(0xFF1667D9) to Color(0xFF6EA8FF),
-    Color(0xFF1B7F4B) to Color(0xFF6FD8A0),
-    Color(0xFFB3305A) to Color(0xFFFF8FAE),
-    Color(0xFF6A45C7) to Color(0xFFBBA2FF),
-    Color(0xFF8A5300) to Color(0xFFFFB547),
-)
 
 /** Pure red, kept for buttons that delete. */
 val DeleteRed = Color(0xFFFF0000)
@@ -107,27 +96,23 @@ fun AveFilesTheme(dark: Boolean, amoled: Boolean = false, content: @Composable (
             onBackground = ink, onSurface = ink, onSurfaceVariant = Color(0xFFA7AAB6),
         )
     }
-    Accents.getOrNull(app.avefiles.data.Options.accent)?.let { (day, night) ->
-        val accent = if (dark) night else day
-        val wash = accent.copy(alpha = 0.2f).compositeOver(scheme.background)
-        scheme = scheme.copy(
-            primary = accent, onPrimary = if (dark) Color(0xFF16171D) else Color.White,
-            primaryContainer = wash, onPrimaryContainer = scheme.onBackground,
-            secondaryContainer = wash, onSecondaryContainer = scheme.onBackground,
-        )
-    }
     MaterialExpressiveTheme(
         colorScheme = scheme,
         motionScheme = if (LocalReducedMotion.current) MotionScheme.standard() else MotionScheme.expressive(),
     ) {
-        val d = LocalDensity.current
         val t = MaterialTheme.typography
-        // Everything sits a step smaller, with firmer headings.
-        CompositionLocalProvider(LocalDensity provides d) {
+        val size = when (app.avefiles.data.Options.textSize) { 0 -> 0.9f; 2 -> 1.15f; else -> 1f }
+        fun TextStyle.sized() = copy(fontSize = fontSize * size, lineHeight = lineHeight * size)
+        // Sized through the type styles, so docked windows and dialogs follow too.
         MaterialTheme(typography = t.copy(
-            headlineLarge = t.headlineLarge.copy(fontWeight = FontWeight.Bold),
-            headlineMedium = t.headlineMedium.copy(fontWeight = FontWeight.SemiBold),
-            titleLarge = t.titleLarge.copy(fontWeight = FontWeight.SemiBold),
+            displayLarge = t.displayLarge.sized(), displayMedium = t.displayMedium.sized(), displaySmall = t.displaySmall.sized(),
+            headlineLarge = t.headlineLarge.sized().copy(fontWeight = FontWeight.Bold),
+            headlineMedium = t.headlineMedium.sized().copy(fontWeight = FontWeight.SemiBold),
+            headlineSmall = t.headlineSmall.sized(),
+            titleLarge = t.titleLarge.sized().copy(fontWeight = FontWeight.SemiBold),
+            titleMedium = t.titleMedium.sized(), titleSmall = t.titleSmall.sized(),
+            bodyLarge = t.bodyLarge.sized(), bodyMedium = t.bodyMedium.sized(), bodySmall = t.bodySmall.sized(),
+            labelLarge = t.labelLarge.sized(), labelMedium = t.labelMedium.sized(), labelSmall = t.labelSmall.sized(),
         )) {
         // Without this, Text and Icon default to black, which vanishes on the black theme.
         Surface(
@@ -136,7 +121,6 @@ fun AveFilesTheme(dark: Boolean, amoled: Boolean = false, content: @Composable (
             contentColor = MaterialTheme.colorScheme.onBackground,
             content = content,
         )
-        }
         }
     }
 }

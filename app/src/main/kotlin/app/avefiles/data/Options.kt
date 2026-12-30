@@ -11,7 +11,9 @@ object Options {
     private var prefs: SharedPreferences? = null
     private val all = mutableListOf<Kept<*>>()
 
-    class Kept<T : Any> internal constructor(private val key: String, private val default: T) {
+    class Kept<T : Any> internal constructor(
+        internal val key: String, private val default: T, private val allowed: List<T>?,
+    ) {
         private val state = mutableStateOf(default)
 
         operator fun getValue(owner: Any?, property: KProperty<*>): T = state.value
@@ -34,38 +36,54 @@ object Options {
             state.value = if (value != null && value::class == default::class) value as T else default
         }
 
+        internal val text: String get() = state.value.toString()
+
+        /** Takes a saved word only if it is a choice the app offers. */
+        @Suppress("UNCHECKED_CAST")
+        internal fun restore(saved: String) {
+            val value: Any? = when (default) {
+                is Boolean -> saved.toBooleanStrictOrNull()
+                is Int -> saved.toIntOrNull()
+                is Float -> saved.toFloatOrNull()
+                else -> saved
+            }
+            if (value == null) return
+            val typed = value as T
+            if (allowed == null || typed in allowed) setValue(null, ::text, typed)
+        }
+
         internal fun reset() {
             state.value = default
             prefs?.edit { remove(key) }
         }
     }
 
-    private fun <T : Any> kept(key: String, default: T) = Kept(key, default).also { all += it }
+    private fun <T : Any> kept(key: String, default: T, allowed: List<T>? = null) = Kept(key, default, allowed).also { all += it }
 
     /** The name of the tab the app opens on. */
-    var startTab by kept("start_tab", "HOME")
+    var startTab by kept("start_tab", "HOME", listOf("HOME", "BROWSE", "TOOLS"))
     var backTwice by kept("back_twice", false)
     var reopenFolder by kept("reopen_folder", false)
     var showEndings by kept("show_endings", true)
     var rowPreviews by kept("row_previews", true)
     var rowDates by kept("row_dates", true)
     var videoResume by kept("video_resume", true)
-    var jumpSeconds by kept("jump_seconds", 10)
-    var holdSpeed by kept("hold_speed", 2f)
+    var jumpSeconds by kept("jump_seconds", 10, listOf(5, 10, 15, 30))
+    var holdSpeed by kept("hold_speed", 2f, listOf(1.5f, 2f, 3f))
     var videoSwipes by kept("video_swipes", true)
     var blockScreenshots by kept("block_screenshots", false)
-    /** 0 is the theme's own colour; the rest follow [app.avefiles.ui.theme.Accents]. */
-    var accent by kept("accent", 0)
+    /** 0 small, 1 normal, 2 large. */
+    var textSize by kept("text_size", 1, listOf(0, 1, 2))
     /** How many times longer than usual a message stays. */
-    var messageTime by kept("message_time", 1)
+    var messageTime by kept("message_time", 1, listOf(1, 2, 3))
     /** 0 compact, 1 normal, 2 large. */
-    var rowSize by kept("row_size", 1)
-    var gridColumns by kept("grid_columns", 3)
-    var controlsMillis by kept("controls_millis", 3500)
+    var rowSize by kept("row_size", 1, listOf(0, 1, 2))
+    var gridColumns by kept("grid_columns", 3, listOf(2, 3, 4))
+    var controlsMillis by kept("controls_millis", 3500, listOf(2000, 3500, 8000))
     var keepHistory by kept("keep_history", true)
-    var holdMillis by kept("hold_millis", 900)
+    var holdMillis by kept("hold_millis", 900, listOf(600, 900, 1500))
     /** Megabytes of saved previews. */
-    var previewLimit by kept("preview_limit", 200)
+    var previewLimit by kept("preview_limit", 200, listOf(100, 200, 500))
 
     /** Where Browse was last. Not a choice, so a reset leaves it. */
     var lastFolder: String
@@ -83,4 +101,8 @@ object Options {
     }
 
     fun reset() = all.forEach { it.reset() }
+
+    fun export(): Map<String, String> = all.associate { it.key to it.text }
+
+    fun restore(saved: Map<String, String>) = all.forEach { option -> saved[option.key]?.let(option::restore) }
 }

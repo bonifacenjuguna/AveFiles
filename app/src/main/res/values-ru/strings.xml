@@ -32,7 +32,6 @@
     <string name="drawer_favorites">Избранное</string>
     <string name="drawer_trash">Корзина</string>
     <string name="theme_light">Светлая</string>
-    <string name="theme_black">Чёрная</string>
     <string name="drawer_reduce_motion">Меньше анимации</string>
     <string name="new_folder">Новая папка</string>
     <string name="new_folder_hint">Имя папки</string>
@@ -1584,13 +1583,6 @@
     <string name="set_start">Запуск и «Назад»</string>
     <string name="set_safety">Безопасность и приватность</string>
     <string name="set_both">Видео и музыка</string>
-    <string name="set_accent">Цвет акцента</string>
-    <string name="set_default">По умолчанию</string>
-    <string name="set_blue">Синий</string>
-    <string name="set_green">Зелёный</string>
-    <string name="set_rose">Розовый</string>
-    <string name="set_violet">Фиолетовый</string>
-    <string name="set_amber">Янтарный</string>
     <string name="set_message">Сколько висят сообщения</string>
     <string name="set_normal">Обычно</string>
     <string name="set_long">Дольше</string>
@@ -1612,4 +1604,24 @@
     <string name="set_limit">Место для превью</string>
     <string name="set_reset_hold">Удерживайте для сброса</string>
     <string name="storage_system_locked">Android оставляет это место себе, поэтому открыть его нельзя.</string>
+    <string name="set_theme">Тема</string>
+    <string name="set_amoled">Чёрный AMOLED</string>
+    <string name="set_amoled_body">Чистый чёрный в тёмной теме приложения.</string>
+    <string name="set_follow">Как на телефоне</string>
+    <string name="set_follow_body">Светлая или тёмная тема меняется вместе с телефоном.</string>
+    <string name="set_text">Размер текста</string>
+    <string name="set_small">Мелкий</string>
+    <string name="set_feel">Анимация и отклик</string>
+    <string name="set_browsing">Просмотр</string>
+    <string name="set_privacy">Конфиденциальность и память</string>
+    <string name="set_app">Приложение</string>
+    <string name="set_backup">Ваши настройки</string>
+    <string name="set_save">Сохранить настройки</string>
+    <string name="set_save_body">Создаёт небольшой файл в Download.</string>
+    <string name="set_restore">Восстановить настройки</string>
+    <string name="set_restore_body">Читает сохранённый файл. Язык не меняется.</string>
+    <string name="set_saved">Настройки сохранены</string>
+    <string name="set_restored">Настройки восстановлены</string>
+    <string name="set_missing">Сохранённые настройки не найдены</string>
+    <string name="set_failed">Не удалось сохранить. Проверьте доступ к файлам.</string>
 </resources>

@@ -36,7 +36,6 @@
     <string name="drawer_favorites">Beğenilenler</string>
     <string name="drawer_trash">Çöp kutusu</string>
     <string name="theme_light">Aydınlık</string>
-    <string name="theme_black">Siyah</string>
     <string name="drawer_reduce_motion">Hareketi azalt</string>
 
     <string name="new_folder">Yeni klasör</string>
@@ -1533,13 +1532,6 @@
     <string name="set_start">Açılış ve Geri</string>
     <string name="set_safety">Güvenlik ve gizlilik</string>
     <string name="set_both">Video ve müzik</string>
-    <string name="set_accent">Vurgu rengi</string>
-    <string name="set_default">Varsayılan</string>
-    <string name="set_blue">Mavi</string>
-    <string name="set_green">Yeşil</string>
-    <string name="set_rose">Gül</string>
-    <string name="set_violet">Mor</string>
-    <string name="set_amber">Kehribar</string>
     <string name="set_message">İletiler ne kadar kalsın</string>
     <string name="set_normal">Olağan</string>
     <string name="set_long">Uzun</string>
@@ -1561,4 +1553,24 @@
     <string name="set_limit">Kayıtlı önizlemeler için alan</string>
     <string name="set_reset_hold">Sıfırlamak için basılı tut</string>
     <string name="storage_system_locked">Android bu alanı kendine ayırır, bu yüzden açılamaz.</string>
+    <string name="set_theme">Tema</string>
+    <string name="set_amoled">AMOLED Siyah</string>
+    <string name="set_amoled_body">Uygulama koyuyken tam siyah.</string>
+    <string name="set_follow">Telefona uy</string>
+    <string name="set_follow_body">Açık veya koyu tema telefonla değişir.</string>
+    <string name="set_text">Metin boyutu</string>
+    <string name="set_small">Küçük</string>
+    <string name="set_feel">Hareket ve dokunma</string>
+    <string name="set_browsing">Gezinme</string>
+    <string name="set_privacy">Gizlilik ve alan</string>
+    <string name="set_app">Uygulama</string>
+    <string name="set_backup">Ayarlarınız</string>
+    <string name="set_save">Ayarlarımı kaydet</string>
+    <string name="set_save_body">Download klasörüne küçük bir dosya yazar.</string>
+    <string name="set_restore">Ayarlarımı geri yükle</string>
+    <string name="set_restore_body">Kayıtlı dosyayı okur. Dil değişmez.</string>
+    <string name="set_saved">Ayarlar kaydedildi</string>
+    <string name="set_restored">Ayarlar geri yüklendi</string>
+    <string name="set_missing">Kayıtlı ayar bulunamadı</string>
+    <string name="set_failed">Kaydedilemedi. Dosya erişimini denetleyin.</string>
 </resources>

@@ -36,7 +36,6 @@
     <string name="drawer_favorites">পছন্দের</string>
     <string name="drawer_trash">ট্র্যাশ</string>
     <string name="theme_light">লাইট</string>
-    <string name="theme_black">ব্ল্যাক</string>
     <string name="drawer_reduce_motion">অ্যানিমেশন কমান</string>
 
     <string name="new_folder">নতুন ফোল্ডার</string>
@@ -1533,13 +1532,6 @@
     <string name="set_start">শুরু ও ফেরা</string>
     <string name="set_safety">নিরাপত্তা ও গোপনীয়তা</string>
     <string name="set_both">ভিডিও ও সঙ্গীত</string>
-    <string name="set_accent">অ্যাকসেন্ট রং</string>
-    <string name="set_default">ডিফল্ট</string>
-    <string name="set_blue">নীল</string>
-    <string name="set_green">সবুজ</string>
-    <string name="set_rose">গোলাপি</string>
-    <string name="set_violet">বেগুনি</string>
-    <string name="set_amber">অ্যাম্বার</string>
     <string name="set_message">বার্তা কতক্ষণ থাকবে</string>
     <string name="set_normal">স্বাভাবিক</string>
     <string name="set_long">বেশি</string>
@@ -1561,4 +1553,24 @@
     <string name="set_limit">সংরক্ষিত প্রিভিউয়ের জায়গা</string>
     <string name="set_reset_hold">রিসেট করতে চেপে ধরুন</string>
     <string name="storage_system_locked">এই জায়গা Android নিজের কাছে রাখে, তাই এটি খোলা যায় না।</string>
+    <string name="set_theme">থিম</string>
+    <string name="set_amoled">AMOLED কালো</string>
+    <string name="set_amoled_body">অ্যাপ ডার্ক থাকলে খাঁটি কালো।</string>
+    <string name="set_follow">ফোনের সঙ্গে মিলিয়ে</string>
+    <string name="set_follow_body">ফোন অনুযায়ী লাইট বা ডার্ক বদলায়।</string>
+    <string name="set_text">লেখার আকার</string>
+    <string name="set_small">ছোট</string>
+    <string name="set_feel">নড়াচড়া ও স্পর্শ</string>
+    <string name="set_browsing">ব্রাউজিং</string>
+    <string name="set_privacy">গোপনীয়তা ও জায়গা</string>
+    <string name="set_app">অ্যাপ</string>
+    <string name="set_backup">আপনার সেটিংস</string>
+    <string name="set_save">আমার সেটিংস সংরক্ষণ করুন</string>
+    <string name="set_save_body">Download-এ একটি ছোট ফাইল লেখে।</string>
+    <string name="set_restore">আমার সেটিংস ফিরিয়ে আনুন</string>
+    <string name="set_restore_body">সংরক্ষিত ফাইলটি পড়ে। ভাষা একই থাকে।</string>
+    <string name="set_saved">সেটিংস সংরক্ষিত হয়েছে</string>
+    <string name="set_restored">সেটিংস ফিরিয়ে আনা হয়েছে</string>
+    <string name="set_missing">কোনো সংরক্ষিত সেটিংস পাওয়া যায়নি</string>
+    <string name="set_failed">সংরক্ষণ করা যায়নি। ফাইল অ্যাক্সেস দেখুন।</string>
 </resources>

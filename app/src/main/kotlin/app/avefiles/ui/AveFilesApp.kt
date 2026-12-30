@@ -1,5 +1,6 @@
 package app.avefiles.ui
 
+import androidx.compose.foundation.isSystemInDarkTheme
 import app.avefiles.data.ThemeMode
 import app.avefiles.data.Options
 import app.avefiles.R
@@ -76,6 +77,9 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
         }
         activity?.enableEdgeToEdge(statusBarStyle = bars, navigationBarStyle = bars)
     }
+
+    val phoneDark = isSystemInDarkTheme()
+    LaunchedEffect(model.followPhone, phoneDark) { model.matchPhone(phoneDark) }
 
     LifecycleResumeEffect(Unit) {
         model.refresh()

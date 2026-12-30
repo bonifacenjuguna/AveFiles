@@ -241,7 +241,7 @@ Design direction: Gallery (your files are the design) plus Deck (layered sheets 
 - **Floating controls:** selection actions, search, player and file actions sit above the content, within thumb reach.
 - **Home:** large edge-to-edge previews of recent media, then favorites and storage.
 - **Browse:** open folders are Deck sheets. Media folders use a gallery layout; document folders use slim rows.
-- **Themes:** AMOLED black and light, with custom accent colors.
+- **Themes:** light and dark, with AMOLED black as a choice. No accent colours (removed by the owner).
 
 ### Transitions
 
@@ -398,7 +398,7 @@ Build one small step at a time. Each version should work on its own before the n
 
 1. Image preview.
 2. Text preview.
-3. Accent colors and polish.
+3. Polish.
 4. Test on several devices and release.
 5. Image and text preview transitions; performance check.
 

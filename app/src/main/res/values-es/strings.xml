@@ -31,7 +31,6 @@
     <string name="drawer_favorites">Me gusta</string>
     <string name="drawer_trash">Papelera</string>
     <string name="theme_light">Claro</string>
-    <string name="theme_black">Negro</string>
     <string name="drawer_reduce_motion">Reducir movimiento</string>
     <string name="new_folder">Nueva carpeta</string>
     <string name="new_folder_hint">Nombre de la carpeta</string>
@@ -1564,13 +1563,6 @@
     <string name="set_start">Inicio y Atrás</string>
     <string name="set_safety">Seguridad y privacidad</string>
     <string name="set_both">Video y música</string>
-    <string name="set_accent">Color de énfasis</string>
-    <string name="set_default">Predeterminado</string>
-    <string name="set_blue">Azul</string>
-    <string name="set_green">Verde</string>
-    <string name="set_rose">Rosa</string>
-    <string name="set_violet">Violeta</string>
-    <string name="set_amber">Ámbar</string>
     <string name="set_message">Duración de los mensajes</string>
     <string name="set_normal">Normal</string>
     <string name="set_long">Larga</string>
@@ -1592,4 +1584,24 @@
     <string name="set_limit">Espacio para vistas previas</string>
     <string name="set_reset_hold">Mantén pulsado para restablecer</string>
     <string name="storage_system_locked">Android se reserva este espacio, así que no se puede abrir.</string>
+    <string name="set_theme">Tema</string>
+    <string name="set_amoled">Negro AMOLED</string>
+    <string name="set_amoled_body">Negro puro cuando la app está en oscuro.</string>
+    <string name="set_follow">Igual que el teléfono</string>
+    <string name="set_follow_body">El tema claro u oscuro cambia con el teléfono.</string>
+    <string name="set_text">Tamaño del texto</string>
+    <string name="set_small">Pequeño</string>
+    <string name="set_feel">Movimiento y tacto</string>
+    <string name="set_browsing">Exploración</string>
+    <string name="set_privacy">Privacidad y espacio</string>
+    <string name="set_app">Aplicación</string>
+    <string name="set_backup">Tus ajustes</string>
+    <string name="set_save">Guardar mis ajustes</string>
+    <string name="set_save_body">Crea un archivo pequeño en Download.</string>
+    <string name="set_restore">Restaurar mis ajustes</string>
+    <string name="set_restore_body">Lee el archivo guardado. El idioma no cambia.</string>
+    <string name="set_saved">Ajustes guardados</string>
+    <string name="set_restored">Ajustes restaurados</string>
+    <string name="set_missing">No hay ajustes guardados</string>
+    <string name="set_failed">No se pudo guardar. Revisa el acceso a archivos.</string>
 </resources>

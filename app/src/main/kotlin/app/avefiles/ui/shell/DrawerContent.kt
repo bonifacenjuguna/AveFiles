@@ -63,13 +63,11 @@ fun DrawerContent(model: AveFilesViewModel, progress: () -> Float, onClose: () -
         }
         Line(Glyphs.Info, R.string.about) { about = true }
         Line(Glyphs.Document, R.string.open_source, null) { licences = true }
-        Dock(named = false, items = ThemeMode.entries.map { mode ->
-            val (icon, label) = when (mode) {
-                ThemeMode.LIGHT -> Glyphs.Sun to R.string.theme_light
-                ThemeMode.DARK -> Glyphs.Moon to R.string.theme_dark
-                ThemeMode.BLACK -> Glyphs.Amoled to R.string.theme_black
-            }
-            DockItem(icon, label, model.themeMode == mode) { model.chooseTheme(mode) }
+        // Black is Dark with AMOLED Black on; that switch lives in Settings.
+        Dock(named = false, items = listOf(false, true).map { dark ->
+            val icon = if (dark) Glyphs.Moon else Glyphs.Sun
+            val label = if (dark) R.string.theme_dark else R.string.theme_light
+            DockItem(icon, label, (model.themeMode != ThemeMode.LIGHT) == dark) { model.chooseDark(dark) }
         })
     }
     if (appLock) AppLockScreen(model) { appLock = false }

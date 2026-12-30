@@ -10,6 +10,7 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -24,6 +25,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -44,42 +46,43 @@ import app.avefiles.core.Format
 import app.avefiles.core.Fuzzy
 import app.avefiles.data.Options
 import app.avefiles.data.Preferences
+import app.avefiles.data.SettingsFile
+import app.avefiles.data.ThemeMode
 import app.avefiles.data.VaultStore
 import app.avefiles.ui.Haptics
 import app.avefiles.ui.Pick
 import app.avefiles.ui.actions.HoldButton
 import app.avefiles.ui.actions.ToolSheet
 import app.avefiles.ui.icons.Glyphs
-import app.avefiles.ui.theme.Accents
 import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.theme.Motion
-import app.avefiles.ui.theme.isDark
 import java.io.File
 import java.text.NumberFormat
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** A group of settings: [page] opens in full, the others in a window docked at the bottom. */
-private enum class Group(val title: Int, val icon: ImageVector, val page: Boolean = false) {
-    LOOK(R.string.set_look, Glyphs.Brush),
-    LISTS(R.string.set_lists, Glyphs.Rows, page = true),
-    PLAYBACK(R.string.opt_playback, Glyphs.PlayLine, page = true),
-    START(R.string.set_start, Glyphs.Smartphone),
-    SAFETY(R.string.set_safety, Glyphs.ShieldCheck),
-    STORAGE(R.string.opt_storage, Glyphs.Pie),
+/** A group of settings under a [section] heading: [page] opens in full, the others in a docked window. */
+private enum class Group(val title: Int, val icon: ImageVector, val section: Int, val page: Boolean = false) {
+    LISTS(R.string.set_lists, Glyphs.Rows, R.string.set_browsing, page = true),
+    START(R.string.set_start, Glyphs.Smartphone, R.string.set_browsing),
+    PLAYBACK(R.string.opt_playback, Glyphs.PlayLine, R.string.set_browsing, page = true),
+    SAFETY(R.string.set_safety, Glyphs.ShieldCheck, R.string.set_privacy),
+    STORAGE(R.string.opt_storage, Glyphs.Pie, R.string.set_privacy),
+    LOOK(R.string.set_look, Glyphs.Brush, R.string.set_app, page = true),
 }
 
 /** Where search finds each setting. */
 private val index = listOf(
-    R.string.set_accent to Group.LOOK, R.string.drawer_reduce_motion to Group.LOOK, R.string.haptics to Group.LOOK,
+    R.string.set_theme to Group.LOOK, R.string.set_amoled to Group.LOOK, R.string.set_follow to Group.LOOK,
+    R.string.set_text to Group.LOOK, R.string.drawer_reduce_motion to Group.LOOK, R.string.haptics to Group.LOOK,
     R.string.set_message to Group.LOOK,
     R.string.set_row to Group.LISTS, R.string.set_grid to Group.LISTS, R.string.opt_previews to Group.LISTS,
     R.string.opt_dates to Group.LISTS, R.string.opt_endings to Group.LISTS, R.string.show_hidden to Group.LISTS,
     R.string.opt_resume to Group.PLAYBACK, R.string.opt_jump to Group.PLAYBACK, R.string.opt_hold to Group.PLAYBACK,
     R.string.opt_swipes to Group.PLAYBACK, R.string.set_controls to Group.PLAYBACK, R.string.set_history to Group.PLAYBACK,
     R.string.opt_start to Group.START, R.string.opt_reopen to Group.START, R.string.opt_back_twice to Group.START,
-    R.string.set_hold to Group.SAFETY, R.string.opt_screens to Group.SAFETY,
+    R.string.trash_use to Group.SAFETY, R.string.set_hold to Group.SAFETY, R.string.opt_screens to Group.SAFETY,
     R.string.opt_thumbs to Group.STORAGE, R.string.set_limit to Group.STORAGE,
 )
 
@@ -128,6 +131,7 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                     ScreenHeader(stringResource(shown?.title ?: R.string.settings), back, back = true)
                     Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
                         when (shown) {
+                            Group.LOOK -> Look(model)
                             Group.LISTS -> Lists(model)
                             Group.PLAYBACK -> Playback()
                             else -> Hub(model, query, { query = it }, languageLabel(choice), ::open, { language = true }) { resetting = true }
@@ -145,7 +149,6 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                     Text(stringResource(group.title), Modifier.padding(start = 16.dp).semantics { heading() }, style = MaterialTheme.typography.titleLarge)
                 }
                 when (group) {
-                    Group.LOOK -> Look(model)
                     Group.START -> Start()
                     Group.SAFETY -> Safety(model) {
                         sheet = null
@@ -197,14 +200,72 @@ private fun Hub(
         found.forEach { (label, place, group) ->
             FlatRow({ Mark(group.icon) }, label, place, Modifier.clickable { open(group) })
         }
-        if (found.isEmpty() && !tongue) Text(stringResource(R.string.set_none), Modifier.padding(horizontal = 24.dp, vertical = 16.dp))
+        val keep = listOf(R.string.set_save, R.string.set_restore, R.string.opt_reset)
+            .map { stringResource(it) }.any { label -> words.all { Fuzzy.ranges(it, label).isNotEmpty() } }
+        if (keep) Backup(model, reset)
+        if (found.isEmpty() && !tongue && !keep) Text(stringResource(R.string.set_none), Modifier.padding(horizontal = 24.dp, vertical = 16.dp))
         return
     }
-    Group.entries.forEach { group ->
-        FlatRow({ Mark(group.icon) }, stringResource(group.title), summary(model, group), Modifier.clickable { open(group) })
+    Group.entries.groupBy { it.section }.forEach { (section, groups) ->
+        Heading(section)
+        groups.forEach { group ->
+            FlatRow({ Mark(group.icon) }, stringResource(group.title), summary(model, group), Modifier.clickable { open(group) })
+        }
     }
     FlatRow({ Mark(Glyphs.Globe) }, stringResource(R.string.language), language, Modifier.clickable(onClick = openLanguage))
     HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
+    Heading(R.string.set_backup)
+    Backup(model, reset)
+}
+
+/** Save, bring back, or start over. */
+@Composable
+private fun Backup(model: AveFilesViewModel, reset: () -> Unit) {
+    val context = LocalContext.current
+    val scope = rememberCoroutineScope()
+    val phoneDark = isSystemInDarkTheme()
+    var said by rememberSaveable { mutableStateOf<Int?>(null) }
+    Line(R.string.set_save, stringResource(R.string.set_save_body)) {
+        val values = Options.export() + mapOf(
+            "dark" to (model.themeMode != ThemeMode.LIGHT).toString(),
+            "amoled" to model.amoled.toString(),
+            "follow_phone" to model.followPhone.toString(),
+            "haptics" to Haptics.on.toString(),
+            "reduce_motion" to model.reduceMotion.toString(),
+            "show_hidden" to model.showHidden.toString(),
+        )
+        scope.launch {
+            val done = withContext(Dispatchers.IO) { SettingsFile.write(values) }
+            said = if (done) R.string.set_saved else R.string.set_failed
+        }
+    }
+    Line(R.string.set_restore, stringResource(R.string.set_restore_body)) {
+        scope.launch {
+            val saved = withContext(Dispatchers.IO) { SettingsFile.read() }
+            if (saved == null) {
+                said = R.string.set_missing
+                return@launch
+            }
+            Options.restore(saved)
+            fun flag(key: String) = saved[key]?.toBooleanStrictOrNull()
+            flag("amoled")?.let { model.chooseAmoled(it) }
+            flag("dark")?.let { model.chooseDark(it) }
+            flag("follow_phone")?.let {
+                model.chooseFollowPhone(it)
+                model.matchPhone(phoneDark)
+            }
+            flag("haptics")?.let {
+                Haptics.on = it
+                Preferences(context).haptics = it
+            }
+            flag("reduce_motion")?.let { model.chooseReduceMotion(it) }
+            flag("show_hidden")?.let { model.chooseShowHidden(it) }
+            said = R.string.set_restored
+        }
+    }
+    said?.let {
+        Text(stringResource(it), Modifier.padding(horizontal = 24.dp, vertical = 4.dp), style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.primary)
+    }
     Line(R.string.opt_reset, stringResource(R.string.opt_reset_body), click = reset)
 }
 
@@ -212,7 +273,15 @@ private fun Hub(
 @Composable
 private fun summary(model: AveFilesViewModel, group: Group): String? = when (group) {
     Group.LOOK -> listOfNotNull(
-        accentNames()[Options.accent.coerceIn(0, Accents.lastIndex)],
+        stringResource(
+            when {
+                model.followPhone -> R.string.set_follow
+                model.themeMode == ThemeMode.BLACK -> R.string.set_amoled
+                model.themeMode == ThemeMode.DARK -> R.string.theme_dark
+                else -> R.string.theme_light
+            },
+        ),
+        textNames()[Options.textSize.coerceIn(0, 2)].takeIf { Options.textSize != 1 },
         stringResource(R.string.drawer_reduce_motion).takeIf { model.reduceMotion },
         stringResource(R.string.haptics).takeIf { Haptics.on },
     )
@@ -247,43 +316,67 @@ private fun holds() = listOf(
 private fun rowNames() = listOf(R.string.set_compact, R.string.set_normal, R.string.set_large).map { stringResource(it) }
 
 @Composable
-private fun accentNames() = listOf(
-    R.string.set_default, R.string.set_blue, R.string.set_green, R.string.set_rose, R.string.set_violet, R.string.set_amber,
-).map { stringResource(it) }
+private fun textNames() = listOf(R.string.set_small, R.string.set_normal, R.string.set_large).map { stringResource(it) }
 
 private fun megabytes(value: Int) = Format.size(value * 1024L * 1024, Words.locale())
 
-@OptIn(ExperimentalLayoutApi::class)
+/** The two looks drawn as small screens, then how the app reads and feels. */
 @Composable
 private fun Look(model: AveFilesViewModel) {
     val context = LocalContext.current
-    val colors = MaterialTheme.colorScheme
-    val dark = isDark(model.themeMode)
-    Text(stringResource(R.string.set_accent), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.titleSmall)
-    // Each colour is shown as it will look in the theme in use.
-    val names = accentNames()
-    FlowRow(Modifier.fillMaxWidth().padding(horizontal = 16.dp).selectableGroup(), horizontalArrangement = Arrangement.spacedBy(4.dp)) {
-        Accents.forEachIndexed { i, pair ->
-            val chosen = Options.accent == i
-            val dot = pair?.let { if (dark) it.second else it.first } ?: colors.onSurface
-            Column(
-                Modifier.width(76.dp).clip(RoundedCornerShape(16.dp)).selectable(chosen, role = Role.RadioButton) { Options.accent = i }.padding(vertical = 8.dp),
-                horizontalAlignment = Alignment.CenterHorizontally,
-            ) {
-                Box(Modifier.size(44.dp).border(2.dp, if (chosen) colors.onSurface else colors.outlineVariant, CircleShape).padding(5.dp).background(dot, CircleShape))
-                Text(names[i], style = MaterialTheme.typography.labelSmall, maxLines = 1)
-            }
-        }
+    val phoneDark = isSystemInDarkTheme()
+    val dark = model.themeMode != ThemeMode.LIGHT
+    Heading(R.string.set_theme)
+    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp).selectableGroup(), Arrangement.spacedBy(16.dp)) {
+        Screen(R.string.theme_light, !dark, Color(0xFFF2F3F7), Color(0xFFDDE0E8), Color(0xFF17161A)) { model.chooseDark(false) }
+        // The dark picture turns black with the switch below, so the choice is seen.
+        val back = if (model.amoled) Color.Black else Color(0xFF1E1F28)
+        val row = if (model.amoled) Color(0xFF1C1C20) else Color(0xFF353746)
+        Screen(R.string.theme_dark, dark, back, row, Color(0xFFD8DAE1)) { model.chooseDark(true) }
     }
+    Toggle(R.string.set_amoled, model.amoled, R.string.set_amoled_body) { model.chooseAmoled(it) }
+    Toggle(R.string.set_follow, model.followPhone, R.string.set_follow_body) {
+        model.chooseFollowPhone(it)
+        model.matchPhone(phoneDark)
+    }
+    val names = textNames()
+    Choice(R.string.set_text, names.indices.map { it to names[it] }, Options.textSize) { Options.textSize = it }
     Choice(
         R.string.set_message,
         listOf(1 to stringResource(R.string.set_normal), 2 to stringResource(R.string.set_long), 3 to stringResource(R.string.set_longer)),
         Options.messageTime,
     ) { Options.messageTime = it }
+    Heading(R.string.set_feel)
     Toggle(R.string.drawer_reduce_motion, model.reduceMotion) { model.chooseReduceMotion(it) }
     Toggle(R.string.haptics, Haptics.on) {
         Haptics.on = it
         Preferences(context).haptics = it
+    }
+}
+
+@Composable
+private fun RowScope.Screen(title: Int, chosen: Boolean, back: Color, row: Color, ink: Color, choose: () -> Unit) {
+    val colors = MaterialTheme.colorScheme
+    Column(
+        Modifier.weight(1f).clip(RoundedCornerShape(20.dp)).selectable(chosen, role = Role.RadioButton, onClick = choose).padding(bottom = 8.dp),
+        horizontalAlignment = Alignment.CenterHorizontally,
+    ) {
+        Column(
+            Modifier.fillMaxWidth().height(148.dp)
+                .border(if (chosen) 3.dp else 1.dp, if (chosen) colors.primary else colors.outlineVariant, RoundedCornerShape(20.dp))
+                .padding(4.dp).background(back, RoundedCornerShape(16.dp)).padding(12.dp),
+            verticalArrangement = Arrangement.spacedBy(10.dp),
+        ) {
+            Box(Modifier.fillMaxWidth(0.5f).height(10.dp).background(ink, CircleShape))
+            Box(Modifier.fillMaxWidth().height(18.dp).background(row, CircleShape))
+            repeat(3) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Box(Modifier.size(16.dp).background(ink, CircleShape))
+                    Box(Modifier.padding(start = 8.dp).weight(1f).height(8.dp).background(row, CircleShape))
+                }
+            }
+        }
+        Text(stringResource(title), Modifier.padding(top = 8.dp), style = MaterialTheme.typography.labelLarge)
     }
 }
 
@@ -348,6 +441,7 @@ private fun Start() {
 private fun Safety(model: AveFilesViewModel, resetVault: () -> Unit) {
     val context = LocalContext.current
     var held by remember { mutableStateOf(false) }
+    Toggle(R.string.trash_use, model.trashOn, if (model.trashOn) null else R.string.trash_off_note) { model.chooseTrash(it, model.trashDays) }
     Choice(R.string.set_hold, holds(), Options.holdMillis) {
         Options.holdMillis = it
         held = false

@@ -4,6 +4,18 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.3-alpha] - 2026-12-30
+
+- Changed: Look and feel is a new page with Light and Dark previews.
+- Changed: Black is now "AMOLED Black" in Settings; the drawer keeps Light and Dark.
+- Removed: accent colours.
+- Changed: the Settings list is grouped under Browsing, Privacy and space, and App.
+- Added: match the phone's light or dark.
+- Added: text size.
+- Added: save and restore your settings.
+- Added: turn Trash on or off from Safety and privacy.
+- Not yet built or tested.
+
 ## [1.76.2-alpha] - 2026-12-30
 
 - Fixed: the release build stopped with a compile error in the cache tidy-up.
