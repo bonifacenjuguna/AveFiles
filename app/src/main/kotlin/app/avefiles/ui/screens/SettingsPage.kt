@@ -72,7 +72,6 @@ private enum class Group(val title: Int, val icon: ImageVector, val section: Int
     STORAGE(R.string.opt_storage, Glyphs.Pie, R.string.set_privacy),
     LOOK(R.string.set_look, Glyphs.Brush, R.string.set_app, page = true),
     SNAPSHOT(R.string.snap, Glyphs.Save, R.string.keep_section, page = true),
-    REWIND(R.string.rewind, Glyphs.History, R.string.keep_section, page = true),
     FRESH(R.string.fresh, Glyphs.Sparkles, R.string.keep_section),
 }
 
@@ -88,7 +87,7 @@ private val index = listOf(
     R.string.opt_start to Group.START, R.string.opt_reopen to Group.START, R.string.opt_back_twice to Group.START,
     R.string.trash_use to Group.SAFETY, R.string.set_hold to Group.SAFETY, R.string.opt_screens to Group.SAFETY,
     R.string.opt_thumbs to Group.STORAGE, R.string.set_limit to Group.STORAGE,
-    R.string.snap to Group.SNAPSHOT, R.string.rewind to Group.REWIND, R.string.fresh to Group.FRESH,
+    R.string.snap to Group.SNAPSHOT, R.string.fresh to Group.FRESH,
 )
 
 /**
@@ -106,6 +105,8 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
     var query by rememberSaveable { mutableStateOf("") }
     val choice = AppLanguage.choice(context)
     val reduced = LocalReducedMotion.current
+    // Kept out here, so the front page is where it was left when a page closes.
+    val hubScroll = rememberScrollState()
     fun open(group: Group) {
         if (group.page) page = group else sheet = group
     }
@@ -133,13 +134,13 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
             ) { shown ->
                 Column(Modifier.fillMaxSize()) {
                     ScreenHeader(stringResource(shown?.title ?: R.string.settings), back, back = true)
-                    Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 32.dp)) {
+                    val scroll = if (shown == null) hubScroll else rememberScrollState()
+                    Column(Modifier.verticalScroll(scroll).padding(bottom = 32.dp)) {
                         when (shown) {
                             Group.LOOK -> Look(model)
                             Group.LISTS -> Lists(model)
                             Group.PLAYBACK -> Playback()
-                            Group.SNAPSHOT -> Snapshot(model)
-                            Group.REWIND -> Rewind(model) { page = Group.SNAPSHOT }
+                            Group.SNAPSHOT -> Backup(model)
                             else -> Hub(model, query, { query = it }, languageLabel(choice), ::open) { language = true }
                         }
                     }
@@ -240,7 +241,6 @@ private fun summary(model: AveFilesViewModel, group: Group): String? = when (gro
     )
     Group.STORAGE -> listOf(stringResource(R.string.set_limit) + ": " + megabytes(Options.previewLimit))
     Group.SNAPSHOT -> listOf(stringResource(R.string.snap_body))
-    Group.REWIND -> listOf(stringResource(R.string.rewind_body))
     Group.FRESH -> listOf(stringResource(R.string.fresh_body))
 }.joinToString(" · ")
 
@@ -479,17 +479,21 @@ private fun snapshotTime(at: Long): String {
         android.text.format.DateFormat.getTimeFormat(context).format(java.util.Date(at))
 }
 
+/** Making a backup and bringing it back, on one page. */
 @Composable
-private fun Snapshot(model: AveFilesViewModel) {
+private fun Backup(model: AveFilesViewModel) {
+    val context = LocalContext.current
     val scope = rememberCoroutineScope()
+    val phoneDark = isSystemInDarkTheme()
     // How the choosing will look; what is chosen here is not read yet.
     var left by remember { mutableStateOf(emptySet<Group>()) }
     var every by rememberSaveable { mutableIntStateOf(0) }
-    var asking by rememberSaveable { mutableStateOf(false) }
+    var replacing by rememberSaveable { mutableStateOf(false) }
+    var restoring by rememberSaveable { mutableStateOf(false) }
     var result by rememberSaveable { mutableStateOf<Int?>(null) }
+    // Zero means there is none; null means still looking.
     var at by remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(Unit) { at = withContext(Dispatchers.IO) { SettingsFile.savedAt() } }
-    val context = LocalContext.current
+    LaunchedEffect(Unit) { at = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L } }
     fun take() {
         val values = Options.export() + mapOf(
             "dark" to (model.themeMode != ThemeMode.LIGHT).toString(),
@@ -501,50 +505,10 @@ private fun Snapshot(model: AveFilesViewModel) {
         )
         scope.launch {
             val done = withContext(Dispatchers.IO) { SettingsFile.write(values) }
-            at = withContext(Dispatchers.IO) { SettingsFile.savedAt() }
+            at = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L }
             result = if (done) R.string.snap_done else R.string.set_failed
         }
     }
-    Summary(shortNumber(parts.size - left.size), stringResource(R.string.snap_parts))
-    parts.forEach { group ->
-        val on = group !in left
-        FlatRow(
-            { Mark(group.icon, on) }, stringResource(group.title), null,
-            Modifier.toggleable(on, role = Role.Switch) { left = if (it) left - group else left + group },
-            end = { Switch(checked = on, onCheckedChange = null) },
-        )
-    }
-    Choice(
-        R.string.snap_auto,
-        listOf(0 to stringResource(R.string.snap_off), 1 to stringResource(R.string.snap_weekly), 2 to stringResource(R.string.snap_monthly)),
-        every,
-    ) { every = it }
-    Text(stringResource(R.string.snap_soon), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    Button({ if (at != null) asking = true else take() }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 8.dp).heightIn(min = 52.dp)) {
-        Icon(Glyphs.Save, null, Modifier.size(20.dp))
-        Text(stringResource(R.string.snap_take), Modifier.padding(start = 8.dp))
-    }
-    if (asking) AlertDialog(
-        onDismissRequest = { asking = false },
-        title = { Text(stringResource(R.string.snap_replace)) },
-        text = { Text(stringResource(R.string.snap_replace_body)) },
-        confirmButton = { IconAct({ asking = false; take() }, label = stringResource(R.string.snap_replace_yes)) },
-        dismissButton = { IconAct({ asking = false }, label = stringResource(R.string.action_cancel)) },
-    )
-    result?.let { said ->
-        Outcome(said, if (said == R.string.snap_done) stringResource(R.string.snap_where, SettingsFile.name) else null) { result = null }
-    }
-}
-
-@Composable
-private fun Rewind(model: AveFilesViewModel, takeOne: () -> Unit) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val phoneDark = isSystemInDarkTheme()
-    var asking by rememberSaveable { mutableStateOf(false) }
-    var result by rememberSaveable { mutableStateOf<Int?>(null) }
-    // Zero means there is none; null means still looking.
-    val at by produceState<Long?>(null) { value = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L } }
     fun bringBack() {
         scope.launch {
             val saved = withContext(Dispatchers.IO) { SettingsFile.read() }
@@ -570,29 +534,57 @@ private fun Rewind(model: AveFilesViewModel, takeOne: () -> Unit) {
         }
     }
     val found = at ?: return
-    if (found == 0L) {
-        Column(Modifier.fillMaxWidth().padding(horizontal = 32.dp, vertical = 48.dp), horizontalAlignment = Alignment.CenterHorizontally) {
-            Mark(Glyphs.History, on = false)
-            Text(stringResource(R.string.snap_none), Modifier.padding(vertical = 16.dp), style = MaterialTheme.typography.titleLarge)
-            Button(takeOne) { Text(stringResource(R.string.snap_take)) }
-        }
-    } else {
-        FlatRow({ Mark(Glyphs.Save) }, stringResource(R.string.snap_last), snapshotTime(found))
-        Heading(R.string.snap_parts)
-        parts.forEach { group -> FlatRow({ Mark(group.icon, on = false) }, stringResource(group.title), null) }
-        Button({ asking = true }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp).heightIn(min = 52.dp)) {
-            Icon(Glyphs.History, null, Modifier.size(20.dp))
-            Text(stringResource(R.string.rewind), Modifier.padding(start = 8.dp))
-        }
+    FlatRow(
+        { Mark(Glyphs.History, on = found != 0L) },
+        stringResource(if (found == 0L) R.string.snap_none else R.string.snap_last),
+        if (found == 0L) null else snapshotTime(found) + "\n" + SettingsFile.name,
+    )
+    Button({ if (found != 0L) replacing = true else take() }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp).heightIn(min = 52.dp)) {
+        Icon(Glyphs.Save, null, Modifier.size(20.dp))
+        Text(stringResource(R.string.snap_take), Modifier.padding(start = 8.dp))
     }
-    if (asking) AlertDialog(
-        onDismissRequest = { asking = false },
+    OutlinedButton({ restoring = true }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp).heightIn(min = 52.dp), enabled = found != 0L) {
+        Icon(Glyphs.History, null, Modifier.size(20.dp))
+        Text(stringResource(R.string.rewind_act), Modifier.padding(start = 8.dp))
+    }
+    Text(stringResource(R.string.backup_about), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    Heading(R.string.snap_parts)
+    parts.forEach { group ->
+        val on = group !in left
+        FlatRow(
+            { Mark(group.icon, on) }, stringResource(group.title), null,
+            Modifier.toggleable(on, role = Role.Switch) { left = if (it) left - group else left + group },
+            end = { Switch(checked = on, onCheckedChange = null) },
+        )
+    }
+    Choice(
+        R.string.snap_auto,
+        listOf(0 to stringResource(R.string.snap_off), 1 to stringResource(R.string.snap_weekly), 2 to stringResource(R.string.snap_monthly)),
+        every,
+    ) { every = it }
+    Text(stringResource(R.string.snap_soon), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    if (replacing) AlertDialog(
+        onDismissRequest = { replacing = false },
+        title = { Text(stringResource(R.string.snap_replace)) },
+        text = { Text(stringResource(R.string.snap_replace_body)) },
+        confirmButton = { IconAct({ replacing = false; take() }, label = stringResource(R.string.snap_replace_yes)) },
+        dismissButton = { IconAct({ replacing = false }, label = stringResource(R.string.action_cancel)) },
+    )
+    if (restoring) AlertDialog(
+        onDismissRequest = { restoring = false },
         title = { Text(stringResource(R.string.rewind_ask)) },
         text = { Text(stringResource(R.string.rewind_ask_body)) },
-        confirmButton = { IconAct({ asking = false; bringBack() }, label = stringResource(R.string.rewind)) },
-        dismissButton = { IconAct({ asking = false }, label = stringResource(R.string.action_cancel)) },
+        confirmButton = { IconAct({ restoring = false; bringBack() }, label = stringResource(R.string.rewind_act)) },
+        dismissButton = { IconAct({ restoring = false }, label = stringResource(R.string.action_cancel)) },
     )
-    result?.let { Outcome(it, null) { result = null } }
+    result?.let { said ->
+        val detail = when (said) {
+            R.string.snap_done -> stringResource(R.string.snap_where, SettingsFile.name) + "\n" + stringResource(R.string.backup_holds)
+            R.string.rewind_done -> stringResource(R.string.backup_from, SettingsFile.name)
+            else -> null
+        }
+        Outcome(said, detail) { result = null }
+    }
 }
 
 /** What happened, in a docked window with its mark. */

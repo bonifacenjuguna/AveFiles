@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.6-alpha
+
+- [ ] Scroll Settings down, open a page, go back (arrow and gesture): same place
+- [ ] Backup & Recovery: no backup, back up, replace prompt, restore; the .avf is in Download
+- [ ] With only the old AveFiles-settings.txt: it restores
+- [ ] Reset from Your settings
+
 ## Phone checklist for 1.76.5-alpha
 
 - [ ] Snapshot, replace prompt, Rewind with and without a snapshot, Fresh start

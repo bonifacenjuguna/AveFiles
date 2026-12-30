@@ -1,12 +1,13 @@
 # AveFiles Roadmap
 
-Current version: 1.76.5-alpha
+Current version: 1.76.6-alpha
 Last reviewed: 2026-12-30
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.76.6-alpha: Settings keeps its place, Backup & Recovery on one page, Reset, .avf backups (not yet built)
 - [x] 1.76.5-alpha: Safekeeping screens, burst after delete, copy location and path search (not yet built)
-- [ ] Safekeeping logic: choose parts of a snapshot, automatic snapshots
+- [ ] Safekeeping logic: choose parts of a backup, automatic backups
 - [x] 1.76.4-alpha: build fix for the 1.76.3-alpha syntax error (not yet built)
 - [x] 1.76.3-alpha: new Look and feel, AMOLED Black in Settings, grouped Settings list, save and restore settings (not yet built)
 - [x] 1.76.2-alpha: build fix for the 1.76.1-alpha compile error (not yet built)

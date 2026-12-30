@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.6-alpha] - 2026-12-30
+
+- Fixed: closing a Settings page returns you to where you were in the list.
+- Changed: Snapshot and Rewind are now one page, Backup & Recovery. Fresh start is now Reset.
+- Changed: the Safekeeping section is now called Your settings.
+- Changed: backups are saved in Download as AveFiles-backup.avf. Older settings files can still be restored.
+- Not yet built or tested.
+
 ## [1.76.5-alpha] - 2026-12-30
 
 - Changed: saving, restoring and resetting settings are now Snapshot, Rewind and Fresh start, each with its own screen.
