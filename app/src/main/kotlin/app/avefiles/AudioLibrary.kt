@@ -55,7 +55,9 @@ class AudioLibrary(context: Context) {
         if (past != history) keep(past)
     }
 
-    fun played(path: String) = keep((listOf(path) + (history - path)).take(100))
+    fun played(path: String) {
+        if (app.avefiles.data.Options.keepHistory) keep((listOf(path) + (history - path)).take(100))
+    }
 
     fun clearHistory() = keep(emptyList())
 

@@ -196,6 +196,7 @@ private fun noticeIcon(notice: Notice) = when (notice) {
         R.string.problem_taken -> Glyphs.Rename
         R.string.repaired -> Glyphs.ShieldCheck
         R.string.vault_was_reset -> Glyphs.Lock
+        R.string.storage_system_locked -> Glyphs.Info
         R.string.zip_only -> Glyphs.Archive
         R.string.no_app_for_file -> Glyphs.Open
         R.string.problem_failed, R.string.hide_failed, R.string.share_failed -> Glyphs.Close

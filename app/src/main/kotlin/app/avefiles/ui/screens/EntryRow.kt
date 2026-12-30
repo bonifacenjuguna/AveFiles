@@ -84,7 +84,7 @@ fun EntryRow(
     Row(
         modifier
             .fillMaxWidth()
-            .heightIn(min = 68.dp)
+            .heightIn(min = listOf(52.dp, 68.dp, 84.dp)[Options.rowSize.coerceIn(0, 2)])
             .graphicsLayer {
                 scaleX = lift
                 scaleY = lift
@@ -101,12 +101,12 @@ fun EntryRow(
                 onLongClickLabel = stringResource(R.string.action_select),
             )
             .semantics { this.selected = selected }
-            .padding(horizontal = 8.dp, vertical = 8.dp),
+            .padding(horizontal = 8.dp, vertical = if (Options.rowSize == 0) 4.dp else 8.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
         Box(contentAlignment = Alignment.Center) {
             Box(
-                Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
+                Modifier.size(listOf(40.dp, 52.dp, 64.dp)[Options.rowSize.coerceIn(0, 2)]).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
                 contentAlignment = Alignment.Center,
             ) {
                 if (Options.rowPreviews) Thumb(entry, Modifier.fillMaxSize())

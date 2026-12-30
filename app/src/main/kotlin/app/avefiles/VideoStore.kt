@@ -52,7 +52,9 @@ class VideoStore private constructor(context: Context) {
         version++
     }
 
-    fun watched(path: String) = keep((listOf(path) + (history - path)).take(100))
+    fun watched(path: String) {
+        if (app.avefiles.data.Options.keepHistory) keep((listOf(path) + (history - path)).take(100))
+    }
     fun clearHistory() = keep(emptyList())
 
     private fun keep(list: List<String>) {

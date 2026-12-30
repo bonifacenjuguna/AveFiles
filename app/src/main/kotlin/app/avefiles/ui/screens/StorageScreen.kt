@@ -163,7 +163,6 @@ private fun Overview(model: AveFilesViewModel) {
                 Box(Modifier.size(10.dp).clip(CircleShape).background(colour(it.kind)))
                 Text(if (it == Category.APPS) Words.of(R.string.apk_files) else stringResource(it.title), Modifier.weight(1f))
                 Text(size(model.sizes[it] ?: 0L), color = muted)
-                Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = muted)
             }
         }
         val context = LocalContext.current
@@ -180,7 +179,8 @@ private fun Overview(model: AveFilesViewModel) {
                 Text(size(apps), color = muted)
             }
         }
-        Line({}) {
+        // Android does not show what is in here, so a tap says why.
+        Line({ model.show(R.string.storage_system_locked) }) {
             Text(if (apps == null) stringResource(R.string.s_140_apps_system_and_other) else stringResource(R.string.s_141_system_and_other), Modifier.weight(1f))
             Text(size((used - listed - (apps ?: 0L)).coerceAtLeast(0L)), color = muted)
         }
@@ -188,18 +188,15 @@ private fun Overview(model: AveFilesViewModel) {
         Line({ model.storagePage = StoragePage.DUPLICATES }) {
             Icon(Glyphs.Copy, null)
             Text(stringResource(R.string.duplicates), Modifier.weight(1f))
-            Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = muted)
         }
         Line({ model.storagePage = StoragePage.CLEAN_UP }) {
             Icon(Glyphs.Trash, null)
             Text(stringResource(R.string.clean_up), Modifier.weight(1f))
-            Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = muted)
         }
         listOf(Triple(StoragePage.SIZES, R.string.folder_sizes, Glyphs.Folder), Triple(StoragePage.ORGANISE, R.string.organise, Glyphs.Sort)).forEach { (page, title, icon) ->
             Line({ model.storagePage = page }) {
                 Icon(icon, null)
                 Text(stringResource(title), Modifier.weight(1f))
-                Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = muted)
             }
         }
         Spacer(Modifier.height(dockRoom().dp))
@@ -343,7 +340,6 @@ private fun CleanUp(model: AveFilesViewModel) {
         Line({ runCatching { cache.launch(Intent(StorageManager.ACTION_CLEAR_APP_CACHE)) }.onFailure { model.show(R.string.problem_failed) } }) {
             Icon(Glyphs.Trash, null)
             Text(stringResource(R.string.clear_app_cache), Modifier.weight(1f))
-            Icon(Glyphs.Chevron, null, Modifier.size(18.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
         }
     }
     Results(model, stringResource(R.string.nothing_to_clean)) { roots, cancelled ->

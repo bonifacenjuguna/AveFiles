@@ -17,7 +17,7 @@ object CacheLimit {
     const val UNUSED = 30 * DAY
     const val LEFT_OVER = DAY
 
-    fun limit(free: Long) = if (free < LOW_SPACE) SMALL_LIMIT else LIMIT
+    fun limit(free: Long, chosen: Long = LIMIT) = if (free < LOW_SPACE) SMALL_LIMIT else chosen
 
     /**
      * [remembered] files carry the time of their last use as their modified time.

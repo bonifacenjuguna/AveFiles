@@ -64,7 +64,6 @@ import app.avefiles.ui.theme.Motion
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
-private const val HOLD_MILLIS = 900
 
 /** A floating sheet: it asks and shows what goes. */
 @Composable
@@ -126,13 +125,15 @@ private fun Modifier.holdToRun(label: String, fill: Animatable<Float, AnimationV
     return pointerInput(Unit) {
         detectTapGestures(
             onPress = {
+                // Chosen in Settings.
+                val millis = app.avefiles.data.Options.holdMillis
                 // Timed with delay, so turning animations off cannot make it instant.
                 val timer = scope.launch {
-                    delay(HOLD_MILLIS.toLong())
+                    delay(millis.toLong())
                     haptics.performHapticFeedback(HapticFeedbackType.LongPress)
                     done()
                 }
-                val filling = scope.launch { fill.animateTo(1f, tween(HOLD_MILLIS, easing = LinearEasing)) }
+                val filling = scope.launch { fill.animateTo(1f, tween(millis, easing = LinearEasing)) }
                 tryAwaitRelease()
                 timer.cancel()
                 filling.cancel()

@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.1-alpha] - 2026-12-30
+
+- Changed: Settings is one short page with search; lists and playback open as pages, the rest in docked windows.
+- Added: accent colours.
+- Added: longer in-app messages, if wanted.
+- Added: row size and grid columns, with a live preview.
+- Added: choose how long video controls stay.
+- Added: stop adding songs and videos to History.
+- Added: choose the hold time to delete, and try it.
+- Added: choose the space for saved previews.
+- Changed: Storage rows have no arrows.
+- Added: tapping "System and other" says why it cannot open.
+- Not yet built or tested.
+
 ## [1.76.0-alpha] - 2026-12-30
 
 - Changed: Settings opens on a page of its own, grouped under headings.

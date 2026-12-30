@@ -472,7 +472,10 @@ private fun FolderSheet(
                         if (index >= 0) list.animateScrollToItem(index)
                     }
                     LazyVerticalGrid(
-                        columns = Fit(if (model.grid) 3 else 1, if (model.grid) 140.dp else 360.dp),
+                        columns = Fit(
+                            if (model.grid) app.avefiles.data.Options.gridColumns else 1,
+                            if (!model.grid) 360.dp else when (app.avefiles.data.Options.gridColumns) { 2 -> 200.dp; 4 -> 104.dp; else -> 140.dp },
+                        ),
                         state = list,
                         contentPadding = PaddingValues(start = 12.dp, end = 12.dp, top = 8.dp, bottom = 96.dp),
                         modifier = Modifier.fillMaxSize().fastScroll(list),

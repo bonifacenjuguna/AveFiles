@@ -9,6 +9,18 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.1-alpha
+
+- [ ] Settings: each row opens a page or a docked window; Back closes one step at a time
+- [ ] Search: find by part of a word; each result opens the right place
+- [ ] Each accent colour in light, dark and black; Default looks as before
+- [ ] Row size and grid columns: preview matches Browse
+- [ ] Message time; video controls time; hold time, in the try button and a real delete
+- [ ] History off: nothing new is listed for songs or videos
+- [ ] Saved previews: limit and Clear; Reset settings needs a held press
+- [ ] Docked windows with large text: everything can be reached by scrolling
+- [ ] Storage: no arrows; "System and other" shows the message
+
 ## Phone checklist for 1.76.0-alpha
 
 - [ ] Drawer: Settings opens its page; Back returns to the drawer

@@ -54,6 +54,18 @@ object Options {
     var holdSpeed by kept("hold_speed", 2f)
     var videoSwipes by kept("video_swipes", true)
     var blockScreenshots by kept("block_screenshots", false)
+    /** 0 is the theme's own colour; the rest follow [app.avefiles.ui.theme.Accents]. */
+    var accent by kept("accent", 0)
+    /** How many times longer than usual a message stays. */
+    var messageTime by kept("message_time", 1)
+    /** 0 compact, 1 normal, 2 large. */
+    var rowSize by kept("row_size", 1)
+    var gridColumns by kept("grid_columns", 3)
+    var controlsMillis by kept("controls_millis", 3500)
+    var keepHistory by kept("keep_history", true)
+    var holdMillis by kept("hold_millis", 900)
+    /** Megabytes of saved previews. */
+    var previewLimit by kept("preview_limit", 200)
 
     /** Where Browse was last. Not a choice, so a reset leaves it. */
     var lastFolder: String

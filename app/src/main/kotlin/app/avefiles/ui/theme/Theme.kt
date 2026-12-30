@@ -18,6 +18,16 @@ import androidx.compose.ui.graphics.Color
 import app.avefiles.data.ThemeMode
 import app.avefiles.core.FileKind
 
+/** The accent colours, light then dark. The first is the theme's own. */
+val Accents: List<Pair<Color, Color>?> = listOf(
+    null,
+    Color(0xFF1667D9) to Color(0xFF6EA8FF),
+    Color(0xFF1B7F4B) to Color(0xFF6FD8A0),
+    Color(0xFFB3305A) to Color(0xFFFF8FAE),
+    Color(0xFF6A45C7) to Color(0xFFBBA2FF),
+    Color(0xFF8A5300) to Color(0xFFFFB547),
+)
+
 /** Pure red, kept for buttons that delete. */
 val DeleteRed = Color(0xFFFF0000)
 
@@ -95,6 +105,15 @@ fun AveFilesTheme(dark: Boolean, amoled: Boolean = false, content: @Composable (
             primaryContainer = veil, onPrimaryContainer = ink,
             secondaryContainer = veil, onSecondaryContainer = ink,
             onBackground = ink, onSurface = ink, onSurfaceVariant = Color(0xFFA7AAB6),
+        )
+    }
+    Accents.getOrNull(app.avefiles.data.Options.accent)?.let { (day, night) ->
+        val accent = if (dark) night else day
+        val wash = accent.copy(alpha = 0.2f).compositeOver(scheme.background)
+        scheme = scheme.copy(
+            primary = accent, onPrimary = if (dark) Color(0xFF16171D) else Color.White,
+            primaryContainer = wash, onPrimaryContainer = scheme.onBackground,
+            secondaryContainer = wash, onSecondaryContainer = scheme.onBackground,
         )
     }
     MaterialExpressiveTheme(

@@ -20,7 +20,7 @@ object CacheJanitor {
                     cache.listFiles { file -> file.name.startsWith("unlocked") }.orEmpty() +
                     // Copies of apps made for sharing; these can be hundreds of megabytes each.
                     app.externalCacheDir?.listFiles { file -> file.name.endsWith(".apk") }.orEmpty()
-                CacheLimit.trim(remembered, working.filter { it.isFile }, CacheLimit.limit(cache.usableSpace), System.currentTimeMillis())
+                CacheLimit.trim(remembered, working.filter { it.isFile }, CacheLimit.limit(cache.usableSpace, app.avefiles.data.Options.previewLimit * 1024L * 1024), System.currentTimeMillis())
             }
         }
     }

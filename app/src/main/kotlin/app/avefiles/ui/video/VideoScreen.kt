@@ -103,7 +103,7 @@ fun VideoScreen(model: AveFilesViewModel) {
     LaunchedEffect(model.revision) { video.dropMissing() }
     LaunchedEffect(controls, touched, video.playing, panel, locked) {
         if (controls && video.playing && panel == Panel.NONE) {
-            delay(3500)
+            delay(Options.controlsMillis.toLong())
             controls = false
         }
     }

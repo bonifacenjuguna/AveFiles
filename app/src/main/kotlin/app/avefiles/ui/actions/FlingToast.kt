@@ -61,7 +61,7 @@ fun FlingToast(message: String, icon: androidx.compose.ui.graphics.vector.ImageV
     // The countdown waits while a finger is on the message, then starts again.
     LaunchedEffect(held) {
         if (held) return@LaunchedEffect
-        delay(if (action == null) 2500L else 6000L)
+        delay((if (action == null) 2500L else 6000L) * app.avefiles.data.Options.messageTime)
         tear()
     }
 
