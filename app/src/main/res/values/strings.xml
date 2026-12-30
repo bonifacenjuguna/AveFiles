@@ -1618,4 +1618,5 @@
     <string name="lyrics_tap">Tap</string>
     <string name="lyrics_tap_hint">Tap when this line starts</string>
     <string name="lyrics_down">Lyrics move downward</string>
+    <string name="lyrics_timing">Timing</string>
 </resources>

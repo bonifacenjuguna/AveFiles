@@ -2,7 +2,19 @@ package app.avefiles.ui.actions
 
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
-import androidx.compose.animation.*
+import androidx.compose.animation.core.animateFloatAsState
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.itemsIndexed
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.sp
+import app.avefiles.Words
+import app.avefiles.ui.icons.Glyphs
+import app.avefiles.ui.screens.shortNumber
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -89,31 +101,33 @@ fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
     val down = Options.lyricsDown
     val still = LocalReducedMotion.current
     val colors = MaterialTheme.colorScheme
-    Box(modifier.background(colors.background.copy(alpha = 0.86f), RoundedCornerShape(28.dp)).padding(16.dp), Alignment.Center) {
-        AnimatedContent(
-            lyrics.held ?: live,
-            transitionSpec = {
-                val way = if (still) 0 else if (down) -1 else 1
-                (slideInVertically(tween(450)) { way * it / 5 } + fadeIn(tween(450))) togetherWith
-                    (slideOutVertically(tween(450)) { -way * it / 5 } + fadeOut(tween(250)))
-            },
-            label = "lyrics",
-        ) { at ->
-            Column(horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(10.dp)) {
-                for (step in if (down) listOf(2, 1, 0, -1, -2) else listOf(-2, -1, 0, 1, 2)) {
-                    val line = lines.getOrNull(at + step)
-                    Text(
-                        // A rest in the song shows as dots; past either end the space stays.
-                        line?.text?.ifEmpty { "..." } ?: " ",
-                        Modifier.fillMaxWidth(),
-                        color = colors.onBackground.copy(alpha = when (step) { 0 -> 1f; -1, 1 -> 0.45f; else -> 0.18f }),
-                        style = if (step == 0) MaterialTheme.typography.headlineSmall else MaterialTheme.typography.bodyLarge,
-                        fontWeight = if (step == 0) FontWeight.Bold else null,
-                        textAlign = TextAlign.Center,
-                        maxLines = if (step == 0) 3 else 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
+    val at = (lyrics.held ?: live).coerceAtLeast(0)
+    // Plain over the player; artwork still shows faintly through.
+    BoxWithConstraints(modifier.background(colors.background.copy(alpha = if (player.art == null) 1f else 0.9f))) {
+        val rows = rememberLazyListState(at)
+        LaunchedEffect(at, down, maxHeight) { if (still) rows.scrollToItem(at) else rows.animateScrollToItem(at) }
+        LazyColumn(
+            Modifier.fillMaxSize(),
+            state = rows,
+            reverseLayout = down,
+            userScrollEnabled = false,
+            contentPadding = PaddingValues(vertical = maxHeight * 0.38f),
+            verticalArrangement = Arrangement.spacedBy(14.dp),
+        ) {
+            itemsIndexed(lines) { i, line ->
+                val away = kotlin.math.abs(i - at)
+                val speed = if (still) 0 else 350
+                val shade by animateFloatAsState(when (away) { 0 -> 1f; 1 -> 0.5f; 2 -> 0.25f; else -> 0.1f }, tween(speed), label = "shade")
+                val size by animateFloatAsState(if (away == 0) 1f else 0.74f, tween(speed), label = "size")
+                Text(
+                    line.text.ifEmpty { "\u2022  \u2022  \u2022" },
+                    Modifier.fillMaxWidth().graphicsLayer { alpha = shade; scaleX = size; scaleY = size },
+                    color = colors.onBackground,
+                    fontSize = 27.sp,
+                    lineHeight = 33.sp,
+                    fontWeight = FontWeight.ExtraBold,
+                    textAlign = TextAlign.Center,
+                )
             }
         }
     }
@@ -150,25 +164,49 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
             }
         }
     } else if (open) {
-        ModalBottomSheet(close) {
-            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 24.dp)) {
-                @Composable fun row(label: Int, act: () -> Unit) =
-                    Text(stringResource(label), Modifier.fillMaxWidth().clickable(onClick = act).padding(horizontal = 24.dp, vertical = 16.dp))
-                note?.let { Text(stringResource(it), Modifier.padding(horizontal = 24.dp), color = MaterialTheme.colorScheme.primary) }
-                row(R.string.lyrics_add) { pick.launch(arrayOf("*/*")) }
+        ModalBottomSheet(close, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            Column(Modifier.verticalScroll(rememberScrollState()).padding(bottom = 16.dp)) {
+                @Composable
+                fun row(label: Int, icon: ImageVector, tint: Color = LocalContentColor.current, act: () -> Unit) =
+                    Row(Modifier.fillMaxWidth().clickable(onClick = act).heightIn(min = 56.dp).padding(horizontal = 24.dp), verticalAlignment = Alignment.CenterVertically) {
+                        Icon(icon, null, tint = tint)
+                        Text(stringResource(label), Modifier.padding(start = 20.dp), color = tint)
+                    }
+                Text(stringResource(R.string.lyrics), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall)
+                Text(player.title, Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                note?.let { Text(stringResource(it), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.primary) }
+                val timed = Lyrics.timed(lyrics.lines)
                 if (lyrics.lines.isNotEmpty()) {
-                    row(if (Options.lyricsShow) R.string.lyrics_hide else R.string.lyrics_show) { Options.lyricsShow = !Options.lyricsShow; close() }
-                    if (Lyrics.timed(lyrics.lines)) {
-                        row(if (lyrics.held == null) R.string.lyrics_hold else R.string.lyrics_follow) {
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                        @Composable
+                        fun RowScope.big(label: Int, icon: ImageVector, act: () -> Unit) =
+                            FilledTonalButton(act, Modifier.weight(1f).heightIn(min = 64.dp), shape = RoundedCornerShape(20.dp), contentPadding = PaddingValues(8.dp)) {
+                                Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                                    Icon(icon, null)
+                                    Text(stringResource(label), textAlign = TextAlign.Center)
+                                }
+                            }
+                        big(if (Options.lyricsShow) R.string.lyrics_hide else R.string.lyrics_show, if (Options.lyricsShow) Glyphs.EyeOff else Glyphs.Eye) { Options.lyricsShow = !Options.lyricsShow; close() }
+                        if (timed) big(if (lyrics.held == null) R.string.lyrics_hold else R.string.lyrics_follow, if (lyrics.held == null) Glyphs.Pause else Glyphs.Play) {
                             lyrics.held = if (lyrics.held == null) lyrics.lines.indexOfLast { it.at <= player.position } else null
                             close()
                         }
-                        row(R.string.lyrics_earlier) { lyrics.shift(-500) }
-                        row(R.string.lyrics_later) { lyrics.shift(500) }
                     }
-                    row(R.string.lyrics_sync) { player.seek(0); lyrics.held = null; lyrics.syncing = 0 }
-                    row(R.string.lyrics_save) { note = if (lyrics.saveBeside()) R.string.lyrics_saved else R.string.lyrics_not_saved }
-                    row(R.string.lyrics_delete) { lyrics.delete(); close() }
+                    if (timed) Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        Text(stringResource(R.string.lyrics_timing), Modifier.weight(1f))
+                        val half = Words.of(R.string.z_unit_seconds, shortNumber(0.5))
+                        for ((sign, ms, label) in listOf(Triple("\u2212", -500, R.string.lyrics_earlier), Triple("+", 500, R.string.lyrics_later))) {
+                            val said = stringResource(label)
+                            OutlinedButton({ lyrics.shift(ms) }, Modifier.semantics { contentDescription = said }) { Text(sign + half) }
+                        }
+                    }
+                    HorizontalDivider(Modifier.padding(vertical = 4.dp))
+                }
+                row(R.string.lyrics_add, Glyphs.Plus) { pick.launch(arrayOf("*/*")) }
+                if (lyrics.lines.isNotEmpty()) {
+                    row(R.string.lyrics_sync, Glyphs.History) { player.seek(0); lyrics.held = null; lyrics.syncing = 0 }
+                    row(R.string.lyrics_save, Glyphs.Save) { note = if (lyrics.saveBeside()) R.string.lyrics_saved else R.string.lyrics_not_saved }
+                    row(R.string.lyrics_delete, Glyphs.Trash, MaterialTheme.colorScheme.error) { lyrics.delete(); close() }
                 }
             }
         }

@@ -1628,4 +1628,5 @@
     <string name="lyrics_tap">टैप करें</string>
     <string name="lyrics_tap_hint">यह पंक्ति शुरू होने पर टैप करें</string>
     <string name="lyrics_down">बोल नीचे की ओर चलें</string>
+    <string name="lyrics_timing">समय</string>
 </resources>

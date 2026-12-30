@@ -246,7 +246,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             // Only what is wanted while listening; file chores stay in the song lists.
                             item(R.string.add_to_playlist, Glyphs.Plus) { page(AudioPage.AddTo(listOf(path))) }
                             item(R.string.playlists, Glyphs.Playlist) { page(AudioPage.Playlists) }
-                            item(R.string.lyrics, Glyphs.Playlist) { words = true }
+                            item(R.string.lyrics, Glyphs.Lyrics) { words = true }
                             item(R.string.equalizer, Glyphs.Sliders) { model.audioPage = AudioPage.Equalizer }
                             HorizontalDivider()
                             item(R.string.share, Glyphs.Share) { shareFiles(context, listOf(path)) }

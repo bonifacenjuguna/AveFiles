@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.77.0-alpha
+Current version: 1.77.1-alpha
 Last reviewed: 2026-12-30
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.77.1-alpha: lyrics redesign, new playlist and lyrics icons (not yet built)
 - [x] 1.77.0-alpha: lyrics in the music player (not yet built)
 - [x] 1.75.25-alpha: saved quality, pop-up icons, queue position (not yet built)
 - [x] 1.75.24-alpha: 1.75.23 and 1.76.6 put together (not yet built)

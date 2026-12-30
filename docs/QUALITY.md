@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.77.1-alpha
+
+- [ ] Long lines wrap; scrolling is smooth both directions; reduced motion
+- [ ] Panel: small screen, large text, plain-text lyrics, no lyrics
+- [ ] Playlist and lyrics icons
+
 ## Phone checklist for 1.77.0-alpha
 
 - [ ] Add LRC, SRT, VTT, TTML and text files; a wrong file shows a message

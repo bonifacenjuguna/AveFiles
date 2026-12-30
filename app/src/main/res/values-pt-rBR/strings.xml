@@ -1568,4 +1568,5 @@
     <string name="lyrics_tap">Tocar</string>
     <string name="lyrics_tap_hint">Toque quando este verso começar</string>
     <string name="lyrics_down">A letra se move para baixo</string>
+    <string name="lyrics_timing">Sincronia</string>
 </resources>

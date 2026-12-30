@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.1-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Changed
+- Larger, smoother lyrics and a redesigned lyrics panel with icons.
+- New icons for playlists and lyrics.
+
 ## [1.77.0-alpha] - 2026-12-30
 
 Not yet built or tested.

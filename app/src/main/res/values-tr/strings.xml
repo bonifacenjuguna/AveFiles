@@ -1617,4 +1617,5 @@
     <string name="lyrics_tap">Dokun</string>
     <string name="lyrics_tap_hint">Bu satır başlayınca dokunun</string>
     <string name="lyrics_down">Sözler aşağı doğru aksın</string>
+    <string name="lyrics_timing">Zamanlama</string>
 </resources>

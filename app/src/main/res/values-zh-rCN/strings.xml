@@ -1597,4 +1597,5 @@
     <string name="lyrics_tap">点按</string>
     <string name="lyrics_tap_hint">这一行开始时点按</string>
     <string name="lyrics_down">歌词向下移动</string>
+    <string name="lyrics_timing">时间微调</string>
 </resources>

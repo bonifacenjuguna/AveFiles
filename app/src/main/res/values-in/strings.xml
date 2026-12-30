@@ -1614,4 +1614,5 @@
     <string name="lyrics_tap">Ketuk</string>
     <string name="lyrics_tap_hint">Ketuk saat baris ini dimulai</string>
     <string name="lyrics_down">Lirik bergerak ke bawah</string>
+    <string name="lyrics_timing">Waktu</string>
 </resources>
