@@ -4,6 +4,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.4-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Changed
+- Lyrics use Inter Display in bold, with a wider view, gentler fading by distance and balanced line breaks.
+- Photo and audio studio actions are one row of circles.
+
+### Fixed
+- Lyrics lines no longer show cut in half at the edges.
+
 ## [1.77.3-alpha] - 2026-12-30
 
 Not yet built or tested.

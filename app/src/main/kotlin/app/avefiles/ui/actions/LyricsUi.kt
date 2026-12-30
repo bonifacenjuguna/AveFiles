@@ -5,7 +5,6 @@ import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.input.nestedscroll.NestedScrollSource
 import androidx.compose.ui.input.nestedscroll.NestedScrollConnection
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.animation.core.animateIntAsState
 import android.content.ClipboardManager
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -39,6 +38,12 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.em
+import androidx.compose.ui.layout.layout
+import androidx.compose.ui.text.style.LineBreak
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.font.Font
+import androidx.compose.ui.text.font.FontFamily
 import app.avefiles.Player
 import app.avefiles.R
 import app.avefiles.core.LyricLine
@@ -152,6 +157,19 @@ fun rememberLyrics(path: String): SongLyrics {
     }
 }
 
+/** Inter Display, drawn for large text. Scripts it lacks come from the phone's own fonts. */
+private val lyricsFont = FontFamily(Font(R.font.inter_display_bold, FontWeight.Bold))
+
+/** How strong a line is, by how many lines it is from the one being sung. */
+private fun shadeOf(away: Int) = when (away) { 0 -> 1f; 1 -> 0.58f; 2 -> 0.42f; 3 -> 0.3f; 4 -> 0.22f; else -> 0.16f }
+
+/** Takes more width than its place on both sides. The height stays. */
+private fun Modifier.wider(side: androidx.compose.ui.unit.Dp) = layout { measurable, limits ->
+    val extra = side.roundToPx() * 2
+    val placed = measurable.measure(limits.copy(minWidth = limits.maxWidth + extra, maxWidth = limits.maxWidth + extra))
+    layout(limits.maxWidth, placed.height) { placed.place(-extra / 2, 0) }
+}
+
 /** Lies over the cover and takes no touches, so the gestures underneath keep working. */
 @Composable
 fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
@@ -165,7 +183,7 @@ fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
     val colors = MaterialTheme.colorScheme
     val at = (lyrics.held ?: live).coerceAtLeast(0)
     // Plain over the player; artwork still shows faintly through.
-    BoxWithConstraints(modifier.background(colors.background.copy(alpha = if (player.art == null) 1f else 0.9f))) {
+    BoxWithConstraints(modifier.wider(16.dp).background(colors.background.copy(alpha = if (player.art == null) 1f else 0.9f))) {
         val rows = rememberLazyListState(at)
         LaunchedEffect(at, down, maxHeight) { if (still) rows.scrollToItem(at) else rows.animateScrollToItem(at) }
         LazyColumn(
@@ -174,22 +192,36 @@ fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
             reverseLayout = down,
             userScrollEnabled = false,
             contentPadding = PaddingValues(vertical = maxHeight * 0.38f),
-            verticalArrangement = Arrangement.spacedBy(6.dp),
+            verticalArrangement = Arrangement.spacedBy(8.dp),
         ) {
             itemsIndexed(lines) { i, line ->
                 val away = kotlin.math.abs(i - at)
                 val speed = if (still) 0 else 350
-                val shade by animateFloatAsState(when (away) { 0 -> 1f; 1 -> 0.5f; 2 -> 0.25f; else -> 0.1f }, tween(speed), label = "shade")
-                val size by animateFloatAsState(if (away == 0) 1f else 0.68f, tween(speed), label = "size")
-                val weight by animateIntAsState(if (away == 0) 800 else 300, tween(speed), label = "weight")
+                val shade by animateFloatAsState(shadeOf(away), tween(speed), label = "shade")
+                val grow by animateFloatAsState(if (away == 0) 1f else 0.82f, tween(speed), label = "size")
+                // One weight for every line, so a line never re-wraps as it becomes current.
                 Text(
                     line.text.ifEmpty { "\u2022  \u2022  \u2022" },
-                    Modifier.fillMaxWidth().graphicsLayer { alpha = shade; scaleX = size; scaleY = size },
+                    Modifier.fillMaxWidth().padding(horizontal = 8.dp).graphicsLayer {
+                        // A line fades out as it meets the top or bottom, so none is shown cut in half.
+                        val view = rows.layoutInfo
+                        val item = view.visibleItemsInfo.firstOrNull { it.index == i }
+                        val room = item?.let { minOf(it.offset - view.viewportStartOffset, view.viewportEndOffset - it.offset - it.size) }
+                        val edge = if (item == null || room == null) 0f else (0.5f + room.toFloat() / item.size).coerceIn(0f, 1f)
+                        alpha = shade * edge
+                        scaleX = grow
+                        scaleY = grow
+                    },
                     color = colors.onBackground,
-                    fontSize = Options.lyricsSize.sp,
-                    lineHeight = (Options.lyricsSize * 1.25f).sp,
-                    fontWeight = FontWeight(weight),
-                    textAlign = TextAlign.Center,
+                    style = TextStyle(
+                        fontFamily = lyricsFont,
+                        fontWeight = FontWeight.Bold,
+                        fontSize = Options.lyricsSize.sp,
+                        lineHeight = (Options.lyricsSize * 1.22f).sp,
+                        letterSpacing = (-0.01).em,
+                        textAlign = TextAlign.Center,
+                        lineBreak = LineBreak.Heading,
+                    ),
                 )
             }
         }

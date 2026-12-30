@@ -68,3 +68,7 @@ Apache License 2.0. Video editor preview and export.
 - Bouncy Castle (MIT), Liberation fonts (SIL OFL 1.1), Adobe CMaps, glyph list and font metrics (BSD 3-Clause) and Unicode data (Unicode licence), all through PdfBox-Android.
 
 Full licence texts are in app/src/main/assets/licenses.
+
+## Inter Display
+
+- Inter Display Bold (`res/font/inter_display_bold.otf`), used for lyrics. Copyright (c) 2016 The Inter Project Authors. SIL OFL 1.1.
