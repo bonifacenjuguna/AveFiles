@@ -1,6 +1,7 @@
 package app.avefiles.ui
 
 import android.content.Context
+import android.view.MotionEvent
 import android.webkit.WebView
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
@@ -13,6 +14,16 @@ private class ScrollingWebView(context: Context) : WebView(context) {
     var moved: () -> Unit = {}
     fun range() = computeVerticalScrollRange()
     fun seen() = computeVerticalScrollExtent()
+
+    // A pinch, or a sideways drag across a zoomed page, stays here and does not turn the page.
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    override fun onTouchEvent(event: MotionEvent): Boolean {
+        val wide = canScrollHorizontally(1) || canScrollHorizontally(-1)
+        if (event.pointerCount > 1 || (event.actionMasked == MotionEvent.ACTION_DOWN && wide)) {
+            parent?.requestDisallowInterceptTouchEvent(true)
+        }
+        return super.onTouchEvent(event)
+    }
 
     override fun onScrollChanged(l: Int, t: Int, oldl: Int, oldt: Int) {
         super.onScrollChanged(l, t, oldl, oldt)

@@ -212,7 +212,7 @@ private fun Other(path: String, onTap: () -> Unit) {
         return
     }
     val list = rememberLazyListState()
-    LazyColumn(Modifier.fillMaxSize().onStillTap(onTap).pageScroll(list), state = list, contentPadding = PaddingValues(12.dp)) {
+    LazyColumn(Modifier.fillMaxSize().pageScroll(list).documentZoom(path, onTap = onTap), state = list, contentPadding = PaddingValues(12.dp)) {
         items(lines) { Text(it, style = MaterialTheme.typography.bodySmall) }
     }
 }
@@ -394,10 +394,13 @@ private fun Pages(count: Int, key: String, swipe: Boolean, tone: Tone, state: Vi
     if (swipe) {
         val pager = rememberPagerState(at) { count }
         LaunchedEffect(pager.settledPage) { keep(pager.settledPage) }
-        HorizontalPager(pager, Modifier.fillMaxSize().onStillTap(onTap)) { sheet(it) }
+        HorizontalPager(pager, Modifier.fillMaxSize()) {
+            // Each page starts unzoomed once it has been swiped away.
+            Box(Modifier.fillMaxSize().documentZoom(pager.settledPage == it, scrolls = false, onTap = onTap), Alignment.Center) { sheet(it) }
+        }
     } else {
         val list = rememberLazyListState(at)
         LaunchedEffect(list.firstVisibleItemIndex) { keep(list.firstVisibleItemIndex) }
-        LazyColumn(Modifier.fillMaxSize().onStillTap(onTap).pageScroll(list), state = list, verticalArrangement = Arrangement.spacedBy(8.dp)) { items(count) { sheet(it) } }
+        LazyColumn(Modifier.fillMaxSize().pageScroll(list).documentZoom(key, onTap = onTap), state = list, verticalArrangement = Arrangement.spacedBy(8.dp)) { items(count) { sheet(it) } }
     }
 }

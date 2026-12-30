@@ -1,6 +1,11 @@
-Read docs/HANDOFF.md first. Current version: 1.76.6-alpha (Backup & Recovery: choosing parts and automatic backups have no logic yet; not yet built or tested; 1.76.0 built and was seen on the phone).
-First: build it (projectChecks, core tests, lint, APK) and fix anything the compiler reports. Then run the 1.76.6-alpha, 1.76.5-alpha, 1.76.4-alpha, 1.76.3-alpha, 1.76.2-alpha, 1.76.1-alpha and 1.76.0-alpha checklists in docs/QUALITY.md on the phone.
+Read docs/HANDOFF.md first. Current version: 1.75.24-alpha, which joins 1.75.23 (video editor fixes) and 1.76.6 (Backup & Recovery: choosing parts and automatic backups have no logic yet; not yet built or tested; 1.76.0 built and was seen on the phone).
+First: build it (projectChecks, core tests, lint, APK) and fix anything the compiler reports. VideoEditor.kt, VideoTimeline.kt and VideoTools.kt have never been compiled. Then run the 1.75.24-alpha, 1.75.23-alpha, 1.76.6-alpha, 1.76.5-alpha, 1.76.4-alpha, 1.76.3-alpha, 1.76.2-alpha, 1.76.1-alpha and 1.76.0-alpha checklists in docs/QUALITY.md on the phone.
 Settings is a page of its own, opened from the drawer. It is one short page that goes deep (docs/HANDOFF.md). Add new settings to a group; do not move items from other places unless the owner asks.
+Video editor, open design choices (ask the owner before changing):
+- A clip dropped as a layer loses speed, filter, rotation, mirror and zoom, and dropping it back does not restore them.
+- Texts, music and layers stay at their times when clips are trimmed, removed or reordered.
+- A layer's own volume has no control.
+- A system light/dark switch rebuilds the screen: the editor reopens from its draft and a running export stops.
 1.75.22-alpha (30 December 2026) and everything before it is checked on phone.
 The version line in About is a secret door to the changelog: keep it looking like plain text (docs/HANDOFF.md). Work started 24 December 2026; date every release exactly.
 Versions carry -beta unless the owner names another suffix (1.75.x and 1.76.x are -alpha).

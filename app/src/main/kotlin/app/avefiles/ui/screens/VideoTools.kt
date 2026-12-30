@@ -34,6 +34,8 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.unit.dp
 import app.avefiles.ui.icons.Glyphs
 import java.io.File
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
 
 internal val VideoBlue = Color(0xFF3B82F6)
@@ -147,12 +149,14 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
             Pills { Pill(stringResource(R.string.vt_speed_on_all_clips), icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(speed = clip.speed) })) } }
         }
         Sheet.SOUND -> {
+            // A silent file has nothing to detach.
+            val sound by produceState(false, clip.path) { value = withContext(Dispatchers.IO) { hasSound(clip.path) } }
             Drag(editor, stringResource(R.string.vt_clip_volume), clip.volume, 0f..2f) { editor.live(clip.copy(volume = it)) }
             Pills {
                 Pill(stringResource(R.string.vt_mute), clip.volume == 0f) { editor.change(clip.copy(volume = if (clip.volume == 0f) 1f else 0f)) }
                 Pill(stringResource(R.string.vt_volume_on_all_clips), icon = Glyphs.Copy) { editor.change(project.copy(clips = project.clips.map { it.copy(volume = clip.volume) })) }
                 Pill(stringResource(R.string.vt_mute_all)) { editor.change(project.copy(clips = project.clips.map { it.copy(volume = 0f) })) }
-                if (!clip.photo && clip.speed == 1f) Pill(stringResource(R.string.vt_detach_sound), icon = Glyphs.Audio) { act.extract(clip) }
+                if (!clip.photo && clip.speed == 1f && clip.volume > 0f && sound) Pill(stringResource(R.string.vt_detach_sound), icon = Glyphs.Audio) { act.extract(clip) }
             }
             Hint(stringResource(R.string.vt_above_100_is_heard_in_the_saved_video))
         }
@@ -169,12 +173,11 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
                 Drag(editor, stringResource(R.string.vt_fade_in_value, track.fadeIn / 1000f), track.fadeIn.toFloat(), 0f..5000f) { editor.live(track.copy(fadeIn = it.toInt())) }
                 Drag(editor, stringResource(R.string.vt_fade_out_value, track.fadeOut / 1000f), track.fadeOut.toFloat(), 0f..5000f) { editor.live(track.copy(fadeOut = it.toInt())) }
                 Pills {
-                    Pill(stringResource(R.string.vt_repeat_to_the_end), track.loop) { editor.change(track.copy(loop = !track.loop)) }
+                    Pill(stringResource(R.string.vt_repeat_to_the_end), track.loop) { editor.change(track.copy(loop = !track.loop, until = Long.MAX_VALUE)) }
                     Pill(stringResource(R.string.vt_end_at_playhead)) {
-                        val length = editor.playhead - track.start
-                        if (length >= 500) editor.change(track.copy(loop = false, to = (track.from + length).coerceAtMost(track.length)))
+                        if (editor.playhead - track.start >= 500) editor.change(track.endingAt(editor.playhead))
                     }
-                    Pill(stringResource(R.string.vt_start_at_playhead)) { editor.change(track.copy(start = editor.playhead.coerceAtMost((project.duration - 200).coerceAtLeast(0)))) }
+                    Pill(stringResource(R.string.vt_start_at_playhead)) { editor.change(track.movedTo(editor.playhead.coerceAtMost((project.duration - 200).coerceAtLeast(0)))) }
                 }
             }
         }
@@ -189,15 +192,18 @@ internal fun ColumnScope.ToolPanel(sheet: Sheet, editor: VideoEditorState, pictu
                 Pills {
                     if (words) Pill(stringResource(R.string.vt_edit_words)) { act.type(title.id) }
                     if (title.keys.isNotEmpty()) Pill(stringResource(R.string.vt_clear_keyframes), icon = Glyphs.Trash) { editor.change(title.copy(keys = emptyList())) }
-                    Pill(stringResource(R.string.vt_show_from_here)) { if (editor.playhead < title.end - 200) editor.change(title.copy(start = editor.playhead)) }
+                    Pill(stringResource(R.string.vt_show_from_here)) { if (editor.playhead < title.end - 200) editor.change(title.frontAt(editor.playhead)) }
                     Pill(stringResource(R.string.vt_hide_from_here)) { if (editor.playhead > title.start + 200) editor.change(title.copy(end = editor.playhead)) }
-                    Pill(stringResource(R.string.vt_whole_video)) { editor.change(title.copy(start = 0, end = project.duration)) }
+                    Pill(stringResource(R.string.vt_whole_video)) {
+                        val whole = if (title.from >= 0) title.copy(start = 0) else title.frontAt(0)
+                        editor.change(whole.copy(end = minOf(project.duration, whole.lastMoment())))
+                    }
                     Pill(stringResource(R.string.vt_duplicate)) {
                         val twin = title.copy(id = editor.newId(), x = (title.x + 0.05f).coerceAtMost(1f), y = (title.y + 0.05f).coerceAtMost(1f), keys = title.keys.map { it.copy(x = it.x + 0.05f, y = it.y + 0.05f) })
                         editor.change(project.copy(titles = project.titles + twin))
                         editor.select(title = twin.id)
                     }
-                    Pill(stringResource(R.string.vt_delete), icon = Glyphs.Trash) { editor.change(project.copy(titles = project.titles - title)); editor.select() }
+                    Pill(stringResource(R.string.vt_delete), icon = Glyphs.Trash) { editor.change(project.copy(titles = project.titles.filter { it.id != title.id })); editor.select() }
                 }
                 Pills { Anim.entries.filter { words || it != Anim.TYPE }.forEach { a -> Pill(a.label, title.anim == a) { editor.change(title.copy(anim = a)) } } }
                 Drag(editor, stringResource(R.string.vt_opacity), title.alpha, 0.1f..1f) { editor.live(title.copy(alpha = it)) }

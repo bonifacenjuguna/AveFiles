@@ -4,6 +4,37 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.24-alpha] - 2026-12-30
+
+1.75.23 and 1.76.6 put together.
+
+- Added: everything from 1.76.0 to 1.76.6 (the Settings page, Look and feel, Backup & Recovery, copy location and path search).
+- Kept: the video editor fixes from 1.75.23.
+- Added: pinch or double-tap to zoom PDF, comic and plain text files, also in the vault.
+- Fixed: swiping pages could get in the way of zooming a document.
+- Not yet built or tested.
+
+## [1.75.23-alpha] - 2026-12-30
+
+Video editor review.
+
+- Fixed: with app lock on, leaving the editor lost the session, cancelled a running export and dropped a photo being added on top.
+- Fixed: a text or sticker with keyframes could not be deleted.
+- Fixed: the editor could be changed while adding, reversing, freezing or saving.
+- Fixed: sliding a filled picture saved black edges that the preview did not show, and could push the picture out of sight.
+- Fixed: reverse lost keyframes, and turning it off ignored a trim or split.
+- Fixed: freeze frame took two undos, and ignored keyframed framing and the transition.
+- Fixed: a repeating song pulled shorter could stop early instead of repeating.
+- Fixed: the transition mark beside a chosen clip could not be tapped; very short clips could not be trimmed from the back.
+- Fixed: a front trim of a text or layer moved its animation; a video layer could be stretched past its end.
+- Fixed: a silent video with its sound detached stopped the export; surround sound could too.
+- Fixed: an "Original" canvas now follows the first clip, also when it is rotated or moved.
+- Fixed: the last change could be lost on closing; videos picked with a file that would not open joined the next project.
+- Fixed: preview sound could stutter, a second video layer could freeze, and an unreadable layer redrew without end.
+- Fixed: photo, frozen and reversed clips are no longer slightly stretched; detached sound keeps the clip's volume; slow zoom off keeps the trimmed length.
+- Fixed: a name with characters a memory card refuses now saves.
+- Not yet built or tested.
+
 ## [1.76.6-alpha] - 2026-12-30
 
 - Fixed: closing a Settings page returns you to where you were in the list.

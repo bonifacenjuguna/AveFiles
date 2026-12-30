@@ -45,6 +45,27 @@ private fun List<Key>.put(key: Key): List<Key> {
 internal fun Clip.at(source: Long) = if (keys.isEmpty()) this else keys.pose(source).let { copy(panX = it.x, panY = it.y, zoom = it.size) }
 internal fun Title.at(time: Long) = if (keys.isEmpty()) this else keys.pose(time - start).let { copy(x = it.x, y = it.y, size = it.size, angle = it.angle, alpha = it.alpha) }
 
+/** Moves only the front edge of a text or layer: its keyframes and its video stay on the same moments. */
+internal fun Title.frontAt(at: Long): Title {
+    val next = if (from >= 0) at.coerceAtLeast(start - from) else at
+    val by = next - start
+    return copy(start = next, from = if (from >= 0) from + by else from, keys = keys.map { it.copy(at = it.at - by) })
+}
+
+/** Keyframes of a clip turned back to front; [place] gives each one its position in the other file. */
+internal fun turnedRound(keys: List<Key>, place: (Long) -> Long): List<Key> {
+    val back = keys.asReversed()
+    return back.mapIndexed { i, key ->
+        // The motion between two keys belonged to the one that now comes second.
+        val ease = when (val old = back.getOrElse(i + 1) { key }.ease) {
+            Ease.IN -> Ease.OUT
+            Ease.OUT -> Ease.IN
+            else -> old
+        }
+        key.copy(at = place(key.at), ease = ease)
+    }
+}
+
 private fun VideoEditorState.sourceOf(c: Clip): Long {
     val start = project.startOf(project.clips.indexOfFirst { it.id == c.id }.coerceAtLeast(0))
     return c.from + ((playhead - start).coerceIn(0, c.duration) * c.speed).toLong()

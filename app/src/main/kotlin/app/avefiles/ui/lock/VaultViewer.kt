@@ -1,5 +1,6 @@
 package app.avefiles.ui.lock
 
+import app.avefiles.ui.documentZoom
 import app.avefiles.Words
 import app.avefiles.ui.SeekBar
 import app.avefiles.ui.WordButton
@@ -268,7 +269,7 @@ private fun Pages(file: File, fail: () -> Unit) {
         return
     }
     DisposableEffect(pdf) { onDispose { pdf.close() } }
-    LazyColumn(Modifier.fillMaxSize(), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+    LazyColumn(Modifier.fillMaxSize().documentZoom(file), verticalArrangement = Arrangement.spacedBy(8.dp)) {
         items(pdf.count) { index ->
             val picture by produceState<Bitmap?>(null, index) { value = pdf.page(index) }
             picture?.let { Image(it.asImageBitmap(), Words.of(R.string.m_48_page, index + 1), Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }
@@ -286,5 +287,5 @@ private fun Words(file: File) {
             String(buffer, 0, read.coerceAtLeast(0))
         }
     }
-    Text(text.orEmpty(), Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(20.dp))
+    Text(text.orEmpty(), Modifier.fillMaxSize().documentZoom(file).verticalScroll(rememberScrollState()).padding(20.dp))
 }

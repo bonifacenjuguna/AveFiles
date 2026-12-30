@@ -1,10 +1,12 @@
 # AveFiles Roadmap
 
-Current version: 1.76.6-alpha
+Current version: 1.75.24-alpha
 Last reviewed: 2026-12-30
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.75.24-alpha: 1.75.23 and 1.76.6 put together (not yet built)
+- [x] 1.75.23-alpha: video editor review and fixes (not yet built)
 - [x] 1.76.6-alpha: Settings keeps its place, Backup & Recovery on one page, Reset, .avf backups (not yet built)
 - [x] 1.76.5-alpha: Safekeeping screens, burst after delete, copy location and path search (not yet built)
 - [ ] Safekeeping logic: choose parts of a backup, automatic backups

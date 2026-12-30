@@ -38,6 +38,13 @@ private val Gold = Color(0xFFFFD60A)
 
 private enum class Hold { SCRUB, CLIP_START, CLIP_END, TITLE, TITLE_START, TITLE_END, TRACK, TRACK_START, TRACK_END, REORDER, KEY }
 
+/** Which end of a bar a finger took: -1 the front, 1 the back, 0 neither. A short bar gives the nearer one. */
+private fun nearer(at: Float, from: Float, to: Float, reach: Float): Int {
+    val front = abs(at - from)
+    val back = abs(at - to)
+    return if (front < reach && front <= back) -1 else if (back < reach) 1 else 0
+}
+
 /**
  * Ruler, clips, texts and music under a fixed playhead. Drag to move through time, pinch to zoom,
  * pull the white ends to trim, hold a clip and drag to reorder.
@@ -103,11 +110,12 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     val at = timeAt(down.position.x)
                     val row = project.tracks.filter { it.voice == (lane == 4) }
                     val chosen = row.firstOrNull { it.id == editor.track }
-                    if (chosen != null && abs(down.position.x - x(chosen.start)) < reach) { hold = Hold.TRACK_START; track = chosen }
-                    else if (chosen != null && abs(down.position.x - x(chosen.end(project.duration))) < reach) { hold = Hold.TRACK_END; track = chosen }
+                    val edge = chosen?.let { nearer(down.position.x, x(it.start), x(it.drawnEnd(project.duration)), reach) } ?: 0
+                    if (edge < 0) { hold = Hold.TRACK_START; track = chosen }
+                    else if (edge > 0) { hold = Hold.TRACK_END; track = chosen }
                     else {
-                        track = chosen?.takeIf { at >= it.start && at < it.end(project.duration) }
-                            ?: row.lastOrNull { at >= it.start && at < it.end(project.duration) }
+                        track = chosen?.takeIf { at >= it.start && at < it.drawnEnd(project.duration) }
+                            ?: row.lastOrNull { at >= it.start && at < it.drawnEnd(project.duration) }
                         if (track != null && track.id == editor.track) hold = Hold.TRACK
                     }
                 } else if (lane == 1) {
@@ -116,17 +124,20 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     if (chosen >= 0) {
                         val from = x(project.startOf(chosen))
                         val to = x(project.startOf(chosen) + project.clips[chosen].duration)
-                        if (abs(down.position.x - from) < reach) { hold = Hold.CLIP_START; index = chosen }
-                        else if (abs(down.position.x - to) < reach) { hold = Hold.CLIP_END; index = chosen }
+                        val edge = nearer(down.position.x, from, to, reach)
+                        if (edge < 0) { hold = Hold.CLIP_START; index = chosen }
+                        else if (edge > 0) { hold = Hold.CLIP_END; index = chosen }
                     }
-                    if (hold == Hold.SCRUB) cross = project.clips.indices.drop(1)
+                    // Looked for even on a trim handle: a tap there still opens the transition.
+                    cross = project.clips.indices.drop(1)
                         .firstOrNull { abs(down.position.x - x(project.startOf(it))) < 14.dp.toPx() && abs(y - 51.dp.toPx()) < 18.dp.toPx() }
                         ?.let { project.clips[it] }
                 } else if (lane == 2) {
                     val at = timeAt(down.position.x)
                     val chosen = project.titles.firstOrNull { it.id == editor.title }
-                    if (chosen != null && abs(down.position.x - x(chosen.start)) < reach) { hold = Hold.TITLE_START; title = chosen }
-                    else if (chosen != null && abs(down.position.x - x(chosen.end)) < reach) { hold = Hold.TITLE_END; title = chosen }
+                    val edge = chosen?.let { nearer(down.position.x, x(it.start), x(it.end), reach) } ?: 0
+                    if (edge < 0) { hold = Hold.TITLE_START; title = chosen }
+                    else if (edge > 0) { hold = Hold.TITLE_END; title = chosen }
                     else {
                         title = chosen?.takeIf { at in it.start..it.end } ?: project.titles.lastOrNull { at in it.start..it.end }
                         if (title != null && title.id == editor.title) hold = Hold.TITLE
@@ -175,7 +186,10 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     stopped = wanted != got
                     return got
                 }
-                if (hold != Hold.SCRUB) editor.begin()
+                if (hold != Hold.SCRUB) {
+                    editor.playing = false
+                    editor.begin()
+                }
                 var last = down.position.x
                 var lastY = down.position.y
                 var total = 0f
@@ -203,21 +217,21 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                             // A layer's front trims into its video, and cannot go back past the file's start.
                             val earliest = if (it.from >= 0) (it.start - it.from).coerceAtLeast(0) else 0L
                             val start = snap(it.start + shift).coerceIn(earliest, maxOf(earliest, it.end - 300))
-                            editor.live(it.copy(start = start, from = if (it.from >= 0) it.from + start - it.start else it.from))
+                            editor.live(it.frontAt(start))
                         }
-                        Hold.TITLE_END -> title?.let { editor.live(it.copy(end = snap(it.end + shift).coerceIn(it.start + 300, maxOf(editor.project.duration, it.start + 300)))) }
+                        Hold.TITLE_END -> title?.let {
+                            val latest = maxOf(minOf(editor.project.duration, it.lastMoment()), it.start + 300)
+                            editor.live(it.copy(end = snap(it.end + shift).coerceIn(it.start + 300, latest)))
+                        }
                         Hold.TRACK -> track?.let {
-                            editor.live(it.copy(start = snap(it.start + shift).coerceIn(0, (editor.project.duration - 200).coerceAtLeast(0))))
+                            editor.live(it.movedTo(snap(it.start + shift).coerceIn(0, (editor.project.duration - 200).coerceAtLeast(0))))
                         }
                         // Pulling the front trims into the song; the rest stays where it was.
                         Hold.TRACK_START -> track?.let {
                             val moveBy = shift.coerceIn(maxOf(-it.from, -it.start), maxOf(0L, it.part - 500))
                             editor.live(it.copy(start = it.start + moveBy, from = it.from + moveBy))
                         }
-                        Hold.TRACK_END -> track?.let {
-                            val to = (it.from + (snap(it.end(editor.project.duration) + shift) - it.start)).coerceAtLeast(it.from + 500).coerceAtMost(it.length)
-                            editor.live(it.copy(to = to, loop = false))
-                        }
+                        Hold.TRACK_END -> track?.let { editor.live(it.endingAt(snap(it.end(editor.project.duration) + shift))) }
                         Hold.REORDER -> carried?.first?.let { id ->
                             carried = id to last
                             val below = lastY > 90.dp.toPx() && editor.project.clips.size > 1
@@ -288,6 +302,13 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         velocity.addPosition(change.uptimeMillis, change.position)
                         scrubTo(editor.playhead - (dx / perMs()).toLong())
                     }
+                } catch (e: kotlinx.coroutines.CancellationException) {
+                    // A broken-off drag must not stay open and swallow the next undo step.
+                    editor.end()
+                    carried = null
+                    dropping = false
+                    tip = null
+                    throw e
                 } finally {
                     edges.cancel()
                 }
@@ -298,7 +319,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                 }
                 dropping = false
                 if (hold == Hold.REORDER) {
-        carried?.let { (id, at) ->
+                    carried?.let { (id, at) ->
                         val time = timeAt(at)
                         val now = editor.project
                         // Its new place is after every other clip whose middle the finger has passed.
@@ -307,7 +328,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                         if (moved && dropping && piece != null) {
                             // Off the main strip and onto a layer, where the finger let go.
                             val rest = now.copy(clips = now.clips - piece)
-                            val wide = piece.to - piece.from
+                            val wide = minOf(piece.to - piece.from, rest.duration).coerceAtLeast(300)
                             val start = (time - wide / 2).coerceIn(0, (rest.duration - wide).coerceAtLeast(0))
                             val layer = Title(editor.newId(), Words.of(R.string.z_layer), true, start, start + wide, x = 0.72f, y = 0.28f, size = 0.4f, image = piece.path, from = piece.from, volume = piece.volume)
                             editor.change(rest.copy(titles = rest.titles + layer))
@@ -336,7 +357,8 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
                     scope.launch {
                         fling.snapTo(0f)
                         fling.animateDecay(speed, exponentialDecay(1.5f)) {
-                            scrubTo(editor.playhead - ((value - before) / perMs()).toLong())
+                            // Play takes over from a glide that is still running.
+                            if (!editor.playing) scrubTo(editor.playhead - ((value - before) / perMs()).toLong())
                             before = value
                         }
                     }
@@ -418,7 +440,7 @@ internal fun Timeline(editor: VideoEditorState, frames: Map<String, List<Pair<Lo
         }
         project.tracks.forEach { t ->
             val left = x(t.start)
-            val wide = (t.end(project.duration) - t.start) * perMs
+            val wide = (t.drawnEnd(project.duration) - t.start) * perMs
             val row = (if (t.voice) 148 else 118).dp.toPx()
             val on = t.id == editor.track
             drawRoundRect(if (on) Blue else if (t.voice) Color(0xFF9A4D12) else Color(0xFF1F6F54), Offset(left, row), Size(wide, 26.dp.toPx()), CornerRadius(7.dp.toPx()))

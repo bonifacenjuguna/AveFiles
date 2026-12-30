@@ -9,6 +9,33 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.24-alpha
+
+- [ ] Run the 1.75.23 list and the 1.76 lists below
+- [ ] Update over 1.76.6 and over 1.75.23: installs, settings and video drafts stay
+- [ ] Block screenshots on: the video editor is blocked too, also after unlock
+- [ ] Text size Large: the video editor still fits
+- [ ] PDF, comic, plain text, vault PDF and text: pinch, double-tap, drag sideways, fling while zoomed, reach the first and last page edges
+- [ ] Swipe pages: zoom, drag to the edge, swipe on; the next page is unzoomed
+- [ ] A tap still hides and shows the bar; the scroll handle still drags
+- [ ] Word, sheet, slide and Markdown: pinch, then drag sideways in Swipe pages
+
+## Phone checklist for 1.75.23-alpha
+
+- [ ] App lock at once: start a long export, press Home, unlock: it is still running
+- [ ] App lock: Photo on top from the system picker, unlock: the photo is there
+- [ ] Keyframe a text, move it, delete it: it goes
+- [ ] Fill canvas, slide a landscape video in 9:16, save: the file matches the preview, no black edge
+- [ ] Same with keyframes, and with a rotated and mirrored clip
+- [ ] Reverse a clip with keyframes, trim it, turn reverse off
+- [ ] Freeze in the middle, at the start and near the end; one Undo removes it
+- [ ] Pull a looping short song shorter, move it, save
+- [ ] Choose a clip, then tap the transition mark beside it
+- [ ] Silent video: no Detach sound; a video with 5.1 sound exports
+- [ ] Two video layers both move while playing
+- [ ] Close right after a change, open again: the change is in the draft
+- [ ] Release build: the items above once more
+
 ## Phone checklist for 1.76.6-alpha
 
 - [ ] Scroll Settings down, open a page, go back (arrow and gesture): same place

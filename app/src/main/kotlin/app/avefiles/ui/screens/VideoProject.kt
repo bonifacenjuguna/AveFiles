@@ -55,9 +55,22 @@ internal data class Title(
 internal data class Track(
     val id: Long, val path: String, val length: Long, val start: Long = 0, val from: Long = 0, val to: Long = length,
     val volume: Float = 0.8f, val fadeIn: Int = 0, val fadeOut: Int = 1000, val loop: Boolean = true, val voice: Boolean = false,
+    val until: Long = Long.MAX_VALUE, // where a repeating sound was pulled short
 ) {
     val part get() = (to - from).coerceAtLeast(1)
-    fun end(total: Long) = if (loop) total else minOf(total, start + part)
+    fun end(total: Long) = if (loop) minOf(total, until) else minOf(total, start + part)
+
+    /** Never narrower than this on the timeline, so a sound left past the end can still be picked and removed. */
+    fun drawnEnd(total: Long) = maxOf(end(total), start + 500)
+
+    fun movedTo(at: Long) = copy(start = at, until = if (until == Long.MAX_VALUE) until else until + (at - start))
+
+    /** Ends the sound at a timeline moment. A repeating one keeps repeating when that is longer than one round. */
+    fun endingAt(time: Long): Track {
+        val wanted = (time - start).coerceAtLeast(500)
+        return if (loop && wanted > part) copy(until = start + wanted)
+        else copy(to = from + minOf(wanted, length - from), loop = false, until = Long.MAX_VALUE)
+    }
 
     /** Loudness at a timeline moment, fades included. */
     fun gain(time: Long, total: Long): Float {
@@ -152,7 +165,7 @@ internal object VideoDrafts {
         val tracks = JSONArray(p.tracks.map { t ->
             JSONObject().put("id", t.id).put("path", t.path).put("length", t.length).put("start", t.start)
                 .put("from", t.from).put("to", t.to).put("volume", t.volume.toDouble()).put("fadeIn", t.fadeIn)
-                .put("fadeOut", t.fadeOut).put("loop", t.loop).put("voice", t.voice)
+                .put("fadeOut", t.fadeOut).put("loop", t.loop).put("voice", t.voice).put("until", t.until)
         })
         val all = JSONObject().put("clips", clips).put("titles", titles).put("tracks", tracks).put("ratio", p.ratio.toDouble())
             .put("fill", p.fill).put("vignette", p.vignette.toDouble()).put("grain", p.grain).put("bars", p.bars)
@@ -190,7 +203,7 @@ internal object VideoDrafts {
         val tracks = all.optJSONArray("tracks").map { t ->
             Track(
                 t.getLong("id"), t.getString("path"), t.getLong("length"), t.getLong("start"), t.getLong("from"), t.getLong("to"),
-                t.f("volume", 0.8), t.getInt("fadeIn"), t.getInt("fadeOut"), t.getBoolean("loop"), t.getBoolean("voice"),
+                t.f("volume", 0.8), t.getInt("fadeIn"), t.getInt("fadeOut"), t.getBoolean("loop"), t.getBoolean("voice"), t.optLong("until", Long.MAX_VALUE),
             )
         }.filter { File(it.path).isFile }
         Project(

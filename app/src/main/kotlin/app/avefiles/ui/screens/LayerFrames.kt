@@ -9,8 +9,10 @@ import androidx.compose.runtime.mutableIntStateOf
 internal object LayerFrames {
     private val readers = HashMap<String, MediaMetadataRetriever>()
     private val last = java.util.concurrent.ConcurrentHashMap<String, Pair<Long, Bitmap>>()
+    private val failed = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
     private val worker = java.util.concurrent.Executors.newSingleThreadExecutor()
-    @Volatile private var busy = false
+    /** Layers with a picture on its way; one each, so that a second layer is never starved. */
+    private val waiting = java.util.concurrent.ConcurrentHashMap.newKeySet<String>()
     /** Read by the preview while drawing, so that it redraws when a new picture lands. */
     private val version = mutableIntStateOf(0)
 
@@ -31,14 +33,28 @@ internal object LayerFrames {
         if (held?.first == moment) return held.second
         if (!preview) return read(path, moment)?.also { last[slot] = moment to it }
         version.intValue
-        if (!busy) {
-            busy = true
+        val wanted = "$slot@$moment"
+        if (wanted !in failed && waiting.add(slot)) {
             worker.execute {
-                read(path, moment)?.let { last[slot] = moment to it }
-                android.os.Handler(Looper.getMainLooper()).post { busy = false; version.intValue++ }
+                val picture = read(path, moment)
+                if (picture != null) last[slot] = moment to picture else failed.add(wanted)
+                // Redrawn only for a new picture: redrawing after a failure would ask again for ever.
+                android.os.Handler(Looper.getMainLooper()).post { waiting.remove(slot); if (picture != null) version.intValue++ }
             }
         }
         return held?.second
+    }
+
+    /** Lets go of the files when the editor closes. */
+    fun clear() {
+        worker.execute {
+            synchronized(this) {
+                readers.values.forEach { runCatching { it.release() } }
+                readers.clear()
+            }
+            last.clear()
+            failed.clear()
+        }
     }
 }
 
@@ -49,10 +65,21 @@ private fun metadata(path: String, key: Int): String? = runCatching {
     try { reader.setDataSource(path); reader.extractMetadata(key) } finally { reader.release() }
 }.getOrNull()
 
+internal fun hasSound(path: String) = audible.getOrPut(path) { metadata(path, MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) != null }
+
+private val lengths = java.util.concurrent.ConcurrentHashMap<String, Long>()
+
+/** The latest moment a video layer can stay on screen, where its own video runs out. */
+internal fun Title.lastMoment(): Long {
+    val file = image
+    if (from < 0 || file == null) return Long.MAX_VALUE
+    val length = lengths.getOrPut(file) { metadata(file, MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L }
+    return if (length > 0) start + (length - from).coerceAtLeast(300) else Long.MAX_VALUE
+}
+
 /** The project with each layer's own sound added as a track, so preview and export both hear it. */
 internal fun Project.withLayerSound() = copy(tracks = tracks + titles.filter {
-    it.from >= 0 && it.volume > 0f && it.image != null &&
-        audible.getOrPut(it.image) { metadata(it.image, MediaMetadataRetriever.METADATA_KEY_HAS_AUDIO) != null }
+    it.from >= 0 && it.volume > 0f && it.image != null && hasSound(it.image)
 }.map {
     val to = it.from + (it.end - it.start)
     Track(it.id, it.image!!, to, start = it.start, from = it.from, to = to, volume = it.volume, fadeOut = 0, loop = false)
@@ -62,8 +89,10 @@ internal fun Project.withLayerSound() = copy(tracks = tracks + titles.filter {
 internal fun Project.landed(layer: Title, id: Long, time: Long): Project {
     val path = layer.image ?: return this
     val length = metadata(path, MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: return this
-    val to = (layer.from + (layer.end - layer.start)).coerceAtMost(length)
+    // A clip always keeps some of its file, even from a layer stretched past the end.
+    val from = layer.from.coerceIn(0, (length - 200).coerceAtLeast(0))
+    val to = (from + (layer.end - layer.start)).coerceIn(minOf(from + 200, length), length)
     val at = clips.indices.count { startOf(it) + clips[it].duration / 2 < time }
-    val clip = Clip(id, path, length, from = layer.from, to = to, volume = layer.volume)
+    val clip = Clip(id, path, length, from = from, to = to, volume = layer.volume)
     return copy(clips = clips.toMutableList().apply { add(at, clip) }, titles = titles.filter { it.id != layer.id })
 }

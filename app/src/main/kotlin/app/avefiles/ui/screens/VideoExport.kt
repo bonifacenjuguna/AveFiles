@@ -12,6 +12,7 @@ import androidx.media3.common.audio.AudioProcessor
 import androidx.media3.common.audio.ChannelMixingAudioProcessor
 import androidx.media3.common.audio.ChannelMixingMatrix
 import androidx.media3.common.audio.SonicAudioProcessor
+import androidx.media3.common.util.Size
 import androidx.media3.effect.BitmapOverlay
 import androidx.media3.effect.FrameDropEffect
 import androidx.media3.effect.MatrixTransformation
@@ -64,7 +65,10 @@ private class Over(
 }
 
 private fun loudness(volume: Float) = ChannelMixingAudioProcessor().apply {
-    for (channels in 1..2) putChannelMixingMatrix(ChannelMixingMatrix.createForConstantGain(channels, channels).scaleBy(volume))
+    // Surround sound too, or one such clip stops the whole export.
+    for (channels in 1..8) putChannelMixingMatrix(
+        ChannelMixingMatrix(channels, channels, FloatArray(channels * channels) { if (it % (channels + 1) == 0) volume else 0f }),
+    )
 }
 
 /** The same 4×5 colour matrix the preview uses, in the 4×4 column order the video shader wants. */
@@ -76,6 +80,33 @@ private fun shader(m: FloatArray): RgbMatrix {
     return RgbMatrix { _, _ -> out }
 }
 
+/**
+ * Zoom and pan, as the preview shows them. A filled canvas moves the whole frame before it is
+ * cropped, so sliding brings in the cut-off parts instead of black.
+ */
+private fun framing(clip: Clip, width: Int, height: Int, fill: Boolean): MatrixTransformation = object : MatrixTransformation {
+    private var shape = width.toFloat() / height
+    private var first = -1L
+
+    override fun configure(inputWidth: Int, inputHeight: Int): Size {
+        shape = inputWidth.toFloat() / inputHeight
+        return Size(inputWidth, inputHeight)
+    }
+
+    override fun getMatrix(presentationTimeUs: Long): android.graphics.Matrix {
+        // Frame times are counted from the clip's first frame, before any speed change.
+        if (first < 0) first = presentationTimeUs
+        val pose = clip.at(clip.from + (presentationTimeUs - first) / 1000)
+        val canvas = width.toFloat() / height
+        val across = if (fill) minOf(1f, canvas / shape) else 1f
+        val down = if (fill) minOf(1f, shape / canvas) else 1f
+        return android.graphics.Matrix().apply {
+            postScale(pose.zoom, pose.zoom)
+            postTranslate(pose.panX * 2 * across, -pose.panY * 2 * down)
+        }
+    }
+}
+
 private fun compose(
     project: Project, width: Int, height: Int, fps: Int, bed: File?,
     old: Map<Long, Bitmap>, images: Map<String, Bitmap>,
@@ -85,27 +116,12 @@ private fun compose(
         val audio = mutableListOf<AudioProcessor>()
         if (clip.turns != 0 || clip.mirrored) video += ScaleAndRotateTransformation.Builder()
             .setScale(if (clip.mirrored) -1f else 1f, 1f).setRotationDegrees((360f - clip.turns * 90f) % 360f).build()
+        val framed = clip.keys.isNotEmpty() || clip.zoom != 1f || clip.panX != 0f || clip.panY != 0f
+        if (framed && project.fill) video += framing(clip, width, height, true)
         video += Presentation.createForWidthAndHeight(
             width, height, if (project.fill) Presentation.LAYOUT_SCALE_TO_FIT_WITH_CROP else Presentation.LAYOUT_SCALE_TO_FIT,
         )
-        if (clip.keys.isNotEmpty()) {
-            // Frame times are counted from the clip's first frame, before any speed change.
-            var first = -1L
-            video += MatrixTransformation { us ->
-                if (first < 0) first = us
-                val pose = clip.at(clip.from + (us - first) / 1000)
-                android.graphics.Matrix().apply {
-                    postScale(pose.zoom, pose.zoom)
-                    postTranslate(pose.panX * 2, -pose.panY * 2)
-                }
-            }
-        } else if (clip.zoom != 1f || clip.panX != 0f || clip.panY != 0f) {
-            val matrix = android.graphics.Matrix().apply {
-                postScale(clip.zoom, clip.zoom)
-                postTranslate(clip.panX * 2, -clip.panY * 2)
-            }
-            video += MatrixTransformation { matrix }
-        }
+        if (framed && !project.fill) video += framing(clip, width, height, false)
         if (clip.coloured) video += shader(clip.colours())
         if (clip.speed != 1f) {
             video += SpeedChangeEffect(clip.speed)

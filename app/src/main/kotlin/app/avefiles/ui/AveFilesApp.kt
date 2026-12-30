@@ -31,6 +31,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.runtime.key
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
@@ -106,7 +107,10 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
 
                     WatchStorage(model)
                     if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
-                    if (!model.lock.locked) model.videoEdit?.let { VideoEditorWindow(model, it) { model.videoEdit = null } }
+                    // Not gated on the lock here: the editor hides its own window and keeps the work.
+                    model.videoEdit?.let {
+                        key(it) { VideoEditorWindow(model, it) { model.videoExtra = emptyList(); model.videoEdit = null } }
+                    }
 
                     ScreenGuard()
                     LockGate(model)

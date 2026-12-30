@@ -35,9 +35,38 @@ internal fun readPhoto(context: Context, uri: Uri, most: Int = 1920): Bitmap? = 
         options.inSampleSize = 1
         while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > most) options.inSampleSize *= 2
         options.inJustDecodeBounds = false
-        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }
+        context.contentResolver.openInputStream(uri)?.use { BitmapFactory.decodeStream(it, null, options) }?.let { upright(context, uri, it) }
     }
 }.getOrNull()
+
+/** Android 8 does not turn a photo the way the camera noted, so it is done here. */
+private fun upright(context: Context, uri: Uri, photo: Bitmap): Bitmap {
+    val note = runCatching {
+        context.contentResolver.openInputStream(uri)?.use {
+            android.media.ExifInterface(it).getAttributeInt(android.media.ExifInterface.TAG_ORIENTATION, 1)
+        }
+    }.getOrNull() ?: 1
+    val turn = android.graphics.Matrix()
+    when (note) {
+        2 -> turn.setScale(-1f, 1f)
+        3 -> turn.setRotate(180f)
+        4 -> turn.setScale(1f, -1f)
+        5 -> { turn.setRotate(90f); turn.postScale(-1f, 1f) }
+        6 -> turn.setRotate(90f)
+        7 -> { turn.setRotate(270f); turn.postScale(-1f, 1f) }
+        8 -> turn.setRotate(270f)
+        else -> return photo
+    }
+    return Bitmap.createBitmap(photo, 0, 0, photo.width, photo.height, turn, true)
+}
+
+/** Covers a [width] by [height] frame without stretching; the sizes are rounded for the encoder. */
+private fun covering(picture: Bitmap, width: Int, height: Int): RectF {
+    val scale = maxOf(width.toFloat() / picture.width, height.toFloat() / picture.height)
+    val w = picture.width * scale
+    val h = picture.height * scale
+    return RectF((width - w) / 2, (height - h) / 2, (width + w) / 2, (height + h) / 2)
+}
 
 private fun block(side: Int) = (side / 16 * 16).coerceAtLeast(64)
 
@@ -122,7 +151,7 @@ internal fun photoClip(context: Context, photo: Bitmap, moving: Boolean, id: Lon
     val ok = encode(into, width, height, 30, frames, stop, {}) { canvas, i ->
         val zoom = if (moving) 1f + 0.18f * i / frames else 1f
         canvas.scale(zoom, zoom, width / 2f, height / 2f)
-        canvas.drawBitmap(photo, null, RectF(0f, 0f, width.toFloat(), height.toFloat()), paint)
+        canvas.drawBitmap(photo, null, covering(photo, width, height), paint)
     }
     if (!ok) {
         into.delete()
@@ -179,7 +208,7 @@ internal fun reverseClip(context: Context, clip: Clip, stop: () -> Boolean, prog
         val ok = encode(silent, width, height, 24, frames, stop, progress) { canvas, i ->
             val at = (clip.to - (i + 1) * 1000L / 24).coerceAtLeast(clip.from)
             last = reader.getFrameAtTime(at * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST) ?: last
-            canvas.drawBitmap(last, null, RectF(0f, 0f, width.toFloat(), height.toFloat()), paint)
+            canvas.drawBitmap(last, null, covering(last, width, height), paint)
         }
         if (!ok) return null
         val heard = exportAudio(File(clip.path), clip.from * 1000, clip.to * 1000, Fx(reverse = true), 1f, sound, stop = stop) {}
@@ -210,7 +239,8 @@ internal fun mixTracks(project: Project, into: File, stop: () -> Boolean): Boole
         head.put("RIFF".toByteArray()).putInt((36 + bytes).toInt()).put("WAVEfmt ".toByteArray()).putInt(16)
             .putShort(1).putShort(2).putInt(rate).putInt(rate * 4).putShort(4).putShort(16).put("data".toByteArray()).putInt(bytes.toInt())
         out.write(head.array())
-        for (track in project.tracks) {
+        // A file with no sound in it adds nothing; a missing file still fails, so that it is noticed.
+        for (track in project.tracks.filter { !File(it.path).isFile || hasSound(it.path) }) {
             val end = track.end(total)
             var placed = track.start
             while (placed < end && !stop()) {
