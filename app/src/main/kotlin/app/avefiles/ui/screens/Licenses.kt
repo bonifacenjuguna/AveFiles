@@ -37,6 +37,7 @@ private val credits = listOf(
     Credit(R.string.lic_g_documents, "Bouncy Castle", R.string.lic_bouncy, "Copyright (c) 2000-2023 The Legion of the Bouncy Castle Inc.", "MIT"),
     Credit(R.string.lic_g_documents, "commonmark-java", R.string.lic_markdown, "Copyright (c) 2015, Atlassian Pty Ltd", "BSD-2"),
     Credit(R.string.lic_g_documents, "autolink-java", R.string.lic_autolink, "Copyright (c) 2015 Robin Stocker", "MIT"),
+    Credit(R.string.lic_g_fonts, "Inter Display", R.string.lyrics, "Copyright (c) 2016 The Inter Project Authors", "OFL-1.1"),
     Credit(R.string.lic_g_fonts, "Liberation fonts", R.string.lic_liberation, "Digitized data copyright (c) 2010 Google Corporation with Reserved Font Names Arimo, Tinos and Cousine. Copyright (c) 2012 Red Hat, Inc. with Reserved Font Name Liberation.", "OFL-1.1"),
     Credit(R.string.lic_g_fonts, "Adobe CMaps, glyph list and font metrics", R.string.lic_adobe, "Copyright Adobe Systems Incorporated", "BSD-3"),
     Credit(R.string.lic_g_fonts, "Unicode data", R.string.lic_unicode, "Copyright (c) Unicode, Inc.", "Unicode"),

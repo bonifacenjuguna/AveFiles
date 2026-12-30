@@ -1,4 +1,4 @@
-Read docs/HANDOFF.md first. Current version: 1.77.3-alpha (lyrics in the music player; not yet built or tested).
+Read docs/HANDOFF.md first. Current version: 1.77.4-alpha (lyrics type and fading, studio circles; not yet built or tested).
 First: build it (projectChecks, core tests, lint, APK) and fix anything the compiler reports. VideoEditor.kt, VideoTimeline.kt and VideoTools.kt have never been compiled. Then run the 1.75.25-alpha, 1.75.24-alpha, 1.75.23-alpha, 1.76.6-alpha, 1.76.5-alpha, 1.76.4-alpha, 1.76.3-alpha, 1.76.2-alpha, 1.76.1-alpha and 1.76.0-alpha checklists in docs/QUALITY.md on the phone.
 Settings is a page of its own, opened from the drawer. It is one short page that goes deep (docs/HANDOFF.md). Add new settings to a group; do not move items from other places unless the owner asks.
 Video editor, open design choices (ask the owner before changing):
@@ -14,4 +14,4 @@ Older open items: password ZIP from the three-dots menu, delete-rule confirmatio
 
 Translation rule: new visible text goes in values/strings.xml and every full translation; run python3 tools/check_translations.py.
 
-Next: build, run the 1.77.3-alpha, 1.77.2-alpha, 1.77.1-alpha and 1.77.0-alpha checklists in docs/QUALITY.md, fix what it finds.
+Next: build, run the 1.77.4-alpha, 1.77.3-alpha, 1.77.2-alpha, 1.77.1-alpha and 1.77.0-alpha checklists in docs/QUALITY.md, fix what it finds.

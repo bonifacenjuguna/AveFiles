@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.77.4-alpha
+
+- [ ] Lyrics: top and bottom lines fade fully, long lines, both scroll directions, reduced motion, smallest and largest size
+- [ ] Lyrics in Hindi, Bengali and Chinese show correctly
+- [ ] Photo and audio studio circles: each opens its action; large text, every language
+- [ ] Licences list shows Inter Display
+
 ## Phone checklist for 1.77.3-alpha
 
 - [ ] Scroll and swipe the lyrics window to both ends: no shaking; small screen and large text
