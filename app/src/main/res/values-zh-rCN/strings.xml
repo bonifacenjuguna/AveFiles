@@ -1580,4 +1580,21 @@
     <string name="backup_about">备份是 Download 中的 .avf 文件，仅保留最新的一个。</string>
     <string name="backup_holds">包含你的选项，不包含你的文件。</string>
     <string name="backup_from">已从 %1$s 恢复</string>
+    <string name="lyrics">歌词</string>
+    <string name="lyrics_add">从文件添加歌词</string>
+    <string name="lyrics_show">显示歌词</string>
+    <string name="lyrics_hide">隐藏歌词</string>
+    <string name="lyrics_hold">暂停歌词</string>
+    <string name="lyrics_follow">继续歌词</string>
+    <string name="lyrics_earlier">提前 0.5 秒显示</string>
+    <string name="lyrics_later">延后 0.5 秒显示</string>
+    <string name="lyrics_sync">点按同步</string>
+    <string name="lyrics_save">保存到歌曲旁</string>
+    <string name="lyrics_saved">歌词已保存</string>
+    <string name="lyrics_not_saved">未保存。可能已有歌词文件。</string>
+    <string name="lyrics_delete">删除歌词</string>
+    <string name="lyrics_bad">该文件中没有歌词</string>
+    <string name="lyrics_tap">点按</string>
+    <string name="lyrics_tap_hint">这一行开始时点按</string>
+    <string name="lyrics_down">歌词向下移动</string>
 </resources>

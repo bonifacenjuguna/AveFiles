@@ -1651,4 +1651,21 @@
     <string name="backup_about">Копии — это файлы .avf в папке Download. Хранится только самая новая.</string>
     <string name="backup_holds">Содержит настройки, но не ваши файлы.</string>
     <string name="backup_from">Восстановлено из %1$s</string>
+    <string name="lyrics">Текст песни</string>
+    <string name="lyrics_add">Добавить текст из файла</string>
+    <string name="lyrics_show">Показать текст</string>
+    <string name="lyrics_hide">Скрыть текст</string>
+    <string name="lyrics_hold">Приостановить текст</string>
+    <string name="lyrics_follow">Продолжить текст</string>
+    <string name="lyrics_earlier">Показывать на 0,5 с раньше</string>
+    <string name="lyrics_later">Показывать на 0,5 с позже</string>
+    <string name="lyrics_sync">Синхронизировать касаниями</string>
+    <string name="lyrics_save">Сохранить рядом с песней</string>
+    <string name="lyrics_saved">Текст сохранён</string>
+    <string name="lyrics_not_saved">Не сохранено. Возможно, файл текста уже есть.</string>
+    <string name="lyrics_delete">Удалить текст</string>
+    <string name="lyrics_bad">В этом файле нет текста песни</string>
+    <string name="lyrics_tap">Коснуться</string>
+    <string name="lyrics_tap_hint">Коснитесь, когда начнётся эта строка</string>
+    <string name="lyrics_down">Текст движется вниз</string>
 </resources>

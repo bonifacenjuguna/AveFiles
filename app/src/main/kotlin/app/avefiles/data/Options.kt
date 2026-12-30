@@ -70,6 +70,8 @@ object Options {
     var videoResume by kept("video_resume", true)
     var jumpSeconds by kept("jump_seconds", 10, listOf(5, 10, 15, 30))
     var holdSpeed by kept("hold_speed", 2f, listOf(1.5f, 2f, 3f))
+    var lyricsShow by kept("lyrics_show", true)
+    var lyricsDown by kept("lyrics_down", false)
     var videoSwipes by kept("video_swipes", true)
     var blockScreenshots by kept("block_screenshots", false)
     /** 0 small, 1 normal, 2 large. */

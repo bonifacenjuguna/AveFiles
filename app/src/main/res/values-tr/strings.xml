@@ -1600,4 +1600,21 @@
     <string name="backup_about">Yedekler, Download içindeki .avf dosyalarıdır. Yalnızca en yenisi saklanır.</string>
     <string name="backup_holds">Seçimlerinizi içerir, dosyalarınızı değil.</string>
     <string name="backup_from">%1$s dosyasından geri yüklendi</string>
+    <string name="lyrics">Şarkı sözleri</string>
+    <string name="lyrics_add">Dosyadan söz ekle</string>
+    <string name="lyrics_show">Sözleri göster</string>
+    <string name="lyrics_hide">Sözleri gizle</string>
+    <string name="lyrics_hold">Sözleri duraklat</string>
+    <string name="lyrics_follow">Sözleri sürdür</string>
+    <string name="lyrics_earlier">0,5 sn erken göster</string>
+    <string name="lyrics_later">0,5 sn geç göster</string>
+    <string name="lyrics_sync">Dokunarak eşitle</string>
+    <string name="lyrics_save">Şarkının yanına kaydet</string>
+    <string name="lyrics_saved">Sözler kaydedildi</string>
+    <string name="lyrics_not_saved">Kaydedilmedi. Bir söz dosyası zaten olabilir.</string>
+    <string name="lyrics_delete">Sözleri sil</string>
+    <string name="lyrics_bad">O dosyada söz bulunamadı</string>
+    <string name="lyrics_tap">Dokun</string>
+    <string name="lyrics_tap_hint">Bu satır başlayınca dokunun</string>
+    <string name="lyrics_down">Sözler aşağı doğru aksın</string>
 </resources>

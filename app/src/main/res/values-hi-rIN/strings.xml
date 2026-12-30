@@ -1611,4 +1611,21 @@
     <string name="backup_about">बैकअप Download में .avf फ़ाइलें होती हैं। सिर्फ़ सबसे नया रखा जाता है।</string>
     <string name="backup_holds">इसमें आपकी पसंद रहती है, फ़ाइलें नहीं।</string>
     <string name="backup_from">%1$s से बहाल किया गया</string>
+    <string name="lyrics">गीत के बोल</string>
+    <string name="lyrics_add">फ़ाइल से बोल जोड़ें</string>
+    <string name="lyrics_show">बोल दिखाएँ</string>
+    <string name="lyrics_hide">बोल छिपाएँ</string>
+    <string name="lyrics_hold">बोल रोकें</string>
+    <string name="lyrics_follow">बोल फिर चलाएँ</string>
+    <string name="lyrics_earlier">0.5 से. पहले दिखाएँ</string>
+    <string name="lyrics_later">0.5 से. बाद में दिखाएँ</string>
+    <string name="lyrics_sync">टैप करके मिलाएँ</string>
+    <string name="lyrics_save">गाने के साथ सहेजें</string>
+    <string name="lyrics_saved">बोल सहेजे गए</string>
+    <string name="lyrics_not_saved">सहेजा नहीं गया। शायद बोल की फ़ाइल पहले से है।</string>
+    <string name="lyrics_delete">बोल हटाएँ</string>
+    <string name="lyrics_bad">उस फ़ाइल में बोल नहीं मिले</string>
+    <string name="lyrics_tap">टैप करें</string>
+    <string name="lyrics_tap_hint">यह पंक्ति शुरू होने पर टैप करें</string>
+    <string name="lyrics_down">बोल नीचे की ओर चलें</string>
 </resources>

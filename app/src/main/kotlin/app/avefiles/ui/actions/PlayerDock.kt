@@ -208,6 +208,9 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
     val context = LocalContext.current
     val path = player.current?.path ?: return
     var menu by remember { mutableStateOf(false) }
+    val lyrics = rememberLyrics(path)
+    var words by remember { mutableStateOf(false) }
+    LyricsPanel(lyrics, player, words) { words = false }
     var scrub by remember { mutableStateOf<Float?>(null) }
     var at by ticking(player)
     var list by remember { mutableStateOf(false) }
@@ -243,6 +246,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             // Only what is wanted while listening; file chores stay in the song lists.
                             item(R.string.add_to_playlist, Glyphs.Plus) { page(AudioPage.AddTo(listOf(path))) }
                             item(R.string.playlists, Glyphs.Playlist) { page(AudioPage.Playlists) }
+                            item(R.string.lyrics, Glyphs.Playlist) { words = true }
                             item(R.string.equalizer, Glyphs.Sliders) { model.audioPage = AudioPage.Equalizer }
                             HorizontalDivider()
                             item(R.string.share, Glyphs.Share) { shareFiles(context, listOf(path)) }
@@ -316,6 +320,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                             Cover(player, Modifier.squareFit(1f).clip(RoundedCornerShape(28.dp)), art)
                         }
                     }
+                    LyricsOverlay(lyrics, player, Modifier.matchParentSize())
                     LevelPill(bar, level, loud.most, false, Modifier.align(Alignment.Center))
                     if (hint != 0) Text(
                         app.avefiles.Words.of(app.avefiles.R.string.z_unit_seconds, if (hint > 0) "+$hint" else "$hint"),

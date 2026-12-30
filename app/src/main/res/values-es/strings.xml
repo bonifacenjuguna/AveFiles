@@ -1631,4 +1631,21 @@
     <string name="backup_about">Las copias son archivos .avf en Download. Solo se conserva la más reciente.</string>
     <string name="backup_holds">Guarda tus opciones, no tus archivos.</string>
     <string name="backup_from">Restaurado desde %1$s</string>
+    <string name="lyrics">Letra</string>
+    <string name="lyrics_add">Añadir letra desde un archivo</string>
+    <string name="lyrics_show">Mostrar letra</string>
+    <string name="lyrics_hide">Ocultar letra</string>
+    <string name="lyrics_hold">Pausar letra</string>
+    <string name="lyrics_follow">Reanudar letra</string>
+    <string name="lyrics_earlier">Mostrar 0,5 s antes</string>
+    <string name="lyrics_later">Mostrar 0,5 s después</string>
+    <string name="lyrics_sync">Sincronizar tocando</string>
+    <string name="lyrics_save">Guardar junto a la canción</string>
+    <string name="lyrics_saved">Letra guardada</string>
+    <string name="lyrics_not_saved">No se guardó. Puede que ya exista un archivo de letra.</string>
+    <string name="lyrics_delete">Eliminar letra</string>
+    <string name="lyrics_bad">No se encontró letra en ese archivo</string>
+    <string name="lyrics_tap">Tocar</string>
+    <string name="lyrics_tap_hint">Toca cuando empiece este verso</string>
+    <string name="lyrics_down">La letra se mueve hacia abajo</string>
 </resources>

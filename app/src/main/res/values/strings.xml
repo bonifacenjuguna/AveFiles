@@ -1601,4 +1601,21 @@
     <string name="backup_about">Backups are .avf files in Download. Only the newest is kept.</string>
     <string name="backup_holds">Holds your choices, not your files.</string>
     <string name="backup_from">Restored from %1$s</string>
+    <string name="lyrics">Lyrics</string>
+    <string name="lyrics_add">Add lyrics from a file</string>
+    <string name="lyrics_show">Show lyrics</string>
+    <string name="lyrics_hide">Hide lyrics</string>
+    <string name="lyrics_hold">Pause lyrics</string>
+    <string name="lyrics_follow">Resume lyrics</string>
+    <string name="lyrics_earlier">Show 0.5 s earlier</string>
+    <string name="lyrics_later">Show 0.5 s later</string>
+    <string name="lyrics_sync">Tap to sync</string>
+    <string name="lyrics_save">Save beside the song</string>
+    <string name="lyrics_saved">Saved</string>
+    <string name="lyrics_not_saved">Not saved. A lyrics file may already be there.</string>
+    <string name="lyrics_delete">Delete lyrics</string>
+    <string name="lyrics_bad">No lyrics found in that file</string>
+    <string name="lyrics_tap">Tap</string>
+    <string name="lyrics_tap_hint">Tap when this line starts</string>
+    <string name="lyrics_down">Lyrics move downward</string>
 </resources>

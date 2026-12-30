@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.0-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Added
+- Lyrics in the music player: LRC, SRT, VTT, TTML and text files, tap to sync, and settings.
+
 ## [1.75.25-alpha] - 2026-12-30
 
 Better saved quality.

@@ -83,7 +83,7 @@ private val index = listOf(
     R.string.set_row to Group.LISTS, R.string.set_grid to Group.LISTS, R.string.opt_previews to Group.LISTS,
     R.string.opt_dates to Group.LISTS, R.string.opt_endings to Group.LISTS, R.string.show_hidden to Group.LISTS,
     R.string.opt_resume to Group.PLAYBACK, R.string.opt_jump to Group.PLAYBACK, R.string.opt_hold to Group.PLAYBACK,
-    R.string.opt_swipes to Group.PLAYBACK, R.string.set_controls to Group.PLAYBACK, R.string.set_history to Group.PLAYBACK,
+    R.string.opt_swipes to Group.PLAYBACK, R.string.set_controls to Group.PLAYBACK, R.string.set_history to Group.PLAYBACK, R.string.lyrics_show to Group.PLAYBACK, R.string.lyrics_down to Group.PLAYBACK,
     R.string.opt_start to Group.START, R.string.opt_reopen to Group.START, R.string.opt_back_twice to Group.START,
     R.string.trash_use to Group.SAFETY, R.string.set_hold to Group.SAFETY, R.string.opt_screens to Group.SAFETY,
     R.string.opt_thumbs to Group.STORAGE, R.string.set_limit to Group.STORAGE,
@@ -367,6 +367,9 @@ private fun Playback() {
         Options.controlsMillis,
     ) { Options.controlsMillis = it }
     Toggle(R.string.opt_swipes, Options.videoSwipes, R.string.opt_swipes_body) { Options.videoSwipes = it }
+    Heading(R.string.lyrics)
+    Toggle(R.string.lyrics_show, Options.lyricsShow) { Options.lyricsShow = it }
+    Toggle(R.string.lyrics_down, Options.lyricsDown) { Options.lyricsDown = it }
     Heading(R.string.set_both)
     Choice(
         R.string.opt_jump,

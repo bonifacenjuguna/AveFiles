@@ -1600,4 +1600,21 @@
     <string name="backup_about">ব্যাকআপ হলো Download-এ রাখা .avf ফাইল। শুধু সবচেয়ে নতুনটি রাখা হয়।</string>
     <string name="backup_holds">এতে আপনার পছন্দ থাকে, ফাইল নয়।</string>
     <string name="backup_from">%1$s থেকে পুনরুদ্ধার করা হয়েছে</string>
+    <string name="lyrics">গানের কথা</string>
+    <string name="lyrics_add">ফাইল থেকে কথা যোগ করুন</string>
+    <string name="lyrics_show">কথা দেখান</string>
+    <string name="lyrics_hide">কথা লুকান</string>
+    <string name="lyrics_hold">কথা থামান</string>
+    <string name="lyrics_follow">কথা আবার চালান</string>
+    <string name="lyrics_earlier">0.5 সে. আগে দেখান</string>
+    <string name="lyrics_later">0.5 সে. পরে দেখান</string>
+    <string name="lyrics_sync">ট্যাপ করে মেলান</string>
+    <string name="lyrics_save">গানের পাশে সংরক্ষণ করুন</string>
+    <string name="lyrics_saved">কথা সংরক্ষিত হয়েছে</string>
+    <string name="lyrics_not_saved">সংরক্ষণ হয়নি। হয়তো কথার ফাইল আগে থেকেই আছে।</string>
+    <string name="lyrics_delete">কথা মুছুন</string>
+    <string name="lyrics_bad">ওই ফাইলে কোনো কথা পাওয়া যায়নি</string>
+    <string name="lyrics_tap">ট্যাপ করুন</string>
+    <string name="lyrics_tap_hint">এই লাইন শুরু হলে ট্যাপ করুন</string>
+    <string name="lyrics_down">কথা নিচের দিকে চলবে</string>
 </resources>

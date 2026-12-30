@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.77.0-alpha
+
+- [ ] Add LRC, SRT, VTT, TTML and text files; a wrong file shows a message
+- [ ] Overlay follows seeking; gestures on the cover still work
+- [ ] Pause, earlier, later, tap to sync, save, delete; kept after restart
+- [ ] Both settings, every language
+
 ## Phone checklist for 1.75.25-alpha
 
 - [ ] Replace, Restore, Discard, Keep editing, Close pop-ups show icons

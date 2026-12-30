@@ -1597,4 +1597,21 @@
     <string name="backup_about">Cadangan berupa file .avf di Download. Hanya yang terbaru disimpan.</string>
     <string name="backup_holds">Berisi pilihan Anda, bukan file Anda.</string>
     <string name="backup_from">Dipulihkan dari %1$s</string>
+    <string name="lyrics">Lirik</string>
+    <string name="lyrics_add">Tambah lirik dari file</string>
+    <string name="lyrics_show">Tampilkan lirik</string>
+    <string name="lyrics_hide">Sembunyikan lirik</string>
+    <string name="lyrics_hold">Jeda lirik</string>
+    <string name="lyrics_follow">Lanjutkan lirik</string>
+    <string name="lyrics_earlier">Tampilkan 0,5 dtk lebih awal</string>
+    <string name="lyrics_later">Tampilkan 0,5 dtk lebih lambat</string>
+    <string name="lyrics_sync">Sinkronkan dengan ketukan</string>
+    <string name="lyrics_save">Simpan di samping lagu</string>
+    <string name="lyrics_saved">Lirik tersimpan</string>
+    <string name="lyrics_not_saved">Tidak tersimpan. File lirik mungkin sudah ada.</string>
+    <string name="lyrics_delete">Hapus lirik</string>
+    <string name="lyrics_bad">Tidak ada lirik di file itu</string>
+    <string name="lyrics_tap">Ketuk</string>
+    <string name="lyrics_tap_hint">Ketuk saat baris ini dimulai</string>
+    <string name="lyrics_down">Lirik bergerak ke bawah</string>
 </resources>
