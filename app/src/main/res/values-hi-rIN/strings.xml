@@ -1629,4 +1629,12 @@
     <string name="lyrics_tap_hint">यह पंक्ति शुरू होने पर टैप करें</string>
     <string name="lyrics_down">बोल नीचे की ओर चलें</string>
     <string name="lyrics_timing">समय</string>
+    <string name="lyrics_speed">गति</string>
+    <string name="lyrics_size">अक्षर का आकार</string>
+    <string name="lyrics_this_now">यह पंक्ति अभी</string>
+    <string name="lyrics_next_now">अगली पंक्ति अभी</string>
+    <string name="lyrics_reset">समय रीसेट करें</string>
+    <string name="lyrics_undo">पिछला टैप वापस लें</string>
+    <string name="lyrics_remove_file">सहेजी फ़ाइल हटाएँ</string>
+    <string name="lyrics_update_file">सहेजी फ़ाइल अपडेट करें</string>
 </resources>

@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.77.2-alpha
+
+- [ ] Timing, speed, line buttons and reset, timed and plain lyrics; kept after restart
+- [ ] Size slider; tap, undo, leave early (nothing lost)
+- [ ] Save, change timing, update, remove; a file made by someone else is never replaced
+
 ## Phone checklist for 1.77.1-alpha
 
 - [ ] Long lines wrap; scrolling is smooth both directions; reduced motion

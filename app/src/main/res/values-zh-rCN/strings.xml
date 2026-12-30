@@ -1598,4 +1598,12 @@
     <string name="lyrics_tap_hint">这一行开始时点按</string>
     <string name="lyrics_down">歌词向下移动</string>
     <string name="lyrics_timing">时间微调</string>
+    <string name="lyrics_speed">速度</string>
+    <string name="lyrics_size">文字大小</string>
+    <string name="lyrics_this_now">本行就是现在</string>
+    <string name="lyrics_next_now">下一行就是现在</string>
+    <string name="lyrics_reset">重置时间</string>
+    <string name="lyrics_undo">撤销上次点按</string>
+    <string name="lyrics_remove_file">移除已保存的文件</string>
+    <string name="lyrics_update_file">更新已保存的文件</string>
 </resources>

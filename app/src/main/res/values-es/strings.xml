@@ -1649,4 +1649,12 @@
     <string name="lyrics_tap_hint">Toca cuando empiece este verso</string>
     <string name="lyrics_down">La letra se mueve hacia abajo</string>
     <string name="lyrics_timing">Sincronía</string>
+    <string name="lyrics_speed">Velocidad</string>
+    <string name="lyrics_size">Tamaño del texto</string>
+    <string name="lyrics_this_now">Este verso es ahora</string>
+    <string name="lyrics_next_now">El siguiente es ahora</string>
+    <string name="lyrics_reset">Restablecer tiempos</string>
+    <string name="lyrics_undo">Deshacer último toque</string>
+    <string name="lyrics_remove_file">Quitar el archivo guardado</string>
+    <string name="lyrics_update_file">Actualizar el archivo guardado</string>
 </resources>

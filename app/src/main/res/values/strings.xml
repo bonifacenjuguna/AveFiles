@@ -1619,4 +1619,12 @@
     <string name="lyrics_tap_hint">Tap when this line starts</string>
     <string name="lyrics_down">Lyrics move downward</string>
     <string name="lyrics_timing">Timing</string>
+    <string name="lyrics_speed">Speed</string>
+    <string name="lyrics_size">Text size</string>
+    <string name="lyrics_this_now">This line is now</string>
+    <string name="lyrics_next_now">Next line is now</string>
+    <string name="lyrics_reset">Reset timing</string>
+    <string name="lyrics_undo">Undo last tap</string>
+    <string name="lyrics_remove_file">Remove the saved file</string>
+    <string name="lyrics_update_file">Update the saved file</string>
 </resources>

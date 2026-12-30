@@ -71,6 +71,7 @@ object Options {
     var jumpSeconds by kept("jump_seconds", 10, listOf(5, 10, 15, 30))
     var holdSpeed by kept("hold_speed", 2f, listOf(1.5f, 2f, 3f))
     var lyricsShow by kept("lyrics_show", true)
+    var lyricsSize by kept("lyrics_size", 27f)
     var lyricsDown by kept("lyrics_down", false)
     var videoSwipes by kept("video_swipes", true)
     var blockScreenshots by kept("block_screenshots", false)

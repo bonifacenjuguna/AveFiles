@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.77.2-alpha] - 2026-12-30
+
+Not yet built or tested.
+
+### Added
+- Lyrics timing, speed, line matching, text size and undo while tapping.
+
+### Changed
+- Lyrics has its first icon again. A saved lyrics file can be updated or removed.
+
 ## [1.77.1-alpha] - 2026-12-30
 
 Not yet built or tested.

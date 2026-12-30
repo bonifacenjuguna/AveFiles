@@ -1618,4 +1618,12 @@
     <string name="lyrics_tap_hint">Bu satır başlayınca dokunun</string>
     <string name="lyrics_down">Sözler aşağı doğru aksın</string>
     <string name="lyrics_timing">Zamanlama</string>
+    <string name="lyrics_speed">Hız</string>
+    <string name="lyrics_size">Metin boyutu</string>
+    <string name="lyrics_this_now">Bu satır şimdi</string>
+    <string name="lyrics_next_now">Sonraki satır şimdi</string>
+    <string name="lyrics_reset">Zamanlamayı sıfırla</string>
+    <string name="lyrics_undo">Son dokunuşu geri al</string>
+    <string name="lyrics_remove_file">Kaydedilen dosyayı kaldır</string>
+    <string name="lyrics_update_file">Kaydedilen dosyayı güncelle</string>
 </resources>

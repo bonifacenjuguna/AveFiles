@@ -1669,4 +1669,12 @@
     <string name="lyrics_tap_hint">Коснитесь, когда начнётся эта строка</string>
     <string name="lyrics_down">Текст движется вниз</string>
     <string name="lyrics_timing">Тайминг</string>
+    <string name="lyrics_speed">Скорость</string>
+    <string name="lyrics_size">Размер текста</string>
+    <string name="lyrics_this_now">Эта строка сейчас</string>
+    <string name="lyrics_next_now">Следующая сейчас</string>
+    <string name="lyrics_reset">Сбросить тайминг</string>
+    <string name="lyrics_undo">Отменить касание</string>
+    <string name="lyrics_remove_file">Убрать сохранённый файл</string>
+    <string name="lyrics_update_file">Обновить сохранённый файл</string>
 </resources>

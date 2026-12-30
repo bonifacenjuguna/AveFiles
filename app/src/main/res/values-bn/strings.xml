@@ -1618,4 +1618,12 @@
     <string name="lyrics_tap_hint">এই লাইন শুরু হলে ট্যাপ করুন</string>
     <string name="lyrics_down">কথা নিচের দিকে চলবে</string>
     <string name="lyrics_timing">সময়</string>
+    <string name="lyrics_speed">গতি</string>
+    <string name="lyrics_size">লেখার আকার</string>
+    <string name="lyrics_this_now">এই লাইন এখন</string>
+    <string name="lyrics_next_now">পরের লাইন এখন</string>
+    <string name="lyrics_reset">সময় রিসেট করুন</string>
+    <string name="lyrics_undo">শেষ ট্যাপ বাতিল</string>
+    <string name="lyrics_remove_file">সংরক্ষিত ফাইল সরান</string>
+    <string name="lyrics_update_file">সংরক্ষিত ফাইল হালনাগাদ করুন</string>
 </resources>

@@ -48,8 +48,21 @@ class SongLyrics(private val own: File, private val song: File) {
     var held by mutableStateOf<Int?>(null)
     /** The next line to stamp while syncing by tapping, or -1. */
     var syncing by mutableIntStateOf(-1)
+    var delay by mutableIntStateOf(0)
+        private set
+    var speed by mutableFloatStateOf(1f)
+        private set
+    private var before = emptyList<LyricLine>()
 
     private val beside get() = File(song.parentFile, song.nameWithoutExtension + ".lrc")
+    private val timing get() = File(own.path + ".sync")
+
+    init {
+        runCatching {
+            val (d, s) = timing.readText().split(' ')
+            delay = d.toInt(); speed = s.toFloat()
+        }
+    }
 
     private fun read(): List<LyricLine> = runCatching {
         val file = if (own.isFile) own else beside
@@ -61,21 +74,69 @@ class SongLyrics(private val own: File, private val song: File) {
         runCatching { own.parentFile?.mkdirs(); own.writeText(Lyrics.write(new)) }
     }
 
-    /** An empty file of our own also hides a lyrics file lying beside the song. */
-    fun delete() { keep(emptyList()); held = null; syncing = -1 }
+    fun time(newDelay: Int, newSpeed: Float) {
+        delay = newDelay
+        speed = (Math.round(newSpeed * 100) / 100f).coerceIn(0.5f, 2f)
+        runCatching { own.parentFile?.mkdirs(); timing.writeText("$delay $speed") }
+    }
 
-    fun shift(ms: Int) = keep(lines.map { if (it.at < 0) it else it.copy(at = (it.at + ms).coerceAtLeast(0)) })
+    /** The lines as they play. Words without timing are spread over the song. */
+    fun shown(length: Int): List<LyricLine> {
+        val timed = Lyrics.timed(lines)
+        return lines.mapIndexed { i, line ->
+            val at = if (timed) line.at else (i.toLong() * length / lines.size).toInt()
+            line.copy(at = (at / speed + delay).toInt().coerceAtLeast(0))
+        }
+    }
+
+    private fun export(length: Int) = Lyrics.write(if (Lyrics.timed(lines) || delay != 0 || speed != 1f) shown(length) else lines)
+
+    fun replace(new: List<LyricLine>) { keep(new); time(0, 1f); held = null; syncing = -1 }
+
+    /** An empty file of our own also hides a lyrics file lying beside the song. */
+    fun delete() = replace(emptyList())
+
+    fun startSync() { before = lines; held = null; syncing = 0 }
+
+    /** Leaving early keeps what was there: half-timed words would lose lines. */
+    fun cancelSync() { lines = before; syncing = -1 }
 
     fun tap(position: Int) {
         val i = syncing
         if (i !in lines.indices) return
         val new = lines.mapIndexed { n, line -> if (n == i) line.copy(at = position) else line }
-        syncing = if (i == new.lastIndex) -1 else i + 1
-        if (syncing < 0) keep(new) else lines = new
+        if (i == new.lastIndex) replace(new) else { lines = new; syncing = i + 1 }
     }
 
-    /** Never writes over a file that is already there. */
-    fun saveBeside(): Boolean = runCatching { !beside.exists() && run { beside.writeText(Lyrics.write(lines)); true } }.getOrDefault(false)
+    /** Where to play from after taking back the last tap. */
+    fun undoTap(): Int {
+        if (syncing <= 0) return 0
+        syncing -= 1
+        return (lines[syncing].at - 3000).coerceAtLeast(0)
+    }
+
+    /** 0: not saved, 1: saved and current, 2: saved but changed since. */
+    fun saved(length: Int): Int = runCatching {
+        if (!beside.isFile) return 0
+        val there = beside.readText()
+        val mark = File(own.path + ".saved")
+        if (there == export(length)) 1 else if (mark.isFile && mark.readText() == there) 2 else 0
+    }.getOrDefault(0)
+
+    /** Never writes over a file that someone else made. */
+    fun save(length: Int): Boolean = runCatching {
+        if (beside.exists() && saved(length) == 0) false else {
+            val text = export(length)
+            beside.writeText(text)
+            own.parentFile?.mkdirs(); File(own.path + ".saved").writeText(text)
+            true
+        }
+    }.getOrDefault(false)
+
+    fun unsave(): Boolean {
+        if (!own.isFile) keep(lines)
+        return beside.delete()
+    }
 
     companion object { const val LIMIT = 512 * 1024 }
 }
@@ -95,9 +156,8 @@ fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
     val lines = lyrics.lines
     if (lines.isEmpty() || !Options.lyricsShow || lyrics.syncing >= 0) return
     val now by produceState(player.position, player) { while (true) { value = player.position; delay(100) } }
-    val timed = Lyrics.timed(lines)
-    val live = if (timed) lines.indexOfLast { it.at <= now }
-    else (now.toLong() * lines.size / player.duration.coerceAtLeast(1)).toInt().coerceAtMost(lines.lastIndex)
+    val shown = lyrics.shown(player.duration)
+    val live = shown.indexOfLast { it.at <= now }
     val down = Options.lyricsDown
     val still = LocalReducedMotion.current
     val colors = MaterialTheme.colorScheme
@@ -123,8 +183,8 @@ fun LyricsOverlay(lyrics: SongLyrics, player: Player, modifier: Modifier) {
                     line.text.ifEmpty { "\u2022  \u2022  \u2022" },
                     Modifier.fillMaxWidth().graphicsLayer { alpha = shade; scaleX = size; scaleY = size },
                     color = colors.onBackground,
-                    fontSize = 27.sp,
-                    lineHeight = 33.sp,
+                    fontSize = Options.lyricsSize.sp,
+                    lineHeight = (Options.lyricsSize * 1.25f).sp,
                     fontWeight = FontWeight.ExtraBold,
                     textAlign = TextAlign.Center,
                 )
@@ -152,15 +212,22 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
             }
         }.getOrDefault(emptyList())
         if (found.isEmpty()) note = R.string.lyrics_bad
-        else { lyrics.keep(found); lyrics.held = null; lyrics.syncing = -1; Options.lyricsShow = true; close() }
+        else { lyrics.replace(found); Options.lyricsShow = true; close() }
     }
 
     if (lyrics.syncing >= 0) {
-        ModalBottomSheet({ lyrics.syncing = -1; lyrics.keep(lyrics.lines) }) {
-            Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+        ModalBottomSheet({ lyrics.cancelSync() }, sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)) {
+            val i = lyrics.syncing
+            Column(Modifier.fillMaxWidth().padding(24.dp), horizontalAlignment = Alignment.CenterHorizontally, verticalArrangement = Arrangement.spacedBy(16.dp)) {
+                Text("${i + 1} / ${lyrics.lines.size}", style = MaterialTheme.typography.labelLarge)
                 Text(stringResource(R.string.lyrics_tap_hint))
-                Text(lyrics.lines.getOrNull(lyrics.syncing)?.text.orEmpty(), Modifier.padding(24.dp), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
-                Button({ lyrics.tap(player.position) }, Modifier.fillMaxWidth().height(72.dp)) { Text(stringResource(R.string.lyrics_tap)) }
+                Text(lyrics.lines.getOrNull(i)?.text.orEmpty(), style = MaterialTheme.typography.headlineSmall, textAlign = TextAlign.Center)
+                Text(lyrics.lines.getOrNull(i + 1)?.text.orEmpty(), color = MaterialTheme.colorScheme.onSurfaceVariant, textAlign = TextAlign.Center)
+                Button({ lyrics.tap(player.position) }, Modifier.fillMaxWidth().height(72.dp)) {
+                    Icon(Glyphs.Tap, null)
+                    Text(stringResource(R.string.lyrics_tap), Modifier.padding(start = 12.dp))
+                }
+                TextButton({ player.seek(lyrics.undoTap()) }, enabled = i > 0) { Text(stringResource(R.string.lyrics_undo)) }
             }
         }
     } else if (open) {
@@ -175,7 +242,6 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
                 Text(stringResource(R.string.lyrics), Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.headlineSmall)
                 Text(player.title, Modifier.padding(start = 24.dp, end = 24.dp, bottom = 16.dp), style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 1, overflow = TextOverflow.Ellipsis)
                 note?.let { Text(stringResource(it), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.primary) }
-                val timed = Lyrics.timed(lyrics.lines)
                 if (lyrics.lines.isNotEmpty()) {
                     Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(12.dp)) {
                         @Composable
@@ -187,25 +253,48 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
                                 }
                             }
                         big(if (Options.lyricsShow) R.string.lyrics_hide else R.string.lyrics_show, if (Options.lyricsShow) Glyphs.EyeOff else Glyphs.Eye) { Options.lyricsShow = !Options.lyricsShow; close() }
-                        if (timed) big(if (lyrics.held == null) R.string.lyrics_hold else R.string.lyrics_follow, if (lyrics.held == null) Glyphs.Pause else Glyphs.Play) {
-                            lyrics.held = if (lyrics.held == null) lyrics.lines.indexOfLast { it.at <= player.position } else null
+                        big(if (lyrics.held == null) R.string.lyrics_hold else R.string.lyrics_follow, if (lyrics.held == null) Glyphs.Pause else Glyphs.Play) {
+                            lyrics.held = if (lyrics.held == null) lyrics.shown(player.duration).indexOfLast { it.at <= player.position } else null
                             close()
                         }
                     }
-                    if (timed) Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 12.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                        Text(stringResource(R.string.lyrics_timing), Modifier.weight(1f))
-                        val half = Words.of(R.string.z_unit_seconds, shortNumber(0.5))
-                        for ((sign, ms, label) in listOf(Triple("\u2212", -500, R.string.lyrics_earlier), Triple("+", 500, R.string.lyrics_later))) {
-                            val said = stringResource(label)
-                            OutlinedButton({ lyrics.shift(ms) }, Modifier.semantics { contentDescription = said }) { Text(sign + half) }
+                    val length = player.duration
+                    @Composable
+                    fun stepper(label: Int, value: String, less: () -> Unit, more: () -> Unit) =
+                        Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(stringResource(label), Modifier.weight(1f))
+                            FilledTonalButton(less) { Text("\u2212") }
+                            Text(value, Modifier.widthIn(min = 64.dp), textAlign = TextAlign.Center)
+                            FilledTonalButton(more) { Text("+") }
                         }
+                    val late = (if (lyrics.delay > 0) "+" else "") + shortNumber(lyrics.delay / 1000.0)
+                    stepper(R.string.lyrics_timing, Words.of(R.string.z_unit_seconds, late), { lyrics.time(lyrics.delay - 500, lyrics.speed) }, { lyrics.time(lyrics.delay + 500, lyrics.speed) })
+                    stepper(R.string.lyrics_speed, shortNumber(lyrics.speed) + "x", { lyrics.time(lyrics.delay, lyrics.speed - 0.01f) }, { lyrics.time(lyrics.delay, lyrics.speed + 0.01f) })
+                    // Line up by ear: press as a line is sung.
+                    fun match(next: Boolean) {
+                        val shown = lyrics.shown(length)
+                        val now = player.position
+                        val line = shown.getOrNull(shown.indexOfLast { it.at <= now } + if (next) 1 else 0) ?: return
+                        lyrics.time(lyrics.delay + now - line.at, lyrics.speed)
                     }
+                    Row(Modifier.fillMaxWidth().padding(horizontal = 24.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                        OutlinedButton({ match(false) }, Modifier.weight(1f)) { Text(stringResource(R.string.lyrics_this_now), textAlign = TextAlign.Center) }
+                        OutlinedButton({ match(true) }, Modifier.weight(1f)) { Text(stringResource(R.string.lyrics_next_now), textAlign = TextAlign.Center) }
+                    }
+                    TextButton({ lyrics.time(0, 1f) }, Modifier.align(Alignment.CenterHorizontally), enabled = lyrics.delay != 0 || lyrics.speed != 1f) { Text(stringResource(R.string.lyrics_reset)) }
+                    Text(stringResource(R.string.lyrics_size), Modifier.padding(horizontal = 24.dp))
+                    Slider(Options.lyricsSize, { Options.lyricsSize = it }, Modifier.padding(horizontal = 24.dp), valueRange = 18f..36f)
                     HorizontalDivider(Modifier.padding(vertical = 4.dp))
                 }
                 row(R.string.lyrics_add, Glyphs.Plus) { pick.launch(arrayOf("*/*")) }
                 if (lyrics.lines.isNotEmpty()) {
-                    row(R.string.lyrics_sync, Glyphs.History) { player.seek(0); lyrics.held = null; lyrics.syncing = 0 }
-                    row(R.string.lyrics_save, Glyphs.Save) { note = if (lyrics.saveBeside()) R.string.lyrics_saved else R.string.lyrics_not_saved }
+                    row(R.string.lyrics_sync, Glyphs.History) { player.seek(0); lyrics.startSync() }
+                    var state by remember(lyrics.lines, lyrics.delay, lyrics.speed) { mutableIntStateOf(lyrics.saved(player.duration)) }
+                    if (state == 1) row(R.string.lyrics_remove_file, Glyphs.Close) {
+                        if (lyrics.unsave()) { state = 0; note = null }
+                    } else row(if (state == 2) R.string.lyrics_update_file else R.string.lyrics_save, Glyphs.Save) {
+                        if (lyrics.save(player.duration)) { state = 1; note = R.string.lyrics_saved } else note = R.string.lyrics_not_saved
+                    }
                     row(R.string.lyrics_delete, Glyphs.Trash, MaterialTheme.colorScheme.error) { lyrics.delete(); close() }
                 }
             }
