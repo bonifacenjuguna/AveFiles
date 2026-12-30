@@ -191,10 +191,10 @@ class AveFilesViewModel(
     }
 
     var themeMode by mutableStateOf(preferences.themeMode)
+        private set
     var amoled by mutableStateOf(preferences.amoled)
         private set
     var followPhone by mutableStateOf(preferences.followPhone)
-        private set
         private set
     var reduceMotion by mutableStateOf(preferences.reduceMotion)
         private set

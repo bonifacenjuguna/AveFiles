@@ -9,6 +9,10 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.76.4-alpha
+
+- [ ] Debug and release APKs build and open; then run the 1.76.3-alpha list
+
 ## Phone checklist for 1.76.3-alpha
 
 - [ ] Someone already on Black stays on AMOLED Black after the update

@@ -4,6 +4,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.76.4-alpha] - 2026-12-30
+
+- Fixed: the build stopped with a syntax error in the theme settings code.
+- Not yet built or tested.
+
 ## [1.76.3-alpha] - 2026-12-30
 
 - Changed: Look and feel is a new page with Light and Dark previews.
