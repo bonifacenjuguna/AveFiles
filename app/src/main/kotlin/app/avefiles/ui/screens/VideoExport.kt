@@ -147,6 +147,27 @@ private fun compose(
         .build()
 }
 
+/** The largest short side and bit rate among the clips, so a saved copy can match what went in. */
+internal fun sourceQuality(project: Project): Pair<Int, Int> {
+    var side = 0
+    var rate = 0
+    for (path in project.clips.map { it.path }.distinct()) runCatching {
+        val reader = android.media.MediaMetadataRetriever()
+        try {
+            reader.setDataSource(path)
+            fun number(key: Int) = reader.extractMetadata(key)?.toIntOrNull() ?: 0
+            side = maxOf(side, minOf(
+                number(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_WIDTH),
+                number(android.media.MediaMetadataRetriever.METADATA_KEY_VIDEO_HEIGHT),
+            ))
+            rate = maxOf(rate, number(android.media.MediaMetadataRetriever.METADATA_KEY_BITRATE))
+        } finally {
+            reader.release()
+        }
+    }
+    return side to rate
+}
+
 /** Writes the project into [into]. Call on the main thread; cancelling the coroutine stops the work. */
 internal suspend fun exportVideo(
     context: Context, project: Project, width: Int, height: Int, fps: Int, bitrate: Int,
@@ -159,6 +180,7 @@ internal suspend fun exportVideo(
         .setEncoderFactory(
             DefaultEncoderFactory.Builder(context)
                 .setRequestedVideoEncoderSettings(VideoEncoderSettings.Builder().setBitrate(bitrate).build())
+                .setRequestedAudioEncoderSettings(androidx.media3.transformer.AudioEncoderSettings.Builder().setBitrate(320_000).build())
                 .build(),
         )
         .addListener(object : Transformer.Listener {

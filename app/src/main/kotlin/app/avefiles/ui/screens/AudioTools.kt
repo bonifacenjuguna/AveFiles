@@ -92,7 +92,7 @@ internal fun decodeAudio(
 /** Writes the chosen part with its effects. Without [into], a new M4A beside the original. */
 internal fun exportAudio(
     source: File, fromUs: Long, toUs: Long, fx: Fx, peak: Float, into: File? = null,
-    name: String = "${source.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})", type: String = "m4a", kbps: Int = 192,
+    name: String = "${source.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})", type: String = "m4a", kbps: Int = 320,
     stop: () -> Boolean = { false },
     progress: (Float) -> Unit,
 ): File? {
@@ -152,7 +152,7 @@ internal fun exportAudio(
                 val mime = if (type == "flac") MediaFormat.MIMETYPE_AUDIO_FLAC else MediaFormat.MIMETYPE_AUDIO_AAC
                 val format = MediaFormat.createAudioFormat(mime, rate, channels).apply {
                     setInteger(MediaFormat.KEY_AAC_PROFILE, MediaCodecInfo.CodecProfileLevel.AACObjectLC)
-                    setInteger(MediaFormat.KEY_BIT_RATE, kbps * 1000)
+                    setInteger(MediaFormat.KEY_BIT_RATE, minOf(kbps, 256 * channels) * 1000)
                 }
                 if (type == "mp3") lame = Mp3.open(rate, channels, kbps).also { check(it != 0L) }
                 if (type != "wav" && type != "mp3") encoder = MediaCodec.createEncoderByType(mime).apply {

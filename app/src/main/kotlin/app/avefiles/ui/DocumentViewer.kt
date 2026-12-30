@@ -325,8 +325,9 @@ private fun Pdf(model: AveFilesViewModel, path: String, swipe: Boolean, tone: To
         synchronized(lock) {
             if (closed) return@synchronized null
             pdf.openPage(index).use { page ->
-                val width = 1800
-                val height = (width.toLong() * page.height / page.width).toInt().coerceIn(1, 4096)
+                // Sharp enough to zoom; very long pages are narrowed instead of squashed.
+                val width = minOf(2400L, 5120L * page.width / page.height.coerceAtLeast(1)).toInt().coerceAtLeast(1)
+                val height = (width.toLong() * page.height / page.width).toInt().coerceIn(1, 5120)
                 Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
                     it.eraseColor(Color.WHITE)
                     page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
@@ -362,7 +363,7 @@ private fun Comic(path: String, swipe: Boolean, tone: Tone, state: ViewerState, 
             val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
             open().use { BitmapFactory.decodeStream(it, null, options) }
             options.inSampleSize = 1
-            while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > 2560) options.inSampleSize *= 2
+            while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > 4096) options.inSampleSize *= 2
             options.inJustDecodeBounds = false
             open().use { BitmapFactory.decodeStream(it, null, options) }
         }

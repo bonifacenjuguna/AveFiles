@@ -112,7 +112,7 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
         dismissButton = { IconAct({ clearing = false }, Modifier.width(120.dp), label = stringResource(R.string.s_22_cancel)) },
     )
     about?.let { file ->
-        AlertDialog({ about = null }, { TextButton({ about = null }) { Text(stringResource(R.string.ui_close)) } }, title = { Text(file.name) },
+        AlertDialog({ about = null }, { app.avefiles.ui.IconAct({ about = null }, label = stringResource(R.string.ui_close)) }, title = { Text(file.name) },
             text = { Text("${facts(file)}\n${file.extension.uppercase()}\n${file.parent}") })
     }
     if (kind == "clean") {

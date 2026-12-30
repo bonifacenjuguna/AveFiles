@@ -86,16 +86,16 @@ internal val Stickers = listOf(
     "🌙", "🌈", "🌸", "🍀", "🐶", "🐱", "⚽", "🚗", "✈️", "📷", "💡", "💰",
 )
 
-/** The picture as software pixels, upright, at most 4096 on its long side. */
-private fun open(path: String): Bitmap? = runCatching {
+/** The picture as software pixels, upright, at most [most] on its long side. */
+private fun open(path: String, most: Int = 4096): Bitmap? = runCatching {
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
         ImageDecoder.decodeBitmap(ImageDecoder.createSource(File(path))) { decoder, info, _ ->
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
             val long = maxOf(info.size.width, info.size.height)
-            if (long > 4096) {
+            if (long > most) {
                 decoder.setTargetSize(
-                    (info.size.width * 4096 / long).coerceAtLeast(1),
-                    (info.size.height * 4096 / long).coerceAtLeast(1),
+                    (info.size.width.toLong() * most / long).toInt().coerceAtLeast(1),
+                    (info.size.height.toLong() * most / long).toInt().coerceAtLeast(1),
                 )
             }
         }
@@ -103,11 +103,23 @@ private fun open(path: String): Bitmap? = runCatching {
         val options = BitmapFactory.Options().apply { inJustDecodeBounds = true }
         BitmapFactory.decodeFile(path, options)
         options.inSampleSize = 1
-        while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > 4096) options.inSampleSize *= 2
+        while (maxOf(options.outWidth, options.outHeight) / options.inSampleSize > most) options.inSampleSize *= 2
         options.inJustDecodeBounds = false
         BitmapFactory.decodeFile(path, options)
     }
 }.getOrNull()
+
+/** The picture at its own size for saving, or null where this phone has no room to work on it that large. */
+private fun whole(context: android.content.Context, path: String): Bitmap? {
+    val size = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+    BitmapFactory.decodeFile(path, size)
+    if (maxOf(size.outWidth, size.outHeight) <= 4096) return null
+    val memory = android.app.ActivityManager.MemoryInfo()
+    context.getSystemService(android.app.ActivityManager::class.java).getMemoryInfo(memory)
+    // Four bytes a pixel, for up to four copies at once.
+    if (size.outWidth.toLong() * size.outHeight * 16 > memory.availMem) return null
+    return open(path, Int.MAX_VALUE)
+}
 
 private fun turned(source: Bitmap, turns: Int, mirrored: Boolean): Bitmap {
     if (turns == 0 && !mirrored) return source
@@ -121,7 +133,7 @@ private fun turned(source: Bitmap, turns: Int, mirrored: Boolean): Bitmap {
 /** Writes a new file beside the original and never overwrites one. */
 private fun save(
     source: Bitmap, path: String, edit: PhotoEdit, format: String, quality: Int,
-    journal: OpJournal, shrunk: () -> Unit,
+    journal: OpJournal, retry: Boolean = true, shrunk: () -> Unit,
 ): File? = runCatching<File?> {
     val upright = turned(source, edit.turns, edit.mirrored)
     val w = (edit.crop.width * upright.width).coerceAtLeast(1f)
@@ -155,9 +167,9 @@ private fun save(
     }
 }.getOrElse {
     // Too big for this phone's memory: try again at half the size.
-    if (it is OutOfMemoryError && edit.scale > 25) {
+    if (it is OutOfMemoryError && retry && edit.scale > 25) {
         shrunk()
-        save(source, path, edit.copy(scale = edit.scale / 2), format, quality, journal, shrunk)
+        save(source, path, edit.copy(scale = edit.scale / 2), format, quality, journal, shrunk = shrunk)
     } else null
 }
 
@@ -202,7 +214,7 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
     var zoom by remember { mutableStateOf(1f) }
     var pan by remember { mutableStateOf(Offset.Zero) }
     var format by remember { mutableStateOf("Auto") }
-    var quality by remember { mutableStateOf(95f) }
+    var quality by remember { mutableStateOf(100f) }
     var comparing by remember { mutableStateOf(false) }
     // The id of the text being typed: 0 is a new text, -1 is the frame caption.
     var typing by remember { mutableStateOf<Long?>(null) }
@@ -892,7 +904,13 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
         scope.launch {
             var smaller = false
             val journal = OpJournal(File(context.filesDir, "operations"))
-            val file = withContext(Dispatchers.IO) { save(full, entry.path, edit, format, quality.roundToInt(), journal) { smaller = true } }
+            val file = withContext(Dispatchers.IO) {
+                val q = quality.roundToInt()
+                // The picture on screen is capped; the saved one is made from the original where it fits.
+                val big = whole(context, entry.path)
+                big?.let { save(it, entry.path, edit, format, q, journal, retry = false) {} }
+                    ?: save(full, entry.path, edit, format, q, journal) { smaller = true }.also { if (big != null) smaller = true }
+            }
             saving = false
             confirm = false
             if (cancel.get()) file?.delete() else if (file == null) failed = true else {
@@ -935,8 +953,8 @@ fun ImageEditor(entry: FileEntry, onClose: () -> Unit, onSaved: () -> Unit) {
     if (asking) AlertDialog(
         onDismissRequest = { asking = false },
         title = { Text(stringResource(R.string.edit_discard)) },
-        confirmButton = { IconAct({ asking = false; PhotoDrafts.delete(context, entry.path); onClose() }, label = stringResource(R.string.edit_discard_yes)) },
-        dismissButton = { IconAct({ asking = false }, label = stringResource(R.string.edit_keep)) },
+        confirmButton = { IconAct({ asking = false; PhotoDrafts.delete(context, entry.path); onClose() }, label = stringResource(R.string.edit_discard_yes), icon = Glyphs.Trash) },
+        dismissButton = { IconAct({ asking = false }, label = stringResource(R.string.edit_keep), icon = Glyphs.Edit) },
     )
 }
 

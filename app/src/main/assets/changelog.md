@@ -4,6 +4,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.75.25-alpha] - 2026-12-30
+
+Better saved quality.
+
+- Added: icons on the Replace, Restore, Discard, Keep editing and Close buttons of pop-ups.
+- Fixed: the music queue opens at the playing song and follows it.
+- Changed: edited photos save at their original size where the phone has room, at quality 100.
+- Changed: videos save at the clips' size and Best quality unless you pick less, with a new 1440p size and 320 kbps sound.
+- Changed: audio saves at 320 kbps unless you pick less, and video music is mixed at 48 kHz.
+- Changed: reversed, frozen and photo clips keep up to 4K; reversed clips play at 30 frames a second.
+- Changed: PDF and comic pages are drawn sharper for zooming.
+- Not yet built or tested.
+
 ## [1.75.24-alpha] - 2026-12-30
 
 1.75.23 and 1.76.6 put together.

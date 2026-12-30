@@ -257,12 +257,21 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                         }
                     }
                 }
-                if (list) LazyColumn(Modifier.weight(1f).fillMaxWidth()) {
+                if (list) {
+                  // Opens with the playing song in view, two songs above it, and follows when the song changes.
+                  val rows = androidx.compose.foundation.lazy.rememberLazyListState((player.index - 2).coerceAtLeast(0))
+                  androidx.compose.runtime.LaunchedEffect(player.index) {
+                      if (rows.layoutInfo.visibleItemsInfo.isNotEmpty() && rows.layoutInfo.visibleItemsInfo.none { it.index == player.index }) {
+                          rows.animateScrollToItem((player.index - 2).coerceAtLeast(0))
+                      }
+                  }
+                  LazyColumn(Modifier.weight(1f).fillMaxWidth(), state = rows) {
                     itemsIndexed(player.queue) { i, song ->
                         val row = Modifier.fillMaxWidth().clickable { player.jump(i) }.padding(vertical = 14.dp)
                         if (i == player.index) NowPlayingName(song.name, row)
                         else Text(song.name, row, color = ink, maxLines = 1, overflow = TextOverflow.Ellipsis)
                     }
+                  }
                 } else Box(
                     Modifier.weight(1f).fillMaxWidth().mediaGestures(
                         onSide = { player.skip(if (it) 1 else -1) },

@@ -72,6 +72,6 @@ fun SetAsDialog(model: AveFilesViewModel) {
                 ).forEach { (label, type, done) -> TextButton({ apply(type, done) }) { Text(stringResource(label)) } }
             }
         },
-        confirmButton = { TextButton({ model.setAs = null }) { Text(stringResource(R.string.close)) } },
+        confirmButton = { app.avefiles.ui.IconAct({ model.setAs = null }, label = stringResource(R.string.close)) },
     )
 }

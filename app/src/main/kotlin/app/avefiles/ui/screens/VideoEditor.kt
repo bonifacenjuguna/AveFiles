@@ -356,8 +356,8 @@ private fun VideoEditor(
             val folder = File(path).parentFile!!
             try {
                 temp.delete()
-                val need = done.duration / 1000 * bitrate / 8
-                val sound = if (heard.tracks.isEmpty()) 0L else done.duration * 177
+                val need = done.duration / 1000 * (bitrate + 320_000L) / 8
+                val sound = if (heard.tracks.isEmpty()) 0L else done.duration * 193
                 // Room is needed twice for a moment: the working copy and the saved one.
                 if (folder.usableSpace < need * 1.2 || context.cacheDir.usableSpace < need * 1.2 + sound) {
                     message = Words.of(R.string.m_13_not_enough_free_space)
@@ -426,7 +426,7 @@ private fun VideoEditor(
             withContext(Dispatchers.IO) {
                 if (isPicture(path)) readPhoto(context, android.net.Uri.fromFile(File(path)))?.let { photo ->
                     val copy = File(madeFolder(context), "source-${System.nanoTime()}.jpg")
-                    copy.outputStream().use { photo.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                    copy.outputStream().use { photo.compress(Bitmap.CompressFormat.JPEG, 100, it) }
                     photoClip(context, photo, false, base + i, copy.path) { !isActive }
                 } else probe(path)?.let { Clip(base + i, path, it.length) }
             }?.let(added::add)
@@ -451,7 +451,7 @@ private fun VideoEditor(
         if (uri != null) scope.launch {
             val file = withContext(Dispatchers.IO) {
                 runCatching {
-                    readPhoto(context, uri, 1280)?.let { photo ->
+                    readPhoto(context, uri, 2160)?.let { photo ->
                         File(madeFolder(context), "layer-${System.nanoTime()}.png").also { into -> into.outputStream().use { photo.compress(Bitmap.CompressFormat.PNG, 100, it) } }
                     }
                 }.getOrNull()
@@ -500,7 +500,7 @@ private fun VideoEditor(
                 val next = withContext(Dispatchers.IO) {
                     frameOf(c.path, at)?.let { frame ->
                         val copy = File(madeFolder(context), "source-${System.nanoTime()}.jpg")
-                        copy.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                        copy.outputStream().use { frame.compress(Bitmap.CompressFormat.JPEG, 100, it) }
                         photoClip(context, frame, false, id, copy.path) { !isActive }
                     }
                 }
@@ -549,7 +549,7 @@ private fun VideoEditor(
                     lastPicture(c.copy(to = at + 60), w, h, p.fill)?.let { picture ->
                         paintOver(android.graphics.Canvas(picture), w.toFloat(), h.toFloat(), p, time, old.toMap(), images.toMap())
                         SafeSave.publish(File(path).parentFile!!, "${File(path).nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_picture)}).jpg", journal) { part ->
-                            part.outputStream().use { picture.compress(Bitmap.CompressFormat.JPEG, 95, it) }
+                            part.outputStream().use { picture.compress(Bitmap.CompressFormat.JPEG, 100, it) }
                         }
                     }
                 }
@@ -722,12 +722,17 @@ private fun VideoEditor(
     }
     if (exporting) {
         var name by remember { mutableStateOf("${File(path).nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})") }
-        var short by remember { mutableIntStateOf(if (startWith == "compress") 480 else 1080) }
+        val compress = startWith == "compress"
+        val source = remember { sourceQuality(editor.project) }
+        // Starts at the first size that loses nothing of the sharpest clip.
+        var short by remember { mutableIntStateOf(if (compress) 480 else listOf(480, 720, 1080, 1440, 2160).firstOrNull { it >= source.first } ?: 2160) }
         var fps by remember { mutableIntStateOf(0) }
-        var quality by remember { mutableIntStateOf(1) }
+        var quality by remember { mutableIntStateOf(if (compress) 1 else 2) }
         // Bits for each pixel of a 30 fps picture.
         val (w, h) = frameSize(canvasShape, short)
-        val bitrate = (w * h * 30 * listOf(0.06f, 0.11f, 0.2f)[quality]).toInt().coerceAtLeast(500_000)
+        val picked = (w * h * 30 * listOf(0.06f, 0.11f, 0.2f)[quality]).toInt().coerceAtLeast(500_000)
+        // Best never goes under what the clips themselves carry.
+        val bitrate = if (quality == 2) maxOf(picked, source.second) else picked
         AlertDialog(
             onDismissRequest = { exporting = false },
             title = { Text(stringResource(R.string.ui_save_a_copy)) },
@@ -737,7 +742,7 @@ private fun VideoEditor(
                 Column(Modifier.verticalScroll(rememberScrollState())) {
                     OutlinedTextField(name, { name = it }, label = { Text(stringResource(R.string.ui_file_name)) }, singleLine = true)
                     Text(stringResource(R.string.ui_resolution), Modifier.padding(top = 10.dp))
-                    Choices(listOf(480 to "480p", 720 to "720p", 1080 to "1080p", 2160 to "4K"), short) { short = it }
+                    Choices(listOf(480 to "480p", 720 to "720p", 1080 to "1080p", 1440 to "1440p", 2160 to "4K"), short) { short = it }
                     Text(stringResource(R.string.ui_frame_rate))
                     Choices(listOf(0 to stringResource(R.string.ed_original), 24 to "24", 30 to "30"), fps) { fps = it }
                     Text(stringResource(R.string.ui_quality))
@@ -746,7 +751,7 @@ private fun VideoEditor(
                     Choices(listOf(0 to stringResource(R.string.ed_auto), 1 to stringResource(R.string.ed_this_frame), 2 to stringResource(R.string.ed_import)), if (coverImage != null) 2 else if (coverAt != null) 1 else 0) {
                         if (it == 2) pickingCover = true else { coverImage = null; coverAt = if (it == 1) editor.playhead else null }
                     }
-                    Text("$w × $h · ${Words.of(R.string.x_about_mb, "%.0f".format(app.avefiles.Words.locale(), project.duration / 1000f * (bitrate + 128_000) / 8e6f))} · MP4")
+                    Text("$w × $h · ${Words.of(R.string.x_about_mb, "%.0f".format(app.avefiles.Words.locale(), project.duration / 1000f * (bitrate + 320_000) / 8e6f))} · MP4")
                 }
             },
         )

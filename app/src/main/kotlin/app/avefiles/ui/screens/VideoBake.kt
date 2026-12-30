@@ -22,7 +22,7 @@ import java.nio.ByteOrder
 // Makes the files the editor needs: photo clips, reversed clips and the mixed sound.
 
 /** A chosen photo, upright and at most [most] on its long side. */
-internal fun readPhoto(context: Context, uri: Uri, most: Int = 1920): Bitmap? = runCatching {
+internal fun readPhoto(context: Context, uri: Uri, most: Int = 3840): Bitmap? = runCatching {
     if (Build.VERSION.SDK_INT >= 28) {
         ImageDecoder.decodeBitmap(ImageDecoder.createSource(context.contentResolver, uri)) { decoder, info, _ ->
             decoder.allocator = ImageDecoder.ALLOCATOR_SOFTWARE
@@ -81,7 +81,7 @@ private fun encode(
     return try {
         val format = MediaFormat.createVideoFormat(MediaFormat.MIMETYPE_VIDEO_AVC, width, height).apply {
             setInteger(MediaFormat.KEY_COLOR_FORMAT, MediaCodecInfo.CodecCapabilities.COLOR_FormatSurface)
-            setInteger(MediaFormat.KEY_BIT_RATE, (width * height * fps * 0.18f).toInt())
+            setInteger(MediaFormat.KEY_BIT_RATE, (width * height * fps * 0.3f).toInt())
             setInteger(MediaFormat.KEY_FRAME_RATE, fps)
             setInteger(MediaFormat.KEY_I_FRAME_INTERVAL, 1)
         }
@@ -141,7 +141,13 @@ private fun encode(
 
 /** A photo as a clip: still for up to 15 seconds, or four seconds of slow zoom. */
 internal fun photoClip(context: Context, photo: Bitmap, moving: Boolean, id: Long, origin: String, stop: () -> Boolean): Clip? {
-    val s = minOf(1f, 1920f / maxOf(photo.width, photo.height))
+    // Full size first; a phone that cannot encode that large gets 1920.
+    return photoClip(context, photo, moving, id, origin, 3840f, stop)
+        ?: if (maxOf(photo.width, photo.height) > 1920 && !stop()) photoClip(context, photo, moving, id, origin, 1920f, stop) else null
+}
+
+private fun photoClip(context: Context, photo: Bitmap, moving: Boolean, id: Long, origin: String, most: Float, stop: () -> Boolean): Clip? {
+    val s = minOf(1f, most / maxOf(photo.width, photo.height))
     val width = block((photo.width * s).toInt())
     val height = block((photo.height * s).toInt())
     val length = if (moving) 4000L else 15_000L
@@ -188,25 +194,29 @@ private fun join(video: File, sound: File, into: File): Boolean = runCatching {
     true
 }.getOrDefault(false)
 
-/** Writes the clip's chosen part backwards, picture and sound, at 24 frames a second. */
-internal fun reverseClip(context: Context, clip: Clip, stop: () -> Boolean, progress: (Float) -> Unit): Clip? {
+/** Writes the clip's chosen part backwards, picture and sound, at 30 frames a second. */
+internal fun reverseClip(context: Context, clip: Clip, stop: () -> Boolean, progress: (Float) -> Unit): Clip? =
+    reverseClip(context, clip, 3840f, stop, progress)
+        ?: if (stop()) null else reverseClip(context, clip, 1920f, stop, progress)
+
+private fun reverseClip(context: Context, clip: Clip, most: Float, stop: () -> Boolean, progress: (Float) -> Unit): Clip? {
     val folder = madeFolder(context)
     val silent = File(context.cacheDir, "reverse.mp4")
     val sound = File(context.cacheDir, "reverse.m4a")
     val into = File(folder, "reverse-${System.nanoTime()}.mp4")
     val span = clip.to - clip.from
     val first = frameOf(clip.path, clip.to - 1) ?: return null
-    val s = minOf(1f, 1280f / maxOf(first.width, first.height))
+    val s = minOf(1f, most / maxOf(first.width, first.height))
     val width = block((first.width * s).toInt())
     val height = block((first.height * s).toInt())
-    val frames = (span * 24 / 1000).toInt().coerceAtLeast(1)
+    val frames = (span * 30 / 1000).toInt().coerceAtLeast(1)
     val paint = Paint(Paint.FILTER_BITMAP_FLAG)
     val reader = android.media.MediaMetadataRetriever()
     try {
         reader.setDataSource(clip.path)
         var last = first
-        val ok = encode(silent, width, height, 24, frames, stop, progress) { canvas, i ->
-            val at = (clip.to - (i + 1) * 1000L / 24).coerceAtLeast(clip.from)
+        val ok = encode(silent, width, height, 30, frames, stop, progress) { canvas, i ->
+            val at = (clip.to - (i + 1) * 1000L / 30).coerceAtLeast(clip.from)
             last = reader.getFrameAtTime(at * 1000, android.media.MediaMetadataRetriever.OPTION_CLOSEST) ?: last
             canvas.drawBitmap(last, null, covering(last, width, height), paint)
         }
@@ -228,7 +238,7 @@ internal fun reverseClip(context: Context, clip: Clip, stop: () -> Boolean, prog
 
 /** Mixes every track, trimmed, placed, looped and faded, into one WAV as long as the video. */
 internal fun mixTracks(project: Project, into: File, stop: () -> Boolean): Boolean = runCatching {
-    val rate = 44_100
+    val rate = 48_000
     val total = project.duration
     val frames = total * rate / 1000
     val bytes = frames * 4

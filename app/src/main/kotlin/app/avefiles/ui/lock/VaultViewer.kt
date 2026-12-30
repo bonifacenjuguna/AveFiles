@@ -240,8 +240,8 @@ private class Pdf(file: File) {
         if (closed) return null
         withContext(Dispatchers.IO) {
             renderer.openPage(index).use { page ->
-                val width = 1080
-                val height = (width.toLong() * page.height / page.width.coerceAtLeast(1)).toInt().coerceIn(1, 4096)
+                val width = minOf(2400L, 5120L * page.width / page.height.coerceAtLeast(1)).toInt().coerceAtLeast(1)
+                val height = (width.toLong() * page.height / page.width.coerceAtLeast(1)).toInt().coerceIn(1, 5120)
                 Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
                     it.eraseColor(android.graphics.Color.WHITE)
                     page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)

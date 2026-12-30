@@ -567,14 +567,14 @@ private fun Backup(model: AveFilesViewModel) {
         onDismissRequest = { replacing = false },
         title = { Text(stringResource(R.string.snap_replace)) },
         text = { Text(stringResource(R.string.snap_replace_body)) },
-        confirmButton = { IconAct({ replacing = false; take() }, label = stringResource(R.string.snap_replace_yes)) },
+        confirmButton = { IconAct({ replacing = false; take() }, label = stringResource(R.string.snap_replace_yes), icon = Glyphs.Save) },
         dismissButton = { IconAct({ replacing = false }, label = stringResource(R.string.action_cancel)) },
     )
     if (restoring) AlertDialog(
         onDismissRequest = { restoring = false },
         title = { Text(stringResource(R.string.rewind_ask)) },
         text = { Text(stringResource(R.string.rewind_ask_body)) },
-        confirmButton = { IconAct({ restoring = false; bringBack() }, label = stringResource(R.string.rewind_act)) },
+        confirmButton = { IconAct({ restoring = false; bringBack() }, label = stringResource(R.string.rewind_act), icon = Glyphs.History) },
         dismissButton = { IconAct({ restoring = false }, label = stringResource(R.string.action_cancel)) },
     )
     result?.let { said ->

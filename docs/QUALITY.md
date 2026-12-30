@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.75.25-alpha
+
+- [ ] Replace, Restore, Discard, Keep editing, Close pop-ups show icons
+- [ ] Queue opens at the playing song, first and last song too; follows the next song
+- [ ] Save a 12 MP and a 50 MP photo: note the size of the copy, no crash
+- [ ] Save 1080p and 4K videos at the defaults: resolution, sound, phone without 4K encoding
+- [ ] Reverse, freeze and photo clips from 4K: time taken, no crash
+- [ ] Save audio as M4A and MP3 at 320 kbps, mono and stereo
+- [ ] Long PDF and large comic: sharp at zoom, no crash in scroll and swipe
+
 ## Phone checklist for 1.75.24-alpha
 
 - [ ] Run the 1.75.23 list and the 1.76 lists below

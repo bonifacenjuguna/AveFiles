@@ -93,7 +93,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
     var exporting by remember { mutableStateOf(false) }
     var name by remember { mutableStateOf("${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_edited)})") }
     var type by remember { mutableStateOf("m4a") }
-    var kbps by remember { mutableIntStateOf(if (startWith == "compress") 96 else 192) }
+    var kbps by remember { mutableIntStateOf(if (startWith == "compress") 96 else 320) }
     var title by remember { mutableStateOf("") }
     var artist by remember { mutableStateOf("") }
     var album by remember { mutableStateOf("") }
