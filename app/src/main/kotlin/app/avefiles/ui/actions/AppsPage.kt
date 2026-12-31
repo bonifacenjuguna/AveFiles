@@ -1,6 +1,5 @@
 package app.avefiles.ui.actions
 
-import app.avefiles.core.FileNames
 import app.avefiles.ui.rememberHaptics
 import androidx.compose.foundation.layout.heightIn
 import app.avefiles.ui.sortHeading
@@ -37,7 +36,6 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.drawable.Drawable
 import android.net.Uri
-import android.os.Environment
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -64,6 +62,16 @@ import androidx.compose.ui.unit.dp
 import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.avefiles.AveFilesViewModel
+import app.avefiles.data.AppExport
+import app.avefiles.data.Options
+import app.avefiles.ui.theme.LocalReducedMotion
+import app.avefiles.ui.theme.Motion
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInHorizontally
+import androidx.compose.animation.slideOutHorizontally
+import androidx.compose.runtime.saveable.rememberSaveable
 import app.avefiles.data.AppSize
 import app.avefiles.data.AppStats
 import app.avefiles.data.shareFiles
@@ -130,19 +138,6 @@ private fun loadApks(context: Context, files: List<FileEntry>): List<Row1> = fil
     )
 }
 
-/** A private copy for sharing, or a kept one in Download/AveFiles. */
-private fun copyApk(context: Context, row: Row1, keep: Boolean): File? {
-    return runCatching {
-    val folder = if (keep) File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_DOWNLOADS), "AveFiles")
-    else context.externalCacheDir!!
-    val name = "${row.name}_${row.version}".replace(Regex("[^A-Za-z0-9._-]"), "_")
-    // A kept copy never replaces a file. A shared one carries the package name, because two
-    // apps named in another script can both come out as underscores.
-    val target = if (keep) FileNames.free(folder, "$name.apk", isFolder = false) else File(folder, "${name}_${row.id}.apk")
-    File(row.source).copyTo(target, overwrite = !keep)
-    }.getOrNull()
-}
-
 // Installed apps have no file type, so those two orders are left out.
 private val appSorts = SortOrder.entries.filter { it != SortOrder.TYPE_AZ && it != SortOrder.TYPE_ZA }
 private val RECENTLY_INSTALLED: String get() = Words.of(R.string.z_recent)
@@ -193,7 +188,12 @@ fun AppsPage(model: AveFilesViewModel) {
     var apkSort by rememberChoice("apk_order", 0)
     var systemAt by rememberChoice("apps_system", 0)
     val showSystem = systemAt == 1
-    var details by remember { mutableStateOf<Row1?>(null) }
+    // The app whose own page is open, above the list so the list keeps its place.
+    var opened by rememberSaveable { mutableStateOf<String?>(null) }
+    // Kept so the page can still be drawn while it slides away.
+    var shownPage by remember { mutableStateOf<String?>(null) }
+    LaunchedEffect(opened) { opened?.let { shownPage = it } }
+    LaunchedEffect(gone) { if (opened in gone) opened = null }
     var card by remember { mutableStateOf<Row1?>(null) }
     var queue by remember { mutableStateOf(emptyList<String>()) }
 
@@ -230,10 +230,25 @@ fun AppsPage(model: AveFilesViewModel) {
 
     fun share(rows: List<Row1>) = scope.launch {
         val paths = withContext(Dispatchers.IO) {
-            rows.mapNotNull { if (it.entry != null) it.id else copyApk(context, it, false)?.path }
+            rows.mapNotNull {
+                if (it.entry != null) it.id
+                else AppExport.shareCopy(context, it.id, it.name, it.version, AppExport.apksOf(context, it.id))?.path
+            }
         }
         if (!shareFiles(context, paths)) say(Words.of(R.string.m_9_could_not_share))
     }
+    fun save(rows: List<Row1>) = scope.launch {
+        var last: File? = null
+        var failed = false
+        withContext(Dispatchers.IO) {
+            rows.forEach {
+                val saved = AppExport.saveApk(context, it.name, it.version, AppExport.apksOf(context, it.id))
+                if (saved == null) failed = true else last = saved
+            }
+        }
+        saidSaved(context, if (failed) null else last)
+    }
+    Box(Modifier.fillMaxSize()) {
     Surface(Modifier.fillMaxSize()) {
         Column(Modifier.statusBarsPadding().navigationBarsPadding()) {
             Row(Modifier.heightIn(min = 56.dp).fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -266,6 +281,7 @@ fun AppsPage(model: AveFilesViewModel) {
                     }
                 } else {
                     WordButton({ share(chosen) }, Glyphs.Share, stringResource(R.string.s_1_share), words = false)
+                    if (!apk) WordButton({ save(chosen) }, Glyphs.Save, stringResource(R.string.m_57_save_apk), words = false)
                     WordButton({
                         if (apk) model.askDelete(picked) else queue = chosen.filter { !it.system }.map { it.id }
                         if (!apk) picked = emptySet()
@@ -336,7 +352,7 @@ fun AppsPage(model: AveFilesViewModel) {
                                 onClick = {
                                     when {
                                         picked.isNotEmpty() -> toggle()
-                                        page == 0 -> AppStats.openInfo(context, row.id)
+                                        page == 0 -> opened = row.id
                                         else -> model.quick = row.id
                                     }
                                 },
@@ -368,17 +384,16 @@ fun AppsPage(model: AveFilesViewModel) {
                     context.packageManager.getLaunchIntentForPackage(row.id)?.let { context.startActivity(it) }
                         ?: say(Words.of(R.string.m_10_this_app_has_no_screen_to_open))
                 },
-                Act(Words.of(R.string.m_55_app_settings), Glyphs.Sliders) { AppStats.openInfo(context, row.id) },
-                Act(Words.of(R.string.w_details), Glyphs.Info) { details = row },
+                Act(Words.of(R.string.m_55_app_settings), Glyphs.Gear) { AppStats.openInfo(context, row.id) },
+                Act(Words.of(R.string.w_details), Glyphs.Info) { opened = row.id },
                 Act(Words.of(R.string.m_56_share_apk), Glyphs.Share) { share(listOf(row)) },
                 Act(Words.of(R.string.m_57_save_apk), Glyphs.Save) {
                     scope.launch {
-                        val saved = withContext(Dispatchers.IO) { copyApk(context, row, true) }
-                        say(when {
-                            saved == null -> Words.of(R.string.m_58_could_not_save)
-                            row.split -> Words.of(R.string.m_59_saved_the_base_apk_only_this_a)
-                            else -> Words.of(R.string.w_saved_to_download_avefiles)
-                        })
+                        val saved = withContext(Dispatchers.IO) {
+                            AppExport.saveApk(context, row.name, row.version, AppExport.apksOf(context, row.id))
+                        }
+                        if (saved != null && row.split && !Options.appBundle) say(Words.of(R.string.m_59_saved_the_base_apk_only_this_a))
+                        else saidSaved(context, saved)
                     }
                 },
                 Act(Words.of(R.string.m_60_play_store), Glyphs.Store) {
@@ -391,20 +406,14 @@ fun AppsPage(model: AveFilesViewModel) {
             ),
         ) { card = null }
     }
-    details?.let { row ->
-        fun bytes(n: Long) = Formatter.formatFileSize(context, n)
-        AlertDialog(
-            onDismissRequest = { details = null },
-            confirmButton = { IconAct({ details = null }, label = stringResource(R.string.s_53_close)) },
-            title = { Text(row.name) },
-            text = {
-                Text(
-                    Words.of(R.string.m_62_package_nversion_n, row.id, row.version) + (row.size?.let {
-                        Words.of(R.string.m_63_app_ndata_nof_which_cache_ntot, bytes(it.app), bytes(it.data), bytes(it.cache), bytes(it.total))
-                    } ?: Words.of(R.string.m_64_turn_on_exact_sizes_in_the_top)),
-                )
-            },
-        )
+    val still = LocalReducedMotion.current
+    AnimatedVisibility(
+        opened != null,
+        enter = if (still) fadeIn(Motion.fade()) else slideInHorizontally(Motion.smooth()) { it } + fadeIn(Motion.smooth()),
+        exit = if (still) fadeOut(Motion.fade()) else slideOutHorizontally(Motion.smooth()) { it } + fadeOut(Motion.quick()),
+    ) {
+        shownPage?.let { id -> AppPage(model, id, resumed, { opened = null }) { queue = listOf(id) } }
+    }
     }
 }
 

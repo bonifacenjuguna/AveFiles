@@ -88,6 +88,11 @@ object Options {
     /** Megabytes of saved previews. */
     var previewLimit by kept("preview_limit", 200, listOf(100, 200, 500))
 
+    /** A split app is saved and shared as one .apks holding every part. */
+    var appBundle by kept("app_bundle", true)
+    /** Where the app page saves things; empty means Download/AveFiles. */
+    var appFolder by kept("app_folder", "")
+
     /** Where Browse was last. Not a choice, so a reset leaves it. */
     var lastFolder: String
         get() = prefs?.getString("last_folder", "").orEmpty()

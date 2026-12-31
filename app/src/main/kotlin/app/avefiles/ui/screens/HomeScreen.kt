@@ -69,6 +69,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import app.avefiles.AveFilesViewModel
 import app.avefiles.Category
@@ -81,9 +82,12 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     LaunchedEffect(model.volumes, model.revision) { model.countCategories() }
     val colors = MaterialTheme.colorScheme
     val context = LocalContext.current
+    // With a drive or card there is one more tile to fit, so the space above is drawn in.
+    // Nothing shrinks: only the air between things does.
+    val tight = model.volumes.any { it.removable }
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         // Search sits where the name was, with the menu inside its left end.
-        Surface(onClick = model::openSearch, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 8.dp), shape = CircleShape, color = colors.surfaceContainerLow) {
+        Surface(onClick = model::openSearch, modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = if (tight) 4.dp else 8.dp), shape = CircleShape, color = colors.surfaceContainerLow) {
             Row(Modifier.height(56.dp).padding(start = 4.dp, end = 20.dp), verticalAlignment = Alignment.CenterVertically) {
                 androidx.compose.material3.IconButton(onClick = onMenu) { Icon(Glyphs.Menu, stringResource(R.string.open_menu), tint = colors.primary) }
                 Text(stringResource(R.string.search_files), Modifier.weight(1f).padding(start = 8.dp), color = colors.onSurfaceVariant, maxLines = 1)
@@ -92,7 +96,7 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         }
         val top: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
         if (model.hasAccess == false) AccessBeacon(rememberAccessRequest(model), Modifier.height(232.dp))
-        else Row(Modifier.fillMaxWidth().height(246.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
+        else Row(Modifier.fillMaxWidth().height(if (tight) 224.dp else 246.dp).padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
             StorageRing(model)
             Column(Modifier.weight(1f).padding(start = 8.dp)) {
                 // A drive coming or going is announced here, so nothing below moves.
@@ -102,13 +106,13 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                     style = if (news != null) MaterialTheme.typography.labelMedium else MaterialTheme.typography.labelLarge,
                     color = if (news != null) colors.primary else colors.onSurfaceVariant,
                 )
-                RecentDeck(model, Modifier.height(224.dp).fillMaxWidth())
+                RecentDeck(model, Modifier.height(if (tight) 204.dp else 224.dp).fillMaxWidth(), if (tight) 3.dp else 12.dp, if (tight) 3.dp else 14.dp)
             }
         }
         Preview(model)
         }
         val tiles: @Composable androidx.compose.foundation.layout.ColumnScope.() -> Unit = {
-        Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(8.dp)) {
+        Column(Modifier.padding(start = 16.dp, end = 16.dp, top = if (tight) 0.dp else 4.dp, bottom = 4.dp), Arrangement.spacedBy(8.dp)) {
             val first = listOf(FileKind.IMAGE, FileKind.AUDIO, FileKind.DOCUMENT, FileKind.VIDEO).map { kind ->
                 Category.entries.first { it.kind == kind && it != Category.DOWNLOADS }
             }
@@ -116,7 +120,7 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
                 Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                     pair.forEach { c ->
                         Row(
-                            Modifier.weight(1f).height(if (model.volumes.any { it.removable }) 68.dp else 72.dp).clip(RoundedCornerShape(20.dp))
+                            Modifier.weight(1f).height(72.dp).clip(RoundedCornerShape(20.dp))
                                 .background(colors.surfaceContainerLow)
                                 .tapOnly { model.openCategory(c) }
                                 .padding(start = 18.dp, end = 8.dp),
@@ -287,10 +291,10 @@ private fun StorageRing(model: AveFilesViewModel) {
 }
 
 @Composable
-private fun EmptyDeck(modifier: Modifier) {
+private fun EmptyDeck(modifier: Modifier, above: Dp, below: Dp) {
     Box(modifier) {
         for (back in 2 downTo 0) Box(
-            Modifier.fillMaxSize().padding(start = 4.dp, end = 30.dp, top = 12.dp, bottom = 14.dp)
+            Modifier.fillMaxSize().padding(start = 4.dp, end = 30.dp, top = above, bottom = below)
                 .graphicsLayer {
                     translationX = back * 13.dp.toPx()
                     rotationZ = back * 5f
@@ -307,12 +311,12 @@ private fun EmptyDeck(modifier: Modifier) {
 
 /** Recent pictures and videos as a deck. One number, how far through it we are, drives every card. */
 @Composable
-private fun RecentDeck(model: AveFilesViewModel, modifier: Modifier) {
+private fun RecentDeck(model: AveFilesViewModel, modifier: Modifier, above: Dp, below: Dp) {
     val media = model.latest.entries.filter { it.key.kind == FileKind.IMAGE || it.key.kind == FileKind.VIDEO }
         .flatMap { it.value }.distinctBy { it.path }.sortedByDescending { it.modified }.take(14)
     if (media.isEmpty()) {
         // Very first scan: empty picture cards hold the place.
-        if (model.counts.isEmpty() && model.hasAccess != false) EmptyDeck(modifier)
+        if (model.counts.isEmpty() && model.hasAccess != false) EmptyDeck(modifier, above, below)
         return
     }
     val turn = remember { Animatable(0f) }
@@ -366,7 +370,7 @@ private fun RecentDeck(model: AveFilesViewModel, modifier: Modifier) {
             val entry = media[card % media.size]
             key(card) {
                 Box(
-                    Modifier.fillMaxSize().padding(start = 4.dp, end = 30.dp, top = 12.dp, bottom = 14.dp)
+                    Modifier.fillMaxSize().padding(start = 4.dp, end = 30.dp, top = above, bottom = below)
                         .graphicsLayer {
                             val d = card - turn.value // below zero is leaving, above is waiting
                             val back = d.coerceAtLeast(0f)

@@ -4,6 +4,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.0-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Added
+- A page for each installed app: open, save, share, save the icon, app settings and uninstall.
+- App size, versions, install details, signature check, APK checksum, permissions and components.
+- Browse the files inside an APK, search them, and save or share any one.
+- Split apps can be saved and shared as one .apks file, to a folder you choose.
+- A Save button when several apps are selected.
+
+### Changed
+- Tapping an installed app opens its page instead of Android settings.
+- App settings uses a gear icon.
+- With a drive or card connected, Home moves up to make room and the tiles keep their size.
+
 ## [1.77.6-alpha] - 2026-12-30
 
 Not yet built or tested.

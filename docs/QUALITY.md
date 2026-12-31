@@ -9,6 +9,21 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.0-alpha
+
+- [ ] Apps: tap an app, the page slides in; Back returns to the same place in the list
+- [ ] Each circle: Open, Save APK, Share, Save icon, App settings (gear), Uninstall (the page closes)
+- [ ] A system app: Uninstall is greyed; an app with no screen: Open is greyed
+- [ ] A split app (Play Store install): the .apks holds every part; bundle off saves the base APK only
+- [ ] Choose a save folder on the phone and on a card; remove the card: a clear message, no half file
+- [ ] Usage access off and on: the size bar appears on return
+- [ ] Copy the SHA-256, then Check against copied: matches; another app's: does not
+- [ ] Inside the APK: folders, search, base and split parts, save and share one file
+- [ ] A very large app: the page opens without freezing; Screens list scrolls smoothly
+- [ ] Select several apps: Save and Share
+- [ ] Home with OTG, card, both and none: tiles the same size, drive tile not cut, also large text
+- [ ] Light, black, one other language
+
 ## Phone checklist for 1.77.6-alpha
 
 - [ ] Player: swipe the song name left and right; the song changes.

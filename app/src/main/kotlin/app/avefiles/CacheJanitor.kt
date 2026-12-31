@@ -19,8 +19,8 @@ object CacheJanitor {
                 val working = listOf("video-export.mp4", "video-bed.wav", "reverse.mp4", "reverse.m4a", "preview.m4a").map { File(cache, it) } +
                     File(cache, "incoming").listFiles().orEmpty() +
                     cache.listFiles { file -> file.name.startsWith("unlocked") }.orEmpty() +
-                    // Copies of apps made for sharing; these can be hundreds of megabytes each.
-                    app.externalCacheDir?.listFiles { file -> file.name.endsWith(".apk") }.orEmpty()
+                    // Copies of apps, and files out of them, made for sharing; these can be hundreds of megabytes each.
+                    app.externalCacheDir?.listFiles().orEmpty()
                 CacheLimit.trim(remembered, working.filter { it.isFile }, CacheLimit.limit(cache.usableSpace, Options.previewLimit * 1024L * 1024), System.currentTimeMillis())
             }
         }
