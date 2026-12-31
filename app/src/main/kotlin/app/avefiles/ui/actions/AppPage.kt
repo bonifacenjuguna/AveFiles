@@ -9,6 +9,7 @@ import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import android.os.Environment
+import android.provider.Settings
 import android.text.format.Formatter
 import android.widget.Toast
 import androidx.activity.compose.BackHandler
@@ -50,6 +51,7 @@ import app.avefiles.R
 import app.avefiles.Words
 import app.avefiles.core.Apk
 import app.avefiles.core.ApkPart
+import app.avefiles.core.LinkState
 import app.avefiles.data.AppDetails
 import app.avefiles.data.AppExport
 import app.avefiles.data.AppStats
@@ -72,6 +74,7 @@ private class Loaded(val app: AppDetails?)
 
 /** Rows shown before "Show all". */
 private const val FIRST_PERMISSIONS = 5
+private const val FIRST_LINKS = 8
 
 /** The colours of the two bars, the same family as the Storage page. */
 private val barColours = listOf(Color(0xFF6EA8FE), Color(0xFF5FD0A5), Color(0xFFF6B35C), Color(0xFFB794F6), Color(0xFF8D93A5))
@@ -101,6 +104,7 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
     var browsing by rememberSaveable(id) { mutableStateOf(false) }
     var choosing by remember { mutableStateOf(false) }
     var allPermissions by rememberSaveable(id) { mutableStateOf(false) }
+    var allLinks by rememberSaveable(id) { mutableStateOf(false) }
     var openPart by rememberSaveable(id) { mutableStateOf<ComponentKind?>(null) }
     var verdict by remember(id) { mutableStateOf<Boolean?>(null) }
     var checksum by rememberSaveable(id) { mutableStateOf<String?>(null) }
@@ -246,6 +250,63 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                         Fact(stringResource(R.string.ap_abi), app.abis.joinToString("\n").ifEmpty { stringResource(R.string.ap_any_abi) })
                         Fact(stringResource(R.string.ap_uid), app.uid.toString())
                         Fact(stringResource(R.string.ap_path), app.apks.first().path)
+                    }
+                }
+
+                val links = app.links
+                section(
+                    R.string.ap_links,
+                    if (links.web.isEmpty() || links.web.any { it.state == LinkState.UNKNOWN }) null
+                    else Words.of(R.string.ap_links_count, links.web.count { it.state == LinkState.VERIFIED }.toString(), links.web.size.toString()),
+                )
+                item {
+                    Column {
+                        if (links.web.isEmpty()) Muted(stringResource(R.string.ap_links_none))
+                        else if (links.allowed == false) Muted(stringResource(R.string.ap_links_off))
+                        else if (links.web.any { it.state == LinkState.UNKNOWN }) Muted(stringResource(R.string.ap_links_unknown))
+                    }
+                }
+                items(if (allLinks) links.web else links.web.take(FIRST_LINKS)) { link ->
+                    Row(
+                        Modifier.fillMaxWidth().clickable { copyText(context, link.host) }.padding(horizontal = 20.dp, vertical = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                    ) {
+                        val verified = link.state == LinkState.VERIFIED
+                        Icon(
+                            if (verified) Glyphs.ShieldCheck else Glyphs.Globe, null, Modifier.size(20.dp),
+                            tint = if (verified) accentBlue() else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Text(link.host, Modifier.weight(1f).padding(horizontal = 14.dp))
+                        val word = when (link.state) {
+                            LinkState.VERIFIED -> R.string.ap_link_verified
+                            LinkState.CHOSEN -> R.string.ap_link_chosen
+                            LinkState.UNVERIFIED -> R.string.ap_link_unverified
+                            LinkState.UNKNOWN -> null
+                        }
+                        if (word != null) Text(
+                            stringResource(word), style = MaterialTheme.typography.labelMedium,
+                            color = if (verified) accentBlue() else MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                item {
+                    Column {
+                        if (links.web.size > FIRST_LINKS) {
+                            TextButton({ allLinks = !allLinks }, Modifier.padding(horizontal = 8.dp)) {
+                                Text(stringResource(if (allLinks) R.string.ap_show_less else R.string.ap_show_all))
+                            }
+                        }
+                        if (links.schemes.isNotEmpty()) {
+                            Fact(stringResource(R.string.ap_link_types), links.schemes.joinToString("\n") { "$it://" })
+                        }
+                        Row(
+                            Modifier.fillMaxWidth().clickable { openLinkSettings(context, app.id) }.heightIn(min = 52.dp).padding(horizontal = 20.dp),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            Icon(Glyphs.Gear, null, Modifier.size(22.dp))
+                            Text(stringResource(R.string.ap_links_settings), Modifier.weight(1f).padding(start = 18.dp))
+                            Icon(Glyphs.Chevron, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+                        }
                     }
                 }
 
@@ -447,6 +508,14 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
             choosing = false
         }
     }
+}
+
+/** Android's own "Open by default" page, or the app's settings before Android 12. */
+private fun openLinkSettings(context: Context, id: String) {
+    val opened = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && runCatching {
+        context.startActivity(Intent(Settings.ACTION_APP_OPEN_BY_DEFAULT_SETTINGS, Uri.parse("package:$id")))
+    }.isSuccess
+    if (!opened) AppStats.openInfo(context, id)
 }
 
 /** "API 26 · Android 8.0". Versions newer than this list show their number alone. */

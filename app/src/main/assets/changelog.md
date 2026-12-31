@@ -4,9 +4,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
-## [1.78.0-alpha] - 2026-12-31
+## [1.78.1-alpha] - 2026-12-31
 
 Not yet built or tested.
+
+### Added
+- The app page shows the links an app opens, which are verified, and a way to Android's link settings.
+
+### Fixed
+- With a drive or card connected, the gap above it on Home now matches the gap between the tiles.
+
+## [1.78.0-alpha] - 2026-12-31
+
+Checked on phone.
 
 ### Added
 - A page for each installed app: open, save, share, save the icon, app settings and uninstall.
@@ -22,7 +32,7 @@ Not yet built or tested.
 
 ## [1.77.6-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - Playlists are made with one New playlist button, in place of the two plus signs.
@@ -37,14 +47,14 @@ Not yet built or tested.
 
 ## [1.77.5-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - A redesigned README with the current features.
 
 ## [1.77.4-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - Lyrics use Inter Display in bold, with a wider view, gentler fading by distance and balanced line breaks.
@@ -55,7 +65,7 @@ Not yet built or tested.
 
 ## [1.77.3-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - All lines view with tap to play, paste lyrics, and text size reset.
@@ -68,7 +78,7 @@ Not yet built or tested.
 
 ## [1.77.2-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - Lyrics timing, speed, line matching, text size and undo while tapping.
@@ -78,7 +88,7 @@ Not yet built or tested.
 
 ## [1.77.1-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - Larger, smoother lyrics and a redesigned lyrics panel with icons.
@@ -86,7 +96,7 @@ Not yet built or tested.
 
 ## [1.77.0-alpha] - 2026-12-30
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - Lyrics in the music player: LRC, SRT, VTT, TTML and text files, tap to sync, and settings.
@@ -102,7 +112,7 @@ Better saved quality.
 - Changed: audio saves at 320 kbps unless you pick less, and video music is mixed at 48 kHz.
 - Changed: reversed, frozen and photo clips keep up to 4K; reversed clips play at 30 frames a second.
 - Changed: PDF and comic pages are drawn sharper for zooming.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.24-alpha] - 2026-12-30
 
@@ -112,7 +122,7 @@ Better saved quality.
 - Kept: the video editor fixes from 1.75.23.
 - Added: pinch or double-tap to zoom PDF, comic and plain text files, also in the vault.
 - Fixed: swiping pages could get in the way of zooming a document.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.23-alpha] - 2026-12-30
 
@@ -133,7 +143,7 @@ Video editor review.
 - Fixed: preview sound could stutter, a second video layer could freeze, and an unreadable layer redrew without end.
 - Fixed: photo, frozen and reversed clips are no longer slightly stretched; detached sound keeps the clip's volume; slow zoom off keeps the trimmed length.
 - Fixed: a name with characters a memory card refuses now saves.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.6-alpha] - 2026-12-30
 
@@ -141,7 +151,7 @@ Video editor review.
 - Changed: Snapshot and Rewind are now one page, Backup & Recovery. Fresh start is now Reset.
 - Changed: the Safekeeping section is now called Your settings.
 - Changed: backups are saved in Download as AveFiles-backup.avf. Older settings files can still be restored.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.5-alpha] - 2026-12-30
 
@@ -150,12 +160,12 @@ Video editor review.
 - Fixed: the burst plays after a delete finishes, out of the progress panel when there is one.
 - Added: copy a location from file details.
 - Added: paste a full path into search to jump to it.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.4-alpha] - 2026-12-30
 
 - Fixed: the build stopped with a syntax error in the theme settings code.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.3-alpha] - 2026-12-30
 
@@ -167,12 +177,12 @@ Video editor review.
 - Added: text size.
 - Added: save and restore your settings.
 - Added: turn Trash on or off from Safety and privacy.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.2-alpha] - 2026-12-30
 
 - Fixed: the release build stopped with a compile error in the cache tidy-up.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.1-alpha] - 2026-12-30
 
@@ -186,7 +196,7 @@ Video editor review.
 - Added: choose the space for saved previews.
 - Changed: Storage rows have no arrows.
 - Added: tapping "System and other" says why it cannot open.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.76.0-alpha] - 2026-12-30
 
@@ -200,7 +210,7 @@ Video editor review.
 - Added: block screenshots in the whole app.
 - Added: see and clear the saved previews.
 - Added: reset settings.
-- Not yet built or tested.
+- Checked on phone.
 
 ## [1.75.22-alpha] - 2026-12-30
 

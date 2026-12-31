@@ -1,30 +1,31 @@
 # AveFiles Roadmap
 
-Current version: 1.78.0-alpha
+Current version: 1.78.1-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
-- [x] 1.78.0-alpha: app page, APK contents, .apks saving, Home room for drives (not yet built)
+- [x] 1.78.1-alpha: verified links on the app page, even gap above drives on Home (not yet built)
+- [x] 1.78.0-alpha: app page, APK contents, .apks saving, Home room for drives (checked on phone)
 - [ ] Install .apks bundles; compare two app versions; app page for APK files
-- [x] 1.77.6-alpha: phone-testing fixes (not yet built)
+- [x] 1.77.6-alpha: phone-testing fixes (checked on phone)
 - [x] 1.77.5-alpha: README redesign
-- [x] 1.77.4-alpha: lyrics font and fading, studio circles (not yet built)
-- [x] 1.77.3-alpha: flat lyrics window, all lines, paste, slimmer side lines (not yet built)
-- [x] 1.77.2-alpha: lyrics syncing, text size, tap undo, saved file control (not yet built)
-- [x] 1.77.1-alpha: lyrics redesign, new playlist and lyrics icons (not yet built)
-- [x] 1.77.0-alpha: lyrics in the music player (not yet built)
-- [x] 1.75.25-alpha: saved quality, pop-up icons, queue position (not yet built)
-- [x] 1.75.24-alpha: 1.75.23 and 1.76.6 put together (not yet built)
-- [x] 1.75.23-alpha: video editor review and fixes (not yet built)
-- [x] 1.76.6-alpha: Settings keeps its place, Backup & Recovery on one page, Reset, .avf backups (not yet built)
-- [x] 1.76.5-alpha: Safekeeping screens, burst after delete, copy location and path search (not yet built)
+- [x] 1.77.4-alpha: lyrics font and fading, studio circles (checked on phone)
+- [x] 1.77.3-alpha: flat lyrics window, all lines, paste, slimmer side lines (checked on phone)
+- [x] 1.77.2-alpha: lyrics syncing, text size, tap undo, saved file control (checked on phone)
+- [x] 1.77.1-alpha: lyrics redesign, new playlist and lyrics icons (checked on phone)
+- [x] 1.77.0-alpha: lyrics in the music player (checked on phone)
+- [x] 1.75.25-alpha: saved quality, pop-up icons, queue position (checked on phone)
+- [x] 1.75.24-alpha: 1.75.23 and 1.76.6 put together (checked on phone)
+- [x] 1.75.23-alpha: video editor review and fixes (checked on phone)
+- [x] 1.76.6-alpha: Settings keeps its place, Backup & Recovery on one page, Reset, .avf backups (checked on phone)
+- [x] 1.76.5-alpha: Safekeeping screens, burst after delete, copy location and path search (checked on phone)
 - [ ] Safekeeping logic: choose parts of a backup, automatic backups
-- [x] 1.76.4-alpha: build fix for the 1.76.3-alpha syntax error (not yet built)
-- [x] 1.76.3-alpha: new Look and feel, AMOLED Black in Settings, grouped Settings list, save and restore settings (not yet built)
-- [x] 1.76.2-alpha: build fix for the 1.76.1-alpha compile error (not yet built)
-- [x] 1.76.1-alpha: deeper Settings with search and new settings, Storage rows without arrows (not yet built)
-- [x] 1.76.0-alpha: Settings on its own page, with new settings (not yet built)
+- [x] 1.76.4-alpha: build fix for the 1.76.3-alpha syntax error (checked on phone)
+- [x] 1.76.3-alpha: new Look and feel, AMOLED Black in Settings, grouped Settings list, save and restore settings (checked on phone)
+- [x] 1.76.2-alpha: build fix for the 1.76.1-alpha compile error (checked on phone)
+- [x] 1.76.1-alpha: deeper Settings with search and new settings, Storage rows without arrows (checked on phone)
+- [x] 1.76.0-alpha: Settings on its own page, with new settings (checked on phone)
 - [x] 1.75.22-alpha: crash and bug fixes in folder create, rename, move and delete (checked on phone)
 - [x] 1.75.18-alpha: vault category picker, originals shown in Duplicates, app cache clearing (checked on phone)
 - [x] 1.75.17-alpha: rename and compress on every page and player, extension warning, name cursor, PiP from the in-app window (checked on phone)

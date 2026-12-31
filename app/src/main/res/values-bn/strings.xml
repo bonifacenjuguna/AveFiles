@@ -1686,4 +1686,14 @@
     <string name="ap_default_folder">Download/AveFiles ব্যবহার করুন</string>
     <string name="ap_saved">%1$s-এ সংরক্ষিত</string>
     <string name="ap_save_failed">সংরক্ষণ করা যায়নি। সংরক্ষণের ফোল্ডার দেখুন।</string>
+    <string name="ap_links">লিঙ্ক</string>
+    <string name="ap_links_count">যাচাই করা: %2$s-এর মধ্যে %1$s</string>
+    <string name="ap_link_verified">যাচাই করা</string>
+    <string name="ap_link_chosen">আপনার বেছে নেওয়া</string>
+    <string name="ap_link_unverified">যাচাই করা নয়</string>
+    <string name="ap_links_none">কোনো ওয়েব লিঙ্ক খোলে না</string>
+    <string name="ap_links_off">এই অ্যাপে লিঙ্ক খোলা Android-এ বন্ধ আছে।</string>
+    <string name="ap_links_unknown">কোনগুলো যাচাই করা তা Android এখানে জানায় না। লিঙ্ক সেটিংসে দেখা যায়।</string>
+    <string name="ap_links_settings">Android-এর লিঙ্ক সেটিংস</string>
+    <string name="ap_link_types">অ্যাপের নিজস্ব লিঙ্কের ধরন</string>
 </resources>

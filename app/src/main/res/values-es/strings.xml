@@ -1717,4 +1717,14 @@
     <string name="ap_default_folder">Usar Download/AveFiles</string>
     <string name="ap_saved">Guardado en %1$s</string>
     <string name="ap_save_failed">No se pudo guardar. Revisa la carpeta de guardado.</string>
+    <string name="ap_links">Enlaces</string>
+    <string name="ap_links_count">Verificados: %1$s de %2$s</string>
+    <string name="ap_link_verified">Verificado</string>
+    <string name="ap_link_chosen">Elegido por ti</string>
+    <string name="ap_link_unverified">Sin verificar</string>
+    <string name="ap_links_none">No abre enlaces web</string>
+    <string name="ap_links_off">Abrir enlaces en esta app está desactivado en Android.</string>
+    <string name="ap_links_unknown">Android no indica aquí cuáles están verificados. Los ajustes de enlaces lo muestran.</string>
+    <string name="ap_links_settings">Ajustes de enlaces en Android</string>
+    <string name="ap_link_types">Tipos de enlace propios</string>
 </resources>

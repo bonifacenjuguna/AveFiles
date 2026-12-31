@@ -1686,4 +1686,14 @@
     <string name="ap_default_folder">Download/AveFiles kullan</string>
     <string name="ap_saved">%1$s konumuna kaydedildi</string>
     <string name="ap_save_failed">Kaydedilemedi. Kayıt klasörünü kontrol edin.</string>
+    <string name="ap_links">Bağlantılar</string>
+    <string name="ap_links_count">Doğrulanan: %1$s / %2$s</string>
+    <string name="ap_link_verified">Doğrulandı</string>
+    <string name="ap_link_chosen">Sizin seçiminiz</string>
+    <string name="ap_link_unverified">Doğrulanmadı</string>
+    <string name="ap_links_none">Web bağlantısı açmıyor</string>
+    <string name="ap_links_off">Bu uygulamada bağlantı açma Android\'de kapalı.</string>
+    <string name="ap_links_unknown">Android hangilerinin doğrulandığını burada bildirmiyor. Bağlantı ayarları gösterir.</string>
+    <string name="ap_links_settings">Android bağlantı ayarları</string>
+    <string name="ap_link_types">Uygulamaya özel bağlantı türleri</string>
 </resources>

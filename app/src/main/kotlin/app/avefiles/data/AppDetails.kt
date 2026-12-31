@@ -47,6 +47,7 @@ class AppDetails(
     val permissions: List<AppPermission>,
     val components: Map<ComponentKind, List<String>>,
     val size: AppSize?,
+    val links: LinkInfo,
 ) {
     val apkBytes get() = apks.sumOf { it.length() }
 
@@ -101,6 +102,7 @@ class AppDetails(
                     ComponentKind.PROVIDERS to info(PackageManager.GET_PROVIDERS or PackageManager.MATCH_DISABLED_COMPONENTS)?.providers?.map { it.name },
                 ).mapValues { it.value.orEmpty().sorted() },
                 size = if (AppStats.allowed(context)) AppStats.size(context, id) else null,
+                links = LinkReader.read(context, id),
             )
         }
 

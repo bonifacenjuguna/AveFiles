@@ -1683,4 +1683,14 @@
     <string name="ap_default_folder">Gunakan Download/AveFiles</string>
     <string name="ap_saved">Disimpan ke %1$s</string>
     <string name="ap_save_failed">Tidak dapat menyimpan. Periksa folder simpan.</string>
+    <string name="ap_links">Link</string>
+    <string name="ap_links_count">%1$s dari %2$s terverifikasi</string>
+    <string name="ap_link_verified">Terverifikasi</string>
+    <string name="ap_link_chosen">Dipilih oleh Anda</string>
+    <string name="ap_link_unverified">Belum terverifikasi</string>
+    <string name="ap_links_none">Tidak membuka link web</string>
+    <string name="ap_links_off">Membuka link di aplikasi ini dinonaktifkan di Android.</string>
+    <string name="ap_links_unknown">Android tidak memberi tahu di sini mana yang terverifikasi. Setelan link menampilkannya.</string>
+    <string name="ap_links_settings">Setelan link di Android</string>
+    <string name="ap_link_types">Jenis link aplikasi</string>
 </resources>

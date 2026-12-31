@@ -1687,4 +1687,14 @@
     <string name="ap_default_folder">Use Download/AveFiles</string>
     <string name="ap_saved">Saved to %1$s</string>
     <string name="ap_save_failed">Could not save. Check the save folder.</string>
+    <string name="ap_links">Links</string>
+    <string name="ap_links_count">%1$s of %2$s verified</string>
+    <string name="ap_link_verified">Verified</string>
+    <string name="ap_link_chosen">Chosen by you</string>
+    <string name="ap_link_unverified">Not verified</string>
+    <string name="ap_links_none">Opens no web links</string>
+    <string name="ap_links_off">Opening links in this app is turned off in Android.</string>
+    <string name="ap_links_unknown">Android does not say here which are verified. The link settings show it.</string>
+    <string name="ap_links_settings">Link settings in Android</string>
+    <string name="ap_link_types">App link types</string>
 </resources>

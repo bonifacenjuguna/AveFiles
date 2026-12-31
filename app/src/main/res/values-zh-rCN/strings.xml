@@ -1666,4 +1666,14 @@
     <string name="ap_default_folder">使用 Download/AveFiles</string>
     <string name="ap_saved">已保存到 %1$s</string>
     <string name="ap_save_failed">无法保存，请检查保存位置。</string>
+    <string name="ap_links">链接</string>
+    <string name="ap_links_count">已验证 %1$s / %2$s</string>
+    <string name="ap_link_verified">已验证</string>
+    <string name="ap_link_chosen">由你选择</string>
+    <string name="ap_link_unverified">未验证</string>
+    <string name="ap_links_none">不打开任何网页链接</string>
+    <string name="ap_links_off">Android 中已关闭用此应用打开链接。</string>
+    <string name="ap_links_unknown">Android 未在此提供验证情况，可在链接设置中查看。</string>
+    <string name="ap_links_settings">Android 链接设置</string>
+    <string name="ap_link_types">应用专用链接类型</string>
 </resources>

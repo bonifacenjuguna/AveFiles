@@ -1737,4 +1737,14 @@
     <string name="ap_default_folder">Использовать Download/AveFiles</string>
     <string name="ap_saved">Сохранено в %1$s</string>
     <string name="ap_save_failed">Не удалось сохранить. Проверьте папку сохранения.</string>
+    <string name="ap_links">Ссылки</string>
+    <string name="ap_links_count">Подтверждено: %1$s из %2$s</string>
+    <string name="ap_link_verified">Подтверждена</string>
+    <string name="ap_link_chosen">Выбрана вами</string>
+    <string name="ap_link_unverified">Не подтверждена</string>
+    <string name="ap_links_none">Не открывает веб-ссылки</string>
+    <string name="ap_links_off">Открытие ссылок в этом приложении отключено в Android.</string>
+    <string name="ap_links_unknown">Android не сообщает здесь, какие подтверждены. Это видно в настройках ссылок.</string>
+    <string name="ap_links_settings">Настройки ссылок в Android</string>
+    <string name="ap_link_types">Свои типы ссылок</string>
 </resources>

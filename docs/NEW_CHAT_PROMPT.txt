@@ -1,12 +1,12 @@
-Read docs/HANDOFF.md first. Current version: 1.78.0-alpha (app page, APK contents, .apks saving, gear icon, Home room for drives; not yet built or tested). The app page is ui/actions/AppPage.kt and AppContents.kt, with data/AppDetails.kt, data/AppExport.kt and core/Apk.kt.
-First: build it (projectChecks, core tests, lint, APK) and fix anything the compiler reports. VideoEditor.kt, VideoTimeline.kt and VideoTools.kt have never been compiled. Then run the 1.75.25-alpha, 1.75.24-alpha, 1.75.23-alpha, 1.76.6-alpha, 1.76.5-alpha, 1.76.4-alpha, 1.76.3-alpha, 1.76.2-alpha, 1.76.1-alpha and 1.76.0-alpha checklists in docs/QUALITY.md on the phone.
+Read docs/HANDOFF.md first. Current version: 1.78.1-alpha (verified links, Home gap; before it app page, APK contents, .apks saving, gear icon, Home room for drives; 1.78.1-alpha is not yet built or tested). The app page is ui/actions/AppPage.kt and AppContents.kt, with data/AppDetails.kt, data/AppExport.kt and core/Apk.kt.
+First: build 1.78.1-alpha and run its checklist in docs/QUALITY.md on the phone.
 Settings is a page of its own, opened from the drawer. It is one short page that goes deep (docs/HANDOFF.md). Add new settings to a group; do not move items from other places unless the owner asks.
 Video editor, open design choices (ask the owner before changing):
 - A clip dropped as a layer loses speed, filter, rotation, mirror and zoom, and dropping it back does not restore them.
 - Texts, music and layers stay at their times when clips are trimmed, removed or reordered.
 - A layer's own volume has no control.
 - A system light/dark switch rebuilds the screen: the editor reopens from its draft and a running export stops.
-1.75.22-alpha (30 December 2026) and everything before it is checked on phone.
+1.78.0-alpha and everything before it is checked on phone (confirmed 31 December 2026).
 The version line in About is a secret door to the changelog: keep it looking like plain text (docs/HANDOFF.md). Work started 24 December 2026; date every release exactly.
 Versions carry -beta unless the owner names another suffix (1.75.x and 1.76.x are -alpha).
 Then, only when the owner says go: backup and restore, then storage history.
@@ -14,5 +14,5 @@ Older open items: password ZIP from the three-dots menu, delete-rule confirmatio
 
 Translation rule: new visible text goes in values/strings.xml and every full translation; run python3 tools/check_translations.py.
 
-Next: build, run the 1.78.0-alpha, 1.77.6-alpha, 1.77.4-alpha, 1.77.3-alpha, 1.77.2-alpha, 1.77.1-alpha and 1.77.0-alpha checklists in docs/QUALITY.md, fix what it finds.
+Next: build 1.78.1-alpha, run its checklist, fix what it finds.
 Offered for the app page, only when the owner says go: install .apks bundles, the same page for APK files, compare an APK with the installed app.

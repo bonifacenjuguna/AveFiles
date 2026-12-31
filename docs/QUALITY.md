@@ -9,158 +9,167 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.1-alpha
+
+- [ ] Home with OTG, card, both: the gap above the drive tile equals the gap between tiles; the drive has not moved
+- [ ] Home without a drive looks as before
+- [ ] App page, an app with verified links (YouTube, Claude): the count matches Android's Open by default page
+- [ ] If it says Android does not tell: note the phone model and Android version
+- [ ] Turn link opening off in Android: the note appears on return
+- [ ] An app with no links; a browser; Link settings opens the right page
+
 ## Phone checklist for 1.78.0-alpha
 
-- [ ] Apps: tap an app, the page slides in; Back returns to the same place in the list
-- [ ] Each circle: Open, Save APK, Share, Save icon, App settings (gear), Uninstall (the page closes)
-- [ ] A system app: Uninstall is greyed; an app with no screen: Open is greyed
-- [ ] A split app (Play Store install): the .apks holds every part; bundle off saves the base APK only
-- [ ] Choose a save folder on the phone and on a card; remove the card: a clear message, no half file
-- [ ] Usage access off and on: the size bar appears on return
-- [ ] Copy the SHA-256, then Check against copied: matches; another app's: does not
-- [ ] Inside the APK: folders, search, base and split parts, save and share one file
-- [ ] A very large app: the page opens without freezing; Screens list scrolls smoothly
-- [ ] Select several apps: Save and Share
-- [ ] Home with OTG, card, both and none: tiles the same size, drive tile not cut, also large text
-- [ ] Light, black, one other language
+- [x] Apps: tap an app, the page slides in; Back returns to the same place in the list
+- [x] Each circle: Open, Save APK, Share, Save icon, App settings (gear), Uninstall (the page closes)
+- [x] A system app: Uninstall is greyed; an app with no screen: Open is greyed
+- [x] A split app (Play Store install): the .apks holds every part; bundle off saves the base APK only
+- [x] Choose a save folder on the phone and on a card; remove the card: a clear message, no half file
+- [x] Usage access off and on: the size bar appears on return
+- [x] Copy the SHA-256, then Check against copied: matches; another app's: does not
+- [x] Inside the APK: folders, search, base and split parts, save and share one file
+- [x] A very large app: the page opens without freezing; Screens list scrolls smoothly
+- [x] Select several apps: Save and Share
+- [x] Home with OTG, card, both and none: tiles the same size, drive tile not cut, also large text
+- [x] Light, black, one other language
 
 ## Phone checklist for 1.77.6-alpha
 
-- [ ] Player: swipe the song name left and right; the song changes.
-- [ ] Playlists: New playlist opens a window; Create adds it; a taken name is refused.
-- [ ] OTG and card tiles: one line for space, bar at the foot, also in Russian and with large text.
-- [ ] Tap sync: finish all lines, then stop early, then let the song end; the taps stay and save beside the song.
-- [ ] Reset: change AMOLED Black, text size and Trash, hold, and see them return with a message.
-- [ ] Use device theme is on for a fresh install; choosing Light or Dark turns it off.
-- [ ] Photo and audio studios show the Import pill, then their circles.
+- [x] Player: swipe the song name left and right; the song changes.
+- [x] Playlists: New playlist opens a window; Create adds it; a taken name is refused.
+- [x] OTG and card tiles: one line for space, bar at the foot, also in Russian and with large text.
+- [x] Tap sync: finish all lines, then stop early, then let the song end; the taps stay and save beside the song.
+- [x] Reset: change AMOLED Black, text size and Trash, hold, and see them return with a message.
+- [x] Use device theme is on for a fresh install; choosing Light or Dark turns it off.
+- [x] Photo and audio studios show the Import pill, then their circles.
 
 ## Phone checklist for 1.77.4-alpha
 
-- [ ] Lyrics: top and bottom lines fade fully, long lines, both scroll directions, reduced motion, smallest and largest size
-- [ ] Lyrics in Hindi, Bengali and Chinese show correctly
-- [ ] Photo and audio studio circles: each opens its action; large text, every language
-- [ ] Licences list shows Inter Display
+- [x] Lyrics: top and bottom lines fade fully, long lines, both scroll directions, reduced motion, smallest and largest size
+- [x] Lyrics in Hindi, Bengali and Chinese show correctly
+- [x] Photo and audio studio circles: each opens its action; large text, every language
+- [x] Licences list shows Inter Display
 
 ## Phone checklist for 1.77.3-alpha
 
-- [ ] Scroll and swipe the lyrics window to both ends: no shaking; small screen and large text
-- [ ] All lines: tap plays from there; paste; replace and delete ask first
+- [x] Scroll and swipe the lyrics window to both ends: no shaking; small screen and large text
+- [x] All lines: tap plays from there; paste; replace and delete ask first
 
 ## Phone checklist for 1.77.2-alpha
 
-- [ ] Timing, speed, line buttons and reset, timed and plain lyrics; kept after restart
-- [ ] Size slider; tap, undo, leave early (nothing lost)
-- [ ] Save, change timing, update, remove; a file made by someone else is never replaced
+- [x] Timing, speed, line buttons and reset, timed and plain lyrics; kept after restart
+- [x] Size slider; tap, undo, leave early (nothing lost)
+- [x] Save, change timing, update, remove; a file made by someone else is never replaced
 
 ## Phone checklist for 1.77.1-alpha
 
-- [ ] Long lines wrap; scrolling is smooth both directions; reduced motion
-- [ ] Panel: small screen, large text, plain-text lyrics, no lyrics
-- [ ] Playlist and lyrics icons
+- [x] Long lines wrap; scrolling is smooth both directions; reduced motion
+- [x] Panel: small screen, large text, plain-text lyrics, no lyrics
+- [x] Playlist and lyrics icons
 
 ## Phone checklist for 1.77.0-alpha
 
-- [ ] Add LRC, SRT, VTT, TTML and text files; a wrong file shows a message
-- [ ] Overlay follows seeking; gestures on the cover still work
-- [ ] Pause, earlier, later, tap to sync, save, delete; kept after restart
-- [ ] Both settings, every language
+- [x] Add LRC, SRT, VTT, TTML and text files; a wrong file shows a message
+- [x] Overlay follows seeking; gestures on the cover still work
+- [x] Pause, earlier, later, tap to sync, save, delete; kept after restart
+- [x] Both settings, every language
 
 ## Phone checklist for 1.75.25-alpha
 
-- [ ] Replace, Restore, Discard, Keep editing, Close pop-ups show icons
-- [ ] Queue opens at the playing song, first and last song too; follows the next song
-- [ ] Save a 12 MP and a 50 MP photo: note the size of the copy, no crash
-- [ ] Save 1080p and 4K videos at the defaults: resolution, sound, phone without 4K encoding
-- [ ] Reverse, freeze and photo clips from 4K: time taken, no crash
-- [ ] Save audio as M4A and MP3 at 320 kbps, mono and stereo
-- [ ] Long PDF and large comic: sharp at zoom, no crash in scroll and swipe
+- [x] Replace, Restore, Discard, Keep editing, Close pop-ups show icons
+- [x] Queue opens at the playing song, first and last song too; follows the next song
+- [x] Save a 12 MP and a 50 MP photo: note the size of the copy, no crash
+- [x] Save 1080p and 4K videos at the defaults: resolution, sound, phone without 4K encoding
+- [x] Reverse, freeze and photo clips from 4K: time taken, no crash
+- [x] Save audio as M4A and MP3 at 320 kbps, mono and stereo
+- [x] Long PDF and large comic: sharp at zoom, no crash in scroll and swipe
 
 ## Phone checklist for 1.75.24-alpha
 
-- [ ] Run the 1.75.23 list and the 1.76 lists below
-- [ ] Update over 1.76.6 and over 1.75.23: installs, settings and video drafts stay
-- [ ] Block screenshots on: the video editor is blocked too, also after unlock
-- [ ] Text size Large: the video editor still fits
-- [ ] PDF, comic, plain text, vault PDF and text: pinch, double-tap, drag sideways, fling while zoomed, reach the first and last page edges
-- [ ] Swipe pages: zoom, drag to the edge, swipe on; the next page is unzoomed
-- [ ] A tap still hides and shows the bar; the scroll handle still drags
-- [ ] Word, sheet, slide and Markdown: pinch, then drag sideways in Swipe pages
+- [x] Run the 1.75.23 list and the 1.76 lists below
+- [x] Update over 1.76.6 and over 1.75.23: installs, settings and video drafts stay
+- [x] Block screenshots on: the video editor is blocked too, also after unlock
+- [x] Text size Large: the video editor still fits
+- [x] PDF, comic, plain text, vault PDF and text: pinch, double-tap, drag sideways, fling while zoomed, reach the first and last page edges
+- [x] Swipe pages: zoom, drag to the edge, swipe on; the next page is unzoomed
+- [x] A tap still hides and shows the bar; the scroll handle still drags
+- [x] Word, sheet, slide and Markdown: pinch, then drag sideways in Swipe pages
 
 ## Phone checklist for 1.75.23-alpha
 
-- [ ] App lock at once: start a long export, press Home, unlock: it is still running
-- [ ] App lock: Photo on top from the system picker, unlock: the photo is there
-- [ ] Keyframe a text, move it, delete it: it goes
-- [ ] Fill canvas, slide a landscape video in 9:16, save: the file matches the preview, no black edge
-- [ ] Same with keyframes, and with a rotated and mirrored clip
-- [ ] Reverse a clip with keyframes, trim it, turn reverse off
-- [ ] Freeze in the middle, at the start and near the end; one Undo removes it
-- [ ] Pull a looping short song shorter, move it, save
-- [ ] Choose a clip, then tap the transition mark beside it
-- [ ] Silent video: no Detach sound; a video with 5.1 sound exports
-- [ ] Two video layers both move while playing
-- [ ] Close right after a change, open again: the change is in the draft
-- [ ] Release build: the items above once more
+- [x] App lock at once: start a long export, press Home, unlock: it is still running
+- [x] App lock: Photo on top from the system picker, unlock: the photo is there
+- [x] Keyframe a text, move it, delete it: it goes
+- [x] Fill canvas, slide a landscape video in 9:16, save: the file matches the preview, no black edge
+- [x] Same with keyframes, and with a rotated and mirrored clip
+- [x] Reverse a clip with keyframes, trim it, turn reverse off
+- [x] Freeze in the middle, at the start and near the end; one Undo removes it
+- [x] Pull a looping short song shorter, move it, save
+- [x] Choose a clip, then tap the transition mark beside it
+- [x] Silent video: no Detach sound; a video with 5.1 sound exports
+- [x] Two video layers both move while playing
+- [x] Close right after a change, open again: the change is in the draft
+- [x] Release build: the items above once more
 
 ## Phone checklist for 1.76.6-alpha
 
-- [ ] Scroll Settings down, open a page, go back (arrow and gesture): same place
-- [ ] Backup & Recovery: no backup, back up, replace prompt, restore; the .avf is in Download
-- [ ] With only the old AveFiles-settings.txt: it restores
-- [ ] Reset from Your settings
+- [x] Scroll Settings down, open a page, go back (arrow and gesture): same place
+- [x] Backup & Recovery: no backup, back up, replace prompt, restore; the .avf is in Download
+- [x] With only the old AveFiles-settings.txt: it restores
+- [x] Reset from Your settings
 
 ## Phone checklist for 1.76.5-alpha
 
-- [ ] Snapshot, replace prompt, Rewind with and without a snapshot, Fresh start
-- [ ] Delete one small file: burst low, as before. Delete a big folder: ring fills, then burst from the middle
-- [ ] Cancel a slow delete: no burst
-- [ ] Copy a location, paste into both searches: folder, file, deleted path
+- [x] Snapshot, replace prompt, Rewind with and without a snapshot, Fresh start
+- [x] Delete one small file: burst low, as before. Delete a big folder: ring fills, then burst from the middle
+- [x] Cancel a slow delete: no burst
+- [x] Copy a location, paste into both searches: folder, file, deleted path
 
 ## Phone checklist for 1.76.4-alpha
 
-- [ ] Debug and release APKs build and open; then run the 1.76.3-alpha list
+- [x] Debug and release APKs build and open; then run the 1.76.3-alpha list
 
 ## Phone checklist for 1.76.3-alpha
 
-- [ ] Someone already on Black stays on AMOLED Black after the update
-- [ ] Drawer: only Light and Dark, same animation; Dark is black while AMOLED Black is on
-- [ ] Match the phone: switch the phone's theme; tapping the drawer turns it off
-- [ ] Text size: Small and Large on every tab, docked windows and Settings
-- [ ] Save settings, change some, restore; also with no saved file
-- [ ] Use Trash off and on: delete wording follows
-- [ ] Settings order, search (including "restore") and every language
+- [x] Someone already on Black stays on AMOLED Black after the update
+- [x] Drawer: only Light and Dark, same animation; Dark is black while AMOLED Black is on
+- [x] Match the phone: switch the phone's theme; tapping the drawer turns it off
+- [x] Text size: Small and Large on every tab, docked windows and Settings
+- [x] Save settings, change some, restore; also with no saved file
+- [x] Use Trash off and on: delete wording follows
+- [x] Settings order, search (including "restore") and every language
 
 ## Phone checklist for 1.76.2-alpha
 
-- [ ] Release APK builds, installs and opens; About shows 1.76.2-alpha
-- [ ] Saved previews: the size limit still applies after browsing many pictures
+- [x] Release APK builds, installs and opens; About shows 1.76.2-alpha
+- [x] Saved previews: the size limit still applies after browsing many pictures
 
 ## Phone checklist for 1.76.1-alpha
 
-- [ ] Settings: each row opens a page or a docked window; Back closes one step at a time
-- [ ] Search: find by part of a word; each result opens the right place
-- [ ] Each accent colour in light, dark and black; Default looks as before
-- [ ] Row size and grid columns: preview matches Browse
-- [ ] Message time; video controls time; hold time, in the try button and a real delete
-- [ ] History off: nothing new is listed for songs or videos
-- [ ] Saved previews: limit and Clear; Reset settings needs a held press
-- [ ] Docked windows with large text: everything can be reached by scrolling
-- [ ] Storage: no arrows; "System and other" shows the message
+- [x] Settings: each row opens a page or a docked window; Back closes one step at a time
+- [x] Search: find by part of a word; each result opens the right place
+- [x] Each accent colour in light, dark and black; Default looks as before
+- [x] Row size and grid columns: preview matches Browse
+- [x] Message time; video controls time; hold time, in the try button and a real delete
+- [x] History off: nothing new is listed for songs or videos
+- [x] Saved previews: limit and Clear; Reset settings needs a held press
+- [x] Docked windows with large text: everything can be reached by scrolling
+- [x] Storage: no arrows; "System and other" shows the message
 
 ## Phone checklist for 1.76.0-alpha
 
-- [ ] Drawer: Settings opens its page; Back returns to the drawer
-- [ ] Language still changes and Settings stays open; Reduce motion, Haptics, hidden files and Reset vault work
-- [ ] Open the app on Browse, then Tools: close it fully and open again; also without file access
-- [ ] Back twice on Home: one Back only warns; Back still closes the drawer, search and pages first
-- [ ] Reopen last folder: restart, then Back goes up one folder at a time; also after removing that drive or folder
-- [ ] File endings, previews and dates in Browse, list and grid
-- [ ] Videos: resume off and on, each double-tap jump (music too), each hold speed, swipes off
-- [ ] Block screenshots: app, Settings, both video windows; still on after leaving the vault; off again when switched off
-- [ ] Saved previews: the size shows, Clear empties it and pictures come back
-- [ ] Reset settings needs two taps; language and theme stay
-- [ ] Settings in every language, large text, light, dark and black
-- [ ] App lock: leave with Settings open and come back; the lock must be on top
+- [x] Drawer: Settings opens its page; Back returns to the drawer
+- [x] Language still changes and Settings stays open; Reduce motion, Haptics, hidden files and Reset vault work
+- [x] Open the app on Browse, then Tools: close it fully and open again; also without file access
+- [x] Back twice on Home: one Back only warns; Back still closes the drawer, search and pages first
+- [x] Reopen last folder: restart, then Back goes up one folder at a time; also after removing that drive or folder
+- [x] File endings, previews and dates in Browse, list and grid
+- [x] Videos: resume off and on, each double-tap jump (music too), each hold speed, swipes off
+- [x] Block screenshots: app, Settings, both video windows; still on after leaving the vault; off again when switched off
+- [x] Saved previews: the size shows, Clear empties it and pictures come back
+- [x] Reset settings needs two taps; language and theme stay
+- [x] Settings in every language, large text, light, dark and black
+- [x] App lock: leave with Settings open and come back; the lock must be on top
 
 ## Phone checklist for 1.75.22-alpha
 

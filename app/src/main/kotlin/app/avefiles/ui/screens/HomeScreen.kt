@@ -149,7 +149,7 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         }
         }
         // Drives sit at the foot, next to the bar, leaving the tiles their room.
-        val drives: @Composable () -> Unit = { Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp)) { DeviceCards(model) } }
+        val drives: @Composable () -> Unit = { Column(Modifier.padding(horizontal = 16.dp, vertical = 4.dp), Arrangement.spacedBy(8.dp)) { DeviceCards(model) } }
         val screen = androidx.compose.ui.platform.LocalConfiguration.current
         if (screen.screenWidthDp >= 600 || screen.screenWidthDp > screen.screenHeightDp) {
             Row(Modifier.weight(1f)) {
@@ -160,8 +160,15 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
             // The dock is measured first and keeps its size; on a short screen the content scrolls.
             androidx.compose.foundation.layout.BoxWithConstraints(Modifier.weight(1f)) {
                 Column(Modifier.verticalScroll(rememberScrollState()).heightIn(min = maxHeight), Arrangement.SpaceBetween) {
-                    Column { top(); tiles() }
-                    drives()
+                    // With a drive or card the spare room goes above the tiles, which then
+                    // sit the same gap from it as from each other. The drive stays at the foot.
+                    if (tight) {
+                        Column { top() }
+                        Column { tiles(); drives() }
+                    } else {
+                        Column { top(); tiles() }
+                        drives()
+                    }
                 }
             }
         }

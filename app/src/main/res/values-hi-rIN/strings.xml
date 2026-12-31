@@ -1697,4 +1697,14 @@
     <string name="ap_default_folder">Download/AveFiles इस्तेमाल करें</string>
     <string name="ap_saved">%1$s में सहेजा गया</string>
     <string name="ap_save_failed">सहेजा नहीं जा सका। सहेजने का फ़ोल्डर जाँचें।</string>
+    <string name="ap_links">लिंक</string>
+    <string name="ap_links_count">पुष्टि वाले: %2$s में से %1$s</string>
+    <string name="ap_link_verified">पुष्टि हो चुकी</string>
+    <string name="ap_link_chosen">आपका चुना हुआ</string>
+    <string name="ap_link_unverified">पुष्टि नहीं हुई</string>
+    <string name="ap_links_none">कोई वेब लिंक नहीं खोलता</string>
+    <string name="ap_links_off">इस ऐप में लिंक खोलना Android में बंद है।</string>
+    <string name="ap_links_unknown">Android यहाँ नहीं बताता कि किनकी पुष्टि हुई है। लिंक सेटिंग में यह दिखता है।</string>
+    <string name="ap_links_settings">Android में लिंक सेटिंग</string>
+    <string name="ap_link_types">ऐप के अपने लिंक प्रकार</string>
 </resources>
