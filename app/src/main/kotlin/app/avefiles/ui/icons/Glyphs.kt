@@ -148,7 +148,8 @@ object Glyphs {
         FileKind.OTHER -> Other
     }
 
-    val Orbit = glyph("orbit", "M12 9a3 3 0 1 0 0 6a3 3 0 1 0 0-6zM21 12a9 9 0 1 1-9-9M18 4a2 2 0 1 0 0 4a2 2 0 1 0 0-4z")
+    val Scan = glyph("scan", "M3 7V3h4M17 3h4v4M21 17v4h-4M7 21H3v-4M8 8h8M8 12h8M8 16h5")
+    val ShowMode = glyph("show_mode", "M3 5h18v14H3zM6 12s2-3.5 6-3.5s6 3.5 6 3.5s-2 3.5-6 3.5s-6-3.5-6-3.5zM11 12a1 1 0 1 0 2 0a1 1 0 1 0-2 0")
 
     private fun like(name: String, solid: Boolean): ImageVector = glyph(name, HEART, solid)
 

@@ -1685,13 +1685,14 @@
     <string name="snap_auto_hint">AveFiles açıldığında alınır. Arka planda hiçbir şey çalışmaz.</string>
     <string name="snap_previous">Bir önceki yedek</string>
     <string name="snap_daily">Günlük</string>
-    <string name="orbit_title">Dosya Galaksisi</string>
-    <string name="orbit_open">Göz at’ta aç</string>
-    <string name="orbit_scanning">Ölçülüyor…</string>
-    <string name="orbit_empty">Burada bir şey yok</string>
-    <string name="orbit_hint">Döndürmek için sürükleyin. Seçmek için yıldızlara, girmek için tekrar dokunun.</string>
     <string name="export_died">Son dışa aktarma beklenmedik şekilde durdu (%1$s).</string>
-    <string name="telltale_title">Ele veren adlar</string>
-    <string name="telltale_hint">Bu adlar içeriği ele veriyor. Klasörüne gidip yeniden adlandırmak veya taşımak için dokunun.</string>
-    <string name="telltale_none">Ele veren ad yok</string>
+    <string name="show_title">Gösterim modu</string>
+    <string name="show_hint">Sorulunca ekranı sabitleyin. Çıkmak için sabitlemeyi kaldırın.</string>
+    <string name="scan_title">PDF\'ye tara</string>
+    <string name="scan_hint">Hazır sayfa</string>
+    <string name="scan_take">Fotoğraf çek</string>
+    <string name="scan_keep">Sayfayı tut</string>
+    <string name="scan_save">PDF kaydet</string>
+    <string name="scan_saved">Documents klasörüne kaydedildi:</string>
+    <string name="scan_failed">Olmadı</string>
 </resources>

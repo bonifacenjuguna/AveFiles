@@ -1686,13 +1686,14 @@
     <string name="snap_auto_hint">Made when you open AveFiles. Nothing runs in the background.</string>
     <string name="snap_previous">The backup before</string>
     <string name="snap_daily">Daily</string>
-    <string name="orbit_title">File Galaxy</string>
-    <string name="orbit_open">Open in Browse</string>
-    <string name="orbit_scanning">Measuring…</string>
-    <string name="orbit_empty">Nothing in here</string>
-    <string name="orbit_hint">Drag to spin. Tap stars to pick, again to fly in.</string>
     <string name="export_died">The last export stopped unexpectedly (%1$s).</string>
-    <string name="telltale_title">Telltale Names</string>
-    <string name="telltale_hint">These names give away what is inside. Tap one to go to its folder and rename or move it.</string>
-    <string name="telltale_none">No telltale names found</string>
+    <string name="show_title">Show Mode</string>
+    <string name="show_hint">Pin the screen when asked. Unpin to leave.</string>
+    <string name="scan_title">Scan to PDF</string>
+    <string name="scan_hint">Pages ready</string>
+    <string name="scan_take">Take photo</string>
+    <string name="scan_keep">Keep page</string>
+    <string name="scan_save">Save PDF</string>
+    <string name="scan_saved">Saved to Documents:</string>
+    <string name="scan_failed">That did not work</string>
 </resources>

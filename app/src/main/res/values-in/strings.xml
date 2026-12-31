@@ -1680,13 +1680,14 @@
     <string name="snap_auto_hint">Dibuat saat AveFiles dibuka. Tidak ada yang berjalan di latar belakang.</string>
     <string name="snap_previous">Cadangan sebelumnya</string>
     <string name="snap_daily">Harian</string>
-    <string name="orbit_title">Galaksi File</string>
-    <string name="orbit_open">Buka di Telusuri</string>
-    <string name="orbit_scanning">Mengukur…</string>
-    <string name="orbit_empty">Tidak ada apa-apa di sini</string>
-    <string name="orbit_hint">Geser untuk memutar. Ketuk bintang untuk memilih, ketuk lagi untuk masuk.</string>
     <string name="export_died">Ekspor terakhir berhenti tiba-tiba (%1$s).</string>
-    <string name="telltale_title">Nama yang membocorkan</string>
-    <string name="telltale_hint">Nama ini membocorkan isinya. Ketuk untuk membuka foldernya lalu ganti nama atau pindahkan.</string>
-    <string name="telltale_none">Tidak ada nama yang membocorkan</string>
+    <string name="show_title">Mode pamer</string>
+    <string name="show_hint">Sematkan layar saat diminta. Lepas untuk keluar.</string>
+    <string name="scan_title">Pindai ke PDF</string>
+    <string name="scan_hint">Halaman siap</string>
+    <string name="scan_take">Ambil foto</string>
+    <string name="scan_keep">Simpan halaman</string>
+    <string name="scan_save">Simpan PDF</string>
+    <string name="scan_saved">Disimpan di Documents:</string>
+    <string name="scan_failed">Gagal</string>
 </resources>

@@ -51,9 +51,10 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var studio by remember { mutableStateOf("") }
     var choosingVideo by remember { mutableStateOf(false) }
     var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var telling by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var scanning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var choosingShow by remember { mutableStateOf(false) }
+    var showing by remember { mutableStateOf(emptyList<File>()) }
     var query by remember { mutableStateOf("") }
-    var orbiting by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     fun storage(page: StoragePage?) {
         model.select(Tab.STORAGE)
         model.storagePage = page
@@ -66,9 +67,9 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
+        ToolEntry(Words.of(R.string.w_create), stringResource(R.string.scan_title), Glyphs.Scan) { scanning = true },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.storage_title), Glyphs.Pie) { storage(null) },
-        ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.orbit_title), Glyphs.Orbit) { orbiting = true },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Sparkles) { storage(StoragePage.RECLAIM) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
@@ -80,15 +81,11 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tg_tags), Glyphs.Tag) { model.openTags() },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
-        ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.telltale_title), Glyphs.EyeOff) { telling = true },
+        ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.show_title), Glyphs.ShowMode) { choosingShow = true },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
-    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden, orbiting, telling))
-    if (telling) {
-        TelltaleScreen(model) { telling = false }
-        return
-    }
-    if (orbiting) {
-        OrbitScreen(model) { orbiting = false }
+    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden, scanning))
+    if (scanning) {
+        ScanScreen(model) { scanning = false }
         return
     }
     if (swiping) {
@@ -144,6 +141,8 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         model.videoExtra = all - first
         model.videoEdit = first
     }
+    if (choosingShow) Photos({ choosingShow = false }) { choosingShow = false; showing = it }
+    if (showing.isNotEmpty()) ShowViewer(showing) { showing = emptyList() }
     if (picking) Photos({ picking = false }, many = false) { picking = false; editing = model.entry(it.first()) }
     pickingFor?.let { tool -> Photos({ pickingFor = null }) { pickingFor = null; model.openImages(tool, it.map(File::getPath)) } }
     if (choosingSong) Songs({ choosingSong = false }) { choosingSong = false; model.audioEdit = it }

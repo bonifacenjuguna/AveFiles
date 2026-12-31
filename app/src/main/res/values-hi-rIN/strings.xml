@@ -1693,13 +1693,14 @@
     <string name="snap_auto_hint">AveFiles खोलने पर बनता है। पृष्ठभूमि में कुछ नहीं चलता।</string>
     <string name="snap_previous">इससे पहले का बैकअप</string>
     <string name="snap_daily">रोज़ाना</string>
-    <string name="orbit_title">फ़ाइल गैलेक्सी</string>
-    <string name="orbit_open">ब्राउज़ में खोलें</string>
-    <string name="orbit_scanning">मापा जा रहा है…</string>
-    <string name="orbit_empty">यहाँ कुछ नहीं है</string>
-    <string name="orbit_hint">घुमाने के लिए खींचें। चुनने के लिए तारों पर टैप करें, अंदर जाने के लिए फिर से।</string>
     <string name="export_died">पिछला एक्सपोर्ट अचानक रुक गया था (%1$s)।</string>
-    <string name="telltale_title">भेद खोलने वाले नाम</string>
-    <string name="telltale_hint">ये नाम अंदर की बात बता देते हैं। फ़ोल्डर में जाकर नाम बदलने या हटाने के लिए टैप करें।</string>
-    <string name="telltale_none">ऐसा कोई नाम नहीं मिला</string>
+    <string name="show_title">शो मोड</string>
+    <string name="show_hint">पूछने पर स्क्रीन पिन करें। बाहर आने के लिए अनपिन करें।</string>
+    <string name="scan_title">PDF में स्कैन</string>
+    <string name="scan_hint">तैयार पेज</string>
+    <string name="scan_take">फ़ोटो लें</string>
+    <string name="scan_keep">पेज रखें</string>
+    <string name="scan_save">PDF सेव करें</string>
+    <string name="scan_saved">Documents में सेव हुआ:</string>
+    <string name="scan_failed">काम नहीं हुआ</string>
 </resources>

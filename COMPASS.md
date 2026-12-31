@@ -8,7 +8,7 @@ Current version: 1.78.11-alpha
 
 - An offline Android file manager: Kotlin and Compose. `app/` is Android, `core/` is plain Kotlin with tests.
 - 1.78.10-alpha and older: checked on phone (owner, 31 December 2026).
-- 1.78.11-alpha: new spiral File Galaxy (`OrbitScreen.kt`); new Telltale Names tool (`TelltaleScreen.kt`, `core/.../Telltale.kt`). Not built or tested.
+- 1.78.11-alpha: File Galaxy removed; Show Mode and Scan to PDF added (`ui/screens/ShowScan.kt`). Not built or tested.
 
 ## Always read first
 
@@ -23,7 +23,6 @@ Current version: 1.78.11-alpha
 | Settings, backup | HANDOFF "Settings page" | `ui/screens/SettingsPage.kt`, `data/Options.kt`, `BackupRun.kt` |
 | Music player, lists | | `Player.kt`, `ui/actions/PlayerDock.kt`, `ui/actions/CollectionPage.kt` |
 | Video player and editors | open choices below | `ui/video/`, `ui/screens/Video*.kt`, `ui/screens/AudioEditor.kt` |
-| Orbit | | `ui/screens/OrbitScreen.kt`, `core/src/main/kotlin/app/avefiles/core/Orbit.kt (from the root)` |
 | Permissions, libraries | HANDOFF "Permissions" and "Credits", `docs/THIRD_PARTY.md` | `AndroidManifest.xml`, `gradle/checks.gradle.kts` |
 | Where code belongs | `docs/ARCHITECTURE.md` | |
 | Testing | `docs/QUALITY.md`, newest checklist only | |
@@ -48,7 +47,7 @@ Current version: 1.78.11-alpha
 
 ## Waiting on the owner
 
-- File Galaxy and Telltale Names (1.78.11): ask how they look and feel.
+- Show Mode and Scan to PDF (1.78.11): ask how they feel.
 - Video editor: a clip dropped as a layer loses its speed, filter, rotation, mirror and zoom; texts, music and layers stay at their times when clips move; a layer's volume has no control; a system light/dark switch rebuilds the editor and stops an export.
 - Later: storage history, password ZIP from the three-dots menu, delete-rule confirmation.
 

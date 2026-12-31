@@ -9,10 +9,11 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 Not yet built or tested.
 
 ### Added
-- Telltale Names, under Privacy in Tools: finds files whose names give away what is inside.
+- Show Mode, under Privacy in Tools: shows only the photos you choose, with the screen pinned.
+- Scan to PDF, under Create in Tools.
 
-### Changed
-- File Galaxy is redesigned: a spinning spiral galaxy, where each thing owns a stretch of the arms as large as the room it takes.
+### Removed
+- File Galaxy.
 
 ## [1.78.10-alpha] - 2026-12-31
 

@@ -1636,13 +1636,14 @@
     <string name="snap_auto_hint">Feito ao abrir o AveFiles. Nada roda em segundo plano.</string>
     <string name="snap_previous">O backup anterior</string>
     <string name="snap_daily">Diário</string>
-    <string name="orbit_title">Galáxia de arquivos</string>
-    <string name="orbit_open">Abrir em Navegar</string>
-    <string name="orbit_scanning">Medindo…</string>
-    <string name="orbit_empty">Nada aqui</string>
-    <string name="orbit_hint">Arraste para girar. Toque nas estrelas para escolher, de novo para entrar.</string>
     <string name="export_died">A última exportação parou inesperadamente (%1$s).</string>
-    <string name="telltale_title">Nomes reveladores</string>
-    <string name="telltale_hint">Estes nomes revelam o conteúdo. Toque para ir à pasta e renomear ou mover.</string>
-    <string name="telltale_none">Nenhum nome revelador</string>
+    <string name="show_title">Modo mostrar</string>
+    <string name="show_hint">Fixe a tela quando pedido. Desafixe para sair.</string>
+    <string name="scan_title">Digitalizar em PDF</string>
+    <string name="scan_hint">Páginas prontas</string>
+    <string name="scan_take">Tirar foto</string>
+    <string name="scan_keep">Manter página</string>
+    <string name="scan_save">Salvar PDF</string>
+    <string name="scan_saved">Salvo em Documents:</string>
+    <string name="scan_failed">Não deu certo</string>
 </resources>
