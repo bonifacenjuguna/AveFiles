@@ -1693,9 +1693,10 @@
     <string name="snap_auto_hint">AveFiles खोलने पर बनता है। पृष्ठभूमि में कुछ नहीं चलता।</string>
     <string name="snap_previous">इससे पहले का बैकअप</string>
     <string name="snap_daily">रोज़ाना</string>
-    <string name="orbit_title">ऑर्बिट</string>
+    <string name="orbit_title">फ़ाइल गैलेक्सी</string>
     <string name="orbit_open">ब्राउज़ में खोलें</string>
     <string name="orbit_scanning">मापा जा रहा है…</string>
     <string name="orbit_empty">यहाँ कुछ नहीं है</string>
     <string name="orbit_hint">अंदर जाने के लिए किसी ग्रह पर, बाहर आने के लिए बीच में टैप करें। घुमाने के लिए खींचें।</string>
+    <string name="export_died">पिछला एक्सपोर्ट अचानक रुक गया था (%1$s)।</string>
 </resources>

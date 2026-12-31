@@ -2,10 +2,10 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- AveFiles works offline. Media3 (the video editor) brings the network-state permission
-         with it; these lines strip it, and keep internet access out whatever a library asks for. -->
+    <!-- AveFiles works offline: internet access is stripped whatever a library asks for.
+         Network state only says whether a network exists (owner). The video library asks for it. -->
     <uses-permission android:name="android.permission.INTERNET" tools:node="remove" />
-    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" tools:node="remove" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <!-- A file manager needs broad access. Google Play reviews this permission. -->
     <uses-permission

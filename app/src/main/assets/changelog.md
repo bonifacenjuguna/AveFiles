@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.8-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Changed
+- The black hole after deleting is larger, with a dust ring, stretched files, a shockwave and a buzz.
+- Orbit is now File Galaxy and sits after Storage in Tools.
+- The network-state permission is back. The app still has no internet permission.
+
+### Fixed
+- A frozen progress notification left by a closed app is removed, so it no longer sits there with a dead Cancel button.
+- A video export that stops moving for two minutes gives up.
+- A failed video export says why, and so does the editor after an export took the app down.
+
 ## [1.78.7-alpha] - 2026-12-31
 
 Not yet built or tested.

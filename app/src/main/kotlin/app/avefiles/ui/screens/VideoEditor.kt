@@ -330,11 +330,9 @@ private fun VideoEditor(
                 job()
             } catch (e: kotlinx.coroutines.CancellationException) {
                 throw e
-            } catch (_: Exception) {
-                // A full or pulled drive must end this job, not the app.
-                message = Words.of(failure)
-            } catch (_: OutOfMemoryError) {
-                message = Words.of(failure)
+            } catch (e: Throwable) {
+                // A full drive, too little memory or a missing codec must end this job, not the app.
+                message = "${Words.of(failure)} (${e.javaClass.simpleName})"
             } finally {
                 progress = null
             }
@@ -351,6 +349,7 @@ private fun VideoEditor(
             val self = coroutineContext[kotlinx.coroutines.Job]!!
             val id = app.avefiles.Jobs.begin(context, R.string.m_29_saving, media = true) { self.cancel() }
             var ok = false
+            app.avefiles.ExportTrace.begin(context)
             val temp = File(context.cacheDir, "video-export.mp4")
             val bed = File(context.cacheDir, "video-bed.wav")
             val folder = File(path).parentFile!!
@@ -374,9 +373,11 @@ private fun VideoEditor(
                 }
                 busy = Words.of(R.string.m_29_saving)
                 if (!mixed) message = Words.of(R.string.m_30_could_not_mix_the_sound)
-                else if (!exportVideo(context, done, w, h, fps, bitrate, temp, bed.takeIf { heard.tracks.isNotEmpty() }, before, drawn) { progress = it; app.avefiles.Jobs.progress(id, it) }) {
-                    message = Words.of(R.string.m_31_this_phone_could_not_save_that)
-                } else {
+                else {
+                    val why = exportVideo(context, done, w, h, fps, bitrate, temp, bed.takeIf { heard.tracks.isNotEmpty() }, before, drawn) { progress = it; app.avefiles.Jobs.progress(id, it) }
+                    if (why != null) {
+                        message = "${Words.of(R.string.m_31_this_phone_could_not_save_that)} ($why)"
+                    } else {
                     val saved = withContext(Dispatchers.IO) {
                         // Memory cards and drives refuse these characters in a name.
                         val safe = name.replace(Regex("[\\\\/:*?\"<>|]"), "_").trim().ifBlank { Words.of(R.string.w_untitled) }
@@ -405,13 +406,19 @@ private fun VideoEditor(
                         ok = true
                         message = Words.of(R.string.m_15_saved_as, saved.name)
                     }
+                    }
                 }
             } finally {
+                app.avefiles.ExportTrace.end(context)
                 temp.delete()
                 bed.delete()
                 app.avefiles.Jobs.end(id, if (self.isCancelled) null else ok)
             }
         }
+    }
+
+    LaunchedEffect(Unit) {
+        app.avefiles.ExportTrace.last(context)?.let { message = Words.of(R.string.export_died, it) }
     }
 
     fun replace(next: Clip) {

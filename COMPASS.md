@@ -2,14 +2,15 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.7-alpha
+Current version: 1.78.8-alpha
 
 ## You are here
 
 - An offline Android file manager: Kotlin and Compose. `app/` is Android, `core/` is plain Kotlin with tests.
 - 1.78.3-alpha and older: checked on phone (31 December 2026).
-- 1.78.4 to 1.78.7: not confirmed. Ask what happened on the phone before building on them.
-- New in these: auto backup (daily), list follows the player, Orbit tool, black hole delete animation, dead code removed.
+- 1.78.4 to 1.78.8: not confirmed. Ask what happened on the phone before building on them.
+- Open bug: on the phone, video export crashed the app and left a frozen notification (reported on 1.78.7). The cause is not proven. 1.78.8 shows a code after a failure: ask the owner for it.
+- New in 1.78.8: network-state permission back, bigger black hole, Orbit renamed File Galaxy (code still says Orbit).
 
 ## Always read first
 
@@ -34,14 +35,14 @@ Current version: 1.78.7-alpha
 
 ## Rocks (do not hit these)
 
-- No internet permission. No cards, gradients or emoji icons. No accent colours.
+- No internet permission (network state is allowed). No cards, gradients or emoji icons. No accent colours.
 - The version line in About secretly opens the changelog: keep it looking like plain text.
 - Change only what was asked. Never invent a date or claim something was tested.
 - Do not merge and re-sign split apps into one .apk without a yes.
 
 ## Waiting on the owner
 
-- Orbit is a first version: ask what to change.
+- File Galaxy (Orbit) is a first version: ask what to change.
 - Video editor: a clip dropped as a layer loses its speed, filter, rotation, mirror and zoom; texts, music and layers stay at their times when clips move; a layer's volume has no control; a system light/dark switch rebuilds the editor and stops an export.
 - Later: storage history, password ZIP from the three-dots menu, delete-rule confirmation.
 

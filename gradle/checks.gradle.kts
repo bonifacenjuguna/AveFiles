@@ -41,6 +41,7 @@ tasks.register("projectChecks") {
             "android.permission.FOREGROUND_SERVICE_DATA_SYNC", // Transfer, approved by the owner.
             "android.permission.FOREGROUND_SERVICE_MEDIA_PROCESSING", // Video and audio export, approved by the owner.
             "android.permission.POST_NOTIFICATIONS", // Transfer progress, approved by the owner.
+            "android.permission.ACCESS_NETWORK_STATE", // Video library, asked back by the owner.
             "android.permission.WAKE_LOCK", // Transfer with the screen off, approved by the owner.
             "android.permission.MANAGE_EXTERNAL_STORAGE",
             "android.permission.READ_EXTERNAL_STORAGE",
@@ -54,7 +55,7 @@ tasks.register("projectChecks") {
         )
         val asked = Regex("<uses-permission[^>]*>").findAll(read("app/src/main/AndroidManifest.xml")).map { it.value }.toList()
         // A library can add these on its own, so the manifest must go on removing them.
-        for (blocked in listOf("android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE")) {
+        for (blocked in listOf("android.permission.INTERNET")) {
             if (asked.none { blocked in it && "tools:node=\"remove\"" in it }) problems += "AndroidManifest.xml must remove $blocked"
         }
         asked.filterNot { "tools:node=\"remove\"" in it }

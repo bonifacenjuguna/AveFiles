@@ -1731,9 +1731,10 @@
     <string name="snap_auto_hint">Создаётся при открытии AveFiles. В фоне ничего не работает.</string>
     <string name="snap_previous">Предыдущая копия</string>
     <string name="snap_daily">Ежедневно</string>
-    <string name="orbit_title">Орбита</string>
+    <string name="orbit_title">Галактика файлов</string>
     <string name="orbit_open">Открыть в «Обзоре»</string>
     <string name="orbit_scanning">Измерение…</string>
     <string name="orbit_empty">Здесь пусто</string>
     <string name="orbit_hint">Нажмите на планету, чтобы войти, и на центр, чтобы выйти. Тяните, чтобы вращать.</string>
+    <string name="export_died">Последний экспорт неожиданно прервался (%1$s).</string>
 </resources>

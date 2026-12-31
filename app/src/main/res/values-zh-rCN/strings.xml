@@ -1665,9 +1665,10 @@
     <string name="snap_auto_hint">在打开 AveFiles 时备份，不在后台运行。</string>
     <string name="snap_previous">上一个备份</string>
     <string name="snap_daily">每天</string>
-    <string name="orbit_title">星轨</string>
+    <string name="orbit_title">文件星系</string>
     <string name="orbit_open">在浏览中打开</string>
     <string name="orbit_scanning">正在测量…</string>
     <string name="orbit_empty">这里什么都没有</string>
     <string name="orbit_hint">点按行星进入，点按中心返回。拖动可旋转。</string>
+    <string name="export_died">上次导出意外中断（%1$s）。</string>
 </resources>

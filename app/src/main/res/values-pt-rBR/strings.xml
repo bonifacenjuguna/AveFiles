@@ -1636,9 +1636,10 @@
     <string name="snap_auto_hint">Feito ao abrir o AveFiles. Nada roda em segundo plano.</string>
     <string name="snap_previous">O backup anterior</string>
     <string name="snap_daily">Diário</string>
-    <string name="orbit_title">Órbita</string>
+    <string name="orbit_title">Galáxia de arquivos</string>
     <string name="orbit_open">Abrir em Navegar</string>
     <string name="orbit_scanning">Medindo…</string>
     <string name="orbit_empty">Nada aqui</string>
     <string name="orbit_hint">Toque em um planeta para entrar e no centro para sair. Arraste para girar.</string>
+    <string name="export_died">A última exportação parou inesperadamente (%1$s).</string>
 </resources>

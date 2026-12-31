@@ -52,7 +52,7 @@ Every delivery includes:
 
 ## Permissions
 
-- No internet and no network-state permission. A library can add one by itself, so the manifest removes both (`tools:node="remove"`) and `projectChecks` requires those lines. After a library update, check the built APK's permissions.
+- No internet permission. A library can add it by itself, so the manifest removes it (`tools:node="remove"`) and `projectChecks` requires that line. The network-state permission is declared on purpose (owner, 1.78.8). After a library update, check the built APK's permissions.
 
 ## Credits (always)
 

@@ -94,6 +94,9 @@ class AveFilesApp : Application() {
     override fun onCreate() {
         super.onCreate()
         Words.app = this
+        // A new process has no jobs, so any progress still showing is left over.
+        Jobs.clear(this)
+        ExportTrace.watch(this)
         app.avefiles.data.Options.load(this)
         AppLanguage.applyLetters(this)
         CacheJanitor.tidy(this)

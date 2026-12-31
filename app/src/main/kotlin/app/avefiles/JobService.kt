@@ -70,14 +70,24 @@ object Jobs {
         val long = SystemClock.elapsedRealtime() - job.began > QUIET
         if (ok != null && long && !inFront()) announce(on, job.title, ok)
         if (running.isEmpty()) {
+            clear(on)
             // A start still on its way stops the service itself once it has arrived.
             if (owed > 0) return
+            service?.let { ServiceCompat.stopForeground(it, ServiceCompat.STOP_FOREGROUND_REMOVE) }
             service?.stopSelf()
             // A job that begins before the service is gone must start it again.
             service = null
         } else {
             service?.refresh()
         }
+    }
+
+    /**
+     * Takes down the progress notification. One left by a process that died has nothing
+     * behind it, so it would sit frozen and its Cancel button would do nothing.
+     */
+    fun clear(context: Context) {
+        context.getSystemService(NotificationManager::class.java).cancel(ID)
     }
 
     /** Video and audio exports are media processing from Android 15; everything else moves data. */
@@ -166,7 +176,10 @@ class JobService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == CANCEL) {
             Jobs.cancelAll()
-            if (Jobs.idle()) stopSelf()
+            if (Jobs.idle()) {
+                Jobs.clear(this)
+                stopSelf()
+            }
             return START_NOT_STICKY
         }
         // Must be called even when the job has already ended, or Android closes the app.
@@ -175,7 +188,8 @@ class JobService : Service() {
             if (Build.VERSION.SDK_INT >= 29) startForeground(Jobs.ID, Jobs.notification(this), Jobs.types())
             else startForeground(Jobs.ID, Jobs.notification(this))
         }.isSuccess
-        Jobs.attach(this)
+        // Only a protected service may post updates: any other would outlive the app.
+        Jobs.attach(this.takeIf { started })
         Jobs.answered()
         if (!started || Jobs.idle()) {
             stopSelf()

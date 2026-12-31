@@ -168,12 +168,15 @@ internal fun sourceQuality(project: Project): Pair<Int, Int> {
     return side to rate
 }
 
+private const val STALLED = 120_000L
+
 /** Writes the project into [into]. Call on the main thread; cancelling the coroutine stops the work. */
 internal suspend fun exportVideo(
     context: Context, project: Project, width: Int, height: Int, fps: Int, bitrate: Int,
     into: File, bed: File?, old: Map<Long, Bitmap>, images: Map<String, Bitmap>, progress: (Float) -> Unit,
-): Boolean {
-    val done = CompletableDeferred<Boolean>()
+): String? {
+    // Null when it worked, otherwise a short code saying why not.
+    val done = CompletableDeferred<String?>()
     val transformer = Transformer.Builder(context)
         .setVideoMimeType(MimeTypes.VIDEO_H264)
         .setAudioMimeType(MimeTypes.AUDIO_AAC)
@@ -184,15 +187,26 @@ internal suspend fun exportVideo(
                 .build(),
         )
         .addListener(object : Transformer.Listener {
-            override fun onCompleted(composition: Composition, exportResult: ExportResult) { done.complete(true) }
-            override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { done.complete(false) }
+            override fun onCompleted(composition: Composition, exportResult: ExportResult) { done.complete(null) }
+            override fun onError(composition: Composition, exportResult: ExportResult, exportException: ExportException) { done.complete(exportException.errorCodeName) }
         })
         .build()
     try {
         transformer.start(compose(project, width, height, fps, bed, old, images), into.path)
         val holder = ProgressHolder()
+        var seen = 0 to 0L
+        var moved = android.os.SystemClock.elapsedRealtime()
         while (!done.isCompleted) {
             if (transformer.getProgress(holder) == Transformer.PROGRESS_STATE_AVAILABLE) progress(holder.progress / 100f)
+            // A stuck encoder reports nothing at all, so give up when neither number moves.
+            val now = holder.progress to into.length()
+            if (now != seen) {
+                seen = now
+                moved = android.os.SystemClock.elapsedRealtime()
+            } else if (android.os.SystemClock.elapsedRealtime() - moved > STALLED) {
+                transformer.cancel()
+                return "STALLED"
+            }
             delay(200)
         }
         return done.await()
@@ -200,6 +214,6 @@ internal suspend fun exportVideo(
         transformer.cancel()
         throw e
     } catch (e: Exception) {
-        return false
+        return e.javaClass.simpleName
     }
 }
