@@ -4,9 +4,29 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
-## [1.78.8-alpha] - 2026-12-31
+## [1.78.10-alpha] - 2026-12-31
 
 Not yet built or tested.
+
+### Changed
+- The drawn cover for a song with no art is black and white, not blue.
+
+### Fixed
+- The media notification no longer shows headphones while a song's cover is still being read, and repeats the update in case Android drops it.
+- The progress bar going missing from the media notification: the last update, with the song's length, is sent again.
+
+## [1.78.9-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Changed
+- File Galaxy is redesigned: a folder is one disc of equal dots, and each big thing is an island of them. No lines cross anything.
+- Tap an island to pick it, again to fly into it. Drag to part the dots. A trail of folders leads back.
+- The black hole after deleting has no ring. Its edge reaches out, takes each file and ripples as it swallows.
+
+## [1.78.8-alpha] - 2026-12-31
+
+Checked on phone.
 
 ### Changed
 - The black hole after deleting is larger, with a dust ring, stretched files, a shockwave and a buzz.
@@ -20,7 +40,7 @@ Not yet built or tested.
 
 ## [1.78.7-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - Unused code, text and icons are removed.
@@ -30,14 +50,14 @@ Not yet built or tested.
 
 ## [1.78.6-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - After deleting, a black hole opens, swallows a few files and snaps shut, in place of the burst.
 
 ## [1.78.5-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - Orbit, a new tool: storage as a small solar system to fly through.
@@ -54,7 +74,7 @@ Not yet built or tested.
 
 ## [1.78.4-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - Backups can hold playlists, liked files, tags and saved searches. Restoring adds them and removes nothing.

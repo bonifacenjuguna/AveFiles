@@ -1,14 +1,16 @@
 # AveFiles Roadmap
 
-Current version: 1.78.8-alpha
+Current version: 1.78.10-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
-- [x] 1.78.8-alpha: bigger black hole, File Galaxy moved, network-state permission back, frozen notification and export error fixes (not yet built)
-- [x] 1.78.7-alpha: heart on the Liked shortcut, unused code removed, COMPASS.md (not yet built)
-- [x] 1.78.6-alpha: black hole delete animation in place of the burst (not yet built)
-- [x] 1.78.5-alpha: list follows the player, daily auto backup, plain Settings rows, network permission removed, Orbit first version (not yet built)
+- [x] 1.78.10-alpha: no headphones flash on the media notification, black and white drawn cover (not yet built)
+- [x] 1.78.9-alpha: File Galaxy redrawn as dot islands, black hole that reaches for files (not yet built)
+- [x] 1.78.8-alpha: bigger black hole, File Galaxy moved, network-state permission back, frozen notification and export error fixes (checked on phone)
+- [x] 1.78.7-alpha: heart on the Liked shortcut, unused code removed, COMPASS.md (checked on phone)
+- [x] 1.78.6-alpha: black hole delete animation in place of the burst (checked on phone)
+- [x] 1.78.5-alpha: list follows the player, daily auto backup, plain Settings rows, network permission removed, Orbit first version (checked on phone)
 - [~] Orbit: first version only; the owner will shape it next
 - [x] 1.78.3-alpha: Back order for the player, lists, drawer and delete question; keyboard closes on opening (checked on phone)
 - [x] 1.78.2-alpha: App details in Tools, APK file page, .apks install, full-size icons, location check, lyrics delete window (checked on phone)
@@ -26,7 +28,7 @@ Last reviewed: 2026-12-31
 - [x] 1.75.23-alpha: video editor review and fixes (checked on phone)
 - [x] 1.76.6-alpha: Settings keeps its place, Backup & Recovery on one page, Reset, .avf backups (checked on phone)
 - [x] 1.76.5-alpha: Safekeeping screens, burst after delete, copy location and path search (checked on phone)
-- [x] 1.78.4-alpha: choose parts of a backup, automatic backups, playlists, liked files and tags (not yet built)
+- [x] 1.78.4-alpha: choose parts of a backup, automatic backups, playlists, liked files and tags (checked on phone)
 - [x] 1.76.4-alpha: build fix for the 1.76.3-alpha syntax error (checked on phone)
 - [x] 1.76.3-alpha: new Look and feel, AMOLED Black in Settings, grouped Settings list, save and restore settings (checked on phone)
 - [x] 1.76.2-alpha: build fix for the 1.76.1-alpha compile error (checked on phone)

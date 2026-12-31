@@ -1684,6 +1684,9 @@
     <string name="orbit_open">Buka di Telusuri</string>
     <string name="orbit_scanning">Mengukur…</string>
     <string name="orbit_empty">Tidak ada apa-apa di sini</string>
-    <string name="orbit_hint">Ketuk planet untuk masuk, bagian tengah untuk keluar. Seret untuk memutar.</string>
+    <string name="orbit_hint">Ketuk pulau untuk memilih, ketuk lagi untuk masuk. Ketuk ruang kosong untuk kembali. Seret untuk menyibak titik.</string>
+    <string name="orbit_fly">Masuk</string>
+    <string name="orbit_scale">Satu titik adalah %1$s</string>
+    <string name="orbit_smaller">Item lebih kecil: %1$d</string>
     <string name="export_died">Ekspor terakhir berhenti tiba-tiba (%1$s).</string>
 </resources>

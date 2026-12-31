@@ -1735,6 +1735,9 @@
     <string name="orbit_open">Открыть в «Обзоре»</string>
     <string name="orbit_scanning">Измерение…</string>
     <string name="orbit_empty">Здесь пусто</string>
-    <string name="orbit_hint">Нажмите на планету, чтобы войти, и на центр, чтобы выйти. Тяните, чтобы вращать.</string>
+    <string name="orbit_hint">Нажмите на остров, чтобы выбрать, и ещё раз, чтобы войти. Нажмите на пустое место, чтобы вернуться. Тяните, чтобы раздвинуть точки.</string>
+    <string name="orbit_fly">Войти</string>
+    <string name="orbit_scale">Одна точка — %1$s</string>
+    <string name="orbit_smaller">Мелкие объекты: %1$d</string>
     <string name="export_died">Последний экспорт неожиданно прервался (%1$s).</string>
 </resources>

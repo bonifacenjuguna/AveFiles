@@ -1669,6 +1669,9 @@
     <string name="orbit_open">在浏览中打开</string>
     <string name="orbit_scanning">正在测量…</string>
     <string name="orbit_empty">这里什么都没有</string>
-    <string name="orbit_hint">点按行星进入，点按中心返回。拖动可旋转。</string>
+    <string name="orbit_hint">点按一个岛屿可选中，再点一次进入。点按空白处返回。拖动可拨开圆点。</string>
+    <string name="orbit_fly">进入</string>
+    <string name="orbit_scale">每个圆点代表 %1$s</string>
+    <string name="orbit_smaller">较小的项目：%1$d</string>
     <string name="export_died">上次导出意外中断（%1$s）。</string>
 </resources>

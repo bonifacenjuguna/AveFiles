@@ -197,8 +197,12 @@ class Player private constructor(private val context: Context) {
         release()
         val entry = current ?: return
         title = entry.name.substringBeforeLast('.')
+        // A rebuilt player keeps the cover it already has, so it never flashes away.
+        if (entry.path != coverOf) {
+            coverOf = null
+            art = null
+        }
         artist = ""
-        art = null
         tagLength = 0
         readTags(entry.path)
         publish()
@@ -235,37 +239,48 @@ class Player private constructor(private val context: Context) {
         main.postDelayed(watch, 1_000)
     }
 
+    /** The song whose cover has been looked for, found or not. */
+    private var coverOf: String? = null
+
+    /** The cover, or the drawn one for a song that has none. Null while still looking, so no stand-in flashes by. */
+    val picture: Bitmap? get() = art ?: if (coverOf != null) blank() else null
+
     private fun readTags(path: String) = thread {
         val tags = MediaMetadataRetriever()
+        var name: String? = null
+        var by: String? = null
+        var length = 0L
+        var found: Bitmap? = null
         runCatching {
             tags.setDataSource(path)
-            val name = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
-            val by = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
-            val length = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
-            var picture = tags.embeddedPicture?.let {
+            name = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_TITLE)
+            by = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_ARTIST)
+            length = tags.extractMetadata(MediaMetadataRetriever.METADATA_KEY_DURATION)?.toLongOrNull() ?: 0L
+            found = tags.embeddedPicture?.let {
                 val o = BitmapFactory.Options().apply { inJustDecodeBounds = true }
                 BitmapFactory.decodeByteArray(it, 0, it.size, o)
                 o.inSampleSize = maxOf(1, maxOf(o.outWidth, o.outHeight) / 720)
                 o.inJustDecodeBounds = false
                 BitmapFactory.decodeByteArray(it, 0, it.size, o)
             }
-            // No art inside the file: ask Android, which also looks for folder covers.
-            if (picture == null && android.os.Build.VERSION.SDK_INT >= 29) {
-                picture = runCatching {
-                    android.media.ThumbnailUtils.createAudioThumbnail(java.io.File(path), android.util.Size(720, 720), null)
-                }.getOrNull()
-            }
-            main.post {
-                if (current?.path == path) {
-                    if (!name.isNullOrBlank()) title = name
-                    artist = by.orEmpty()
-                    art = picture
-                    tagLength = length
-                    publish()
-                }
-            }
         }
         tags.release()
+        // No art inside the file, or its tags could not be read: ask Android, which also looks for folder covers.
+        if (found == null && android.os.Build.VERSION.SDK_INT >= 29) {
+            found = runCatching {
+                android.media.ThumbnailUtils.createAudioThumbnail(java.io.File(path), android.util.Size(720, 720), null)
+            }.getOrNull()
+        }
+        main.post {
+            if (current?.path == path) {
+                name?.takeIf { it.isNotBlank() }?.let { title = it }
+                artist = by.orEmpty()
+                art = found ?: art
+                coverOf = path
+                tagLength = length
+                publish()
+            }
+        }
     }
 
     private fun start() {
@@ -349,8 +364,21 @@ class Player private constructor(private val context: Context) {
         if (sleepMinutes > 0) main.postDelayed(sleep, sleepMinutes * 60_000L)
     }
 
-    /** Feeds Android's media card: lock screen, quick settings, headsets. */
+    private val settle = Runnable { send() }
+
+    /**
+     * Tells Android now, and once more when things are quiet. A song starts with no known length, and the
+     * media card draws its progress bar only when an update carrying the length gets through. Android drops
+     * updates that come too close together, so the last word is always repeated.
+     */
     private fun publish() {
+        send()
+        main.removeCallbacks(settle)
+        main.postDelayed(settle, 1_000)
+    }
+
+    /** Feeds Android's media card: lock screen, quick settings, headsets. */
+    private fun send() {
         if (current == null) return
         val length = if (ready && duration > 0) duration.toLong() else tagLength
         session.setMetadata(
@@ -358,7 +386,7 @@ class Player private constructor(private val context: Context) {
                 .putString(MediaMetadata.METADATA_KEY_TITLE, title)
                 .putString(MediaMetadata.METADATA_KEY_ARTIST, artist)
                 .putLong(MediaMetadata.METADATA_KEY_DURATION, length)
-                .putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, art ?: blank())
+                .apply { picture?.let { putBitmap(MediaMetadata.METADATA_KEY_ALBUM_ART, it) } }
                 .build(),
         )
         session.setPlaybackState(
@@ -389,9 +417,9 @@ class Player private constructor(private val context: Context) {
         val mode = Preferences(context).themeMode
         cover?.let { if (it.first == mode) return it.second }
         val (back, ink) = when (mode) {
-            ThemeMode.LIGHT -> 0xFFE8EAF0 to 0xFF1667D9
-            ThemeMode.DARK -> 0xFF2B2D39 to 0xFF6EA8FF
-            ThemeMode.BLACK -> 0xFF1C1C20 to 0xFF6EA8FF
+            ThemeMode.LIGHT -> 0xFFE8EAF0 to 0xFF17161A
+            ThemeMode.DARK -> 0xFF2B2D39 to 0xFFD8DAE1
+            ThemeMode.BLACK -> 0xFF1C1C20 to 0xFFD8DAE1
         }
         val bitmap = Bitmap.createBitmap(512, 512, Bitmap.Config.ARGB_8888)
         val canvas = android.graphics.Canvas(bitmap)

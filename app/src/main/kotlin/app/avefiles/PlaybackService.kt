@@ -90,7 +90,7 @@ class PlaybackService : Service() {
                 .setSmallIcon(R.drawable.ic_notification)
                 .setContentTitle(player.title)
                 .setContentText(player.artist)
-                .setLargeIcon(player.art ?: player.blank())
+                .setLargeIcon(player.picture)
                 .setDeleteIntent(PendingIntent.getService(context, 0, Intent(context, PlaybackService::class.java).setAction("stop"), PendingIntent.FLAG_IMMUTABLE))
                 .setContentIntent(openPlayer(context))
                 .setVisibility(Notification.VISIBILITY_PUBLIC)

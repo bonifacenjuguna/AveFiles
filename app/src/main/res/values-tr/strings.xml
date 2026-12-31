@@ -1689,6 +1689,9 @@
     <string name="orbit_open">Göz at’ta aç</string>
     <string name="orbit_scanning">Ölçülüyor…</string>
     <string name="orbit_empty">Burada bir şey yok</string>
-    <string name="orbit_hint">Girmek için bir gezegene, çıkmak için ortaya dokunun. Döndürmek için sürükleyin.</string>
+    <string name="orbit_hint">Seçmek için bir adaya, girmek için tekrar dokunun. Dönmek için boşluğa dokunun. Noktaları aralamak için sürükleyin.</string>
+    <string name="orbit_fly">İçeri gir</string>
+    <string name="orbit_scale">Her nokta %1$s</string>
+    <string name="orbit_smaller">Daha küçük öğeler: %1$d</string>
     <string name="export_died">Son dışa aktarma beklenmedik şekilde durdu (%1$s).</string>
 </resources>

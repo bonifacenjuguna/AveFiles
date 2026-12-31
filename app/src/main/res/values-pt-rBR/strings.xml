@@ -1640,6 +1640,9 @@
     <string name="orbit_open">Abrir em Navegar</string>
     <string name="orbit_scanning">Medindo…</string>
     <string name="orbit_empty">Nada aqui</string>
-    <string name="orbit_hint">Toque em um planeta para entrar e no centro para sair. Arraste para girar.</string>
+    <string name="orbit_hint">Toque em uma ilha para escolher e de novo para entrar. Toque no vazio para voltar. Arraste para afastar os pontos.</string>
+    <string name="orbit_fly">Entrar</string>
+    <string name="orbit_scale">Cada ponto são %1$s</string>
+    <string name="orbit_smaller">Itens menores: %1$d</string>
     <string name="export_died">A última exportação parou inesperadamente (%1$s).</string>
 </resources>

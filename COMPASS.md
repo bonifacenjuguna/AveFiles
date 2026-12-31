@@ -2,15 +2,14 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.8-alpha
+Current version: 1.78.10-alpha
 
 ## You are here
 
 - An offline Android file manager: Kotlin and Compose. `app/` is Android, `core/` is plain Kotlin with tests.
-- 1.78.3-alpha and older: checked on phone (31 December 2026).
-- 1.78.4 to 1.78.8: not confirmed. Ask what happened on the phone before building on them.
-- Open bug: on the phone, video export crashed the app and left a frozen notification (reported on 1.78.7). The cause is not proven. 1.78.8 shows a code after a failure: ask the owner for it.
-- New in 1.78.8: network-state permission back, bigger black hole, Orbit renamed File Galaxy (code still says Orbit).
+- 1.78.8-alpha and older: checked on phone (owner, 31 December 2026). Video export now works.
+- 1.78.10-alpha: fix for blue headphones showing and the progress bar going missing on the media notification (`Player.kt`), not built or tested.
+- 1.78.9-alpha: not built or tested. New File Galaxy (dot islands, `core/.../Galaxy.kt`) and new delete animation (`ui/actions/Spectacle.kt`).
 
 ## Always read first
 
@@ -50,7 +49,7 @@ Current version: 1.78.8-alpha
 
 ## Waiting on the owner
 
-- File Galaxy (Orbit) is a first version: ask what to change.
+- File Galaxy and the black hole are redrawn in 1.78.9: ask how they look and feel.
 - Video editor: a clip dropped as a layer loses its speed, filter, rotation, mirror and zoom; texts, music and layers stay at their times when clips move; a layer's volume has no control; a system light/dark switch rebuilds the editor and stops an export.
 - Later: storage history, password ZIP from the three-dots menu, delete-rule confirmation.
 

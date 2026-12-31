@@ -6,6 +6,10 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
 import androidx.compose.foundation.gestures.detectDragGestures
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.*
@@ -17,12 +21,10 @@ import androidx.compose.runtime.*
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
@@ -32,40 +34,51 @@ import app.avefiles.R
 import app.avefiles.Words
 import app.avefiles.core.Body
 import app.avefiles.core.Format
+import app.avefiles.core.Galaxy
 import app.avefiles.core.Orbit
 import app.avefiles.ui.Pick
 import app.avefiles.ui.WordButton
-import app.avefiles.ui.accentBlue
 import app.avefiles.ui.actions.dockRoom
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.theme.Motion
 import java.io.File
 import java.text.NumberFormat
-import kotlin.math.atan2
+import kotlin.math.PI
 import kotlin.math.cos
+import kotlin.math.hypot
 import kotlin.math.sin
-import kotlin.math.sqrt
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Seven planets never touch; everything smaller joins the belt. */
-private const val PLANETS = 7
+/** The chosen island that stands for everything too small for one of its own. */
+private const val REST = ""
 
-/** Where a planet is now. Rings are spaced and angles spread so that the system turns as one. */
-private fun place(i: Int, share: Float, size: Size, spin: Float, born: Float): Pair<Offset, Float> {
-    val half = size.minDimension / 2
-    val inner = half * 0.46f
-    val ring = (inner + i * (half * 0.86f - inner) / (PLANETS - 1)) * born
-    val angle = Math.toRadians((-90f + i * 154f + spin - (1 - born) * 120f).toDouble())
-    val at = Offset(size.width / 2 + ring * cos(angle).toFloat(), size.height / 2 + ring * sin(angle).toFloat())
-    return at to half * (0.055f + 0.09f * sqrt(share)) * born.coerceAtLeast(0f)
+private const val SOLID = 0
+private const val HOLLOW = 1
+private const val SMALL = 2
+
+/** One dot on its way from where it was to where it belongs. */
+private class Star(val fromX: Float, val fromY: Float, val x: Float, val y: Float, val island: Int, val kind: Int) {
+    /** Outer dots set off a little later, and all of them swirl on the way. */
+    fun at(progress: Float): Offset {
+        val own = ((progress - hypot(x, y) * 0.35f) / 0.65f).coerceIn(0f, 1f)
+        val ease = own * own * (3 - 2 * own)
+        val px = fromX + (x - fromX) * ease
+        val py = fromY + (y - fromY) * ease
+        val turn = sin(ease * PI.toFloat()) * 0.5f
+        return Offset(px * cos(turn) - py * sin(turn), px * sin(turn) + py * cos(turn))
+    }
 }
 
+/** A slow drift, island by island, far smaller than the water between them. */
+private fun bob(island: Int, clock: Float) = Offset(sin(clock * 0.9f + island * 1.7f), cos(clock * 0.7f + island * 2.3f)) * 0.006f
+
 /**
- * Storage as a small solar system. The folder is the sun and its biggest things circle it,
- * sized by the room they take. Tap a folder to fly in, the sun to fly out, drag to spin.
+ * A folder as a disc of equal dots: each of its biggest things is an island, as large as the room it takes.
+ * Tap an island to pick it and again to fly into it, tap open space to go back, drag to part the dots.
  */
 @Composable
 internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
@@ -79,7 +92,7 @@ internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
     val orbit = remember(model.revision) { Orbit() }
     var bodies by remember(path) { mutableStateOf(emptyList<Body>()) }
     var measuring by remember(path) { mutableStateOf(true) }
-    var chosen by remember(path) { mutableStateOf<Body?>(null) }
+    var chosen by remember(path) { mutableStateOf<String?>(null) }
     LaunchedEffect(path, orbit) {
         measuring = true
         val result = withContext(Dispatchers.IO) {
@@ -90,43 +103,78 @@ internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
         measuring = false
     }
 
+    val reduced = LocalReducedMotion.current
+    val shares = remember(bodies) { Galaxy.shares(bodies.map { it.size }) }
+    val islands = remember(shares) { Galaxy.layout(shares.counts) }
+    var stars by remember { mutableStateOf(emptyList<Star>()) }
+    var gap by remember { mutableFloatStateOf(0.1f) }
+    val arrive = remember { Animatable(1f) }
+    LaunchedEffect(islands, measuring) {
+        val (dots, between) = islands
+        if (dots.isEmpty()) {
+            if (!measuring) stars = emptyList()
+            return@LaunchedEffect
+        }
+        // Unchanged places, as when measuring ends, need no second journey.
+        if (dots.size == stars.size && dots.indices.all { dots[it].x == stars[it].x && dots[it].y == stars[it].y && dots[it].island == stars[it].island }) {
+            arrive.animateTo(1f)
+            return@LaunchedEffect
+        }
+        val now = stars.map { it.at(arrive.value) }
+        arrive.snapTo(if (reduced) 1f else 0f)
+        stars = dots.mapIndexed { n, dot ->
+            // The very first dots gather from a small swirl in the middle.
+            val was = now.getOrNull(n) ?: Offset(cos(n * 2.4f), sin(n * 2.4f)) * (0.3f * n / dots.size)
+            val kind = if (dot.island >= shares.named) SMALL else if (bodies[dot.island].folder) SOLID else HOLLOW
+            Star(was.x, was.y, dot.x, dot.y, dot.island, kind)
+        }
+        gap = between
+        arrive.animateTo(1f, tween(750, easing = FastOutSlowInEasing))
+    }
+
+    fun island(picked: String?): Int = if (picked == null) -1 else {
+        val at = bodies.indexOfFirst { it.path == picked }
+        if (at in 0 until shares.named) at else shares.named
+    }
+    fun enter(body: Body) {
+        // The island's own dots stay on screen, then burst into the whole disc of that folder.
+        val at = bodies.indexOf(body)
+        val home = stars.filter { it.island == at }.map { it.at(arrive.value) }
+        if (home.isNotEmpty()) stars = List(Galaxy.DOTS) { n ->
+            val p = home[n % home.size]
+            Star(p.x, p.y, p.x, p.y, 0, SOLID)
+        }
+        path = body.path
+    }
+    fun pick(body: Body) {
+        if (chosen == body.path && body.folder) enter(body) else chosen = body.path
+    }
     fun up() {
         if (path != root.path) path = File(path).parent ?: root.path else close()
-    }
-    fun act(body: Body) {
-        if (body.folder) path = body.path else chosen = body
     }
     fun browse(folder: String) {
         close()
         model.goTo(folder)
     }
-    BackHandler { up() }
+    BackHandler { if (chosen != null) chosen = null else up() }
 
-    val reduced = LocalReducedMotion.current
-    val born = remember(path) { Animatable(if (reduced) 1f else 0f) }
-    LaunchedEffect(born) { born.animateTo(1f, Motion.playful()) }
-    val spin = remember { mutableFloatStateOf(0f) }
-    var held by remember { mutableStateOf(false) }
-    LaunchedEffect(reduced, held) {
-        if (reduced || held) return@LaunchedEffect
-        var last = withFrameMillis { it }
-        while (true) withFrameMillis {
-            spin.floatValue += (it - last) * 0.004f
-            last = it
-        }
+    var clock by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(reduced) {
+        if (!reduced) while (true) withFrameMillis { clock = it % 1_000_000 / 1000f }
     }
+    var finger by remember { mutableStateOf(Offset.Zero) }
+    val part = remember { Animatable(0f) }
+    val scope = rememberCoroutineScope()
 
-    val context = LocalContext.current
     val colors = MaterialTheme.colorScheme
-    val blue = accentBlue()
     val total = bodies.sumOf { it.size }
-    val planets = bodies.take(PLANETS).filter { it.size > 0 }
-    val rest = bodies.size - planets.size
     val percent = remember { NumberFormat.getPercentInstance(Words.locale()) }
     fun bytes(value: Long) = Format.size(value, Words.locale())
     fun volumeName(usb: Boolean, removable: Boolean) =
         if (usb) R.string.otg_drive else if (removable) R.string.storage_removable else R.string.storage_internal
-    val title = if (path == root.path) stringResource(volumeName(root.usb, root.removable)) else File(path).name
+    val rootName = stringResource(volumeName(root.usb, root.removable))
+    // Every folder from the drive down to here.
+    val trail = generateSequence(path) { if (it == root.path) null else File(it).parent }.toList().asReversed()
 
     Column(Modifier.fillMaxSize().statusBarsPadding().navigationBarsPadding()) {
         ScreenHeader(stringResource(R.string.orbit_title), ::up, back = true) {
@@ -135,96 +183,123 @@ internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
         if (volumes.size > 1) Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
             volumes.forEach { Pick(it.path == root.path, stringResource(volumeName(it.usb, it.removable))) { path = it.path } }
         }
+        val scroll = rememberScrollState()
+        LaunchedEffect(path, scroll.maxValue) { scroll.scrollTo(scroll.maxValue) }
+        Row(Modifier.horizontalScroll(scroll).padding(horizontal = 12.dp), verticalAlignment = Alignment.CenterVertically) {
+            trail.forEachIndexed { i, step ->
+                if (i > 0) Icon(Glyphs.Chevron, null, Modifier.size(16.dp), tint = colors.onSurfaceVariant)
+                Text(
+                    if (step == root.path) rootName else File(step).name,
+                    Modifier.clickable { path = step }.heightIn(min = 48.dp).wrapContentHeight().padding(horizontal = 8.dp),
+                    style = MaterialTheme.typography.labelLarge, maxLines = 1,
+                    color = if (step == path) colors.onBackground else colors.onSurfaceVariant,
+                )
+            }
+        }
         BoxWithConstraints(Modifier.fillMaxWidth().weight(1f)) {
-            val side = minOf(maxWidth, maxHeight * 0.6f, 440.dp)
+            val side = minOf(maxWidth, maxHeight * 0.55f, 440.dp)
             Column(Modifier.fillMaxSize(), horizontalAlignment = Alignment.CenterHorizontally) {
-                val tap by rememberUpdatedState { at: Offset, size: Size, slack: Float ->
-                    val largest = planets.firstOrNull()?.size?.toFloat() ?: 1f
-                    val hit = planets.withIndex().map { (i, body) ->
-                        val (centre, radius) = place(i, body.size / largest, size, spin.floatValue, born.value)
-                        Triple(body, (centre - at).getDistance(), maxOf(radius, slack))
-                    }.filter { it.second <= it.third }.minByOrNull { it.second }
-                    if (hit != null) act(hit.first)
-                    else if ((at - Offset(size.width / 2, size.height / 2)).getDistance() <= size.minDimension * 0.15f && path != root.path) up()
+                val tap by rememberUpdatedState { at: Offset, middle: Offset, reach: Float, slack: Float ->
+                    val near = stars.minByOrNull { (middle + it.at(arrive.value) * reach - at).getDistanceSquared() }
+                    val hit = near?.takeIf { (middle + it.at(arrive.value) * reach - at).getDistance() <= slack }?.island
+                    when {
+                        hit == null -> if (chosen != null) chosen = null else if (path != root.path) up()
+                        hit >= shares.named -> chosen = REST
+                        else -> bodies.getOrNull(hit)?.let(::pick)
+                    }
                     Unit
                 }
-                Box(Modifier.size(side), Alignment.Center) {
-                    Canvas(
-                        Modifier.fillMaxSize()
-                            .pointerInput(Unit) { detectTapGestures { tap(it, Size(size.width.toFloat(), size.height.toFloat()), 24.dp.toPx()) } }
-                            .pointerInput(Unit) {
-                                detectDragGestures(
-                                    onDragStart = { held = true },
-                                    onDragEnd = { held = false },
-                                    onDragCancel = { held = false },
-                                ) { change, _ ->
-                                    change.consume()
-                                    fun angle(p: Offset) = Math.toDegrees(atan2(p.y - size.height / 2f, p.x - size.width / 2f).toDouble()).toFloat()
-                                    // The short way round, also across the half-turn seam.
-                                    val turn = (angle(change.position) - angle(change.previousPosition) + 540f) % 360f - 180f
-                                    spin.floatValue += turn
-                                }
-                            },
-                    ) {
-                        val half = size.minDimension / 2
-                        val centre = Offset(size.width / 2, size.height / 2)
-                        val largest = planets.firstOrNull()?.size?.toFloat() ?: 1f
-                        // The belt: one speck for each smaller thing, as far as they fit.
-                        repeat(rest.coerceAtMost(90)) { n ->
-                            val angle = Math.toRadians((n * 137.508f + spin.floatValue * 0.5f).toDouble())
-                            val far = half * (0.955f + (n % 3) * 0.018f) * born.value
-                            drawCircle(colors.onSurfaceVariant.copy(alpha = 0.6f), 1.6.dp.toPx(), centre + Offset(cos(angle).toFloat(), sin(angle).toFloat()) * far)
+                Canvas(
+                    Modifier.size(side)
+                        .pointerInput(Unit) {
+                            detectTapGestures { tap(it, Offset(size.width / 2f, size.height / 2f), size.width * 0.47f, 24.dp.toPx()) }
                         }
-                        planets.forEachIndexed { i, body ->
-                            val (at, radius) = place(i, body.size / largest, size, spin.floatValue, born.value)
-                            val ring = (at - centre).getDistance()
-                            val ink = if (body == chosen) blue else colors.onBackground
-                            drawCircle(colors.outlineVariant, ring, centre, style = Stroke(1.dp.toPx()))
-                            // A short trail behind each planet.
-                            val angle = Math.toDegrees(atan2(at.y - centre.y, at.x - centre.x).toDouble()).toFloat()
-                            drawArc(
-                                ink.copy(alpha = 0.35f), angle - 34f, 34f, false, centre - Offset(ring, ring), Size(ring * 2, ring * 2),
-                                style = Stroke(3.dp.toPx(), cap = StrokeCap.Round),
-                            )
-                            drawCircle(colors.background, radius, at)
-                            // Folders are solid worlds; files are hollow ones.
-                            if (body.folder) drawCircle(ink, radius, at)
-                            else drawCircle(ink, radius - 1.5.dp.toPx(), at, style = Stroke(3.dp.toPx()))
+                        .pointerInput(reduced) {
+                            if (!reduced) detectDragGestures(
+                                onDragStart = { finger = it; scope.launch { part.snapTo(1f) } },
+                                onDragEnd = { scope.launch { part.animateTo(0f, Motion.playful()) } },
+                                onDragCancel = { scope.launch { part.animateTo(0f, Motion.playful()) } },
+                            ) { change, _ ->
+                                change.consume()
+                                finger = change.position
+                            }
+                        },
+                ) {
+                    val middle = Offset(size.width / 2, size.height / 2)
+                    val reach = size.minDimension * 0.47f
+                    val dot = gap * reach * 0.36f
+                    val picked = island(chosen)
+                    val ring = Stroke(1.5.dp.toPx())
+                    val parting = 72.dp.toPx()
+                    stars.forEach { star ->
+                        var at = middle + (star.at(arrive.value) + bob(star.island, clock)) * reach
+                        // Dots step out of the way of the finger, gently enough never to collide.
+                        val away = at - finger
+                        val far = away.getDistance()
+                        if (far in 1f..parting) at += away / far * ((parting - far) * 0.25f * part.value)
+                        val ink = if (picked < 0 || star.island == picked) colors.onBackground else colors.onBackground.copy(alpha = 0.25f)
+                        // Picked dots swell, and settle back while being parted so that they stay apart.
+                        val radius = if (star.island == picked) dot * (1.25f - 0.25f * part.value.coerceIn(0f, 1f)) else dot
+                        when (star.kind) {
+                            SOLID -> drawCircle(ink, radius, at)
+                            HOLLOW -> drawCircle(ink, radius - ring.width / 2, at, style = ring)
+                            else -> drawCircle(ink, radius * 0.55f, at)
                         }
-                    }
-                    Column(
-                        Modifier.size(side * 0.3f).background(colors.background, CircleShape).border(3.dp, blue, CircleShape).padding(8.dp),
-                        Arrangement.Center, Alignment.CenterHorizontally,
-                    ) {
-                        Text(title, style = MaterialTheme.typography.labelMedium, maxLines = 2, overflow = TextOverflow.Ellipsis, textAlign = TextAlign.Center)
-                        Text(bytes(total), style = MaterialTheme.typography.titleMedium, maxLines = 1)
                     }
                 }
                 if (measuring) LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 24.dp))
-                val file = chosen
-                if (file != null) Row(Modifier.fillMaxWidth().padding(start = 20.dp, end = 8.dp), verticalAlignment = Alignment.CenterVertically) {
+                // What is picked, or the whole folder when nothing is.
+                val body = bodies.firstOrNull { it.path == chosen }
+                Row(
+                    Modifier.fillMaxWidth().heightIn(min = 64.dp).padding(start = 20.dp, end = 8.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
                     Column(Modifier.weight(1f)) {
-                        Text(file.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis, color = blue)
-                        Text(bytes(file.size), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
+                        Text(
+                            when {
+                                body != null -> body.name
+                                chosen == REST -> stringResource(R.string.orbit_smaller, bodies.size - shares.named)
+                                else -> bytes(total)
+                            },
+                            style = MaterialTheme.typography.titleMedium, maxLines = 1, overflow = TextOverflow.MiddleEllipsis,
+                        )
+                        Text(
+                            when {
+                                body != null -> bytes(body.size)
+                                chosen == REST -> bytes(bodies.drop(shares.named).sumOf { it.size })
+                                total > 0 -> stringResource(R.string.orbit_scale, bytes(total / Galaxy.DOTS))
+                                else -> stringResource(if (measuring) R.string.orbit_scanning else R.string.orbit_empty)
+                            },
+                            style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
+                        )
                     }
-                    WordButton({ browse(path) }, Glyphs.Folder, stringResource(R.string.orbit_open))
-                } else Text(
-                    stringResource(if (measuring) R.string.orbit_scanning else if (bodies.isEmpty()) R.string.orbit_empty else R.string.orbit_hint),
-                    Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall,
+                    if (body?.folder == true) WordButton({ enter(body) }, Glyphs.Chevron, stringResource(R.string.orbit_fly))
+                    if (chosen != null) WordButton({ browse(path) }, Glyphs.Folder, stringResource(R.string.orbit_open))
+                }
+                if (chosen == null && total > 0) Text(
+                    stringResource(R.string.orbit_hint),
+                    Modifier.padding(horizontal = 24.dp), style = MaterialTheme.typography.bodySmall,
                     color = colors.onSurfaceVariant, textAlign = TextAlign.Center,
                 )
                 // The same things as a list, for exact figures and for screen readers.
                 LazyColumn(Modifier.weight(1f).fillMaxWidth(), contentPadding = PaddingValues(bottom = dockRoom().dp)) {
-                    items(bodies, key = { it.path }) { body ->
+                    items(bodies, key = { it.path }) { item ->
+                        val share = if (total > 0) item.size.toFloat() / total else 0f
+                        val faded = chosen != null && item.path != chosen
                         Row(
-                            Modifier.fillMaxWidth().clickable { act(body) }.heightIn(min = 48.dp).padding(horizontal = 20.dp, vertical = 6.dp),
+                            Modifier.fillMaxWidth().clickable { pick(item) }.heightIn(min = 52.dp)
+                                .padding(horizontal = 20.dp, vertical = 6.dp).alpha(if (faded) 0.5f else 1f),
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
-                            val ink = if (body == chosen) blue else colors.onBackground
-                            Box(Modifier.size(14.dp).then(if (body.folder) Modifier.background(ink, CircleShape) else Modifier.border(2.dp, ink, CircleShape)))
-                            Text(body.name, Modifier.weight(1f).padding(horizontal = 12.dp), maxLines = 1, overflow = TextOverflow.MiddleEllipsis, color = ink)
+                            val ink = colors.onBackground
+                            Box(Modifier.size(14.dp).then(if (item.folder) Modifier.background(ink, CircleShape) else Modifier.border(2.dp, ink, CircleShape)))
+                            Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
+                                Text(item.name, maxLines = 1, overflow = TextOverflow.MiddleEllipsis)
+                                // How much of this folder it takes.
+                                Box(Modifier.padding(top = 4.dp).fillMaxWidth(share.coerceIn(0f, 1f)).height(2.dp).background(ink))
+                            }
                             Text(
-                                bytes(body.size) + if (total > 0) " · " + percent.format(body.size.toDouble() / total) else "",
+                                bytes(item.size) + if (total > 0) " · " + percent.format(share.toDouble()) else "",
                                 style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant,
                             )
                         }

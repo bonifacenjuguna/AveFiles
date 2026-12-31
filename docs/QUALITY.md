@@ -9,40 +9,55 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.10-alpha
+
+- [ ] Progress bar is there after the first song, after fast skipping, from the lock screen and when paused
+- [ ] Skip quickly through many songs with covers: the notification ends on the right cover every time
+- [ ] A song with no cover: black and white headphones, in Light, Dark and AMOLED Black
+- [ ] Lock screen, paused, and after closing the app
+
+## Phone checklist for 1.78.9-alpha
+
+- [ ] It builds, and `:core:test` passes
+- [ ] File Galaxy: tap an island, tap again to fly in, open space to go back, the trail, drag to part the dots
+- [ ] File Galaxy: internal storage, a card or OTG, an empty folder, a very full folder, leave while measuring
+- [ ] Delete one file and a big folder: the hole reaches, swallows and blinks shut
+- [ ] Light, dark, AMOLED Black, landscape, large text, Reduce motion
+
 ## Phone checklist for 1.78.7-alpha
 
-- [ ] It builds, debug and release
-- [ ] Hold the app icon: Liked shows a heart and opens Liked (remove and re-add if it was pinned)
-- [ ] Open the video editor, text editor, documents and audio studio once
+- [x] It builds, debug and release
+- [x] Hold the app icon: Liked shows a heart and opens Liked (remove and re-add if it was pinned)
+- [x] Open the video editor, text editor, documents and audio studio once
 
 ## Phone checklist for 1.78.6-alpha
 
-- [ ] Delete one file, then a big folder: the hole opens low or in the middle as the burst did, takes the files and closes
-- [ ] Cancel a slow delete: no animation
-- [ ] Light, dark and AMOLED Black: rim and files are clear
-- [ ] Landscape; Reduce motion on: no animation; taps still work while it plays
+- [x] Delete one file, then a big folder: the hole opens low or in the middle as the burst did, takes the files and closes
+- [x] Cancel a slow delete: no animation
+- [x] Light, dark and AMOLED Black: rim and files are clear
+- [x] Landscape; Reduce motion on: no animation; taps still work while it plays
 
 ## Phone checklist for 1.78.5-alpha
 
-- [ ] Audio list: play, skip many songs in the full player, close: the playing song is in view
-- [ ] The same in a Browse folder, a playlist, and tile view; with shuffle on
-- [ ] Scroll a list away with only the small card showing: it is not pulled back
-- [ ] Video editor: no words under skip-to-end; it still jumps to the end
-- [ ] Auto backup Daily: set the phone date one day ahead, reopen: a new backup date
-- [ ] Settings: front rows show only icon and name; search still opens each setting
-- [ ] App page for AveFiles: no "View network connections"; then play and export in the video editor and play a video
-- [ ] Orbit: internal storage, a card or OTG; fly in and out, tap a file, drag to spin, Open in Browse
-- [ ] Orbit: reduced motion, light and dark, large text, a very full folder, leave while measuring
+- [x] Audio list: play, skip many songs in the full player, close: the playing song is in view
+- [x] The same in a Browse folder, a playlist, and tile view; with shuffle on
+- [x] Scroll a list away with only the small card showing: it is not pulled back
+- [x] Video editor: no words under skip-to-end; it still jumps to the end
+- [x] Auto backup Daily: set the phone date one day ahead, reopen: a new backup date
+- [x] Settings: front rows show only icon and name; search still opens each setting
+- [x] App page for AveFiles: no "View network connections"; then play and export in the video editor and play a video
+- [x] Orbit: internal storage, a card or OTG; fly in and out, tap a file, drag to spin, Open in Browse
+- [x] Orbit: reduced motion, light and dark, large text, a very full folder, leave while measuring
 
 ## Phone checklist for 1.78.4-alpha
 
-- [ ] Back up, make a playlist, like a file, add a tag, back up again: both dates show
-- [ ] Restore: playlists, liked files and tags come back; nothing extra is lost
-- [ ] Switch parts off: they are neither saved nor restored
-- [ ] Restore the backup before
-- [ ] Weekly: set the phone date 8 days ahead, reopen: a new backup appears
-- [ ] Reinstall, allow file access, restore
-- [ ] An old .avf from 1.78.3 still restores
+- [x] Back up, make a playlist, like a file, add a tag, back up again: both dates show
+- [x] Restore: playlists, liked files and tags come back; nothing extra is lost
+- [x] Switch parts off: they are neither saved nor restored
+- [x] Restore the backup before
+- [x] Weekly: set the phone date 8 days ahead, reopen: a new backup appears
+- [x] Reinstall, allow file access, restore
+- [x] An old .avf from 1.78.3 still restores
 
 ## Phone checklist for 1.78.3-alpha
 

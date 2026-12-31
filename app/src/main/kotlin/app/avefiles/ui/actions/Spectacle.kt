@@ -16,7 +16,6 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.DrawScope
-import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
@@ -26,8 +25,8 @@ import app.avefiles.ui.theme.LocalReducedMotion
 import kotlin.math.*
 
 /**
- * A black hole tears open, pulls files in along spirals, collapses and sends out one shockwave.
- * Flat strokes and fills only: no gradients and no accent colour.
+ * A black hole that reaches for what was deleted: its edge stretches into an arm, takes each file,
+ * reels it in and ripples as it swallows. Flat fills only: no rings, gradients or accent colour.
  */
 @Composable
 fun Swallow(trigger: Int, centre: Boolean = false) {
@@ -44,104 +43,102 @@ fun Swallow(trigger: Int, centre: Boolean = false) {
             time.animateTo(1f, tween((LENGTH * (1f - SNAP)).toInt(), easing = LinearEasing))
         }
     }
-    // The same dust every time, made once.
-    val dust = remember {
-        val random = kotlin.random.Random(7)
-        List(150) { Grain(random.nextFloat() * TURN, random.nextFloat(), 0.5f + random.nextFloat() * 0.5f) }
-    }
     val sheet = remember { Path() }
-    val ink = MaterialTheme.colorScheme.onSurface
-    val paper = MaterialTheme.colorScheme.surface
+    val lip = remember { Path() }
+    val body = remember { Path() }
     Canvas(Modifier.fillMaxSize()) {
         val t = time.value
         if (t >= 1f) return@Canvas
         val unit = size.minDimension
-        val origin = Offset(size.width / 2, size.height * if (centre) 0.5f else 0.64f)
-        // Opens past its size and settles; then draws a breath and falls in on itself.
-        val open = (t / 0.22f).coerceAtMost(1f) - 1f
-        val shut = ((t - 0.72f) / (SNAP - 0.72f)).coerceIn(0f, 1f)
-        val breath = 1f + 0.12f * sin(shut * PI.toFloat()) * (1f - shut)
-        val grow = (1f + 2.7f * open * open * open + 1.7f * open * open) * breath * (1f - shut * shut * shut)
-        val hole = unit * 0.2f * grow
-
-        // The page dims so the hole has depth, and lights again after the snap.
-        val dim = min(t / 0.18f, (1f - t) / 0.2f).coerceIn(0f, 1f)
+        val origin = Offset(size.width / 2, size.height * if (centre) 0.5f else 0.62f)
+        val dim = min(t / 0.15f, (1f - t) / 0.18f).coerceIn(0f, 1f)
         drawRect(Color.Black, alpha = 0.6f * dim)
 
-        if (hole > 1f) {
-            // A tilted ring of dust, faster near the middle. The far half goes behind the hole.
-            fun ring(front: Boolean) = rotate(-14f, origin) {
-                dust.forEach { grain ->
-                    val orbit = hole * (1.25f + grain.far * 1.25f)
-                    val angle = grain.angle + t * 11f / (0.35f + grain.far)
-                    if ((sin(angle) > 0f) != front) return@forEach
-                    val sweep = 0.34f - grain.far * 0.18f
-                    val from = origin + Offset(cos(angle - sweep) * orbit, sin(angle - sweep) * orbit * TILT)
-                    val to = origin + Offset(cos(angle) * orbit, sin(angle) * orbit * TILT)
-                    drawLine(
-                        Color.White, from, to, (2.6f - grain.far * 1.6f).dp.toPx(), StrokeCap.Round,
-                        alpha = (grain.light * (1f - grain.far * 0.6f) * dim).coerceIn(0f, 1f),
-                    )
+        // Opens past its size and settles; at the end it flattens and blinks shut.
+        val open = (t / 0.16f).coerceAtMost(1f) - 1f
+        val shut = ((t - 0.70f) / (SNAP - 0.70f)).coerceIn(0f, 1f)
+        val grow = (1f + 2.7f * open * open * open + 1.7f * open * open) * (1f - shut * shut * shut)
+        fun from(i: Int) = -PI.toFloat() / 2 + i * TURN / FILES + 0.35f
+        fun away(i: Int) = unit * (0.36f + 0.05f * (i % 2))
+        fun progress(i: Int) = (t - 0.10f - i * 0.055f) / 0.27f
+        fun smooth(v: Float) = v.coerceIn(0f, 1f).let { it * it * (3f - 2f * it) }
+        fun between(a: Float, b: Float) = atan2(sin(a - b), cos(a - b))
+        // Each swallow leaves the hole a touch bigger.
+        var fed = 0f
+        repeat(FILES) { fed += smooth((progress(it) - 0.85f) / 0.15f) }
+        val hole = unit * (0.15f + 0.006f * fed) * grow
+        // How far the arm toward file i is out: quick to reach, slower to reel back.
+        fun arm(i: Int): Float {
+            val p = progress(i)
+            return if (p <= 0f || p >= 1f) 0f else if (p < 0.4f) smooth(p / 0.4f) else 1f - smooth((p - 0.4f) / 0.6f)
+        }
+        fun edge(angle: Float): Float {
+            var wave = 1f
+            repeat(FILES) { i ->
+                val age = (t - (0.10f + i * 0.055f + 0.27f)) / 0.14f
+                if (age > 0f && age < 1f) for (side in -1..1 step 2) {
+                    // A ripple runs round the edge from where the file went in.
+                    val near = between(between(angle, from(i)), side * age * PI.toFloat()) / 0.35f
+                    wave += 0.09f * (1f - age) * exp(-near * near)
                 }
             }
-            ring(false)
-            // Light bent over the top and under the foot of the hole.
-            for (k in 0..2) {
-                val r = hole * (1.08f + k * 0.09f)
-                val box = androidx.compose.ui.geometry.Size(r * 2, r * 2)
-                val corner = origin - Offset(r, r)
-                val line = Stroke((3f - k).dp.toPx(), cap = StrokeCap.Round)
-                drawArc(Color.White, 196f + k * 6f, 148f - k * 12f, false, corner, box, 0.9f - k * 0.28f, line)
-                drawArc(Color.White, 35f + k * 8f, 110f - k * 16f, false, corner, box, 0.45f - k * 0.13f, line)
+            var radius = hole * wave
+            repeat(FILES) { i ->
+                val out = arm(i)
+                if (out > 0f) {
+                    val near = between(angle, from(i)) / (0.13f + 0.25f * (1f - out))
+                    radius += max(0f, away(i) - hole) * out * exp(-near * near)
+                }
             }
-            drawCircle(Color.Black, hole, origin)
-            drawCircle(Color.White, hole, origin, alpha = 0.9f, style = Stroke(1.5.dp.toPx()))
-            ring(true)
+            return radius
         }
 
-        // Pages, pictures and songs: slow at first, then stretched thin as they are pulled under.
-        val wide = unit * 0.11f
+        if (hole > 2f) {
+            // The white lip sits a little lower than the black, which gives the hole its depth.
+            fun trace(path: Path, extra: Float, drop: Float) {
+                path.reset()
+                repeat(EDGE) { n ->
+                    val angle = n * TURN / EDGE
+                    val r = edge(angle) + extra
+                    val x = origin.x + cos(angle) * r
+                    val y = origin.y + sin(angle) * r + drop
+                    if (n == 0) path.moveTo(x, y) else path.lineTo(x, y)
+                }
+                path.close()
+            }
+            val thick = 3.dp.toPx()
+            trace(lip, thick, 2.dp.toPx())
+            trace(body, 0f, 0f)
+            fun hands(extra: Float, colour: Color) = repeat(FILES) { i ->
+                val out = arm(i)
+                if (out > 0f) drawCircle(colour, unit * 0.022f * out + extra, origin + Offset(cos(from(i)), sin(from(i))) * edge(from(i)))
+            }
+            val squash = sin(shut * PI.toFloat())
+            scale(1f + 0.6f * squash, 1f - 0.7f * squash, origin) {
+                drawPath(lip, Color.White)
+                hands(thick, Color.White)
+                drawPath(body, Color.Black)
+                hands(0f, Color.Black)
+            }
+        }
+
+        // Pages, pictures and songs wait where they are, then ride the arm in and tumble under.
         repeat(FILES) { i ->
-            val p = (t - 0.08f - i * 0.032f) / 0.36f
-            if (p <= 0f || p >= 1f) return@repeat
-            fun at(q: Float): Offset {
-                val far = unit * (0.62f + (i % 3) * 0.07f) * (1f - q * q)
-                val angle = i * 2.4f + q * q * 4.2f
-                return origin + Offset(cos(angle), sin(angle)) * far
-            }
-            val here = at(p)
-            val seenAt = (p * 6f).coerceAtMost(1f) * ((1f - p) * 4f).coerceAtMost(1f)
-            // A short wake behind each file.
-            for (k in 1..6) {
-                val a = at((p - k * 0.025f).coerceAtLeast(0f))
-                val b = at((p - (k - 1) * 0.025f).coerceAtLeast(0f))
-                drawLine(Color.White, a, b, (3.2f - k * 0.45f).dp.toPx(), StrokeCap.Round, alpha = seenAt * (0.4f - k * 0.055f))
-            }
-            val toward = atan2(origin.y - here.y, origin.x - here.x) * 180f / PI.toFloat()
-            val pull = p * p
-            // Stretched along the line to the hole, squeezed across it.
-            withTransform({
-                rotate(toward, here)
-                scale((1f + pull * 1.3f) * (1f - pull * 0.6f), (1f - pull * 0.75f) * (1f - p * 0.35f), here)
-                rotate(-toward + (i - FILES / 2) * 9f + p * 240f, here)
-            }) {
-                card(sheet, here, wide, i % 3, ink, paper, seenAt)
+            val q = smooth((progress(i) - 0.4f) / 0.6f)
+            val seenAt = ((t - i * 0.008f) / 0.08f).coerceIn(0f, 1f) * (1f - smooth((q - 0.75f) / 0.25f))
+            if (seenAt <= 0f) return@repeat
+            val here = origin + Offset(cos(from(i)), sin(from(i))) * (away(i) * (1f - q))
+            rotate(q * if (i % 2 == 0) 120f else -120f, here) {
+                card(sheet, here, unit * 0.095f * (1f - q * 0.8f), i % 3, Color.White, Color.Black, seenAt)
             }
         }
 
-        // The snap: a bright point, a ring racing outward and a few sparks.
+        // After the blink, one drop for each file flicks out and fades.
         val burst = ((t - SNAP) / (1f - SNAP)).coerceIn(0f, 1f)
-        if (t >= SNAP && burst < 1f) {
+        if (t >= SNAP) {
             val ease = 1f - (1f - burst) * (1f - burst) * (1f - burst)
-            val fade = 1f - burst
-            drawCircle(ink, unit * 0.05f * fade * fade, origin)
-            drawCircle(ink, unit * 0.75f * ease, origin, alpha = fade * 0.8f, style = Stroke((5f * fade + 0.5f).dp.toPx()))
-            drawCircle(ink, unit * 0.5f * ease, origin, alpha = fade * 0.4f, style = Stroke(1.dp.toPx()))
-            repeat(18) { i ->
-                val angle = i * TURN / 18 + (i % 2) * 0.15f
-                val way = Offset(cos(angle), sin(angle))
-                val end = unit * (0.3f + (i % 3) * 0.09f) * ease
-                drawLine(ink, origin + way * (end * (0.55f + burst * 0.45f)), origin + way * end, 2.dp.toPx(), StrokeCap.Round, alpha = fade)
+            repeat(FILES) { i ->
+                drawCircle(Color.White, unit * 0.016f * (1f - burst), origin + Offset(cos(from(i)), sin(from(i))) * (unit * 0.2f * ease))
             }
         }
     }
@@ -180,12 +177,10 @@ private fun DrawScope.card(sheet: Path, at: Offset, wide: Float, kind: Int, ink:
     }
 }
 
-private class Grain(val angle: Float, val far: Float, val light: Float)
-
 private const val LENGTH = 1900
-private const val SNAP = 0.8f
-private const val TILT = 0.3f
-private const val FILES = 11
+private const val SNAP = 0.82f
+private const val FILES = 7
+private const val EDGE = 180
 private const val TURN = (2 * PI).toFloat()
 
 @Composable

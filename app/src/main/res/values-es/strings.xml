@@ -1716,6 +1716,9 @@
     <string name="orbit_open">Abrir en Explorar</string>
     <string name="orbit_scanning">Midiendo…</string>
     <string name="orbit_empty">Aquí no hay nada</string>
-    <string name="orbit_hint">Toca un planeta para entrar y el centro para salir. Arrastra para girar.</string>
+    <string name="orbit_hint">Toca una isla para elegirla y otra vez para entrar. Toca un hueco para volver. Arrastra para apartar los puntos.</string>
+    <string name="orbit_fly">Entrar</string>
+    <string name="orbit_scale">Cada punto son %1$s</string>
+    <string name="orbit_smaller">Cosas más pequeñas: %1$d</string>
     <string name="export_died">La última exportación se detuvo de forma inesperada (%1$s).</string>
 </resources>

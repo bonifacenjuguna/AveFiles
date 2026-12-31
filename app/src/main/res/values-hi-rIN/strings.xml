@@ -1697,6 +1697,9 @@
     <string name="orbit_open">ब्राउज़ में खोलें</string>
     <string name="orbit_scanning">मापा जा रहा है…</string>
     <string name="orbit_empty">यहाँ कुछ नहीं है</string>
-    <string name="orbit_hint">अंदर जाने के लिए किसी ग्रह पर, बाहर आने के लिए बीच में टैप करें। घुमाने के लिए खींचें।</string>
+    <string name="orbit_hint">चुनने के लिए किसी द्वीप पर टैप करें, अंदर जाने के लिए दोबारा। लौटने के लिए खाली जगह पर टैप करें। बिंदु हटाने के लिए खींचें।</string>
+    <string name="orbit_fly">अंदर जाएँ</string>
+    <string name="orbit_scale">हर बिंदु %1$s है</string>
+    <string name="orbit_smaller">छोटी चीज़ें: %1$d</string>
     <string name="export_died">पिछला एक्सपोर्ट अचानक रुक गया था (%1$s)।</string>
 </resources>
