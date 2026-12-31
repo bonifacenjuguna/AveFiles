@@ -1,7 +1,5 @@
 package app.avefiles
 
-import app.avefiles.R
-import app.avefiles.Words
 
 import android.content.Context
 import android.net.Uri

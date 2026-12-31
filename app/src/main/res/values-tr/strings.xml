@@ -845,16 +845,12 @@
     <string name="m_80_smaller_files_any_format">Daha küçük dosyalar, her biçim</string>
     <string name="m_81_photos_into_a_tidy_document">Fotoğraflardan düzenli bir belge</string>
     <string name="m_82_share_photos_without_the_priva">Fotoğrafları özel bilgiler olmadan paylaşın</string>
-    <string name="m_83_not_now">Şimdi değil</string>
     <string name="m_84_renamed">Yeniden adlandırılan: %1$s</string>
     <string name="m_85_put_back">Geri konan: %1$s</string>
-    <string name="m_86_move_to_vault">Kasaya taşı</string>
-    <string name="m_87_new_window">Yeni pencere</string>
     <string name="m_88_could_not_delete">Silinemedi</string>
     <string name="m_89_moving_out">Dışarı taşınıyor</string>
     <string name="m_90_moving_into_vault">Kasaya taşınıyor</string>
     <string name="m_91_nothing_was">%1$s: hiçbiri</string>
-    <string name="m_92_usage_access">Kullanım erişimi</string>
     <string name="m_93_not_a_readable_picture">Okunabilir bir resim değil</string>
     <string name="m_94_only_jpg_png_and_webp">Yalnızca JPG, PNG ve WebP</string>
     <string name="m_95_from">Geldiği yer: %1$s</string>
@@ -868,7 +864,6 @@
     <string name="m_103_type_z_to_a">Tür (Z’den A’ya)</string>
     <string name="m_104_size_largest_first">Boyut (önce en büyük)</string>
     <string name="m_105_size_smallest_first">Boyut (önce en küçük)</string>
-    <string name="m_106_sort_by">Sıralama ölçütü</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">Pictures, Movies, Music, Documents veya Download içindeki AveFiles klasörüne kaydedilen: %1$s / %2$s</string>
     <string name="m_108_view_contents">İçeriği görüntüle</string>
     <string name="m_109_extract_here">Buraya çıkar</string>
@@ -893,7 +888,6 @@
     <string name="m_130_fit_picture">Resme göre</string>
     <string name="m_131_save">Kaydet (%1$s)</string>
     <string name="m_132_save_clean_copies">Temiz kopyaları kaydet</string>
-    <string name="m_133_set_as">Şu olarak ayarla</string>
     <string name="m_134_delete">“%1$s” silinsin mi?</string>
     <string name="m_136_the_vault_list_cannot_be_read">Kasa listesi okunamıyor. Hiçbir şey değiştirilmedi.</string>
     <string name="m_137_nothing_hidden_yet">Henüz gizlenen bir şey yok</string>
@@ -944,7 +938,6 @@
     <string name="m_185_drop_as_layer">Katman olarak bırak</string>
     <string name="w_shuffle">Karıştır</string>
     <string name="w_repeat">Tekrarla</string>
-    <string name="w_flat">Düz</string>
     <string name="w_day">Gündüz</string>
     <string name="w_sepia">Sepya</string>
     <string name="w_night">Gece</string>
@@ -956,7 +949,6 @@
     <string name="w_videos">Videolar</string>
     <string name="w_audio">Ses</string>
     <string name="w_documents">Belgeler</string>
-    <string name="w_apps">Uygulamalar</string>
     <string name="w_archives">Arşivler</string>
     <string name="w_other">Başka</string>
     <string name="w_folder">Klasör</string>
@@ -1111,7 +1103,6 @@
     <plurals name="rename_items_1"><item quantity="one">%1$s öğeyi yeniden adlandır</item><item quantity="other">%1$s öğeyi yeniden adlandır</item></plurals>
     <plurals name="rename_items_2"><item quantity="one">%1$s öğeyi yeniden adlandır</item><item quantity="other">%1$s öğeyi yeniden adlandır</item></plurals>
     <plurals name="delete_files"><item quantity="one">%1$s dosya silinsin mi?</item><item quantity="other">%1$s dosya silinsin mi?</item></plurals>
-    <plurals name="last_moved"><item quantity="one">Son sefer: %1$s dosya taşındı</item><item quantity="other">Son sefer: %1$s dosya taşındı</item></plurals>
     <plurals name="move_files"><item quantity="one">%1$s dosyayı taşı</item><item quantity="other">%1$s dosyayı taşı</item></plurals>
     <string name="z_free">%1$s boş</string>
     <string name="z_used">%1$s / %2$s dolu</string>
@@ -1130,7 +1121,6 @@
     <string name="z_located">Konum bilgisi olan: %1$s</string>
     <string name="z_nosave">kaydedilemedi</string>
     <string name="z_disc">Bağlantı kesildi: %1$s</string>
-    <string name="z_freeof">%1$s / %2$s boş</string>
     <string name="z_noread">Okunamayan: %1$s</string>
     <string name="z_compress">Sıkıştır</string>
     <string name="z_convert">Dönüştür</string>
@@ -1181,10 +1171,8 @@
     <string name="z_recent">Yüklenme (önce en yeni)</string>
     <string name="photo_location">konum</string>
     <string name="photo_nothing">belirgin bir şey yok</string>
-    <string name="short_colour">Renk</string>
     <string name="short_replace">Değiştir</string>
     <string name="short_bigger">Büyüt</string>
-    <string name="short_the_start">Baş</string>
     <string name="z_c33">Tırnak içinde bir ad bekleniyordu</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Klasik</string>
@@ -1267,7 +1255,6 @@
     <string name="fr_new">Yeni kural</string>
     <string name="fr_edit">Kuralı düzenle</string>
     <string name="fr_restored">%2$d dosyadan %1$d tanesi geri konuldu</string>
-    <string name="fr_none">Şu anda taşınacak bir şey yok</string>
     <string name="fr_open">Aveonix açılınca denetle</string>
     <string name="fr_open_sub">Taşımadan önce gösterir</string>
     <string name="fr_route">%1$s, hedef %2$s</string>
@@ -1579,7 +1566,6 @@
     <string name="snap_close">Bitti</string>
     <string name="copy_path">Konumu kopyala</string>
     <string name="path_copied">Kopyalandı</string>
-    <string name="paste">Yapıştır</string>
     <string name="path_open">Klasörü aç</string>
     <string name="path_show">Klasöründe göster</string>
     <string name="path_gone">Artık orada değil. En yakın klasörü aç</string>
@@ -1594,8 +1580,6 @@
     <string name="lyrics_hide">Sözleri gizle</string>
     <string name="lyrics_hold">Sözleri duraklat</string>
     <string name="lyrics_follow">Sözleri sürdür</string>
-    <string name="lyrics_earlier">0,5 sn erken göster</string>
-    <string name="lyrics_later">0,5 sn geç göster</string>
     <string name="lyrics_sync">Dokunarak eşitle</string>
     <string name="lyrics_save">Şarkının yanına kaydet</string>
     <string name="lyrics_saved">Sözler kaydedildi</string>

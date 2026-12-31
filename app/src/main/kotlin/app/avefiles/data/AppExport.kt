@@ -85,7 +85,4 @@ object AppExport {
         val app = context.packageManager.getApplicationInfo(id, 0)
         (listOf(app.sourceDir) + app.splitSourceDirs.orEmpty()).map(::File)
     }.getOrDefault(emptyList())
-
-    fun versionOf(context: Context, id: String): String =
-        runCatching { context.packageManager.getPackageInfo(id, 0).versionName }.getOrNull().orEmpty()
 }

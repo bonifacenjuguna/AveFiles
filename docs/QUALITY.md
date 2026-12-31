@@ -9,6 +9,12 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.7-alpha
+
+- [ ] It builds, debug and release
+- [ ] Hold the app icon: Liked shows a heart and opens Liked (remove and re-add if it was pinned)
+- [ ] Open the video editor, text editor, documents and audio studio once
+
 ## Phone checklist for 1.78.6-alpha
 
 - [ ] Delete one file, then a big folder: the hole opens low or in the middle as the burst did, takes the files and closes

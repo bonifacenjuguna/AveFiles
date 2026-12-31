@@ -796,16 +796,12 @@
     <string name="m_80_smaller_files_any_format">Arquivos menores, qualquer formato</string>
     <string name="m_81_photos_into_a_tidy_document">Fotos em um documento organizado</string>
     <string name="m_82_share_photos_without_the_priva">Compartilhe fotos sem os dados privados</string>
-    <string name="m_83_not_now">Agora não</string>
     <string name="m_84_renamed">Itens renomeados: %1$s</string>
     <string name="m_85_put_back">Itens restaurados: %1$s</string>
-    <string name="m_86_move_to_vault">Mover para o cofre</string>
-    <string name="m_87_new_window">Nova janela</string>
     <string name="m_88_could_not_delete">Não foi possível excluir</string>
     <string name="m_89_moving_out">Tirando do cofre</string>
     <string name="m_90_moving_into_vault">Movendo para o cofre</string>
     <string name="m_91_nothing_was">Nada foi movido %1$s</string>
-    <string name="m_92_usage_access">Acesso ao uso</string>
     <string name="m_93_not_a_readable_picture">Não é uma imagem legível</string>
     <string name="m_94_only_jpg_png_and_webp">Somente JPG, PNG e WebP</string>
     <string name="m_95_from">De %1$s</string>
@@ -819,7 +815,6 @@
     <string name="m_103_type_z_to_a">Tipo (Z a A)</string>
     <string name="m_104_size_largest_first">Tamanho (maiores primeiro)</string>
     <string name="m_105_size_smallest_first">Tamanho (menores primeiro)</string>
-    <string name="m_106_sort_by">Ordenar por</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">Salvos na pasta AveFiles em Pictures, Movies, Music, Documents ou Download: %1$s de %2$s</string>
     <string name="m_108_view_contents">Ver conteúdo</string>
     <string name="m_109_extract_here">Extrair aqui</string>
@@ -844,7 +839,6 @@
     <string name="m_130_fit_picture">Do tamanho da imagem</string>
     <string name="m_131_save">Salvar %1$s</string>
     <string name="m_132_save_clean_copies">Salvar cópias limpas</string>
-    <string name="m_133_set_as">Definir como</string>
     <string name="m_134_delete">Excluir “%1$s”?</string>
     <string name="m_136_the_vault_list_cannot_be_read">Não é possível ler a lista do cofre. Nada foi alterado.</string>
     <string name="m_137_nothing_hidden_yet">Nada oculto ainda</string>
@@ -895,7 +889,6 @@
     <string name="m_185_drop_as_layer">Soltar como camada</string>
     <string name="w_shuffle">Aleatório</string>
     <string name="w_repeat">Repetir</string>
-    <string name="w_flat">Plano</string>
     <string name="w_day">Dia</string>
     <string name="w_sepia">Sépia</string>
     <string name="w_night">Noite</string>
@@ -907,7 +900,6 @@
     <string name="w_videos">Vídeos</string>
     <string name="w_audio">Áudio</string>
     <string name="w_documents">Documentos</string>
-    <string name="w_apps">Apps</string>
     <string name="w_archives">Compactados</string>
     <string name="w_other">Outros</string>
     <string name="w_folder">Pasta</string>
@@ -1062,7 +1054,6 @@
     <plurals name="rename_items_1"><item quantity="one">Renomear %1$s item</item><item quantity="many">Renomear %1$s itens</item><item quantity="other">Renomear %1$s itens</item></plurals>
     <plurals name="rename_items_2"><item quantity="one">Renomear %1$s item</item><item quantity="many">Renomear %1$s itens</item><item quantity="other">Renomear %1$s itens</item></plurals>
     <plurals name="delete_files"><item quantity="one">Excluir %1$s arquivo?</item><item quantity="many">Excluir %1$s arquivos?</item><item quantity="other">Excluir %1$s arquivos?</item></plurals>
-    <plurals name="last_moved"><item quantity="one">Última vez: %1$s arquivo movido</item><item quantity="many">Última vez: %1$s arquivos movidos</item><item quantity="other">Última vez: %1$s arquivos movidos</item></plurals>
     <plurals name="move_files"><item quantity="one">Mover %1$s arquivo</item><item quantity="many">Mover %1$s arquivos</item><item quantity="other">Mover %1$s arquivos</item></plurals>
     <string name="z_free">%1$s livres</string>
     <string name="z_used">%1$s usados de %2$s</string>
@@ -1081,7 +1072,6 @@
     <string name="z_located">%1$s com localização</string>
     <string name="z_nosave">não foi possível salvar</string>
     <string name="z_disc">Desconectado: %1$s</string>
-    <string name="z_freeof">%1$s livres de %2$s</string>
     <string name="z_noread">Não foi possível ler: %1$s</string>
     <string name="z_compress">Compactar</string>
     <string name="z_convert">Converter</string>
@@ -1132,10 +1122,8 @@
     <string name="z_recent">Instalação (mais recentes primeiro)</string>
     <string name="photo_location">localização</string>
     <string name="photo_nothing">nada evidente</string>
-    <string name="short_colour">Cor</string>
     <string name="short_replace">Substituir</string>
     <string name="short_bigger">Maior</string>
-    <string name="short_the_start">O começo</string>
     <string name="z_c33">Esperado um nome entre aspas</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Clássica</string>
@@ -1218,7 +1206,6 @@
     <string name="fr_new">Nova regra</string>
     <string name="fr_edit">Editar regra</string>
     <string name="fr_restored">Devolvidos %1$d de %2$d</string>
-    <string name="fr_none">Nada para mover agora</string>
     <string name="fr_open">Verificar ao abrir o Aveonix</string>
     <string name="fr_open_sub">Mostra o que será movido antes</string>
     <string name="fr_route">%1$s para %2$s</string>
@@ -1530,7 +1517,6 @@
     <string name="snap_close">Concluído</string>
     <string name="copy_path">Copiar local</string>
     <string name="path_copied">Copiado</string>
-    <string name="paste">Colar</string>
     <string name="path_open">Abrir pasta</string>
     <string name="path_show">Mostrar na pasta</string>
     <string name="path_gone">Não está mais lá. Abrir a pasta mais próxima</string>
@@ -1545,8 +1531,6 @@
     <string name="lyrics_hide">Ocultar letra</string>
     <string name="lyrics_hold">Pausar letra</string>
     <string name="lyrics_follow">Retomar letra</string>
-    <string name="lyrics_earlier">Mostrar 0,5 s antes</string>
-    <string name="lyrics_later">Mostrar 0,5 s depois</string>
     <string name="lyrics_sync">Sincronizar tocando</string>
     <string name="lyrics_save">Salvar junto à música</string>
     <string name="lyrics_saved">Letra salva</string>

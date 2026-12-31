@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.7-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Changed
+- Unused code, text and icons are removed.
+
+### Fixed
+- The Liked shortcut on the app icon shows the heart, as the app does.
+
 ## [1.78.6-alpha] - 2026-12-31
 
 Not yet built or tested.

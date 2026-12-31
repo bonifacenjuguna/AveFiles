@@ -3,7 +3,6 @@ package app.avefiles.ui.video
 import kotlinx.coroutines.launch
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.animation.core.Animatable
-import app.avefiles.ui.IconAct
 import app.avefiles.ui.WordButton
 
 import app.avefiles.ui.screens.Thumb

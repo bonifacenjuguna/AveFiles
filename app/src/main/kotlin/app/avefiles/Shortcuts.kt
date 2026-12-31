@@ -12,7 +12,7 @@ object Shortcuts {
 
     private enum class Item(val id: String, val label: Int, val icon: Int) {
         SEARCH("search", R.string.find, R.drawable.ic_shortcut_search),
-        FAVORITES("favorites", R.string.drawer_favorites, R.drawable.ic_shortcut_star),
+        FAVORITES("favorites", R.string.drawer_favorites, R.drawable.ic_shortcut_liked),
         DOWNLOADS("downloads", R.string.place_downloads, R.drawable.ic_shortcut_download),
         TRASH("trash", R.string.shortcut_trash, R.drawable.ic_shortcut_trash),
     }

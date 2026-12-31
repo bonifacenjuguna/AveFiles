@@ -19,7 +19,6 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.tween
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.FastOutSlowInEasing
-import androidx.compose.ui.graphics.Color
 import android.media.AudioManager
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.gestures.*
@@ -28,9 +27,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.unit.IntOffset
 import kotlin.math.abs
-import kotlin.math.roundToInt
 import androidx.compose.animation.*
 import androidx.compose.foundation.*
 import androidx.compose.foundation.layout.*

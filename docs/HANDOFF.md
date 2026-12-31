@@ -9,13 +9,13 @@ Every delivery includes:
 1. Full project zip (and a patch zip from 0.2-beta on).
 2. Commit subject, commit description and tag, each in its own separate text block, plain text only, never as git or PowerShell commands.
 3. ROADMAP.md ticked, CHANGELOG.md updated, version raised (ending in -beta unless the owner names another suffix) in `app/build.gradle.kts` (`versionName` and `versionCode`).
-4. docs/NEW_CHAT_PROMPT.txt rewritten for the next step.
+4. COMPASS.md (project root) updated: it is the one file the owner points a new chat to.
 5. An honest note of what was tested and what was not.
 
 ## Dates (exact days, never "today" or "5 days ago")
 
 - Work started on **Thursday 24 December 2026** (first commit).
-- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.6, then 1.75.23 and 1.75.24 (1.75.24 joins both; versionCode 159), then 1.75.25 (versionCode 160). **Wednesday 30 December 2026** 1.77.4-alpha (versionCode 165) and 1.77.5-alpha (versionCode 166), 1.77.6-alpha (versionCode 167). **Thursday 31 December 2026** 1.78.0-alpha (versionCode 168), 1.78.1-alpha (versionCode 169), 1.78.2-alpha (versionCode 170), 1.78.3-alpha (versionCode 171), 1.78.4-alpha (versionCode 172), 1.78.5-alpha (versionCode 173), 1.78.6-alpha (versionCode 174).
+- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.6, then 1.75.23 and 1.75.24 (1.75.24 joins both; versionCode 159), then 1.75.25 (versionCode 160). **Wednesday 30 December 2026** 1.77.4-alpha (versionCode 165) and 1.77.5-alpha (versionCode 166), 1.77.6-alpha (versionCode 167). **Thursday 31 December 2026** 1.78.0-alpha (versionCode 168), 1.78.1-alpha (versionCode 169), 1.78.2-alpha (versionCode 170), 1.78.3-alpha (versionCode 171), 1.78.4-alpha (versionCode 172), 1.78.5-alpha (versionCode 173), 1.78.6-alpha (versionCode 174), 1.78.7-alpha (versionCode 175).
 - The owner gave the start day and asked for the releases to be spread over these days, so days not already logged are an agreed split, not Git history.
 - Every new release heading in CHANGELOG.md is `## [version] - YYYY-MM-DD` with the real day. If unsure of the day, ask.
 

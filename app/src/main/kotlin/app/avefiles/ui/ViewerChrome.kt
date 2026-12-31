@@ -78,13 +78,9 @@ internal fun WordButton(
         Glyphs.Play, Glyphs.Pause, Glyphs.Next, Glyphs.Previous)
     val english = app.avefiles.Words.english(label)
     val word = when {
-        english.startsWith("Page colo") -> stringResource(R.string.short_colour)
-        english == "Go to the start" -> stringResource(R.string.short_the_start)
-        english == "Find and replace" -> stringResource(R.string.ui_find)
         english == "Replace this match" -> stringResource(R.string.short_replace)
         english == "Bigger preview" -> stringResource(R.string.short_bigger)
         english == "Show the tools" -> stringResource(R.string.tools_title)
-        english == "Remove from history" -> stringResource(R.string.remove_label)
         else -> label
     }
     androidx.compose.foundation.layout.Column(

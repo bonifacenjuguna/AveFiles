@@ -856,16 +856,12 @@
     <string name="m_80_smaller_files_any_format">Archivos más ligeros, cualquier formato</string>
     <string name="m_81_photos_into_a_tidy_document">Fotos en un documento ordenado</string>
     <string name="m_82_share_photos_without_the_priva">Comparte fotos sin los datos privados</string>
-    <string name="m_83_not_now">Ahora no</string>
     <string name="m_84_renamed">Elementos renombrados: %1$s</string>
     <string name="m_85_put_back">Elementos devueltos: %1$s</string>
-    <string name="m_86_move_to_vault">Mover a la caja fuerte</string>
-    <string name="m_87_new_window">Nueva ventana</string>
     <string name="m_88_could_not_delete">No se pudo eliminar</string>
     <string name="m_89_moving_out">Sacando</string>
     <string name="m_90_moving_into_vault">Guardando en la caja fuerte</string>
     <string name="m_91_nothing_was">No se movió nada %1$s</string>
-    <string name="m_92_usage_access">Acceso al uso</string>
     <string name="m_93_not_a_readable_picture">No es una imagen legible</string>
     <string name="m_94_only_jpg_png_and_webp">Solo JPG, PNG y WebP</string>
     <string name="m_95_from">De %1$s</string>
@@ -879,7 +875,6 @@
     <string name="m_103_type_z_to_a">Tipo (Z a A)</string>
     <string name="m_104_size_largest_first">Tamaño (mayores primero)</string>
     <string name="m_105_size_smallest_first">Tamaño (menores primero)</string>
-    <string name="m_106_sort_by">Ordenar por</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">Guardados: %1$s de %2$s, en la carpeta AveFiles dentro de Pictures, Movies, Music, Documents o Download</string>
     <string name="m_108_view_contents">Ver contenido</string>
     <string name="m_109_extract_here">Extraer aquí</string>
@@ -904,7 +899,6 @@
     <string name="m_130_fit_picture">Ajustada a la imagen</string>
     <string name="m_131_save">Guardar (%1$s)</string>
     <string name="m_132_save_clean_copies">Guardar copias limpias</string>
-    <string name="m_133_set_as">Usar como</string>
     <string name="m_134_delete">¿Eliminar «%1$s»?</string>
     <string name="m_136_the_vault_list_cannot_be_read">No se puede leer la lista de la caja fuerte. No se cambió nada.</string>
     <string name="m_137_nothing_hidden_yet">Aún no hay nada oculto</string>
@@ -955,7 +949,6 @@
     <string name="m_185_drop_as_layer">Soltar como capa</string>
     <string name="w_shuffle">Aleatorio</string>
     <string name="w_repeat">Repetir</string>
-    <string name="w_flat">Plano</string>
     <string name="w_day">Día</string>
     <string name="w_sepia">Sepia</string>
     <string name="w_night">Noche</string>
@@ -967,7 +960,6 @@
     <string name="w_videos">Videos</string>
     <string name="w_audio">Audio</string>
     <string name="w_documents">Documentos</string>
-    <string name="w_apps">Apps</string>
     <string name="w_archives">Comprimidos</string>
     <string name="w_other">Otros</string>
     <string name="w_folder">Carpeta</string>
@@ -1134,11 +1126,6 @@
         <item quantity="many">¿Eliminar %1$s archivos?</item>
         <item quantity="other">¿Eliminar %1$s archivos?</item>
     </plurals>
-    <plurals name="last_moved">
-        <item quantity="one">La última vez: %1$s archivo movido</item>
-        <item quantity="many">La última vez: %1$s archivos movidos</item>
-        <item quantity="other">La última vez: %1$s archivos movidos</item>
-    </plurals>
     <plurals name="move_files">
         <item quantity="one">Mover %1$s archivo</item>
         <item quantity="many">Mover %1$s archivos</item>
@@ -1161,7 +1148,6 @@
     <string name="z_located">Con ubicación: %1$s</string>
     <string name="z_nosave">no se pudo guardar</string>
     <string name="z_disc">Se desconectó: %1$s</string>
-    <string name="z_freeof">%1$s libres de %2$s</string>
     <string name="z_noread">No se pudieron leer: %1$s</string>
     <string name="z_compress">Comprimir</string>
     <string name="z_convert">Convertir</string>
@@ -1212,10 +1198,8 @@
     <string name="z_recent">Instaladas (recientes primero)</string>
     <string name="photo_location">ubicación</string>
     <string name="photo_nothing">nada evidente</string>
-    <string name="short_colour">Color</string>
     <string name="short_replace">Cambiar</string>
     <string name="short_bigger">Ampliar</string>
-    <string name="short_the_start">Inicio</string>
     <string name="z_c33">Se esperaba un nombre entre comillas</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Clásica</string>
@@ -1298,7 +1282,6 @@
     <string name="fr_new">Nueva regla</string>
     <string name="fr_edit">Editar regla</string>
     <string name="fr_restored">Devueltos %1$d de %2$d</string>
-    <string name="fr_none">No hay nada que mover ahora</string>
     <string name="fr_open">Revisar al abrir Aveonix</string>
     <string name="fr_open_sub">Muestra qué se moverá antes de hacerlo</string>
     <string name="fr_route">%1$s a %2$s</string>
@@ -1610,7 +1593,6 @@
     <string name="snap_close">Listo</string>
     <string name="copy_path">Copiar ubicación</string>
     <string name="path_copied">Copiado</string>
-    <string name="paste">Pegar</string>
     <string name="path_open">Abrir carpeta</string>
     <string name="path_show">Ver en su carpeta</string>
     <string name="path_gone">Ya no está. Abrir la carpeta más cercana</string>
@@ -1625,8 +1607,6 @@
     <string name="lyrics_hide">Ocultar letra</string>
     <string name="lyrics_hold">Pausar letra</string>
     <string name="lyrics_follow">Reanudar letra</string>
-    <string name="lyrics_earlier">Mostrar 0,5 s antes</string>
-    <string name="lyrics_later">Mostrar 0,5 s después</string>
     <string name="lyrics_sync">Sincronizar tocando</string>
     <string name="lyrics_save">Guardar junto a la canción</string>
     <string name="lyrics_saved">Letra guardada</string>

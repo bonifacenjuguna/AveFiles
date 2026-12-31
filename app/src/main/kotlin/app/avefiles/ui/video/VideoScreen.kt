@@ -62,7 +62,6 @@ import app.avefiles.PlayerActivity
 import app.avefiles.R
 import app.avefiles.VideoSession
 import app.avefiles.ui.actions.LevelPill
-import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.theme.Motion
 import kotlinx.coroutines.delay

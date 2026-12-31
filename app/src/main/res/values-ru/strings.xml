@@ -871,16 +871,12 @@
     <string name="m_80_smaller_files_any_format">Файлы меньше, любой формат</string>
     <string name="m_81_photos_into_a_tidy_document">Фото в аккуратный документ</string>
     <string name="m_82_share_photos_without_the_priva">Делитесь фото без личных данных</string>
-    <string name="m_83_not_now">Не сейчас</string>
     <string name="m_84_renamed">Переименовано: %1$s</string>
     <string name="m_85_put_back">Возвращено: %1$s</string>
-    <string name="m_86_move_to_vault">Переместить в сейф</string>
-    <string name="m_87_new_window">Новое окно</string>
     <string name="m_88_could_not_delete">Не удалось удалить</string>
     <string name="m_89_moving_out">Вынос из сейфа</string>
     <string name="m_90_moving_into_vault">Перемещение в сейф</string>
     <string name="m_91_nothing_was">Ничего не перемещено %1$s</string>
-    <string name="m_92_usage_access">Доступ к статистике использования</string>
     <string name="m_93_not_a_readable_picture">Изображение не читается</string>
     <string name="m_94_only_jpg_png_and_webp">Только JPG, PNG и WebP</string>
     <string name="m_95_from">Откуда: %1$s</string>
@@ -894,7 +890,6 @@
     <string name="m_103_type_z_to_a">Тип (от Я до А)</string>
     <string name="m_104_size_largest_first">Размер (сначала крупные)</string>
     <string name="m_105_size_smallest_first">Размер (сначала мелкие)</string>
-    <string name="m_106_sort_by">Сортировать по</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">Сохранено: %1$s из %2$s, в папку AveFiles внутри Pictures, Movies, Music, Documents или Download</string>
     <string name="m_108_view_contents">Показать содержимое</string>
     <string name="m_109_extract_here">Распаковать сюда</string>
@@ -919,7 +914,6 @@
     <string name="m_130_fit_picture">По изображению</string>
     <string name="m_131_save">Сохранить · %1$s</string>
     <string name="m_132_save_clean_copies">Сохранить очищенные копии</string>
-    <string name="m_133_set_as">Установить как</string>
     <string name="m_134_delete">Удалить «%1$s»?</string>
     <string name="m_136_the_vault_list_cannot_be_read">Список сейфа не читается. Ничего не изменено.</string>
     <string name="m_137_nothing_hidden_yet">Пока ничего не спрятано</string>
@@ -970,7 +964,6 @@
     <string name="m_185_drop_as_layer">Вставить слоем</string>
     <string name="w_shuffle">Перемешать</string>
     <string name="w_repeat">Повтор</string>
-    <string name="w_flat">Ровный</string>
     <string name="w_day">День</string>
     <string name="w_sepia">Сепия</string>
     <string name="w_night">Ночь</string>
@@ -982,7 +975,6 @@
     <string name="w_videos">Видео</string>
     <string name="w_audio">Аудио</string>
     <string name="w_documents">Документы</string>
-    <string name="w_apps">Приложения</string>
     <string name="w_archives">Архивы</string>
     <string name="w_other">Другое</string>
     <string name="w_folder">Папка</string>
@@ -1152,12 +1144,6 @@
         <item quantity="many">Удалить %1$s файлов?</item>
         <item quantity="other">Удалить %1$s файла?</item>
     </plurals>
-    <plurals name="last_moved">
-        <item quantity="one">В прошлый раз: перемещён %1$s файл</item>
-        <item quantity="few">В прошлый раз: перемещено %1$s файла</item>
-        <item quantity="many">В прошлый раз: перемещено %1$s файлов</item>
-        <item quantity="other">В прошлый раз: перемещено %1$s файла</item>
-    </plurals>
     <plurals name="move_files">
         <item quantity="one">Переместить %1$s файл</item>
         <item quantity="few">Переместить %1$s файла</item>
@@ -1181,7 +1167,6 @@
     <string name="z_located">С геометкой: %1$s</string>
     <string name="z_nosave">не удалось сохранить</string>
     <string name="z_disc">Отключено: %1$s</string>
-    <string name="z_freeof">Свободно %1$s из %2$s</string>
     <string name="z_noread">Не удалось прочитать: %1$s</string>
     <string name="z_compress">Сжать</string>
     <string name="z_convert">Конвертировать</string>
@@ -1232,10 +1217,8 @@
     <string name="z_recent">Установленные (сначала новые)</string>
     <string name="photo_location">место съёмки</string>
     <string name="photo_nothing">ничего заметного</string>
-    <string name="short_colour">Цвет</string>
     <string name="short_replace">Замена</string>
     <string name="short_bigger">Крупнее</string>
-    <string name="short_the_start">Начало</string>
     <string name="z_c33">Ожидалось имя в кавычках</string>
     <string name="z_p0">Обычный</string>
     <string name="z_p1">Классика</string>
@@ -1318,7 +1301,6 @@
     <string name="fr_new">Новое правило</string>
     <string name="fr_edit">Изменить правило</string>
     <string name="fr_restored">Возвращено: %1$d из %2$d</string>
-    <string name="fr_none">Сейчас нечего перемещать</string>
     <string name="fr_open">Проверять при открытии Aveonix</string>
     <string name="fr_open_sub">Сначала показывает, что переместится</string>
     <string name="fr_route">%1$s в %2$s</string>
@@ -1630,7 +1612,6 @@
     <string name="snap_close">Готово</string>
     <string name="copy_path">Копировать путь</string>
     <string name="path_copied">Скопировано</string>
-    <string name="paste">Вставить</string>
     <string name="path_open">Открыть папку</string>
     <string name="path_show">Показать в папке</string>
     <string name="path_gone">Этого больше нет. Открыть ближайшую папку</string>
@@ -1645,8 +1626,6 @@
     <string name="lyrics_hide">Скрыть текст</string>
     <string name="lyrics_hold">Приостановить текст</string>
     <string name="lyrics_follow">Продолжить текст</string>
-    <string name="lyrics_earlier">Показывать на 0,5 с раньше</string>
-    <string name="lyrics_later">Показывать на 0,5 с позже</string>
     <string name="lyrics_sync">Синхронизировать касаниями</string>
     <string name="lyrics_save">Сохранить рядом с песней</string>
     <string name="lyrics_saved">Текст сохранён</string>

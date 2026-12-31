@@ -1,7 +1,5 @@
 package app.avefiles.data
 
-import app.avefiles.R
-import app.avefiles.Words
 
 import android.app.AppOpsManager
 import android.app.usage.StorageStatsManager

@@ -23,7 +23,7 @@ tasks.register("projectChecks") {
         } else {
             val latest = Regex("(?m)^## \\[(\\d[^\\]]*)]").find(read("CHANGELOG.md"))?.groupValues?.get(1)
             if (latest != version) problems += "CHANGELOG.md starts at $latest, app is $version"
-            for (path in listOf("ROADMAP.md", "README.md", "docs/NEW_CHAT_PROMPT.txt")) {
+            for (path in listOf("ROADMAP.md", "README.md", "COMPASS.md")) {
                 if (!read(path).contains("Current version: $version")) {
                     problems += "$path does not say 'Current version: $version'"
                 }

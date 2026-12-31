@@ -781,16 +781,12 @@
     <string name="m_80_smaller_files_any_format">छोटी फ़ाइलें, कोई भी फ़ॉर्मैट</string>
     <string name="m_81_photos_into_a_tidy_document">फ़ोटो से साफ़-सुथरा दस्तावेज़</string>
     <string name="m_82_share_photos_without_the_priva">निजी ब्योरे के बिना फ़ोटो शेयर करें</string>
-    <string name="m_83_not_now">अभी नहीं</string>
     <string name="m_84_renamed">नाम बदले गए आइटम: %1$s</string>
     <string name="m_85_put_back">वापस रखे गए आइटम: %1$s</string>
-    <string name="m_86_move_to_vault">वॉल्ट में ले जाएँ</string>
-    <string name="m_87_new_window">नई विंडो</string>
     <string name="m_88_could_not_delete">मिटाया नहीं जा सका</string>
     <string name="m_89_moving_out">बाहर निकाला जा रहा है</string>
     <string name="m_90_moving_into_vault">वॉल्ट में ले जाया जा रहा है</string>
     <string name="m_91_nothing_was">%1$s: कुछ भी नहीं</string>
-    <string name="m_92_usage_access">उपयोग ऐक्सेस</string>
     <string name="m_93_not_a_readable_picture">यह पढ़ने लायक तस्वीर नहीं है</string>
     <string name="m_94_only_jpg_png_and_webp">सिर्फ़ JPG, PNG और WebP</string>
     <string name="m_95_from">%1$s से</string>
@@ -804,7 +800,6 @@
     <string name="m_103_type_z_to_a">प्रकार (Z से A)</string>
     <string name="m_104_size_largest_first">आकार (बड़े पहले)</string>
     <string name="m_105_size_smallest_first">आकार (छोटे पहले)</string>
-    <string name="m_106_sort_by">इस क्रम में लगाएँ</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">Pictures, Movies, Music, Documents या Download के AveFiles फ़ोल्डर में सेव: %2$s में से %1$s</string>
     <string name="m_108_view_contents">अंदर की चीज़ें देखें</string>
     <string name="m_109_extract_here">यहाँ निकालें</string>
@@ -829,7 +824,6 @@
     <string name="m_130_fit_picture">तस्वीर के आकार का</string>
     <string name="m_131_save">%1$s सेव करें</string>
     <string name="m_132_save_clean_copies">साफ़ कॉपी सेव करें</string>
-    <string name="m_133_set_as">इस रूप में लगाएँ</string>
     <string name="m_134_delete">“%1$s” मिटाएँ?</string>
     <string name="m_136_the_vault_list_cannot_be_read">वॉल्ट की सूची पढ़ी नहीं जा सकती। कुछ भी नहीं बदला गया है।</string>
     <string name="m_137_nothing_hidden_yet">अभी कुछ भी छिपा नहीं है</string>
@@ -880,7 +874,6 @@
     <string name="m_185_drop_as_layer">परत के रूप में छोड़ें</string>
     <string name="w_shuffle">शफ़ल</string>
     <string name="w_repeat">दोहराएँ</string>
-    <string name="w_flat">सपाट</string>
     <string name="w_day">दिन</string>
     <string name="w_sepia">सीपिया</string>
     <string name="w_night">रात</string>
@@ -892,7 +885,6 @@
     <string name="w_videos">वीडियो</string>
     <string name="w_audio">ऑडियो</string>
     <string name="w_documents">दस्तावेज़</string>
-    <string name="w_apps">ऐप्स</string>
     <string name="w_archives">आर्काइव</string>
     <string name="w_other">अन्य</string>
     <string name="w_folder">फ़ोल्डर</string>
@@ -1061,7 +1053,6 @@
     <string name="z_located">जगह की जानकारी वाली फ़ोटो: %1$s</string>
     <string name="z_nosave">सेव नहीं हो सका</string>
     <string name="z_disc">%1$s डिस्कनेक्ट हुआ</string>
-    <string name="z_freeof">%2$s में से %1$s खाली</string>
     <string name="z_noread">पढ़ने में विफल: %1$s</string>
     <string name="z_compress">कंप्रेस करें</string>
     <string name="z_convert">कन्वर्ट करें</string>
@@ -1182,20 +1173,14 @@
         <item quantity="one">%1$s फ़ाइल मिटाएँ?</item>
         <item quantity="other">%1$s फ़ाइलें मिटाएँ?</item>
     </plurals>
-    <plurals name="last_moved">
-        <item quantity="one">पिछली बार: %1$s फ़ाइल ले जाई गई</item>
-        <item quantity="other">पिछली बार: %1$s फ़ाइलें ले जाई गईं</item>
-    </plurals>
     <plurals name="move_files">
         <item quantity="one">%1$s फ़ाइल ले जाएँ</item>
         <item quantity="other">%1$s फ़ाइलें ले जाएँ</item>
     </plurals>
     <string name="photo_location">जगह</string>
     <string name="photo_nothing">कुछ खास नहीं</string>
-    <string name="short_colour">रंग</string>
     <string name="short_replace">बदलें</string>
     <string name="short_bigger">बड़ा</string>
-    <string name="short_the_start">शुरुआत</string>
     <string name="z_c33">कोट में नाम होना चाहिए</string>
     <string name="z_p0">सामान्य</string>
     <string name="z_p1">शास्त्रीय</string>
@@ -1278,7 +1263,6 @@
     <string name="fr_new">नया नियम</string>
     <string name="fr_edit">नियम बदलें</string>
     <string name="fr_restored">%2$d में से %1$d वापस रखीं</string>
-    <string name="fr_none">अभी ले जाने को कुछ नहीं</string>
     <string name="fr_open">Aveonix खुलने पर जाँचें</string>
     <string name="fr_open_sub">ले जाने से पहले दिखाता है</string>
     <string name="fr_route">%1$s से %2$s</string>
@@ -1590,7 +1574,6 @@
     <string name="snap_close">हो गया</string>
     <string name="copy_path">स्थान कॉपी करें</string>
     <string name="path_copied">कॉपी हो गया</string>
-    <string name="paste">पेस्ट करें</string>
     <string name="path_open">फ़ोल्डर खोलें</string>
     <string name="path_show">फ़ोल्डर में दिखाएँ</string>
     <string name="path_gone">यह अब नहीं है। सबसे नज़दीकी फ़ोल्डर खोलें</string>
@@ -1605,8 +1588,6 @@
     <string name="lyrics_hide">बोल छिपाएँ</string>
     <string name="lyrics_hold">बोल रोकें</string>
     <string name="lyrics_follow">बोल फिर चलाएँ</string>
-    <string name="lyrics_earlier">0.5 से. पहले दिखाएँ</string>
-    <string name="lyrics_later">0.5 से. बाद में दिखाएँ</string>
     <string name="lyrics_sync">टैप करके मिलाएँ</string>
     <string name="lyrics_save">गाने के साथ सहेजें</string>
     <string name="lyrics_saved">बोल सहेजे गए</string>

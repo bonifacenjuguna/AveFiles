@@ -845,16 +845,12 @@
     <string name="m_80_smaller_files_any_format">ছোট ফাইল, যেকোনো ফরম্যাট</string>
     <string name="m_81_photos_into_a_tidy_document">ছবি থেকে গোছানো ডকুমেন্ট</string>
     <string name="m_82_share_photos_without_the_priva">ব্যক্তিগত তথ্য ছাড়া ছবি শেয়ার করুন</string>
-    <string name="m_83_not_now">এখন নয়</string>
     <string name="m_84_renamed">%1$sটির নাম বদলানো হয়েছে</string>
     <string name="m_85_put_back">%1$sটি ফিরিয়ে রাখা হয়েছে</string>
-    <string name="m_86_move_to_vault">ভল্টে সরান</string>
-    <string name="m_87_new_window">নতুন উইন্ডো</string>
     <string name="m_88_could_not_delete">মোছা যায়নি</string>
     <string name="m_89_moving_out">বের করা হচ্ছে</string>
     <string name="m_90_moving_into_vault">ভল্টে সরানো হচ্ছে</string>
     <string name="m_91_nothing_was">%1$s: একটিও না</string>
-    <string name="m_92_usage_access">ব্যবহারের অ্যাক্সেস</string>
     <string name="m_93_not_a_readable_picture">পড়ার মতো ছবি নয়</string>
     <string name="m_94_only_jpg_png_and_webp">শুধু JPG, PNG ও WebP</string>
     <string name="m_95_from">%1$s থেকে</string>
@@ -868,7 +864,6 @@
     <string name="m_103_type_z_to_a">ধরন (Z থেকে A)</string>
     <string name="m_104_size_largest_first">আকার (বড় আগে)</string>
     <string name="m_105_size_smallest_first">আকার (ছোট আগে)</string>
-    <string name="m_106_sort_by">যেভাবে সাজাবেন</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">%2$sটির মধ্যে %1$sটি Pictures, Movies, Music, Documents বা Download-এর AveFiles ফোল্ডারে সেভ হয়েছে</string>
     <string name="m_108_view_contents">ভেতরে কী আছে দেখুন</string>
     <string name="m_109_extract_here">এখানে এক্সট্র্যাক্ট করুন</string>
@@ -893,7 +888,6 @@
     <string name="m_130_fit_picture">ছবির মাপে</string>
     <string name="m_131_save">%1$s সেভ করুন</string>
     <string name="m_132_save_clean_copies">তথ্যমুক্ত কপি সেভ করুন</string>
-    <string name="m_133_set_as">হিসেবে সেট করুন</string>
     <string name="m_134_delete">“%1$s” মুছবেন?</string>
     <string name="m_136_the_vault_list_cannot_be_read">ভল্টের তালিকা পড়া যাচ্ছে না। কিছুই বদলানো হয়নি।</string>
     <string name="m_137_nothing_hidden_yet">এখনও কিছু লুকানো হয়নি</string>
@@ -944,7 +938,6 @@
     <string name="m_185_drop_as_layer">স্তর হিসেবে ছাড়ুন</string>
     <string name="w_shuffle">শাফল</string>
     <string name="w_repeat">রিপিট</string>
-    <string name="w_flat">ফ্ল্যাট</string>
     <string name="w_day">দিন</string>
     <string name="w_sepia">সেপিয়া</string>
     <string name="w_night">রাত</string>
@@ -956,7 +949,6 @@
     <string name="w_videos">ভিডিও</string>
     <string name="w_audio">অডিও</string>
     <string name="w_documents">ডকুমেন্ট</string>
-    <string name="w_apps">অ্যাপ</string>
     <string name="w_archives">আর্কাইভ</string>
     <string name="w_other">অন্য</string>
     <string name="w_folder">ফোল্ডার</string>
@@ -1111,7 +1103,6 @@
     <plurals name="rename_items_1"><item quantity="one">%1$sটি আইটেমের নাম বদলান</item><item quantity="other">%1$sটি আইটেমের নাম বদলান</item></plurals>
     <plurals name="rename_items_2"><item quantity="one">%1$sটি আইটেমের নাম বদলান</item><item quantity="other">%1$sটি আইটেমের নাম বদলান</item></plurals>
     <plurals name="delete_files"><item quantity="one">%1$sটি ফাইল মুছবেন?</item><item quantity="other">%1$sটি ফাইল মুছবেন?</item></plurals>
-    <plurals name="last_moved"><item quantity="one">গতবার: %1$sটি ফাইল সরানো হয়েছে</item><item quantity="other">গতবার: %1$sটি ফাইল সরানো হয়েছে</item></plurals>
     <plurals name="move_files"><item quantity="one">%1$sটি ফাইল সরান</item><item quantity="other">%1$sটি ফাইল সরান</item></plurals>
     <string name="z_free">%1$s খালি</string>
     <string name="z_used">%2$s-এর মধ্যে %1$s ব্যবহৃত</string>
@@ -1130,7 +1121,6 @@
     <string name="z_located">%1$sটিতে অবস্থান আছে</string>
     <string name="z_nosave">সেভ করা গেল না</string>
     <string name="z_disc">%1$s বিচ্ছিন্ন হয়েছে</string>
-    <string name="z_freeof">%2$s-এর মধ্যে %1$s খালি</string>
     <string name="z_noread">%1$sটি পড়া যায়নি</string>
     <string name="z_compress">সংকুচিত করুন</string>
     <string name="z_convert">রূপান্তর করুন</string>
@@ -1181,10 +1171,8 @@
     <string name="z_recent">ইনস্টল করা (নতুন আগে)</string>
     <string name="photo_location">অবস্থান</string>
     <string name="photo_nothing">চোখে পড়ার মতো কিছু নেই</string>
-    <string name="short_colour">রং</string>
     <string name="short_replace">বদলান</string>
     <string name="short_bigger">বড়</string>
-    <string name="short_the_start">শুরুতে</string>
     <string name="z_c33">উদ্ধৃতি চিহ্নে একটি নাম থাকার কথা</string>
     <string name="z_p0">সাধারণ</string>
     <string name="z_p1">ক্লাসিক্যাল</string>
@@ -1267,7 +1255,6 @@
     <string name="fr_new">নতুন নিয়ম</string>
     <string name="fr_edit">নিয়ম সম্পাদনা</string>
     <string name="fr_restored">%2$dটির মধ্যে %1$dটি ফেরানো হয়েছে</string>
-    <string name="fr_none">এখন সরানোর কিছু নেই</string>
     <string name="fr_open">Aveonix খুললে যাচাই করুন</string>
     <string name="fr_open_sub">সরানোর আগে দেখানো হয়</string>
     <string name="fr_route">%1$s থেকে %2$s</string>
@@ -1579,7 +1566,6 @@
     <string name="snap_close">হয়ে গেছে</string>
     <string name="copy_path">অবস্থান কপি করুন</string>
     <string name="path_copied">কপি হয়েছে</string>
-    <string name="paste">পেস্ট করুন</string>
     <string name="path_open">ফোল্ডার খুলুন</string>
     <string name="path_show">ফোল্ডারে দেখান</string>
     <string name="path_gone">এটি আর নেই। কাছের ফোল্ডার খুলুন</string>
@@ -1594,8 +1580,6 @@
     <string name="lyrics_hide">কথা লুকান</string>
     <string name="lyrics_hold">কথা থামান</string>
     <string name="lyrics_follow">কথা আবার চালান</string>
-    <string name="lyrics_earlier">0.5 সে. আগে দেখান</string>
-    <string name="lyrics_later">0.5 সে. পরে দেখান</string>
     <string name="lyrics_sync">ট্যাপ করে মেলান</string>
     <string name="lyrics_save">গানের পাশে সংরক্ষণ করুন</string>
     <string name="lyrics_saved">কথা সংরক্ষিত হয়েছে</string>

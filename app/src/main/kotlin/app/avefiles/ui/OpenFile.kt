@@ -1,7 +1,5 @@
 package app.avefiles.ui
 
-import app.avefiles.R
-import app.avefiles.Words
 
 import app.avefiles.AveFilesViewModel
 import app.avefiles.core.FileEntry

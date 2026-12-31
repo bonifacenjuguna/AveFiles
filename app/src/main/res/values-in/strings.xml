@@ -832,16 +832,12 @@
     <string name="m_80_smaller_files_any_format">File lebih kecil, format apa saja</string>
     <string name="m_81_photos_into_a_tidy_document">Foto menjadi dokumen yang rapi</string>
     <string name="m_82_share_photos_without_the_priva">Bagikan foto tanpa detail pribadi</string>
-    <string name="m_83_not_now">Jangan sekarang</string>
     <string name="m_84_renamed">Nama diganti: %1$s</string>
     <string name="m_85_put_back">Dikembalikan: %1$s</string>
-    <string name="m_86_move_to_vault">Pindahkan ke brankas</string>
-    <string name="m_87_new_window">Jendela baru</string>
     <string name="m_88_could_not_delete">Tidak bisa dihapus</string>
     <string name="m_89_moving_out">Mengeluarkan</string>
     <string name="m_90_moving_into_vault">Memasukkan ke brankas</string>
     <string name="m_91_nothing_was">Tidak ada yang %1$s</string>
-    <string name="m_92_usage_access">Akses penggunaan</string>
     <string name="m_93_not_a_readable_picture">Bukan gambar yang bisa dibaca</string>
     <string name="m_94_only_jpg_png_and_webp">Hanya JPG, PNG, dan WebP</string>
     <string name="m_95_from">Dari %1$s</string>
@@ -855,7 +851,6 @@
     <string name="m_103_type_z_to_a">Jenis (Z ke A)</string>
     <string name="m_104_size_largest_first">Ukuran (terbesar dulu)</string>
     <string name="m_105_size_smallest_first">Ukuran (terkecil dulu)</string>
-    <string name="m_106_sort_by">Urutkan menurut</string>
     <string name="m_107_saved_of_to_the_avefiles_folder">%1$s dari %2$s disimpan ke folder AveFiles di Pictures, Movies, Music, Documents, atau Download</string>
     <string name="m_108_view_contents">Lihat isi</string>
     <string name="m_109_extract_here">Ekstrak di sini</string>
@@ -880,7 +875,6 @@
     <string name="m_130_fit_picture">Sesuai gambar</string>
     <string name="m_131_save">Simpan %1$s</string>
     <string name="m_132_save_clean_copies">Simpan salinan bersih</string>
-    <string name="m_133_set_as">Jadikan</string>
     <string name="m_134_delete">Hapus “%1$s”?</string>
     <string name="m_136_the_vault_list_cannot_be_read">Daftar brankas tidak bisa dibaca. Tidak ada yang diubah.</string>
     <string name="m_137_nothing_hidden_yet">Belum ada yang disembunyikan</string>
@@ -931,7 +925,6 @@
     <string name="m_185_drop_as_layer">Taruh sebagai lapisan</string>
     <string name="w_shuffle">Acak</string>
     <string name="w_repeat">Pengulangan</string>
-    <string name="w_flat">Datar</string>
     <string name="w_day">Siang</string>
     <string name="w_sepia">Sepia</string>
     <string name="w_night">Malam</string>
@@ -943,7 +936,6 @@
     <string name="w_videos">Video</string>
     <string name="w_audio">Audio</string>
     <string name="w_documents">Dokumen</string>
-    <string name="w_apps">Aplikasi</string>
     <string name="w_archives">Arsip</string>
     <string name="w_other">Lain-lain</string>
     <string name="w_folder">Folder</string>
@@ -1104,9 +1096,6 @@
     <plurals name="delete_files">
         <item quantity="other">Hapus %1$s file?</item>
     </plurals>
-    <plurals name="last_moved">
-        <item quantity="other">Terakhir kali: %1$s file dipindahkan</item>
-    </plurals>
     <plurals name="move_files">
         <item quantity="other">Pindahkan %1$s file</item>
     </plurals>
@@ -1127,7 +1116,6 @@
     <string name="z_located">%1$s berisi data lokasi</string>
     <string name="z_nosave">tidak bisa disimpan</string>
     <string name="z_disc">%1$s terputus</string>
-    <string name="z_freeof">%1$s kosong dari %2$s</string>
     <string name="z_noread">%1$s tidak bisa dibaca</string>
     <string name="z_compress">Kompres</string>
     <string name="z_convert">Konversi</string>
@@ -1178,10 +1166,8 @@
     <string name="z_recent">Terinstal (terbaru dulu)</string>
     <string name="photo_location">lokasi</string>
     <string name="photo_nothing">tidak ada yang mencolok</string>
-    <string name="short_colour">Warna</string>
     <string name="short_replace">Ganti</string>
     <string name="short_bigger">Perbesar</string>
-    <string name="short_the_start">Ke awal</string>
     <string name="z_c33">Seharusnya ada nama dalam tanda kutip</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Klasik</string>
@@ -1264,7 +1250,6 @@
     <string name="fr_new">Aturan baru</string>
     <string name="fr_edit">Edit aturan</string>
     <string name="fr_restored">Dikembalikan %1$d dari %2$d</string>
-    <string name="fr_none">Tidak ada yang perlu dipindah</string>
     <string name="fr_open">Periksa saat Aveonix dibuka</string>
     <string name="fr_open_sub">Tampilkan dulu sebelum memindah</string>
     <string name="fr_route">%1$s ke %2$s</string>
@@ -1576,7 +1561,6 @@
     <string name="snap_close">Selesai</string>
     <string name="copy_path">Salin lokasi</string>
     <string name="path_copied">Disalin</string>
-    <string name="paste">Tempel</string>
     <string name="path_open">Buka folder</string>
     <string name="path_show">Tampilkan di foldernya</string>
     <string name="path_gone">Sudah tidak ada. Buka folder terdekat</string>
@@ -1591,8 +1575,6 @@
     <string name="lyrics_hide">Sembunyikan lirik</string>
     <string name="lyrics_hold">Jeda lirik</string>
     <string name="lyrics_follow">Lanjutkan lirik</string>
-    <string name="lyrics_earlier">Tampilkan 0,5 dtk lebih awal</string>
-    <string name="lyrics_later">Tampilkan 0,5 dtk lebih lambat</string>
     <string name="lyrics_sync">Sinkronkan dengan ketukan</string>
     <string name="lyrics_save">Simpan di samping lagu</string>
     <string name="lyrics_saved">Lirik tersimpan</string>
