@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.6-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Changed
+- After deleting, a black hole opens, swallows a few files and snaps shut, in place of the burst.
+
 ## [1.78.5-alpha] - 2026-12-31
 
 Not yet built or tested.

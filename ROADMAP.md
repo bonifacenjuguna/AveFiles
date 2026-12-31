@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.78.5-alpha
+Current version: 1.78.6-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.78.6-alpha: black hole delete animation in place of the burst (not yet built)
 - [x] 1.78.5-alpha: list follows the player, daily auto backup, plain Settings rows, network permission removed, Orbit first version (not yet built)
 - [~] Orbit: first version only; the owner will shape it next
 - [x] 1.78.3-alpha: Back order for the player, lists, drawer and delete question; keyboard closes on opening (checked on phone)

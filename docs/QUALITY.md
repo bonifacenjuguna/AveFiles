@@ -9,6 +9,13 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.6-alpha
+
+- [ ] Delete one file, then a big folder: the hole opens low or in the middle as the burst did, takes the files and closes
+- [ ] Cancel a slow delete: no animation
+- [ ] Light, dark and AMOLED Black: rim and files are clear
+- [ ] Landscape; Reduce motion on: no animation; taps still work while it plays
+
 ## Phone checklist for 1.78.5-alpha
 
 - [ ] Audio list: play, skip many songs in the full player, close: the playing song is in view

@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.78.5-alpha (list follows the player, daily auto backup, plain Settings rows, no network-state permission, new Orbit tool; not yet built or tested).
-First: build 1.78.5-alpha and run its checklist in docs/QUALITY.md on the phone. 1.78.4-alpha is not yet confirmed either.
+Read docs/HANDOFF.md first. Current version: 1.78.6-alpha (black hole delete animation; not yet built or tested).
+First: build 1.78.6-alpha and run the 1.78.6 and 1.78.5 checklists in docs/QUALITY.md on the phone. 1.78.4-alpha and 1.78.5-alpha are not yet confirmed either.
 Next: the owner will improve Orbit (ui/screens/OrbitScreen.kt, core/Orbit.kt). Ask what to change; do not redesign it unasked.
 Settings is a page of its own, opened from the drawer. It is one short page that goes deep (docs/HANDOFF.md). Its front rows have only an icon and a name.
 Video editor, open design choices (ask the owner before changing):

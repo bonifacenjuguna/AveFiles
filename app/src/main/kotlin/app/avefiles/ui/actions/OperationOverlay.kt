@@ -83,7 +83,7 @@ fun OperationOverlay(model: AveFilesViewModel, raised: Boolean) {
             onPauseOrDispose { }
         }
         model.busy?.takeIf { it.kind != OpKind.DELETE || model.deletePanel }?.let { BusyView(it, model.paused, model::togglePause, model::cancelOperation) }
-        EmberBurst(model.burst, model.burstCentre)
+        Swallow(model.burst, model.burstCentre)
         FileCard(model)
         TagSheets(model)
         SetAsDialog(model)
