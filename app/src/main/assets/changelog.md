@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.12-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Fixed
+- Transfer copies empty files instead of skipping them as duplicates of one another.
+- A file that fails to copy no longer leaves a hidden half copy behind.
+- Tapping an old Transfer notification button no longer leaves the service running.
+
 ## [1.78.11-alpha] - 2026-12-31
 
 Not yet built or tested.

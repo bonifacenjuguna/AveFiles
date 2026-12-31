@@ -97,12 +97,16 @@ class TransferService : Service() {
     override fun onStartCommand(intent: Intent?, flags: Int, startId: Int): Int {
         if (intent?.action == CANCEL) {
             TransferRun.cancel.set(true)
+            // An old notification must not leave an idle service behind.
+            if (worker == null) stopSelf(startId)
             return START_NOT_STICKY
         }
         if (intent?.action == PAUSE) {
             if (worker != null) {
                 TransferRun.togglePause()
                 getSystemService(NotificationManager::class.java).notify(ID, notification(percent()))
+            } else {
+                stopSelf(startId)
             }
             return START_NOT_STICKY
         }

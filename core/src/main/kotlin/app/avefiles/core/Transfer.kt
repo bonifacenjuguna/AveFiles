@@ -84,7 +84,8 @@ object Transfer {
         val items = sources.filterNot { unfinished(it.name) }.map { source ->
             val size = source.length()
             val wanted = File(destination, relative(source, sourceRoot, layout))
-            val same = (present[size].orEmpty() + going[size].orEmpty()).any { other ->
+            // Empty files all look alike, so only one already at that very place counts.
+            val same = if (size == 0L) wanted.isFile && wanted.length() == 0L else (present[size].orEmpty() + going[size].orEmpty()).any { other ->
                 val mine = digest(source)
                 mine != null && mine == digest(other)
             }
@@ -190,8 +191,11 @@ object Transfer {
                 return outcome(stopped = true)
             } catch (_: IOException) {
                 if (!present()) return outcome(lost = true)
+                // A hidden half copy would only fill the drive. A pulled drive keeps it, to carry on later.
+                part.delete()
                 failed += source.path to problem
             } catch (_: SecurityException) {
+                part.delete()
                 failed += source.path to TransferProblem.WRITE
             }
         }
