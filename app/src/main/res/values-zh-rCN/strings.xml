@@ -1665,13 +1665,13 @@
     <string name="snap_auto_hint">在打开 AveFiles 时备份，不在后台运行。</string>
     <string name="snap_previous">上一个备份</string>
     <string name="snap_daily">每天</string>
-    <string name="orbit_title">文件星系</string>
+    <string name="orbit_title">岩芯</string>
     <string name="orbit_open">在浏览中打开</string>
     <string name="orbit_scanning">正在测量…</string>
     <string name="orbit_empty">这里什么都没有</string>
-    <string name="orbit_hint">点按一个岛屿可选中，再点一次进入。点按空白处返回。拖动可拨开圆点。</string>
-    <string name="orbit_fly">进入</string>
-    <string name="orbit_scale">每个圆点代表 %1$s</string>
-    <string name="orbit_smaller">较小的项目：%1$d</string>
+    <string name="orbit_hint">层越厚占用越多。点按文件夹向下挖掘。</string>
     <string name="export_died">上次导出意外中断（%1$s）。</string>
+    <string name="telltale_title">泄密文件名</string>
+    <string name="telltale_hint">这些名称暴露了内容。点按前往所在文件夹，重命名或移动。</string>
+    <string name="telltale_none">未发现泄密文件名</string>
 </resources>

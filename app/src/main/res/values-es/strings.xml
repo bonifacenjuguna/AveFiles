@@ -1712,13 +1712,13 @@
     <string name="snap_auto_hint">Se hace al abrir AveFiles. Nada se ejecuta en segundo plano.</string>
     <string name="snap_previous">La copia anterior</string>
     <string name="snap_daily">Diaria</string>
-    <string name="orbit_title">Galaxia de archivos</string>
+    <string name="orbit_title">Testigo de suelo</string>
     <string name="orbit_open">Abrir en Explorar</string>
     <string name="orbit_scanning">Midiendo…</string>
     <string name="orbit_empty">Aquí no hay nada</string>
-    <string name="orbit_hint">Toca una isla para elegirla y otra vez para entrar. Toca un hueco para volver. Arrastra para apartar los puntos.</string>
-    <string name="orbit_fly">Entrar</string>
-    <string name="orbit_scale">Cada punto son %1$s</string>
-    <string name="orbit_smaller">Cosas más pequeñas: %1$d</string>
+    <string name="orbit_hint">Las capas gruesas ocupan más. Toca una carpeta para excavar.</string>
     <string name="export_died">La última exportación se detuvo de forma inesperada (%1$s).</string>
+    <string name="telltale_title">Nombres delatores</string>
+    <string name="telltale_hint">Estos nombres revelan su contenido. Toca uno para ir a su carpeta y renombrarlo o moverlo.</string>
+    <string name="telltale_none">No hay nombres delatores</string>
 </resources>

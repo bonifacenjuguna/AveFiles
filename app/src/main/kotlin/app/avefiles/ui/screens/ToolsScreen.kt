@@ -51,6 +51,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var studio by remember { mutableStateOf("") }
     var choosingVideo by remember { mutableStateOf(false) }
     var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
+    var telling by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
     var orbiting by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     fun storage(page: StoragePage?) {
@@ -79,8 +80,13 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tg_tags), Glyphs.Tag) { model.openTags() },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
+        ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.telltale_title), Glyphs.EyeOff) { telling = true },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
-    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden, orbiting))
+    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden, orbiting, telling))
+    if (telling) {
+        TelltaleScreen(model) { telling = false }
+        return
+    }
     if (orbiting) {
         OrbitScreen(model) { orbiting = false }
         return

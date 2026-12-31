@@ -1685,13 +1685,13 @@
     <string name="snap_auto_hint">AveFiles খুললে তৈরি হয়। পটভূমিতে কিছু চলে না।</string>
     <string name="snap_previous">আগের ব্যাকআপ</string>
     <string name="snap_daily">দৈনিক</string>
-    <string name="orbit_title">ফাইল গ্যালাক্সি</string>
+    <string name="orbit_title">কোর নমুনা</string>
     <string name="orbit_open">ব্রাউজে খুলুন</string>
     <string name="orbit_scanning">মাপা হচ্ছে…</string>
     <string name="orbit_empty">এখানে কিছু নেই</string>
-    <string name="orbit_hint">বেছে নিতে কোনো দ্বীপে ট্যাপ করুন, ভেতরে যেতে আবার করুন। ফিরতে ফাঁকা জায়গায় ট্যাপ করুন। বিন্দু সরাতে টানুন।</string>
-    <string name="orbit_fly">ভেতরে যান</string>
-    <string name="orbit_scale">প্রতিটি বিন্দু %1$s</string>
-    <string name="orbit_smaller">ছোট জিনিস: %1$d</string>
+    <string name="orbit_hint">মোটা স্তর বেশি জায়গা নেয়। খুঁড়তে ফোল্ডারে ট্যাপ করুন।</string>
     <string name="export_died">শেষ এক্সপোর্টটি হঠাৎ বন্ধ হয়ে গিয়েছিল (%1$s)।</string>
+    <string name="telltale_title">ফাঁস করা নাম</string>
+    <string name="telltale_hint">এই নামগুলো ভেতরে কী আছে বলে দেয়। ফোল্ডারে গিয়ে নাম বদলাতে বা সরাতে ট্যাপ করুন।</string>
+    <string name="telltale_none">এমন কোনো নাম পাওয়া যায়নি</string>
 </resources>

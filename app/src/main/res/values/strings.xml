@@ -1686,13 +1686,13 @@
     <string name="snap_auto_hint">Made when you open AveFiles. Nothing runs in the background.</string>
     <string name="snap_previous">The backup before</string>
     <string name="snap_daily">Daily</string>
-    <string name="orbit_title">File Galaxy</string>
+    <string name="orbit_title">Core Sample</string>
     <string name="orbit_open">Open in Browse</string>
     <string name="orbit_scanning">Measuring…</string>
     <string name="orbit_empty">Nothing in here</string>
-    <string name="orbit_hint">Tap an island to pick it, again to fly in. Tap open space to go back. Drag to part the dots.</string>
-    <string name="orbit_fly">Fly in</string>
-    <string name="orbit_scale">One dot is %1$s</string>
-    <string name="orbit_smaller">Smaller things: %1$d</string>
+    <string name="orbit_hint">Thicker layers take more room. Tap a folder to dig.</string>
     <string name="export_died">The last export stopped unexpectedly (%1$s).</string>
+    <string name="telltale_title">Telltale Names</string>
+    <string name="telltale_hint">These names give away what is inside. Tap one to go to its folder and rename or move it.</string>
+    <string name="telltale_none">No telltale names found</string>
 </resources>

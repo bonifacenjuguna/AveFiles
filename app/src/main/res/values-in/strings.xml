@@ -1680,13 +1680,13 @@
     <string name="snap_auto_hint">Dibuat saat AveFiles dibuka. Tidak ada yang berjalan di latar belakang.</string>
     <string name="snap_previous">Cadangan sebelumnya</string>
     <string name="snap_daily">Harian</string>
-    <string name="orbit_title">Galaksi File</string>
+    <string name="orbit_title">Sampel inti</string>
     <string name="orbit_open">Buka di Telusuri</string>
     <string name="orbit_scanning">Mengukur…</string>
     <string name="orbit_empty">Tidak ada apa-apa di sini</string>
-    <string name="orbit_hint">Ketuk pulau untuk memilih, ketuk lagi untuk masuk. Ketuk ruang kosong untuk kembali. Seret untuk menyibak titik.</string>
-    <string name="orbit_fly">Masuk</string>
-    <string name="orbit_scale">Satu titik adalah %1$s</string>
-    <string name="orbit_smaller">Item lebih kecil: %1$d</string>
+    <string name="orbit_hint">Lapisan tebal memakan lebih banyak ruang. Ketuk folder untuk menggali.</string>
     <string name="export_died">Ekspor terakhir berhenti tiba-tiba (%1$s).</string>
+    <string name="telltale_title">Nama yang membocorkan</string>
+    <string name="telltale_hint">Nama ini membocorkan isinya. Ketuk untuk membuka foldernya lalu ganti nama atau pindahkan.</string>
+    <string name="telltale_none">Tidak ada nama yang membocorkan</string>
 </resources>

@@ -4,9 +4,19 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
-## [1.78.10-alpha] - 2026-12-31
+## [1.78.11-alpha] - 2026-12-31
 
 Not yet built or tested.
+
+### Added
+- Telltale Names, under Privacy in Tools: finds files whose names give away what is inside.
+
+### Changed
+- File Galaxy is now Core Sample: each folder is a drilled core, one layer for each thing in it.
+
+## [1.78.10-alpha] - 2026-12-31
+
+Checked on phone.
 
 ### Changed
 - The drawn cover for a song with no art is black and white, not blue.
@@ -17,7 +27,7 @@ Not yet built or tested.
 
 ## [1.78.9-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Changed
 - File Galaxy is redesigned: a folder is one disc of equal dots, and each big thing is an island of them. No lines cross anything.

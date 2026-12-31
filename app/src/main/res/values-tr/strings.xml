@@ -1685,13 +1685,13 @@
     <string name="snap_auto_hint">AveFiles açıldığında alınır. Arka planda hiçbir şey çalışmaz.</string>
     <string name="snap_previous">Bir önceki yedek</string>
     <string name="snap_daily">Günlük</string>
-    <string name="orbit_title">Dosya Galaksisi</string>
+    <string name="orbit_title">Karot</string>
     <string name="orbit_open">Göz at’ta aç</string>
     <string name="orbit_scanning">Ölçülüyor…</string>
     <string name="orbit_empty">Burada bir şey yok</string>
-    <string name="orbit_hint">Seçmek için bir adaya, girmek için tekrar dokunun. Dönmek için boşluğa dokunun. Noktaları aralamak için sürükleyin.</string>
-    <string name="orbit_fly">İçeri gir</string>
-    <string name="orbit_scale">Her nokta %1$s</string>
-    <string name="orbit_smaller">Daha küçük öğeler: %1$d</string>
+    <string name="orbit_hint">Kalın katmanlar daha çok yer kaplar. Kazmak için klasöre dokunun.</string>
     <string name="export_died">Son dışa aktarma beklenmedik şekilde durdu (%1$s).</string>
+    <string name="telltale_title">Ele veren adlar</string>
+    <string name="telltale_hint">Bu adlar içeriği ele veriyor. Klasörüne gidip yeniden adlandırmak veya taşımak için dokunun.</string>
+    <string name="telltale_none">Ele veren ad yok</string>
 </resources>
