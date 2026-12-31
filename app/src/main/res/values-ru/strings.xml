@@ -1614,22 +1614,18 @@
     <string name="snap_body">Сохраните настройки или верните их.</string>
     <string name="fresh">Сброс</string>
     <string name="fresh_body">Вернуть AveFiles к начальному виду.</string>
-    <string name="snap_parts">Что входит в копию</string>
+    <string name="snap_parts">Что сохранять и восстанавливать</string>
     <string name="snap_auto">Создавать автоматически</string>
     <string name="snap_off">Нет</string>
     <string name="snap_weekly">Еженедельно</string>
     <string name="snap_monthly">Ежемесячно</string>
-    <string name="snap_soon">Выбор частей и автоматические копии появятся позже. Пока сохраняется всё.</string>
     <string name="snap_take">Создать копию</string>
-    <string name="snap_replace">Заменить прошлую копию?</string>
-    <string name="snap_replace_body">Хранится только самый новый.</string>
-    <string name="snap_replace_yes">Заменить</string>
     <string name="snap_done">Копия сохранена</string>
     <string name="snap_where">Сохранено в Download как %1$s</string>
     <string name="snap_last">Последняя копия</string>
     <string name="snap_none">Копий пока нет</string>
     <string name="rewind_ask">Восстановить эту копию?</string>
-    <string name="rewind_ask_body">Текущие настройки будут заменены. Язык не изменится.</string>
+    <string name="rewind_ask_body">Выбранные настройки заменяются. Плейлисты, избранное и теги добавляются. Язык не меняется.</string>
     <string name="rewind_done">Настройки восстановлены</string>
     <string name="fresh_goes">Вернётся к началу</string>
     <string name="fresh_stays">Останется как есть</string>
@@ -1643,7 +1639,7 @@
     <string name="path_gone">Этого больше нет. Открыть ближайшую папку</string>
     <string name="path_none">Такого места на телефоне нет</string>
     <string name="rewind_act">Восстановить</string>
-    <string name="backup_about">Копии — это файлы .avf в папке Download. Хранится только самая новая.</string>
+    <string name="backup_about">Копии — это файлы .avf в папке Download. Хранятся две последние. В них могут быть имена файлов и папок.</string>
     <string name="backup_holds">Содержит настройки, но не ваши файлы.</string>
     <string name="backup_from">Восстановлено из %1$s</string>
     <string name="lyrics">Текст песни</string>
@@ -1756,4 +1752,6 @@
     <string name="ap_gone_permissions">Больше не запрашиваются</string>
     <string name="ap_install_done">Установлено</string>
     <string name="ap_install_failed">Не удалось установить</string>
+    <string name="snap_auto_hint">Создаётся при открытии AveFiles. В фоне ничего не работает.</string>
+    <string name="snap_previous">Предыдущая копия</string>
 </resources>

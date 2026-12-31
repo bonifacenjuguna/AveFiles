@@ -1594,22 +1594,18 @@
     <string name="snap_body">Guarda tus opciones o recupéralas.</string>
     <string name="fresh">Restablecer</string>
     <string name="fresh_body">Vuelve a como era AveFiles al principio.</string>
-    <string name="snap_parts">Partes de una copia</string>
+    <string name="snap_parts">Qué copiar y restaurar</string>
     <string name="snap_auto">Crearla automáticamente</string>
     <string name="snap_off">No</string>
     <string name="snap_weekly">Semanal</string>
     <string name="snap_monthly">Mensual</string>
-    <string name="snap_soon">La elección de partes y las copias automáticas llegarán más adelante. Por ahora se guarda todo.</string>
     <string name="snap_take">Hacer copia ahora</string>
-    <string name="snap_replace">¿Reemplazar la última copia?</string>
-    <string name="snap_replace_body">Solo se conserva la más reciente.</string>
-    <string name="snap_replace_yes">Reemplazar</string>
     <string name="snap_done">Copia guardada</string>
     <string name="snap_where">Guardada en Download como %1$s</string>
     <string name="snap_last">Última copia</string>
     <string name="snap_none">Aún no hay copias</string>
     <string name="rewind_ask">¿Restaurar esta copia?</string>
-    <string name="rewind_ask_body">Se reemplazarán tus opciones actuales. El idioma no cambia.</string>
+    <string name="rewind_ask_body">Los ajustes elegidos se sustituyen. Las listas, los favoritos y las etiquetas se añaden. El idioma no cambia.</string>
     <string name="rewind_done">Opciones restauradas</string>
     <string name="fresh_goes">Vuelve al principio</string>
     <string name="fresh_stays">Se queda igual</string>
@@ -1623,7 +1619,7 @@
     <string name="path_gone">Ya no está. Abrir la carpeta más cercana</string>
     <string name="path_none">No existe ese lugar en este teléfono</string>
     <string name="rewind_act">Restaurar</string>
-    <string name="backup_about">Las copias son archivos .avf en Download. Solo se conserva la más reciente.</string>
+    <string name="backup_about">Las copias son archivos .avf en Download. Se guardan las dos últimas. Pueden incluir nombres de archivos y carpetas.</string>
     <string name="backup_holds">Guarda tus opciones, no tus archivos.</string>
     <string name="backup_from">Restaurado desde %1$s</string>
     <string name="lyrics">Letra</string>
@@ -1736,4 +1732,6 @@
     <string name="ap_gone_permissions">Ya no se piden</string>
     <string name="ap_install_done">Instalada</string>
     <string name="ap_install_failed">No se pudo instalar</string>
+    <string name="snap_auto_hint">Se hace al abrir AveFiles. Nada se ejecuta en segundo plano.</string>
+    <string name="snap_previous">La copia anterior</string>
 </resources>

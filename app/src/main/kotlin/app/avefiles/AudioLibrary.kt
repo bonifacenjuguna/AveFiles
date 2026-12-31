@@ -18,6 +18,17 @@ class AudioLibrary(context: Context) {
     var history by mutableStateOf(prefs.getString("history", "").orEmpty().split('\n').filter { it.isNotEmpty() })
         private set
 
+    /** Brings saved playlists back beside the ones here; nothing is removed. */
+    fun merge(saved: String) = runCatching {
+        val json = JSONObject(saved)
+        val next = playlists.toMutableMap()
+        json.keys().forEach { name ->
+            val songs = json.getJSONArray(name)
+            next[name] = (next[name].orEmpty() + List(songs.length()) { songs.getString(it) }).distinct()
+        }
+        save(next)
+    }
+
     fun create(name: String): Boolean {
         val clean = name.trim()
         if (clean.isEmpty() || clean in playlists) return false

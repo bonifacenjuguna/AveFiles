@@ -1574,22 +1574,18 @@
     <string name="snap_body">अपनी पसंद सहेजें या वापस लाएँ।</string>
     <string name="fresh">रीसेट</string>
     <string name="fresh_body">AveFiles को शुरू जैसा करें।</string>
-    <string name="snap_parts">बैकअप के हिस्से</string>
+    <string name="snap_parts">क्या बैकअप और बहाल करना है</string>
     <string name="snap_auto">अपने आप लें</string>
     <string name="snap_off">बंद</string>
     <string name="snap_weekly">साप्ताहिक</string>
     <string name="snap_monthly">मासिक</string>
-    <string name="snap_soon">हिस्से चुनना और अपने-आप बैकअप बाद में आएगा। अभी सब कुछ सहेजा जाता है।</string>
     <string name="snap_take">अभी बैकअप लें</string>
-    <string name="snap_replace">पिछला बैकअप बदलें?</string>
-    <string name="snap_replace_body">केवल सबसे नया रखा जाता है।</string>
-    <string name="snap_replace_yes">बदलें</string>
     <string name="snap_done">बैकअप सहेजा गया</string>
     <string name="snap_where">Download में %1$s नाम से सहेजा गया</string>
     <string name="snap_last">नवीनतम बैकअप</string>
     <string name="snap_none">अभी कोई बैकअप नहीं</string>
     <string name="rewind_ask">यह बैकअप बहाल करें?</string>
-    <string name="rewind_ask_body">आपकी मौजूदा पसंद बदल जाएगी। भाषा वही रहेगी।</string>
+    <string name="rewind_ask_body">चुनी गई सेटिंग बदल दी जाएँगी। प्लेलिस्ट, पसंदीदा और टैग जोड़े जाएँगे। भाषा वही रहेगी।</string>
     <string name="rewind_done">पसंद बहाल हो गई</string>
     <string name="fresh_goes">शुरू जैसा हो जाएगा</string>
     <string name="fresh_stays">जैसा है वैसा रहेगा</string>
@@ -1603,7 +1599,7 @@
     <string name="path_gone">यह अब नहीं है। सबसे नज़दीकी फ़ोल्डर खोलें</string>
     <string name="path_none">इस फ़ोन पर ऐसी कोई जगह नहीं</string>
     <string name="rewind_act">बहाल करें</string>
-    <string name="backup_about">बैकअप Download में .avf फ़ाइलें होती हैं। सिर्फ़ सबसे नया रखा जाता है।</string>
+    <string name="backup_about">बैकअप Download में .avf फ़ाइलें हैं। आख़िरी दो रखे जाते हैं। इनमें फ़ाइलों और फ़ोल्डरों के नाम हो सकते हैं।</string>
     <string name="backup_holds">इसमें आपकी पसंद रहती है, फ़ाइलें नहीं।</string>
     <string name="backup_from">%1$s से बहाल किया गया</string>
     <string name="lyrics">गीत के बोल</string>
@@ -1716,4 +1712,6 @@
     <string name="ap_gone_permissions">अब नहीं माँगी जातीं</string>
     <string name="ap_install_done">इंस्टॉल हो गया</string>
     <string name="ap_install_failed">इंस्टॉल नहीं हो सका</string>
+    <string name="snap_auto_hint">AveFiles खोलने पर बनता है। पृष्ठभूमि में कुछ नहीं चलता।</string>
+    <string name="snap_previous">इससे पहले का बैकअप</string>
 </resources>

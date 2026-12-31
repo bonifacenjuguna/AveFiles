@@ -4,9 +4,22 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
-## [1.78.3-alpha] - 2026-12-31
+## [1.78.4-alpha] - 2026-12-31
 
 Not yet built or tested.
+
+### Added
+- Backups can hold playlists, liked files, tags and saved searches. Restoring adds them and removes nothing.
+- Choose which parts to back up and restore.
+- Weekly or monthly backup, made when the app is opened.
+- The backup before the latest one is kept and can be restored.
+
+### Changed
+- A new backup no longer asks before replacing the last one.
+
+## [1.78.3-alpha] - 2026-12-31
+
+Checked on phone.
 
 ### Fixed
 - Back closes the full player, instead of acting on the page hidden behind it.
@@ -16,7 +29,7 @@ Not yet built or tested.
 
 ## [1.78.2-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - App details is now in Tools: pick an app to see its page.
@@ -33,7 +46,7 @@ Not yet built or tested.
 
 ## [1.78.1-alpha] - 2026-12-31
 
-Not yet built or tested.
+Checked on phone.
 
 ### Added
 - The app page shows the links an app opens, which are verified, and a way to Android's link settings.

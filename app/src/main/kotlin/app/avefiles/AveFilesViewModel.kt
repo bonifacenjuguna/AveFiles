@@ -451,6 +451,11 @@ class AveFilesViewModel(
         stack?.let { load(it.current.path) }
     }
 
+    fun addFavorites(paths: Collection<String>) {
+        favorites = favorites + paths
+        preferences.favorites = favorites
+    }
+
     fun toggleFavorite(path: String) {
         favorites = if (path in favorites) favorites - path else favorites + path
         preferences.favorites = favorites

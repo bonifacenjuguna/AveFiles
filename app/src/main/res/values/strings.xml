@@ -1564,22 +1564,18 @@
     <string name="snap_body">Save your choices or bring them back.</string>
     <string name="fresh">Reset</string>
     <string name="fresh_body">Return to how AveFiles began.</string>
-    <string name="snap_parts">Parts in a backup</string>
+    <string name="snap_parts">What to back up and restore</string>
     <string name="snap_auto">Take one by itself</string>
     <string name="snap_off">Off</string>
     <string name="snap_weekly">Weekly</string>
     <string name="snap_monthly">Monthly</string>
-    <string name="snap_soon">Choosing parts and automatic backups come later. For now everything is saved.</string>
     <string name="snap_take">Back up now</string>
-    <string name="snap_replace">Replace the last backup?</string>
-    <string name="snap_replace_body">Only the newest one is kept.</string>
-    <string name="snap_replace_yes">Replace</string>
     <string name="snap_done">Backup saved</string>
     <string name="snap_where">Saved in Download as %1$s</string>
     <string name="snap_last">Latest backup</string>
     <string name="snap_none">No backup yet</string>
     <string name="rewind_ask">Restore this backup?</string>
-    <string name="rewind_ask_body">Your current choices will be replaced. Language stays.</string>
+    <string name="rewind_ask_body">Chosen settings are replaced. Playlists, liked files and tags are added to. Language stays.</string>
     <string name="rewind_done">Choices restored</string>
     <string name="fresh_goes">Goes back to the start</string>
     <string name="fresh_stays">Stays as it is</string>
@@ -1593,7 +1589,7 @@
     <string name="path_gone">Not there any more. Open the closest folder</string>
     <string name="path_none">No such place on this phone</string>
     <string name="rewind_act">Restore</string>
-    <string name="backup_about">Backups are .avf files in Download. Only the newest is kept.</string>
+    <string name="backup_about">Backups are .avf files in Download. The last two are kept. They can list file names and folders.</string>
     <string name="backup_holds">Holds your choices, not your files.</string>
     <string name="backup_from">Restored from %1$s</string>
     <string name="lyrics">Lyrics</string>
@@ -1706,4 +1702,6 @@
     <string name="ap_gone_permissions">No longer asked for</string>
     <string name="ap_install_done">Installed</string>
     <string name="ap_install_failed">Could not install</string>
+    <string name="snap_auto_hint">Made when you open AveFiles. Nothing runs in the background.</string>
+    <string name="snap_previous">The backup before</string>
 </resources>

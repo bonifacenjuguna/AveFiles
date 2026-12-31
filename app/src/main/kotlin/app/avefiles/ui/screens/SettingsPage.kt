@@ -1,5 +1,10 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.data.TagStore
+import app.avefiles.core.TagBook
+import app.avefiles.core.Backup
+import app.avefiles.backupLeft
+import app.avefiles.backUp
 import androidx.activity.compose.LocalActivity
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.fadeIn
@@ -142,7 +147,7 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                             Group.LOOK -> Look(model)
                             Group.LISTS -> Lists(model)
                             Group.PLAYBACK -> Playback()
-                            Group.SNAPSHOT -> Backup(model)
+                            Group.SNAPSHOT -> BackupPage(model)
                             else -> Hub(model, query, { query = it }, languageLabel(choice), ::open) { language = true }
                         }
                     }
@@ -487,41 +492,37 @@ private fun snapshotTime(at: Long): String {
 
 /** Making a backup and bringing it back, on one page. */
 @Composable
-private fun Backup(model: AveFilesViewModel) {
+private fun BackupPage(model: AveFilesViewModel) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     val phoneDark = isSystemInDarkTheme()
-    // How the choosing will look; what is chosen here is not read yet.
-    var left by remember { mutableStateOf(emptySet<Group>()) }
-    var every by rememberSaveable { mutableIntStateOf(0) }
-    var replacing by rememberSaveable { mutableStateOf(false) }
-    var restoring by rememberSaveable { mutableStateOf(false) }
+    val left = backupLeft()
+    var restoring by rememberSaveable { mutableStateOf<Boolean?>(null) } // True for the previous one.
     var result by rememberSaveable { mutableStateOf<Int?>(null) }
+    var source by rememberSaveable { mutableStateOf("") }
     // Zero means there is none; null means still looking.
     var at by remember { mutableStateOf<Long?>(null) }
-    LaunchedEffect(Unit) { at = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L } }
+    var older by remember { mutableStateOf<Long?>(null) }
+    suspend fun look() {
+        at = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L }
+        older = withContext(Dispatchers.IO) { SettingsFile.savedAt(previous = true) }
+    }
+    LaunchedEffect(Unit) { look() }
     fun take() {
-        val values = Options.export() + mapOf(
-            "dark" to (model.themeMode != ThemeMode.LIGHT).toString(),
-            "amoled" to model.amoled.toString(),
-            "follow_phone" to model.followPhone.toString(),
-            "haptics" to Preferences(context).haptics.toString(),
-            "reduce_motion" to model.reduceMotion.toString(),
-            "show_hidden" to model.showHidden.toString(),
-        )
         scope.launch {
-            val done = withContext(Dispatchers.IO) { SettingsFile.write(values) }
-            at = withContext(Dispatchers.IO) { SettingsFile.savedAt() ?: 0L }
+            val done = model.backUp(context)
+            look()
             result = if (done) R.string.snap_done else R.string.set_failed
         }
     }
-    fun bringBack() {
+    fun bringBack(previous: Boolean) {
         scope.launch {
-            val saved = withContext(Dispatchers.IO) { SettingsFile.read() }
-            if (saved == null) {
+            val all = withContext(Dispatchers.IO) { SettingsFile.read(previous) }
+            if (all == null) {
                 result = R.string.snap_none
                 return@launch
             }
+            val saved = Backup.chosen(all, backupLeft())
             Options.restore(saved)
             fun flag(key: String) = saved[key]?.toBooleanStrictOrNull()
             flag("amoled")?.let { model.chooseAmoled(it) }
@@ -536,6 +537,12 @@ private fun Backup(model: AveFilesViewModel) {
             }
             flag("reduce_motion")?.let { model.chooseReduceMotion(it) }
             flag("show_hidden")?.let { model.chooseShowHidden(it) }
+            saved["x.playlists"]?.let { model.player.library.merge(it) }
+            saved["x.liked"]?.let { model.addFavorites(it.split('\n').filter(String::isNotEmpty)) }
+            saved["x.tags"]?.let { text ->
+                runCatching { TagBook.decode(text) }.getOrNull()?.let { book -> TagStore.change { Backup.merge(it, book) } }
+            }
+            source = SettingsFile.nameOf(previous)
             result = R.string.rewind_done
         }
     }
@@ -545,48 +552,60 @@ private fun Backup(model: AveFilesViewModel) {
         stringResource(if (found == 0L) R.string.snap_none else R.string.snap_last),
         if (found == 0L) null else snapshotTime(found) + "\n" + SettingsFile.name,
     )
-    Button({ if (found != 0L) replacing = true else take() }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp).heightIn(min = 52.dp)) {
+    val wide = Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp).heightIn(min = 52.dp)
+    Button({ take() }, wide, enabled = left.size < Backup.Part.entries.size) {
         Icon(Glyphs.Save, null, Modifier.size(20.dp))
         Text(stringResource(R.string.snap_take), Modifier.padding(start = 8.dp))
     }
-    OutlinedButton({ restoring = true }, Modifier.fillMaxWidth().padding(horizontal = 24.dp, vertical = 4.dp).heightIn(min = 52.dp), enabled = found != 0L) {
+    OutlinedButton({ restoring = false }, wide, enabled = found != 0L && left.size < Backup.Part.entries.size) {
         Icon(Glyphs.History, null, Modifier.size(20.dp))
         Text(stringResource(R.string.rewind_act), Modifier.padding(start = 8.dp))
     }
+    older?.let { time ->
+        FlatRow(
+            { Mark(Glyphs.History) }, stringResource(R.string.snap_previous), snapshotTime(time),
+            Modifier.clickable(enabled = left.size < Backup.Part.entries.size) { restoring = true },
+        )
+    }
     Text(stringResource(R.string.backup_about), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
     Heading(R.string.snap_parts)
-    parts.forEach { group ->
-        val on = group !in left
+    Backup.Part.entries.forEach { part ->
+        val on = part !in left
+        val (title, icon) = when (part) {
+            Backup.Part.LOOK -> Group.LOOK.title to Group.LOOK.icon
+            Backup.Part.LISTS -> Group.LISTS.title to Group.LISTS.icon
+            Backup.Part.START -> Group.START.title to Group.START.icon
+            Backup.Part.PLAYBACK -> Group.PLAYBACK.title to Group.PLAYBACK.icon
+            Backup.Part.SAFETY -> Group.SAFETY.title to Group.SAFETY.icon
+            Backup.Part.PLAYLISTS -> R.string.playlists to Glyphs.Playlist
+            Backup.Part.LIKED -> R.string.drawer_favorites to Glyphs.Star
+            Backup.Part.TAGS -> R.string.tg_tags to Glyphs.Tag
+        }
         FlatRow(
-            { Mark(group.icon, on) }, stringResource(group.title), null,
-            Modifier.toggleable(on, role = Role.Switch) { left = if (it) left - group else left + group },
+            { Mark(icon, on) }, stringResource(title), null,
+            Modifier.toggleable(on, role = Role.Switch) { keep -> Options.backupLeft = (if (keep) left - part else left + part).joinToString(",") { it.name } },
             end = { Switch(checked = on, onCheckedChange = null) },
         )
     }
     Choice(
         R.string.snap_auto,
         listOf(0 to stringResource(R.string.snap_off), 1 to stringResource(R.string.snap_weekly), 2 to stringResource(R.string.snap_monthly)),
-        every,
-    ) { every = it }
-    Text(stringResource(R.string.snap_soon), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-    if (replacing) AlertDialog(
-        onDismissRequest = { replacing = false },
-        title = { Text(stringResource(R.string.snap_replace)) },
-        text = { Text(stringResource(R.string.snap_replace_body)) },
-        confirmButton = { IconAct({ replacing = false; take() }, label = stringResource(R.string.snap_replace_yes), icon = Glyphs.Save) },
-        dismissButton = { IconAct({ replacing = false }, label = stringResource(R.string.action_cancel)) },
-    )
-    if (restoring) AlertDialog(
-        onDismissRequest = { restoring = false },
-        title = { Text(stringResource(R.string.rewind_ask)) },
-        text = { Text(stringResource(R.string.rewind_ask_body)) },
-        confirmButton = { IconAct({ restoring = false; bringBack() }, label = stringResource(R.string.rewind_act), icon = Glyphs.History) },
-        dismissButton = { IconAct({ restoring = false }, label = stringResource(R.string.action_cancel)) },
-    )
+        Options.backupEvery,
+    ) { Options.backupEvery = it }
+    Text(stringResource(R.string.snap_auto_hint), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+    restoring?.let { previous ->
+        AlertDialog(
+            onDismissRequest = { restoring = null },
+            title = { Text(stringResource(R.string.rewind_ask)) },
+            text = { Text(stringResource(R.string.rewind_ask_body)) },
+            confirmButton = { IconAct({ restoring = null; bringBack(previous) }, label = stringResource(R.string.rewind_act), icon = Glyphs.History) },
+            dismissButton = { IconAct({ restoring = null }, label = stringResource(R.string.action_cancel)) },
+        )
+    }
     result?.let { said ->
         val detail = when (said) {
             R.string.snap_done -> stringResource(R.string.snap_where, SettingsFile.name) + "\n" + stringResource(R.string.backup_holds)
-            R.string.rewind_done -> stringResource(R.string.backup_from, SettingsFile.name)
+            R.string.rewind_done -> stringResource(R.string.backup_from, source)
             else -> null
         }
         Outcome(said, detail) { result = null }

@@ -9,34 +9,44 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.4-alpha
+
+- [ ] Back up, make a playlist, like a file, add a tag, back up again: both dates show
+- [ ] Restore: playlists, liked files and tags come back; nothing extra is lost
+- [ ] Switch parts off: they are neither saved nor restored
+- [ ] Restore the backup before
+- [ ] Weekly: set the phone date 8 days ahead, reopen: a new backup appears
+- [ ] Reinstall, allow file access, restore
+- [ ] An old .avf from 1.78.3 still restores
+
 ## Phone checklist for 1.78.3-alpha
 
-- [ ] Music list, play, open the full player, one Back: only the player closes
-- [ ] Same from a list over Browse, Storage and Tools, and again after visiting Apps
-- [ ] Full player over a subfolder, Back: the folder does not change
-- [ ] Delete from the player, Back: only the question closes
-- [ ] Search in a folder, a list and Tools; Back closes the search first
-- [ ] Find and replace in a text file, and the play queue: Back closes only that
-- [ ] From each search (Find, folder, Apps, Tools, Settings) open a result: keyboard gone
+- [x] Music list, play, open the full player, one Back: only the player closes
+- [x] Same from a list over Browse, Storage and Tools, and again after visiting Apps
+- [x] Full player over a subfolder, Back: the folder does not change
+- [x] Delete from the player, Back: only the question closes
+- [x] Search in a folder, a list and Tools; Back closes the search first
+- [x] Find and replace in a text file, and the play queue: Back closes only that
+- [x] From each search (Find, folder, Apps, Tools, Settings) open a result: keyboard gone
 
 ## Phone checklist for 1.78.2-alpha
 
-- [ ] Tools > App details opens Apps; tap an app; Back twice returns to Tools
-- [ ] APK file > App details: compare section, for an installed, older, newer and missing app
-- [ ] APK file and saved .apks: Install works, cancel is quiet, "unknown apps" permission is asked
-- [ ] Save icon: check its pixel size on a few apps; app list opens without new delay
-- [ ] Both search bars have no paste icon
-- [ ] Remove details on a camera photo with location; the copy shows none
-- [ ] Delete lyrics: window appears; Cancel keeps them
+- [x] Tools > App details opens Apps; tap an app; Back twice returns to Tools
+- [x] APK file > App details: compare section, for an installed, older, newer and missing app
+- [x] APK file and saved .apks: Install works, cancel is quiet, "unknown apps" permission is asked
+- [x] Save icon: check its pixel size on a few apps; app list opens without new delay
+- [x] Both search bars have no paste icon
+- [x] Remove details on a camera photo with location; the copy shows none
+- [x] Delete lyrics: window appears; Cancel keeps them
 
 ## Phone checklist for 1.78.1-alpha
 
-- [ ] Home with OTG, card, both: the gap above the drive tile equals the gap between tiles; the drive has not moved
-- [ ] Home without a drive looks as before
-- [ ] App page, an app with verified links (YouTube, Claude): the count matches Android's Open by default page
-- [ ] If it says Android does not tell: note the phone model and Android version
-- [ ] Turn link opening off in Android: the note appears on return
-- [ ] An app with no links; a browser; Link settings opens the right page
+- [x] Home with OTG, card, both: the gap above the drive tile equals the gap between tiles; the drive has not moved
+- [x] Home without a drive looks as before
+- [x] App page, an app with verified links (YouTube, Claude): the count matches Android's Open by default page
+- [x] If it says Android does not tell: note the phone model and Android version
+- [x] Turn link opening off in Android: the note appears on return
+- [x] An app with no links; a browser; Link settings opens the right page
 
 ## Phone checklist for 1.78.0-alpha
 

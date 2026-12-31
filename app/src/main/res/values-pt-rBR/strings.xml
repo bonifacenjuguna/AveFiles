@@ -1514,22 +1514,18 @@
     <string name="snap_body">Salve suas escolhas ou recupere-as.</string>
     <string name="fresh">Redefinir</string>
     <string name="fresh_body">Volte a como o AveFiles era no início.</string>
-    <string name="snap_parts">Partes de um backup</string>
+    <string name="snap_parts">O que salvar e restaurar</string>
     <string name="snap_auto">Criar automaticamente</string>
     <string name="snap_off">Não</string>
     <string name="snap_weekly">Semanal</string>
     <string name="snap_monthly">Mensal</string>
-    <string name="snap_soon">A escolha de partes e os backups automáticos virão depois. Por enquanto, tudo é salvo.</string>
     <string name="snap_take">Fazer backup agora</string>
-    <string name="snap_replace">Substituir o último backup?</string>
-    <string name="snap_replace_body">Só o mais recente é mantido.</string>
-    <string name="snap_replace_yes">Substituir</string>
     <string name="snap_done">Backup salvo</string>
     <string name="snap_where">Salvo em Download como %1$s</string>
     <string name="snap_last">Último backup</string>
     <string name="snap_none">Nenhum backup ainda</string>
     <string name="rewind_ask">Restaurar este backup?</string>
-    <string name="rewind_ask_body">Suas escolhas atuais serão substituídas. O idioma não muda.</string>
+    <string name="rewind_ask_body">Os ajustes escolhidos são substituídos. Playlists, favoritos e etiquetas são acrescentados. O idioma não muda.</string>
     <string name="rewind_done">Escolhas restauradas</string>
     <string name="fresh_goes">Volta ao início</string>
     <string name="fresh_stays">Fica como está</string>
@@ -1543,7 +1539,7 @@
     <string name="path_gone">Não está mais lá. Abrir a pasta mais próxima</string>
     <string name="path_none">Esse lugar não existe neste celular</string>
     <string name="rewind_act">Restaurar</string>
-    <string name="backup_about">Os backups são arquivos .avf em Download. Só o mais recente é mantido.</string>
+    <string name="backup_about">Os backups são arquivos .avf em Download. Os dois últimos são mantidos. Podem listar nomes de arquivos e pastas.</string>
     <string name="backup_holds">Guarda suas escolhas, não seus arquivos.</string>
     <string name="backup_from">Restaurado de %1$s</string>
     <string name="lyrics">Letra</string>
@@ -1656,4 +1652,6 @@
     <string name="ap_gone_permissions">Não são mais pedidas</string>
     <string name="ap_install_done">Instalado</string>
     <string name="ap_install_failed">Não foi possível instalar</string>
+    <string name="snap_auto_hint">Feito ao abrir o AveFiles. Nada roda em segundo plano.</string>
+    <string name="snap_previous">O backup anterior</string>
 </resources>

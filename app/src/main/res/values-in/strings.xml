@@ -1560,22 +1560,18 @@
     <string name="snap_body">Simpan pilihan Anda atau pulihkan.</string>
     <string name="fresh">Atur ulang</string>
     <string name="fresh_body">Kembali seperti awal AveFiles.</string>
-    <string name="snap_parts">Bagian dalam cadangan</string>
+    <string name="snap_parts">Yang dicadangkan dan dipulihkan</string>
     <string name="snap_auto">Ambil otomatis</string>
     <string name="snap_off">Mati</string>
     <string name="snap_weekly">Mingguan</string>
     <string name="snap_monthly">Bulanan</string>
-    <string name="snap_soon">Memilih bagian dan cadangan otomatis akan hadir nanti. Untuk saat ini semua disimpan.</string>
     <string name="snap_take">Cadangkan sekarang</string>
-    <string name="snap_replace">Ganti cadangan terakhir?</string>
-    <string name="snap_replace_body">Hanya yang terbaru yang disimpan.</string>
-    <string name="snap_replace_yes">Ganti</string>
     <string name="snap_done">Cadangan disimpan</string>
     <string name="snap_where">Disimpan di Download sebagai %1$s</string>
     <string name="snap_last">Cadangan terbaru</string>
     <string name="snap_none">Belum ada cadangan</string>
     <string name="rewind_ask">Pulihkan cadangan ini?</string>
-    <string name="rewind_ask_body">Pilihan Anda saat ini akan diganti. Bahasa tetap.</string>
+    <string name="rewind_ask_body">Setelan yang dipilih diganti. Daftar putar, file disukai, dan tag ditambahkan. Bahasa tetap.</string>
     <string name="rewind_done">Pilihan dipulihkan</string>
     <string name="fresh_goes">Kembali ke awal</string>
     <string name="fresh_stays">Tetap seperti sekarang</string>
@@ -1589,7 +1585,7 @@
     <string name="path_gone">Sudah tidak ada. Buka folder terdekat</string>
     <string name="path_none">Tempat itu tidak ada di ponsel ini</string>
     <string name="rewind_act">Pulihkan</string>
-    <string name="backup_about">Cadangan berupa file .avf di Download. Hanya yang terbaru disimpan.</string>
+    <string name="backup_about">Cadangan berupa file .avf di Download. Dua terakhir disimpan. Isinya bisa memuat nama file dan folder.</string>
     <string name="backup_holds">Berisi pilihan Anda, bukan file Anda.</string>
     <string name="backup_from">Dipulihkan dari %1$s</string>
     <string name="lyrics">Lirik</string>
@@ -1702,4 +1698,6 @@
     <string name="ap_gone_permissions">Tidak diminta lagi</string>
     <string name="ap_install_done">Terpasang</string>
     <string name="ap_install_failed">Tidak dapat memasang</string>
+    <string name="snap_auto_hint">Dibuat saat AveFiles dibuka. Tidak ada yang berjalan di latar belakang.</string>
+    <string name="snap_previous">Cadangan sebelumnya</string>
 </resources>

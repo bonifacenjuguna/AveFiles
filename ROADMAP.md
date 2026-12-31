@@ -1,13 +1,13 @@
 # AveFiles Roadmap
 
-Current version: 1.78.3-alpha
+Current version: 1.78.4-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
-- [x] 1.78.3-alpha: Back order for the player, lists, drawer and delete question; keyboard closes on opening (not yet built)
-- [x] 1.78.2-alpha: App details in Tools, APK file page, .apks install, full-size icons, location check, lyrics delete window (not yet built)
-- [x] 1.78.1-alpha: verified links on the app page, even gap above drives on Home (not yet built)
+- [x] 1.78.3-alpha: Back order for the player, lists, drawer and delete question; keyboard closes on opening (checked on phone)
+- [x] 1.78.2-alpha: App details in Tools, APK file page, .apks install, full-size icons, location check, lyrics delete window (checked on phone)
+- [x] 1.78.1-alpha: verified links on the app page, even gap above drives on Home (checked on phone)
 - [x] 1.78.0-alpha: app page, APK contents, .apks saving, Home room for drives (checked on phone)
 - [x] 1.77.6-alpha: phone-testing fixes (checked on phone)
 - [x] 1.77.5-alpha: README redesign
@@ -21,7 +21,7 @@ Last reviewed: 2026-12-31
 - [x] 1.75.23-alpha: video editor review and fixes (checked on phone)
 - [x] 1.76.6-alpha: Settings keeps its place, Backup & Recovery on one page, Reset, .avf backups (checked on phone)
 - [x] 1.76.5-alpha: Safekeeping screens, burst after delete, copy location and path search (checked on phone)
-- [ ] Safekeeping logic: choose parts of a backup, automatic backups
+- [x] 1.78.4-alpha: choose parts of a backup, automatic backups, playlists, liked files and tags (not yet built)
 - [x] 1.76.4-alpha: build fix for the 1.76.3-alpha syntax error (checked on phone)
 - [x] 1.76.3-alpha: new Look and feel, AMOLED Black in Settings, grouped Settings list, save and restore settings (checked on phone)
 - [x] 1.76.2-alpha: build fix for the 1.76.1-alpha compile error (checked on phone)
@@ -259,7 +259,7 @@ Reuse `ui/actions/MediaGestures.kt`: blue volume bar on the right, yellow bright
 ### 11. Everyday extras
 - [ ] Home screen shortcuts
 - [ ] Widgets
-- [ ] Settings and playlist backup
+- [x] Settings and playlist backup
 
 ### 12. Documents and archives
 - [ ] PDF preview

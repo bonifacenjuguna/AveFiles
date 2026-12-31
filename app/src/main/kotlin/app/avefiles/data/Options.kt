@@ -93,6 +93,11 @@ object Options {
     /** Where the app page saves things; empty means Download/AveFiles. */
     var appFolder by kept("app_folder", "")
 
+    /** 0 off, 1 weekly, 2 monthly. */
+    var backupEvery by kept("backup_every", 0, listOf(0, 1, 2))
+    /** Names of the parts left out of a backup and a restore. */
+    var backupLeft by kept("backup_left", "")
+
     /** Where Browse was last. Not a choice, so a reset leaves it. */
     var lastFolder: String
         get() = prefs?.getString("last_folder", "").orEmpty()

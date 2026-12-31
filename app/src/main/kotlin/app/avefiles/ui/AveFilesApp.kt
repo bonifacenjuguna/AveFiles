@@ -47,6 +47,9 @@ import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
 import app.avefiles.AveFilesViewModel
 import app.avefiles.Tab
+import androidx.compose.runtime.rememberCoroutineScope
+import kotlinx.coroutines.launch
+import app.avefiles.backUpIfDue
 import app.avefiles.data.StorageAccess
 import app.avefiles.ui.actions.OperationOverlay
 import app.avefiles.ui.screens.AccessScreen
@@ -115,6 +118,14 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                             model.collection?.first?.takeIf { it != R.string.find },
                         ),
                     )
+                    if (granted == true && !model.lock.locked) {
+                        val scope = rememberCoroutineScope()
+                        // Checked on every return, as the app can stay in memory for weeks.
+                        LifecycleResumeEffect(Unit) {
+                            scope.launch { model.backUpIfDue(context) }
+                            onPauseOrDispose { }
+                        }
+                    }
                     WatchStorage(model)
                     if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
                     // Not gated on the lock here: the editor hides its own window and keeps the work.
