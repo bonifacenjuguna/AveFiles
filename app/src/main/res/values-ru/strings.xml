@@ -1731,11 +1731,11 @@
     <string name="snap_auto_hint">Создаётся при открытии AveFiles. В фоне ничего не работает.</string>
     <string name="snap_previous">Предыдущая копия</string>
     <string name="snap_daily">Ежедневно</string>
-    <string name="orbit_title">Керн</string>
+    <string name="orbit_title">Галактика файлов</string>
     <string name="orbit_open">Открыть в «Обзоре»</string>
     <string name="orbit_scanning">Измерение…</string>
     <string name="orbit_empty">Здесь пусто</string>
-    <string name="orbit_hint">Толстые слои занимают больше места. Нажмите на папку, чтобы копать.</string>
+    <string name="orbit_hint">Тяните, чтобы вращать. Нажмите на звёзды для выбора, ещё раз — чтобы войти.</string>
     <string name="export_died">Последний экспорт неожиданно прервался (%1$s).</string>
     <string name="telltale_title">Говорящие имена</string>
     <string name="telltale_hint">Эти имена выдают содержимое. Нажмите, чтобы открыть папку и переименовать или переместить файл.</string>

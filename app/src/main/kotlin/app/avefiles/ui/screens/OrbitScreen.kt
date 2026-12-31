@@ -58,9 +58,13 @@ import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.geometry.Size
 import androidx.compose.foundation.layout.PaddingValues
 
+import kotlin.math.sqrt
+
+private const val STARS = 900
+
 /**
- * A folder as a drilled core of rock: every item is a layer, thicker the more room it takes.
- * Tap a folder's layer to dig into it.
+ * A folder as a spiral galaxy: every item is a stretch of the arms, as long as the room it takes,
+ * the biggest at the core. Drag to spin, tap stars to pick, tap again to fly in.
  */
 @Composable
 internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
@@ -92,9 +96,46 @@ internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
     fun volumeName(usb: Boolean, removable: Boolean) =
         if (usb) R.string.otg_drive else if (removable) R.string.storage_removable else R.string.storage_internal
 
-    val layers = bodies.sortedByDescending { it.size }
-    val total = layers.sumOf { it.size }
+    val things = bodies.filter { it.size > 0 }.sortedByDescending { it.size }
+    val total = things.sumOf { it.size }
+    // Which item each star belongs to, counting outwards from the core.
+    val owner = remember(things) {
+        var i = 0
+        var sum = things.firstOrNull()?.size ?: 0L
+        IntArray(if (total > 0) STARS else 0) { n ->
+            while (i < things.lastIndex && (n + 0.5) / STARS * total > sum) sum += things[++i].size
+            i
+        }
+    }
+    var chosen by remember(path) { mutableStateOf<String?>(null) }
+    var spin by remember { mutableFloatStateOf(0f) }
+    LaunchedEffect(reduced) {
+        var last = 0L
+        while (!reduced) withFrameNanos { now ->
+            if (last != 0L) spin += (now - last) / 1e9f * 0.08f
+            last = now
+        }
+    }
+    fun pick(body: Body) {
+        if (chosen != body.path) chosen = body.path else if (body.folder) path = body.path else browse(path)
+    }
+    fun place(n: Int, width: Float, height: Float): Offset {
+        val far = sqrt((n + 0.5f) / STARS)
+        // Two arms, with a fixed scatter so that they look like dust and not like wire.
+        val angle = far * 9f + (n % 2) * PI.toFloat() + sin(n * 12.9f) * 0.35f + spin
+        val reach = (far + sin(n * 78.2f) * 0.05f) * width * 0.47f
+        return Offset(width / 2 + cos(angle) * reach, height / 2 + sin(angle) * reach * 0.62f)
+    }
+    val tap by rememberUpdatedState { at: Offset, width: Float, height: Float, slack: Float ->
+        val wide = minOf(width, height / 0.66f)
+        val shift = Offset((width - wide) / 2, 0f)
+        val near = owner.indices.minByOrNull { (place(it, wide, height) + shift - at).getDistanceSquared() }
+        if (near != null && (place(near, wide, height) + shift - at).getDistance() <= slack) pick(things[owner[near]])
+        else if (chosen != null) chosen = null else if (path != root.path) up()
+        Unit
+    }
     val ink = MaterialTheme.colorScheme.onBackground
+    val muted = MaterialTheme.colorScheme.onSurfaceVariant
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         ScreenHeader(stringResource(R.string.orbit_title), ::up, back = true) {
             WordButton({ browse(path) }, Glyphs.Folder, stringResource(R.string.orbit_open), words = false)
@@ -110,44 +151,30 @@ internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
                     total == 0L -> stringResource(R.string.orbit_empty)
                     else -> bytes(total) + " \u00b7 " + stringResource(R.string.orbit_hint)
                 },
-                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant,
+                style = MaterialTheme.typography.bodySmall, color = muted,
             )
         }
-        LazyColumn(Modifier.fillMaxSize(), contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, dockRoom().dp)) {
-            items(layers, key = { it.path }) { body ->
-                val share = if (total > 0) body.size.toFloat() / total else 0f
-                val kind = (body.path.hashCode() and 0x7fffffff) % 3
-                Row(
-                    Modifier.fillMaxWidth().height((56 + 320 * share * drop.value).dp)
-                        .clickable { if (body.folder) path = body.path else browse(path) },
-                    verticalAlignment = Alignment.CenterVertically,
-                ) {
-                    Canvas(Modifier.width(88.dp).fillMaxHeight().clipToBounds()) {
-                        val step = 10.dp.toPx()
-                        val line = 1.5.dp.toPx()
-                        // Folders are solid rock, loose files are thin sediment.
-                        if (body.folder) drawRect(ink.copy(alpha = 0.14f))
-                        var y = step / 2
-                        var row = 0
-                        while (y < size.height) {
-                            var x = if (row % 2 == 0) 0f else step / 2
-                            while (x < size.width) {
-                                when (kind) {
-                                    0 -> drawCircle(ink, line, Offset(x, y))
-                                    1 -> drawLine(ink, Offset(x, y + 3 * line), Offset(x + 3 * line, y - line), line)
-                                    else -> drawLine(ink, Offset(x, y), Offset(x + step / 2, y), line)
-                                }
-                                x += step
-                            }
-                            y += step
-                            row++
-                        }
-                        drawLine(ink, Offset(0f, 0f), Offset(size.width, 0f), 3.dp.toPx())
-                    }
-                    Column(Modifier.weight(1f).padding(horizontal = 16.dp)) {
-                        Text(body.name, style = MaterialTheme.typography.titleSmall, maxLines = 1, overflow = TextOverflow.Ellipsis)
-                        Text(bytes(body.size) + " \u00b7 " + (share * 100).toInt() + "%", style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
-                    }
+        Canvas(
+            Modifier.fillMaxWidth().weight(1f).clipToBounds()
+                .pointerInput(Unit) { detectTapGestures { tap(it, size.width.toFloat(), size.height.toFloat(), 24.dp.toPx()) } }
+                .pointerInput(Unit) { detectDragGestures { change, drag -> change.consume(); spin += drag.x / size.width * 4f } },
+        ) {
+            // Flying in grows the new galaxy out of its core.
+            val width = minOf(size.width, size.height / 0.66f)
+            val middle = Offset(size.width / 2, size.height / 2)
+            owner.forEachIndexed { n, item ->
+                val at = middle + (place(n, width, size.height) - Offset(width / 2, size.height / 2)) * (0.15f + 0.85f * drop.value)
+                val lit = chosen == null || things[item].path == chosen
+                // Neighbouring items differ in star size, so their borders can be seen.
+                val radius = (if (item % 2 == 0) 2.6.dp else 1.5.dp).toPx()
+                drawCircle(ink.copy(alpha = if (lit) 1f else 0.18f), if (chosen != null && lit) radius * 1.4f else radius, at)
+            }
+        }
+        LazyColumn(Modifier.fillMaxWidth().weight(0.7f), contentPadding = PaddingValues(16.dp, 0.dp, 16.dp, dockRoom().dp)) {
+            items(things, key = { it.path }) { body ->
+                Row(Modifier.fillMaxWidth().clickable { pick(body) }.padding(vertical = 12.dp)) {
+                    Text(body.name, Modifier.weight(1f).padding(end = 12.dp), style = MaterialTheme.typography.titleSmall, color = if (chosen == null || chosen == body.path) ink else muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
+                    Text(bytes(body.size) + " \u00b7 " + (body.size * 100 / total) + "%", style = MaterialTheme.typography.bodySmall, color = muted)
                 }
             }
         }

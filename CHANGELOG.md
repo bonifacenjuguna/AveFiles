@@ -12,7 +12,7 @@ Not yet built or tested.
 - Telltale Names, under Privacy in Tools: finds files whose names give away what is inside.
 
 ### Changed
-- File Galaxy is now Core Sample: each folder is a drilled core, one layer for each thing in it.
+- File Galaxy is redesigned: a spinning spiral galaxy, where each thing owns a stretch of the arms as large as the room it takes.
 
 ## [1.78.10-alpha] - 2026-12-31
 

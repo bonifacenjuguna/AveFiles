@@ -1636,11 +1636,11 @@
     <string name="snap_auto_hint">Feito ao abrir o AveFiles. Nada roda em segundo plano.</string>
     <string name="snap_previous">O backup anterior</string>
     <string name="snap_daily">Diário</string>
-    <string name="orbit_title">Amostra do solo</string>
+    <string name="orbit_title">Galáxia de arquivos</string>
     <string name="orbit_open">Abrir em Navegar</string>
     <string name="orbit_scanning">Medindo…</string>
     <string name="orbit_empty">Nada aqui</string>
-    <string name="orbit_hint">Camadas grossas ocupam mais. Toque numa pasta para escavar.</string>
+    <string name="orbit_hint">Arraste para girar. Toque nas estrelas para escolher, de novo para entrar.</string>
     <string name="export_died">A última exportação parou inesperadamente (%1$s).</string>
     <string name="telltale_title">Nomes reveladores</string>
     <string name="telltale_hint">Estes nomes revelam o conteúdo. Toque para ir à pasta e renomear ou mover.</string>
