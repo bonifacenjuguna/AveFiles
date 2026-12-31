@@ -88,6 +88,9 @@ internal fun OrbitScreen(model: AveFilesViewModel, close: () -> Unit) {
     fun up() { if (path != root.path) path = File(path).parent ?: root.path else close() }
     fun browse(folder: String) { close(); model.goTo(folder) }
     BackHandler { up() }
+    fun bytes(value: Long) = Format.size(value, Words.locale())
+    fun volumeName(usb: Boolean, removable: Boolean) =
+        if (usb) R.string.otg_drive else if (removable) R.string.storage_removable else R.string.storage_internal
 
     val layers = bodies.sortedByDescending { it.size }
     val total = layers.sumOf { it.size }
