@@ -52,6 +52,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var choosingVideo by remember { mutableStateOf(false) }
     var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var query by remember { mutableStateOf("") }
+    var orbiting by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     fun storage(page: StoragePage?) {
         model.select(Tab.STORAGE)
         model.storagePage = page
@@ -64,6 +65,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
+        ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.orbit_title), Glyphs.Orbit) { orbiting = true },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.storage_title), Glyphs.Pie) { storage(null) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Sparkles) { storage(StoragePage.RECLAIM) },
@@ -78,7 +80,11 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
-    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden))
+    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden, orbiting))
+    if (orbiting) {
+        OrbitScreen(model) { orbiting = false }
+        return
+    }
     if (swiping) {
         SwipeClean(model) { swiping = false }
         return

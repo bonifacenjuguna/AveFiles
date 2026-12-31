@@ -15,7 +15,7 @@ Every delivery includes:
 ## Dates (exact days, never "today" or "5 days ago")
 
 - Work started on **Thursday 24 December 2026** (first commit).
-- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.6, then 1.75.23 and 1.75.24 (1.75.24 joins both; versionCode 159), then 1.75.25 (versionCode 160). **Wednesday 30 December 2026** 1.77.4-alpha (versionCode 165) and 1.77.5-alpha (versionCode 166), 1.77.6-alpha (versionCode 167). **Thursday 31 December 2026** 1.78.0-alpha (versionCode 168), 1.78.1-alpha (versionCode 169), 1.78.2-alpha (versionCode 170), 1.78.3-alpha (versionCode 171), 1.78.4-alpha (versionCode 172).
+- Releases by day: 24 Dec 0.1.0 to 1.25.0; 25 Dec 1.26.0 to 1.41.0; 26 Dec 1.48.0 to 1.54.6; 27 Dec 1.55.0 to 1.63.3; 28 Dec 1.64.0 to 1.74.0; **Tuesday 29 December 2026** 1.75.0 to 1.75.19; 30 Dec 1.75.20 to 1.76.6, then 1.75.23 and 1.75.24 (1.75.24 joins both; versionCode 159), then 1.75.25 (versionCode 160). **Wednesday 30 December 2026** 1.77.4-alpha (versionCode 165) and 1.77.5-alpha (versionCode 166), 1.77.6-alpha (versionCode 167). **Thursday 31 December 2026** 1.78.0-alpha (versionCode 168), 1.78.1-alpha (versionCode 169), 1.78.2-alpha (versionCode 170), 1.78.3-alpha (versionCode 171), 1.78.4-alpha (versionCode 172), 1.78.5-alpha (versionCode 173).
 - The owner gave the start day and asked for the releases to be spread over these days, so days not already logged are an agreed split, not Git history.
 - Every new release heading in CHANGELOG.md is `## [version] - YYYY-MM-DD` with the real day. If unsure of the day, ask.
 
@@ -47,6 +47,12 @@ Every delivery includes:
 
 - Accent colours were removed by the owner: do not bring them back.
 - AMOLED Black is a switch in Look and feel. The drawer shows only Light and Dark.
+
+- The front page of Settings shows only an icon and a name on each row, with no line under it (owner).
+
+## Permissions
+
+- No internet and no network-state permission. A library can add one by itself, so the manifest removes both (`tools:node="remove"`) and `projectChecks` requires those lines. After a library update, check the built APK's permissions.
 
 ## Credits (always)
 

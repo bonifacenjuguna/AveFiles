@@ -80,7 +80,6 @@ internal fun WordButton(
     val word = when {
         english.startsWith("Page colo") -> stringResource(R.string.short_colour)
         english == "Go to the start" -> stringResource(R.string.short_the_start)
-        english == "Go to the end" -> stringResource(R.string.short_the_end)
         english == "Find and replace" -> stringResource(R.string.ui_find)
         english == "Replace this match" -> stringResource(R.string.short_replace)
         english == "Bigger preview" -> stringResource(R.string.short_bigger)

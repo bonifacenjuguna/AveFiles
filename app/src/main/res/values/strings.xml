@@ -1186,7 +1186,6 @@
     <string name="short_replace">Replace</string>
     <string name="short_bigger">Bigger</string>
     <string name="short_the_start">The start</string>
-    <string name="short_the_end">The end</string>
     <string name="z_c33">Expected a quoted name</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Classical</string>
@@ -1561,11 +1560,9 @@
     <string name="set_failed">Could not save. Check file access.</string>
     <string name="keep_section">Your settings</string>
     <string name="snap">Backup &amp; Recovery</string>
-    <string name="snap_body">Save your choices or bring them back.</string>
     <string name="fresh">Reset</string>
-    <string name="fresh_body">Return to how AveFiles began.</string>
     <string name="snap_parts">What to back up and restore</string>
-    <string name="snap_auto">Take one by itself</string>
+    <string name="snap_auto">Auto backup</string>
     <string name="snap_off">Off</string>
     <string name="snap_weekly">Weekly</string>
     <string name="snap_monthly">Monthly</string>
@@ -1704,4 +1701,10 @@
     <string name="ap_install_failed">Could not install</string>
     <string name="snap_auto_hint">Made when you open AveFiles. Nothing runs in the background.</string>
     <string name="snap_previous">The backup before</string>
+    <string name="snap_daily">Daily</string>
+    <string name="orbit_title">Orbit</string>
+    <string name="orbit_open">Open in Browse</string>
+    <string name="orbit_scanning">Measuring…</string>
+    <string name="orbit_empty">Nothing in here</string>
+    <string name="orbit_hint">Tap a planet to fly in, the middle to fly out. Drag to spin.</string>
 </resources>

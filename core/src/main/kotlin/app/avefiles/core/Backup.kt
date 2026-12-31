@@ -1,5 +1,8 @@
 package app.avefiles.core
 
+import java.time.Instant
+import java.time.ZoneId
+
 /** What a backup is divided into, and when the next one is due. */
 object Backup {
     enum class Part(val keys: Set<String> = emptySet()) {
@@ -19,11 +22,15 @@ object Backup {
         return values.filterKeys { it in wanted }
     }
 
-    /** [every] is 0 for never, 1 for weekly, 2 for monthly. */
-    fun due(every: Int, last: Long?, now: Long): Boolean {
-        val days = when (every) { 1 -> 7L; 2 -> 30L; else -> return false }
+    /** [every] is 0 for never, 1 for weekly, 2 for monthly, 3 for daily (added later, so saved choices keep their meaning). */
+    fun due(every: Int, last: Long?, now: Long, zone: ZoneId = ZoneId.systemDefault()): Boolean {
+        if (every !in 1..3) return false
         // A date in the future means the clock was changed, so take a fresh one.
-        return last == null || last > now || now - last >= days * 86_400_000L
+        if (last == null || last > now) return true
+        // Daily goes by the calendar, so this morning is due even if the last one was late yesterday.
+        fun day(time: Long) = Instant.ofEpochMilli(time).atZone(zone).toLocalDate()
+        if (every == 3) return day(now) != day(last)
+        return now - last >= (if (every == 1) 7L else 30L) * 86_400_000L
     }
 
     /** Adds the saved tags to the ones here. Nothing is taken away; tags of one name become one. */

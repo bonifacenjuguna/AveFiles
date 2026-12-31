@@ -96,8 +96,8 @@ private val index = listOf(
 )
 
 /**
- * Settings: one short page that goes deep. Each row says how things stand, so most
- * can be read without opening. [leave] also shuts what the page was opened from.
+ * Settings: one short page that goes deep. The front rows are only an icon and a name
+ * (owner); what is chosen is seen after opening. [leave] also shuts what the page was opened from.
  */
 @Composable
 internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: () -> Unit) {
@@ -148,7 +148,7 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
                             Group.LISTS -> Lists(model)
                             Group.PLAYBACK -> Playback()
                             Group.SNAPSHOT -> BackupPage(model)
-                            else -> Hub(model, query, { query = it }, languageLabel(choice), ::open) { language = true }
+                            else -> Hub(query, { query = it }, languageLabel(choice), ::open) { language = true }
                         }
                     }
                 }
@@ -186,7 +186,7 @@ internal fun shortNumber(value: Number): String = NumberFormat.getInstance(Words
 /** The front page: search, then one row for each group. */
 @Composable
 private fun Hub(
-    model: AveFilesViewModel, query: String, type: (String) -> Unit, language: String,
+    query: String, type: (String) -> Unit, language: String,
     open: (Group) -> Unit, openLanguage: () -> Unit,
 ) {
     OutlinedTextField(
@@ -209,48 +209,17 @@ private fun Hub(
     }
     val (keeping, rest) = Group.entries.partition { it.section == R.string.keep_section }
     val row: @Composable (Group) -> Unit = { group ->
-        FlatRow({ Mark(group.icon) }, stringResource(group.title), summary(model, group), Modifier.clickable { open(group) })
+        FlatRow({ Mark(group.icon) }, stringResource(group.title), null, Modifier.clickable { open(group) })
     }
     rest.groupBy { it.section }.forEach { (section, groups) ->
         Heading(section)
         groups.forEach { row(it) }
     }
-    FlatRow({ Mark(Glyphs.Globe) }, stringResource(R.string.language), language, Modifier.clickable(onClick = openLanguage))
+    FlatRow({ Mark(Glyphs.Globe) }, stringResource(R.string.language), null, Modifier.clickable(onClick = openLanguage))
     HorizontalDivider(Modifier.padding(horizontal = 20.dp, vertical = 8.dp), color = MaterialTheme.colorScheme.outlineVariant)
     Heading(R.string.keep_section)
     keeping.forEach { row(it) }
 }
-
-/** How a group stands now, in a few words. */
-@Composable
-private fun summary(model: AveFilesViewModel, group: Group): String? = when (group) {
-    Group.LOOK -> listOfNotNull(
-        stringResource(
-            when {
-                model.followPhone -> R.string.set_follow
-                model.themeMode == ThemeMode.BLACK -> R.string.set_amoled
-                model.themeMode == ThemeMode.DARK -> R.string.theme_dark
-                else -> R.string.theme_light
-            },
-        ),
-        textNames()[Options.textSize.coerceIn(0, 2)].takeIf { Options.textSize != 1 },
-        stringResource(R.string.drawer_reduce_motion).takeIf { model.reduceMotion },
-        stringResource(R.string.haptics).takeIf { Haptics.on },
-    )
-    Group.LISTS -> listOfNotNull(
-        rowNames()[Options.rowSize.coerceIn(0, 2)],
-        stringResource(R.string.show_hidden).takeIf { model.showHidden },
-    )
-    Group.PLAYBACK -> listOf(Words.of(R.string.z_unit_seconds, shortNumber(Options.jumpSeconds)), shortNumber(Options.holdSpeed) + "x")
-    Group.START -> listOfNotNull(tabs().firstOrNull { it.first == Options.startTab }?.second, stringResource(R.string.opt_back_twice).takeIf { Options.backTwice })
-    Group.SAFETY -> listOfNotNull(
-        stringResource(R.string.set_hold) + ": " + holds().firstOrNull { it.first == Options.holdMillis }?.second.orEmpty(),
-        stringResource(R.string.opt_screens).takeIf { Options.blockScreenshots },
-    )
-    Group.STORAGE -> listOf(stringResource(R.string.set_limit) + ": " + megabytes(Options.previewLimit))
-    Group.SNAPSHOT -> listOf(stringResource(R.string.snap_body))
-    Group.FRESH -> listOf(stringResource(R.string.fresh_body))
-}.joinToString(" · ")
 
 @Composable
 private fun tabs() = listOf(
@@ -589,7 +558,7 @@ private fun BackupPage(model: AveFilesViewModel) {
     }
     Choice(
         R.string.snap_auto,
-        listOf(0 to stringResource(R.string.snap_off), 1 to stringResource(R.string.snap_weekly), 2 to stringResource(R.string.snap_monthly)),
+        listOf(0 to stringResource(R.string.snap_off), 3 to stringResource(R.string.snap_daily), 1 to stringResource(R.string.snap_weekly), 2 to stringResource(R.string.snap_monthly)),
         Options.backupEvery,
     ) { Options.backupEvery = it }
     Text(stringResource(R.string.snap_auto_hint), Modifier.padding(horizontal = 24.dp, vertical = 8.dp), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)

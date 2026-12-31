@@ -1185,7 +1185,6 @@
     <string name="short_replace">Değiştir</string>
     <string name="short_bigger">Büyüt</string>
     <string name="short_the_start">Baş</string>
-    <string name="short_the_end">Son</string>
     <string name="z_c33">Tırnak içinde bir ad bekleniyordu</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Klasik</string>
@@ -1560,11 +1559,9 @@
     <string name="set_failed">Kaydedilemedi. Dosya erişimini denetleyin.</string>
     <string name="keep_section">Ayarlarınız</string>
     <string name="snap">Yedekleme ve kurtarma</string>
-    <string name="snap_body">Seçimlerinizi kaydedin veya geri getirin.</string>
     <string name="fresh">Sıfırla</string>
-    <string name="fresh_body">AveFiles’ı ilk haline döndürün.</string>
     <string name="snap_parts">Yedeklenecek ve geri yüklenecekler</string>
-    <string name="snap_auto">Kendiliğinden al</string>
+    <string name="snap_auto">Otomatik yedekleme</string>
     <string name="snap_off">Kapalı</string>
     <string name="snap_weekly">Haftalık</string>
     <string name="snap_monthly">Aylık</string>
@@ -1703,4 +1700,10 @@
     <string name="ap_install_failed">Yüklenemedi</string>
     <string name="snap_auto_hint">AveFiles açıldığında alınır. Arka planda hiçbir şey çalışmaz.</string>
     <string name="snap_previous">Bir önceki yedek</string>
+    <string name="snap_daily">Günlük</string>
+    <string name="orbit_title">Yörünge</string>
+    <string name="orbit_open">Göz at’ta aç</string>
+    <string name="orbit_scanning">Ölçülüyor…</string>
+    <string name="orbit_empty">Burada bir şey yok</string>
+    <string name="orbit_hint">Girmek için bir gezegene, çıkmak için ortaya dokunun. Döndürmek için sürükleyin.</string>
 </resources>

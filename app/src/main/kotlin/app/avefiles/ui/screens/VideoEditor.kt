@@ -619,7 +619,7 @@ private fun VideoEditor(
                 Box(Modifier.size(42.dp).clip(CircleShape).background(Color.White).clickable { editor.playing = !editor.playing }, Alignment.Center) {
                     Icon(if (editor.playing) Glyphs.Pause else Glyphs.Play, if (editor.playing) stringResource(R.string.ed_pause) else stringResource(R.string.ed_play), Modifier.size(20.dp), tint = Color.Black)
                 }
-                WordButton({ editor.scrub(project.duration) }, Glyphs.NextLine, stringResource(R.string.ed_go_to_the_end), tint = Color.White)
+                WordButton({ editor.scrub(project.duration) }, Glyphs.NextLine, stringResource(R.string.ed_go_to_the_end), tint = Color.White, words = false)
                 Row(Modifier.weight(1f), Arrangement.End) {
                     val on = editor.onKey()
                     WordButton({ editor.toggleKeyHere() }, if (on) Glyphs.DiamondFilled else Glyphs.Diamond, if (on) stringResource(R.string.s_105_remove) else stringResource(R.string.s_156_keyframe), tint = if (on) Accent else Color.White)

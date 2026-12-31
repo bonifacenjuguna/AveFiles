@@ -4,6 +4,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.5-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Added
+- Orbit, a new tool: storage as a small solar system to fly through.
+- Daily auto backup.
+
+### Changed
+- Music lists and Browse keep the playing song in view while the full player is open.
+- Settings shows only an icon and a name on each row.
+- "Take one by itself" is now "Auto backup".
+
+### Fixed
+- The video editor's skip-to-end button no longer has words under it.
+- The network-state permission that came with the video library is removed.
+
 ## [1.78.4-alpha] - 2026-12-31
 
 Not yet built or tested.

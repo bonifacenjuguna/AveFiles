@@ -94,7 +94,7 @@ object Options {
     var appFolder by kept("app_folder", "")
 
     /** 0 off, 1 weekly, 2 monthly. */
-    var backupEvery by kept("backup_every", 0, listOf(0, 1, 2))
+    var backupEvery by kept("backup_every", 0, listOf(0, 1, 2, 3))
     /** Names of the parts left out of a backup and a restore. */
     var backupLeft by kept("backup_left", "")
 

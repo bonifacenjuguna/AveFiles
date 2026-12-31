@@ -9,6 +9,18 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.5-alpha
+
+- [ ] Audio list: play, skip many songs in the full player, close: the playing song is in view
+- [ ] The same in a Browse folder, a playlist, and tile view; with shuffle on
+- [ ] Scroll a list away with only the small card showing: it is not pulled back
+- [ ] Video editor: no words under skip-to-end; it still jumps to the end
+- [ ] Auto backup Daily: set the phone date one day ahead, reopen: a new backup date
+- [ ] Settings: front rows show only icon and name; search still opens each setting
+- [ ] App page for AveFiles: no "View network connections"; then play and export in the video editor and play a video
+- [ ] Orbit: internal storage, a card or OTG; fly in and out, tap a file, drag to spin, Open in Browse
+- [ ] Orbit: reduced motion, light and dark, large text, a very full folder, leave while measuring
+
 ## Phone checklist for 1.78.4-alpha
 
 - [ ] Back up, make a playlist, like a file, add a tag, back up again: both dates show

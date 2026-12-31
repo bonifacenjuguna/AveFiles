@@ -1182,7 +1182,6 @@
     <string name="short_replace">Ganti</string>
     <string name="short_bigger">Perbesar</string>
     <string name="short_the_start">Ke awal</string>
-    <string name="short_the_end">Ke akhir</string>
     <string name="z_c33">Seharusnya ada nama dalam tanda kutip</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Klasik</string>
@@ -1557,11 +1556,9 @@
     <string name="set_failed">Gagal menyimpan. Periksa akses file.</string>
     <string name="keep_section">Setelan Anda</string>
     <string name="snap">Cadangan &amp; pemulihan</string>
-    <string name="snap_body">Simpan pilihan Anda atau pulihkan.</string>
     <string name="fresh">Atur ulang</string>
-    <string name="fresh_body">Kembali seperti awal AveFiles.</string>
     <string name="snap_parts">Yang dicadangkan dan dipulihkan</string>
-    <string name="snap_auto">Ambil otomatis</string>
+    <string name="snap_auto">Cadangan otomatis</string>
     <string name="snap_off">Mati</string>
     <string name="snap_weekly">Mingguan</string>
     <string name="snap_monthly">Bulanan</string>
@@ -1700,4 +1697,10 @@
     <string name="ap_install_failed">Tidak dapat memasang</string>
     <string name="snap_auto_hint">Dibuat saat AveFiles dibuka. Tidak ada yang berjalan di latar belakang.</string>
     <string name="snap_previous">Cadangan sebelumnya</string>
+    <string name="snap_daily">Harian</string>
+    <string name="orbit_title">Orbit penyimpanan</string>
+    <string name="orbit_open">Buka di Telusuri</string>
+    <string name="orbit_scanning">Mengukur…</string>
+    <string name="orbit_empty">Tidak ada apa-apa di sini</string>
+    <string name="orbit_hint">Ketuk planet untuk masuk, bagian tengah untuk keluar. Seret untuk memutar.</string>
 </resources>

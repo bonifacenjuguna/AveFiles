@@ -472,6 +472,8 @@ private fun FolderSheet(
                         }
                         if (index >= 0) list.animateScrollToItem(index)
                     }
+                    val playing = model.player.current?.path
+                    app.avefiles.ui.FollowPlaying(list, model.playerFull, remember(entries, playing) { entries.indexOfFirst { it.path == playing } })
                     LazyVerticalGrid(
                         columns = Fit(
                             if (model.grid) app.avefiles.data.Options.gridColumns else 1,

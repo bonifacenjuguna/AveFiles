@@ -52,9 +52,13 @@ tasks.register("projectChecks") {
             "android.permission.REQUEST_DELETE_PACKAGES",
             "android.permission.REQUEST_INSTALL_PACKAGES",
         )
-        Regex("<uses-permission[^>]*?android:name=\"([^\"]+)\"")
-            .findAll(read("app/src/main/AndroidManifest.xml"))
-            .map { it.groupValues[1] }
+        val asked = Regex("<uses-permission[^>]*>").findAll(read("app/src/main/AndroidManifest.xml")).map { it.value }.toList()
+        // A library can add these on its own, so the manifest must go on removing them.
+        for (blocked in listOf("android.permission.INTERNET", "android.permission.ACCESS_NETWORK_STATE")) {
+            if (asked.none { blocked in it && "tools:node=\"remove\"" in it }) problems += "AndroidManifest.xml must remove $blocked"
+        }
+        asked.filterNot { "tools:node=\"remove\"" in it }
+            .mapNotNull { Regex("android:name=\"([^\"]+)\"").find(it)?.groupValues?.get(1) }
             .filterNot { it in allowed }
             .forEach { problems += "Unexpected permission: $it (add it to gradle/checks.gradle.kts on purpose)" }
 

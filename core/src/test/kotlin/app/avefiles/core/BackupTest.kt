@@ -23,6 +23,15 @@ class BackupTest {
     }
 
     @Test
+    fun dailyGoesByTheCalendar() {
+        val day = 86_400_000L
+        val zone = java.time.ZoneOffset.UTC
+        assertTrue(Backup.due(3, null, day, zone))
+        assertFalse(Backup.due(3, day, day + 3_600_000, zone))
+        assertTrue(Backup.due(3, 2 * day - 1, 2 * day, zone))
+    }
+
+    @Test
     fun tagsWithOneNameBecomeOne() {
         val here = TagBook().add(1, "Work", 0)
         val saved = TagBook().add(5, "work", 1).add(1, "Home", 2).mark(listOf("/a"), 5, true).mark(listOf("/b"), 1, true)

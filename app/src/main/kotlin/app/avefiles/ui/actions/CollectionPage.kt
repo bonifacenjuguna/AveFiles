@@ -364,6 +364,20 @@ fun CollectionPage(model: AveFilesViewModel) {
                 val grid = rememberLazyGridState()
                 var sortedBy by remember { mutableStateOf(order) }
                 LaunchedEffect(order) { if (sortedBy != order) { sortedBy = order; grid.scrollToItem(0) } }
+                val playing = model.player.current?.path
+                // Headings are items too, so they count towards the song's place.
+                val playingAt = remember(sections, playing) {
+                    var before = 0
+                    var found = -1
+                    for ((heading, files) in sections) {
+                        if (heading.isNotEmpty()) before++
+                        val at = files.indexOfFirst { it.path == playing }
+                        if (at >= 0) { found = before + at; break }
+                        before += files.size
+                    }
+                    found
+                }
+                app.avefiles.ui.FollowPlaying(grid, model.playerFull, playingAt)
                 LazyVerticalGrid(
                     Fit(if (tiles) columns else 1, if (tiles) (390 / columns).dp else 360.dp),
                     state = grid,

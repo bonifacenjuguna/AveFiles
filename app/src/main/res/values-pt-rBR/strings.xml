@@ -1136,7 +1136,6 @@
     <string name="short_replace">Substituir</string>
     <string name="short_bigger">Maior</string>
     <string name="short_the_start">O começo</string>
-    <string name="short_the_end">O final</string>
     <string name="z_c33">Esperado um nome entre aspas</string>
     <string name="z_p0">Normal</string>
     <string name="z_p1">Clássica</string>
@@ -1511,11 +1510,9 @@
     <string name="set_failed">Não foi possível salvar. Verifique o acesso aos arquivos.</string>
     <string name="keep_section">Suas configurações</string>
     <string name="snap">Backup e recuperação</string>
-    <string name="snap_body">Salve suas escolhas ou recupere-as.</string>
     <string name="fresh">Redefinir</string>
-    <string name="fresh_body">Volte a como o AveFiles era no início.</string>
     <string name="snap_parts">O que salvar e restaurar</string>
-    <string name="snap_auto">Criar automaticamente</string>
+    <string name="snap_auto">Backup automático</string>
     <string name="snap_off">Não</string>
     <string name="snap_weekly">Semanal</string>
     <string name="snap_monthly">Mensal</string>
@@ -1654,4 +1651,10 @@
     <string name="ap_install_failed">Não foi possível instalar</string>
     <string name="snap_auto_hint">Feito ao abrir o AveFiles. Nada roda em segundo plano.</string>
     <string name="snap_previous">O backup anterior</string>
+    <string name="snap_daily">Diário</string>
+    <string name="orbit_title">Órbita</string>
+    <string name="orbit_open">Abrir em Navegar</string>
+    <string name="orbit_scanning">Medindo…</string>
+    <string name="orbit_empty">Nada aqui</string>
+    <string name="orbit_hint">Toque em um planeta para entrar e no centro para sair. Arraste para girar.</string>
 </resources>

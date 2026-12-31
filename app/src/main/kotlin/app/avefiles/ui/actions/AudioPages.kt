@@ -238,6 +238,7 @@ private fun Songs(model: AveFilesViewModel, paths: List<String>, list: String?) 
     )
     if (songs.isEmpty()) Empty(stringResource(R.string.nothing_yet))
     val rows2 = rememberLazyListState()
+    app.avefiles.ui.FollowPlaying(rows2, model.playerFull, songs.indexOfFirst { it.path == model.player.current?.path })
     LazyColumn(Modifier.fastScroll(rows2), state = rows2, contentPadding = room) {
         itemsIndexed(songs, key = { _, s -> s.path }) { i, song ->
             var more by remember { mutableStateOf(false) }

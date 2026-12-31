@@ -1236,7 +1236,6 @@
     <string name="short_replace">Замена</string>
     <string name="short_bigger">Крупнее</string>
     <string name="short_the_start">Начало</string>
-    <string name="short_the_end">Конец</string>
     <string name="z_c33">Ожидалось имя в кавычках</string>
     <string name="z_p0">Обычный</string>
     <string name="z_p1">Классика</string>
@@ -1611,11 +1610,9 @@
     <string name="set_failed">Не удалось сохранить. Проверьте доступ к файлам.</string>
     <string name="keep_section">Ваши настройки</string>
     <string name="snap">Копия и восстановление</string>
-    <string name="snap_body">Сохраните настройки или верните их.</string>
     <string name="fresh">Сброс</string>
-    <string name="fresh_body">Вернуть AveFiles к начальному виду.</string>
     <string name="snap_parts">Что сохранять и восстанавливать</string>
-    <string name="snap_auto">Создавать автоматически</string>
+    <string name="snap_auto">Автокопия</string>
     <string name="snap_off">Нет</string>
     <string name="snap_weekly">Еженедельно</string>
     <string name="snap_monthly">Ежемесячно</string>
@@ -1754,4 +1751,10 @@
     <string name="ap_install_failed">Не удалось установить</string>
     <string name="snap_auto_hint">Создаётся при открытии AveFiles. В фоне ничего не работает.</string>
     <string name="snap_previous">Предыдущая копия</string>
+    <string name="snap_daily">Ежедневно</string>
+    <string name="orbit_title">Орбита</string>
+    <string name="orbit_open">Открыть в «Обзоре»</string>
+    <string name="orbit_scanning">Измерение…</string>
+    <string name="orbit_empty">Здесь пусто</string>
+    <string name="orbit_hint">Нажмите на планету, чтобы войти, и на центр, чтобы выйти. Тяните, чтобы вращать.</string>
 </resources>
