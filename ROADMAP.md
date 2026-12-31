@@ -1,10 +1,11 @@
 # AveFiles Roadmap
 
-Current version: 1.78.2-alpha
+Current version: 1.78.3-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.78.3-alpha: Back order for the player, lists, drawer and delete question; keyboard closes on opening (not yet built)
 - [x] 1.78.2-alpha: App details in Tools, APK file page, .apks install, full-size icons, location check, lyrics delete window (not yet built)
 - [x] 1.78.1-alpha: verified links on the app page, even gap above drives on Home (not yet built)
 - [x] 1.78.0-alpha: app page, APK contents, .apks saving, Home room for drives (checked on phone)

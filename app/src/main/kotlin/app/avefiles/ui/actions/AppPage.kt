@@ -113,6 +113,7 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
     val scroll = rememberLazyListState()
     val scrolled by remember { derivedStateOf { scroll.firstVisibleItemIndex > 0 } }
     BackHandler(onBack = close)
+    app.avefiles.ui.DropKeyboard()
 
     /** Runs one slow job at a time, with its circle turning meanwhile. */
     fun work(name: String, job: () -> File?, then: (File?) -> Unit) {

@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.3-alpha
+
+- [ ] Music list, play, open the full player, one Back: only the player closes
+- [ ] Same from a list over Browse, Storage and Tools, and again after visiting Apps
+- [ ] Full player over a subfolder, Back: the folder does not change
+- [ ] Delete from the player, Back: only the question closes
+- [ ] Search in a folder, a list and Tools; Back closes the search first
+- [ ] Find and replace in a text file, and the play queue: Back closes only that
+- [ ] From each search (Find, folder, Apps, Tools, Settings) open a result: keyboard gone
+
 ## Phone checklist for 1.78.2-alpha
 
 - [ ] Tools > App details opens Apps; tap an app; Back twice returns to Tools

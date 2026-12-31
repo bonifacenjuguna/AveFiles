@@ -1,5 +1,5 @@
-Read docs/HANDOFF.md first. Current version: 1.78.2-alpha (App details in Tools, APK file page and compare, .apks install, full-size icons, location check, lyrics delete window; not yet built or tested).
-First: build 1.78.2-alpha and run its checklist in docs/QUALITY.md on the phone.
+Read docs/HANDOFF.md first. Current version: 1.78.3-alpha (Back order and keyboard fixes; not yet built or tested; 1.78.2-alpha is also unconfirmed).
+First: build 1.78.3-alpha and run its checklist in docs/QUALITY.md on the phone.
 Settings is a page of its own, opened from the drawer. It is one short page that goes deep (docs/HANDOFF.md). Add new settings to a group; do not move items from other places unless the owner asks.
 Video editor, open design choices (ask the owner before changing):
 - A clip dropped as a layer loses speed, filter, rotation, mirror and zoom, and dropping it back does not restore them.
@@ -14,5 +14,5 @@ Older open items: password ZIP from the three-dots menu, delete-rule confirmatio
 
 Translation rule: new visible text goes in values/strings.xml and every full translation; run python3 tools/check_translations.py.
 
-Next: build 1.78.2-alpha, run its checklist, fix what it finds.
+Next: build 1.78.3-alpha, run its checklist, fix what it finds.
 Open question for the owner: saving a split app as one .apk means merging and re-signing it (it then cannot update the installed app). Do not do it without a yes.

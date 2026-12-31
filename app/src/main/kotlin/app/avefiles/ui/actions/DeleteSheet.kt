@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import androidx.activity.compose.BackHandler
 import app.avefiles.ui.rememberHaptics
 import app.avefiles.ui.theme.DeleteRed
 import androidx.compose.ui.graphics.vector.ImageVector
@@ -70,6 +71,8 @@ import kotlinx.coroutines.launch
 fun DeleteSheet(model: AveFilesViewModel) {
     var paths by remember { mutableStateOf(emptyList<String>()) }
     if (model.confirmingDelete) paths = model.selection.toList()
+    // Back answers the question on top, not the page behind it.
+    if (model.confirmingDelete) BackHandler { model.keepAfterAll() }
 
     AnimatedVisibility(model.confirmingDelete, enter = fadeIn(Motion.quick()), exit = fadeOut(Motion.quick())) {
         Box(

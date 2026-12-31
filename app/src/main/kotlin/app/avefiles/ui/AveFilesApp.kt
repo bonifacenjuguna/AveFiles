@@ -105,6 +105,16 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                         AccessScreen(model.askedForAccess, rememberAccessRequest(model)) { model.accessLater() }
                     }
 
+                    // Opening anything from a search puts the keyboard away.
+                    DropKeyboard(
+                        listOf(
+                            model.tab, model.stack?.current?.path, model.preview, model.document, model.details,
+                            model.apkPage, model.archive, model.vaultPage, model.transfer, model.tagsOpen,
+                            model.audioPage, model.video.current?.path,
+                            // The Find page raises its own keyboard.
+                            model.collection?.first?.takeIf { it != R.string.find },
+                        ),
+                    )
                     WatchStorage(model)
                     if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
                     // Not gated on the lock here: the editor hides its own window and keeps the work.

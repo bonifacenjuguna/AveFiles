@@ -31,5 +31,5 @@ fun DeckDrawer(
         drawerContent = { ModalDrawerSheet(Modifier.width(236.dp)) { drawer { 1f } } },
         content = content,
     )
-    BackHandler(enabled = open, onBack = onClose)
+    if (open) BackHandler(onBack = onClose)
 }

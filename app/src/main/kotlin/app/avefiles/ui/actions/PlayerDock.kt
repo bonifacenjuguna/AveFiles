@@ -78,7 +78,11 @@ fun PlayerDock(model: AveFilesViewModel, modifier: Modifier) {
     val tallest = with(density) { (screen.screenHeightDp - 220).dp.toPx() }
     // A request opens the page (see OperationOverlay); here the card stops being tucked away.
     LaunchedEffect(player.openRequest, model.playerFull) { if (model.playerFull) hidden = false }
-    BackHandler(enabled = model.playerFull) { model.playerFull = false; hidden = true }
+    // Added only while the player is open: the newest handler gets Back first, so no page underneath can take it.
+    if (model.playerFull) {
+        BackHandler { model.playerFull = false; hidden = true }
+        app.avefiles.ui.DropKeyboard()
+    }
     AnimatedContent(
         model.playerFull to hidden, modifier,
         contentAlignment = Alignment.BottomCenter,
@@ -264,6 +268,7 @@ private fun FullPlayer(model: AveFilesViewModel, shrink: () -> Unit, back: () ->
                     }
                 }
                 if (list) {
+                  BackHandler { list = false }
                   // Opens with the playing song in view, two songs above it, and follows when the song changes.
                   val rows = androidx.compose.foundation.lazy.rememberLazyListState((player.index - 2).coerceAtLeast(0))
                   androidx.compose.runtime.LaunchedEffect(player.index) {

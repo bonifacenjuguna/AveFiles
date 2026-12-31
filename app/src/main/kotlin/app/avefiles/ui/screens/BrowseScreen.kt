@@ -161,6 +161,7 @@ fun BrowseScreen(model: AveFilesViewModel, backEnabled: Boolean) {
 
     var finding by remember { mutableStateOf(false) }
     var more by remember { mutableStateOf(false) }
+    if (finding && backEnabled && !selecting && editing == null) BackHandler { finding = false; model.search("") }
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize().statusBarsPadding().imePadding()) {
             if (selecting) {

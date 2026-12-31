@@ -119,6 +119,7 @@ internal fun SettingsPage(model: AveFilesViewModel, close: () -> Unit, leave: ()
         }
     }
     Dialog(back, DialogProperties(usePlatformDefaultWidth = false)) {
+        app.avefiles.ui.DropKeyboard(listOf(page, sheet, language))
         Surface(Modifier.fillMaxSize()) {
             AnimatedContent(
                 page,

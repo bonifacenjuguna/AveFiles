@@ -85,7 +85,8 @@ fun CollectionPage(model: AveFilesViewModel) {
         model.clearSelection()
         model.collection = null
     }
-    BackHandler(enabled = model.collection != null) {
+    // Added when the page opens, so it comes before the folders and tools underneath.
+    if (model.collection != null) BackHandler {
         if (model.selection.isNotEmpty()) model.clearSelection() else leave()
     }
     AnimatedVisibility(
@@ -98,6 +99,10 @@ fun CollectionPage(model: AveFilesViewModel) {
         var query by remember(title) { mutableStateOf("") }
         var searching by remember(title) { mutableStateOf(title == R.string.find) }
         var folder by remember(title) { mutableStateOf<String?>(null) }
+        // Back closes the search bar first. The Find page is all search, so there it leaves.
+        if (searching && title != R.string.find && model.collection != null && model.selection.isEmpty()) {
+            BackHandler { searching = false; query = "" }
+        }
         // Kept per page, by name because resource numbers change between builds.
         val key = context.resources.getResourceEntryName(title)
         var orderAt by rememberChoice("sort_$key", SortOrder.NEWEST.ordinal)

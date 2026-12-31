@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import androidx.activity.compose.BackHandler
 import app.avefiles.ui.actions.dockRoom
 import app.avefiles.Words
 import app.avefiles.ui.Fit
@@ -77,6 +78,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
+    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, hidden))
     if (swiping) {
         SwipeClean(model) { swiping = false }
         return
@@ -89,6 +91,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         HiddenFiles(model) { hidden = false }
         return
     }
+    if (query.isNotEmpty()) BackHandler { query = "" }
     Column(Modifier.fillMaxSize().statusBarsPadding()) {
         ScreenHeader(stringResource(R.string.tools_title), { model.select(Tab.HOME) }, back = true)
         OutlinedTextField(

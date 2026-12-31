@@ -1,5 +1,6 @@
 package app.avefiles.ui
 
+import androidx.activity.compose.BackHandler
 import app.avefiles.Words
 import app.avefiles.coreWords
 import androidx.compose.ui.res.stringResource
@@ -187,6 +188,7 @@ fun TextEditor(model: AveFilesViewModel, session: TextSession, close: () -> Unit
             }
         }
         if (finding) {
+            BackHandler { finding = false }
             Row(Modifier.padding(start = 12.dp), verticalAlignment = Alignment.CenterVertically) {
                 OutlinedTextField(query, { query = it }, Modifier.weight(1f), placeholder = { Text(stringResource(R.string.ui_find)) }, singleLine = true,
                     suffix = { Text(if (found.isEmpty()) "0" else "${current.coerceAtMost(found.lastIndex) + 1}/${found.size}") })

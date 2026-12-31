@@ -1,5 +1,6 @@
 package app.avefiles.ui
 
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.gestures.awaitEachGesture
@@ -164,6 +165,17 @@ fun RulerBar(
             app.avefiles.Words.percent(percentOf(value, valueRange)), Modifier.width(48.dp), color = ink, textAlign = TextAlign.End,
             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold, fontFeatureSettings = "tnum"),
         )
+    }
+}
+
+/** Lets go of a search field and its keyboard. Runs on arrival and whenever [opened] changes. */
+@Composable
+fun DropKeyboard(opened: Any? = Unit) {
+    val focus = LocalFocusManager.current
+    val keyboard = LocalSoftwareKeyboardController.current
+    LaunchedEffect(opened) {
+        focus.clearFocus(force = true)
+        keyboard?.hide()
     }
 }
 

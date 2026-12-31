@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.3-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Fixed
+- Back closes the full player, instead of acting on the page hidden behind it.
+- Back closes a list, the drawer or the delete question before anything underneath.
+- Back closes an open search bar, find and replace, or the play queue first.
+- The keyboard goes away when you open something from a search.
+
 ## [1.78.2-alpha] - 2026-12-31
 
 Not yet built or tested.
