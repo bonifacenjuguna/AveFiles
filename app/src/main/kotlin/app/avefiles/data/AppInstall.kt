@@ -11,6 +11,7 @@ import android.widget.Toast
 import app.avefiles.InstallReceiver
 import app.avefiles.R
 import app.avefiles.Words
+import app.avefiles.core.FileEntry
 import app.avefiles.core.FileKinds
 import java.io.File
 import java.util.zip.ZipFile
@@ -19,15 +20,15 @@ import kotlin.concurrent.thread
 object AppInstall {
     /** An .apk goes to Android's installer; the parts of an .apks are handed over together. */
     fun install(context: Context, file: File) {
-        val app = context.applicationContext
+        val owner = context.applicationContext
         if (FileKinds.extensionOf(file.name) != "apks") {
-            if (!openWithAnotherApp(context, app.avefiles.core.FileEntry(file.name, file.path, false, file.length(), file.lastModified(), null))) {
-                say(app, R.string.no_app_for_file)
+            if (!openWithAnotherApp(context, FileEntry(file.name, file.path, false, file.length(), file.lastModified(), null))) {
+                say(owner, R.string.no_app_for_file)
             }
             return
         }
         thread {
-            runCatching { session(app, file) }.onFailure { say(app, R.string.ap_install_failed) }
+            runCatching { session(owner, file) }.onFailure { say(owner, R.string.ap_install_failed) }
         }
     }
 
