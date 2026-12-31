@@ -1576,7 +1576,6 @@
     <string name="lyrics_no_clip">Não há letra na área de transferência</string>
     <string name="lyrics_lines">Todos os versos</string>
     <string name="lyrics_replace_ask">Já existe um arquivo de letra. Toque de novo para substituir.</string>
-    <string name="lyrics_delete_ask">Toque de novo para excluir</string>
     <string name="lyrics_size_reset">Redefinir tamanho</string>
     <string name="free_of_total">%1$s livres de %2$s</string>
     <string name="new_playlist">Nova playlist</string>
@@ -1647,4 +1646,14 @@
     <string name="ap_links_unknown">O Android não informa aqui quais são verificados. As configurações de links mostram.</string>
     <string name="ap_links_settings">Configurações de links no Android</string>
     <string name="ap_link_types">Tipos de link do app</string>
+    <string name="tool_app_details">Detalhes do app</string>
+    <string name="ap_compare">Comparação com o instalado</string>
+    <string name="ap_same_version">Mesma versão</string>
+    <string name="ap_this_file">Este arquivo</string>
+    <string name="ap_signer_same">Assinado com a mesma chave</string>
+    <string name="ap_signer_differs">Assinado com outra chave: não pode atualizar o app instalado</string>
+    <string name="ap_new_permissions">Novas permissões</string>
+    <string name="ap_gone_permissions">Não são mais pedidas</string>
+    <string name="ap_install_done">Instalado</string>
+    <string name="ap_install_failed">Não foi possível instalar</string>
 </resources>

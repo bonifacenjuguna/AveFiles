@@ -86,6 +86,11 @@ fun FileCard(model: AveFilesViewModel) {
     }
     model.unlocking?.let { app.avefiles.ui.screens.UnlockZip(model, it) }
     model.zipping?.let { app.avefiles.ui.screens.MakeZipScreen(model, it) { model.zipping = null } }
+    model.apkPage?.let { apk ->
+        Dialog({ model.apkPage = null }, DialogProperties(usePlatformDefaultWidth = false, decorFitsSystemWindows = false)) {
+            AppPage(model, apk, 0, { model.apkPage = null }) {}
+        }
+    }
     val path = model.quick ?: return
     val context = LocalContext.current
     val file = File(path)
@@ -95,7 +100,10 @@ fun FileCard(model: AveFilesViewModel) {
     fun open() {
         if (!openWithAnotherApp(context, model.entry(file))) model.show(R.string.no_app_for_file)
     }
-    val first = if (apk) listOf(Act(Words.of(R.string.w_install), Glyphs.Download) { open() })
+    val first = if (apk) listOfNotNull(
+        Act(Words.of(R.string.w_install), Glyphs.Download) { app.avefiles.data.AppInstall.install(context, file) },
+        if (FileKinds.extensionOf(file.name) == "apk") Act(Words.of(R.string.tool_app_details), Glyphs.Info) { model.apkPage = path } else null,
+    )
     else listOf(
         Act(Words.of(R.string.m_108_view_contents), Glyphs.Eye) { if (zip) model.archive = path else model.show(R.string.zip_only) },
         Act(Words.of(if (model.besideBrowse(path)) R.string.m_109_extract_here else R.string.ui_extract_here), Glyphs.Extract) { if (zip) model.extract(path) else model.show(R.string.zip_only) },

@@ -1605,7 +1605,6 @@
     <string name="lyrics_no_clip">剪贴板中没有歌词</string>
     <string name="lyrics_lines">全部歌词行</string>
     <string name="lyrics_replace_ask">已有歌词文件。再次点按即可替换。</string>
-    <string name="lyrics_delete_ask">再次点按即可删除</string>
     <string name="lyrics_size_reset">重置文字大小</string>
     <string name="free_of_total">%2$s 中有 %1$s 可用</string>
     <string name="new_playlist">新建播放列表</string>
@@ -1676,4 +1675,14 @@
     <string name="ap_links_unknown">Android 未在此提供验证情况，可在链接设置中查看。</string>
     <string name="ap_links_settings">Android 链接设置</string>
     <string name="ap_link_types">应用专用链接类型</string>
+    <string name="tool_app_details">应用详情</string>
+    <string name="ap_compare">与已安装版本比较</string>
+    <string name="ap_same_version">版本相同</string>
+    <string name="ap_this_file">此文件</string>
+    <string name="ap_signer_same">签名密钥相同</string>
+    <string name="ap_signer_differs">签名密钥不同：无法更新已安装的应用</string>
+    <string name="ap_new_permissions">新增权限</string>
+    <string name="ap_gone_permissions">不再请求的权限</string>
+    <string name="ap_install_done">已安装</string>
+    <string name="ap_install_failed">无法安装</string>
 </resources>

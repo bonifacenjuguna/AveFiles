@@ -1626,7 +1626,6 @@
     <string name="lyrics_no_clip">No lyrics in the clipboard</string>
     <string name="lyrics_lines">All lines</string>
     <string name="lyrics_replace_ask">A lyrics file is already there. Tap again to replace it.</string>
-    <string name="lyrics_delete_ask">Tap again to delete</string>
     <string name="lyrics_size_reset">Reset text size</string>
     <string name="free_of_total">%1$s free of %2$s</string>
     <string name="new_playlist">New playlist</string>
@@ -1697,4 +1696,14 @@
     <string name="ap_links_unknown">Android does not say here which are verified. The link settings show it.</string>
     <string name="ap_links_settings">Link settings in Android</string>
     <string name="ap_link_types">App link types</string>
+    <string name="tool_app_details">App details</string>
+    <string name="ap_compare">Compared with installed</string>
+    <string name="ap_same_version">Same version</string>
+    <string name="ap_this_file">This file</string>
+    <string name="ap_signer_same">Signed by the same key</string>
+    <string name="ap_signer_differs">Signed by a different key: it cannot update the installed app</string>
+    <string name="ap_new_permissions">New permissions</string>
+    <string name="ap_gone_permissions">No longer asked for</string>
+    <string name="ap_install_done">Installed</string>
+    <string name="ap_install_failed">Could not install</string>
 </resources>

@@ -9,6 +9,16 @@
 | `:app:lintDebug` | Android API misuse |
 | `:app:assembleDebug` | It compiles and packages |
 
+## Phone checklist for 1.78.2-alpha
+
+- [ ] Tools > App details opens Apps; tap an app; Back twice returns to Tools
+- [ ] APK file > App details: compare section, for an installed, older, newer and missing app
+- [ ] APK file and saved .apks: Install works, cancel is quiet, "unknown apps" permission is asked
+- [ ] Save icon: check its pixel size on a few apps; app list opens without new delay
+- [ ] Both search bars have no paste icon
+- [ ] Remove details on a camera photo with location; the copy shows none
+- [ ] Delete lyrics: window appears; Cancel keeps them
+
 ## Phone checklist for 1.78.1-alpha
 
 - [ ] Home with OTG, card, both: the gap above the drive tile equals the gap between tiles; the drive has not moved

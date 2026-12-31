@@ -1,13 +1,13 @@
 # AveFiles Roadmap
 
-Current version: 1.78.1-alpha
+Current version: 1.78.2-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
 
+- [x] 1.78.2-alpha: App details in Tools, APK file page, .apks install, full-size icons, location check, lyrics delete window (not yet built)
 - [x] 1.78.1-alpha: verified links on the app page, even gap above drives on Home (not yet built)
 - [x] 1.78.0-alpha: app page, APK contents, .apks saving, Home room for drives (checked on phone)
-- [ ] Install .apks bundles; compare two app versions; app page for APK files
 - [x] 1.77.6-alpha: phone-testing fixes (checked on phone)
 - [x] 1.77.5-alpha: README redesign
 - [x] 1.77.4-alpha: lyrics font and fading, studio circles (checked on phone)

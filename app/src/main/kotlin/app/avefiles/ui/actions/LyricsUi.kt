@@ -281,6 +281,18 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
     } else if (open) {
         var all by remember { mutableStateOf(false) }
         var ask by remember { mutableIntStateOf(0) }
+        var removing by remember { mutableStateOf(false) }
+        if (removing) AlertDialog(
+            onDismissRequest = { removing = false },
+            title = { Text(stringResource(R.string.lyrics_delete)) },
+            text = { Text(player.title, maxLines = 3, overflow = TextOverflow.Ellipsis) },
+            confirmButton = {
+                TextButton({ removing = false; lyrics.delete(); note = null; close() }) {
+                    Text(stringResource(R.string.delete_label), color = MaterialTheme.colorScheme.error)
+                }
+            },
+            dismissButton = { TextButton({ removing = false }) { Text(stringResource(R.string.action_cancel)) } },
+        )
         // A list reaching its end must not start dragging the window, which made it shake.
         val steady = remember {
             object : NestedScrollConnection {
@@ -381,7 +393,7 @@ fun LyricsPanel(lyrics: SongLyrics, player: Player, open: Boolean, close: () -> 
                         else if (lyrics.save(length)) { state = 1; ask = 0; note = R.string.lyrics_saved } else note = R.string.lyrics_not_saved
                     }
                     row(R.string.lyrics_delete, Glyphs.Trash, MaterialTheme.colorScheme.error) {
-                        if (ask != 2) { ask = 2; note = R.string.lyrics_delete_ask } else { lyrics.delete(); note = null; close() }
+                        removing = true
                     }
                 }
             }

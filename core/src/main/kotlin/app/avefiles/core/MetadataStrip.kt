@@ -14,6 +14,59 @@ object MetadataStrip {
         }
     }.getOrNull()
 
+    /** Whether a JPEG, PNG or WebP says where it was taken, in its EXIF or its XMP block. */
+    fun hasLocation(data: ByteArray): Boolean = runCatching {
+        blocks(data).any { block ->
+            val words = String(block, Charsets.ISO_8859_1)
+            "GPSLatitude" in words || gps(if (words.startsWith("Exif")) block.copyOfRange(6, block.size) else block)
+        }
+    }.getOrDefault(false)
+
+    /** The hidden blocks of a picture, without the picture itself. */
+    private fun blocks(d: ByteArray): List<ByteArray> {
+        val found = ArrayList<ByteArray>()
+        fun take(from: Int, size: Int) { if (size > 0 && from + size <= d.size) found += d.copyOfRange(from, from + size) }
+        if (d.size > 4 && u(d, 0) == 0xFF && u(d, 1) == 0xD8) {
+            var i = 2
+            while (i + 4 <= d.size && u(d, i) == 0xFF) {
+                val marker = u(d, i + 1)
+                if (marker == 0xFF) { i++; continue }
+                if (marker == 0xDA || marker == 0xD9) break
+                val length = (u(d, i + 2) shl 8) or u(d, i + 3)
+                if (marker == 0xE1) take(i + 4, length - 2)
+                i += 2 + length
+            }
+        } else if (d.size > 8 && u(d, 0) == 0x89 && text(d, 1, 3) == "PNG") {
+            var i = 8
+            while (i + 12 <= d.size) {
+                val length = big(d, i)
+                if (length !in 0..d.size) break
+                if (text(d, i + 4, 4) in setOf("eXIf", "iTXt", "tEXt")) take(i + 8, length)
+                i += length + 12
+            }
+        } else if (d.size > 12 && text(d, 0, 4) == "RIFF" && text(d, 8, 4) == "WEBP") {
+            var i = 12
+            while (i + 8 <= d.size) {
+                val length = u(d, i + 4) or (u(d, i + 5) shl 8) or (u(d, i + 6) shl 16) or (u(d, i + 7) shl 24)
+                if (length !in 0..d.size) break
+                if (text(d, i, 4) in setOf("EXIF", "XMP ")) take(i + 8, length)
+                i += 8 + length + (length and 1)
+            }
+        }
+        return found
+    }
+
+    /** Whether an EXIF block's GPS table holds a latitude or longitude. */
+    private fun gps(t: ByteArray): Boolean {
+        if (t.size < 8 || text(t, 0, 2) !in setOf("II", "MM")) return false
+        val little = text(t, 0, 2) == "II"
+        fun two(i: Int) = if (little) u(t, i) or (u(t, i + 1) shl 8) else (u(t, i) shl 8) or u(t, i + 1)
+        fun four(i: Int) = if (little) two(i) or (two(i + 2) shl 16) else (two(i) shl 16) or two(i + 2)
+        fun entries(table: Int) = (0 until two(table)).map { table + 2 + it * 12 }
+        val pointer = entries(four(4)).firstOrNull { two(it) == 0x8825 } ?: return false
+        return entries(four(pointer + 8)).any { two(it) == 2 || two(it) == 4 }
+    }
+
     private fun u(d: ByteArray, i: Int) = d[i].toInt() and 0xFF
     private fun text(d: ByteArray, at: Int, size: Int) = String(d, at, size, Charsets.ISO_8859_1)
     private fun big(d: ByteArray, i: Int) = (u(d, i) shl 24) or (u(d, i + 1) shl 16) or (u(d, i + 2) shl 8) or u(d, i + 3)

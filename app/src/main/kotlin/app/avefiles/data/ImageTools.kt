@@ -53,7 +53,7 @@ fun upright(path: String, bitmap: Bitmap): Bitmap {
 fun hiddenDetails(file: File): List<String> = runCatching {
     val exif = ExifInterface(file.path)
     listOfNotNull(
-        "location".takeIf { exif.getAttribute(ExifInterface.TAG_GPS_LATITUDE) != null },
+        "location".takeIf { exif.getAttribute(ExifInterface.TAG_GPS_LATITUDE) != null || MetadataStrip.hasLocation(file.readBytes()) },
         exif.getAttribute(ExifInterface.TAG_MODEL)?.let { Words.of(R.string.z_camera, it) },
         exif.getAttribute(ExifInterface.TAG_DATETIME)?.let { Words.of(R.string.z_taken) },
     )
@@ -135,6 +135,8 @@ fun saveConverted(file: File, rule: PictureRule): File {
 
 fun saveClean(file: File): File {
     val clean = checkNotNull(MetadataStrip.strip(file.readBytes(), turnOf(file))) { Words.of(R.string.m_94_only_jpg_png_and_webp) }
+    // Never hand out a copy as clean while it still says where it was taken.
+    check(!MetadataStrip.hasLocation(clean))
     return save(file.parentFile!!, "${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_clean)}).${file.extension}") { it.writeBytes(clean) }
 }
 

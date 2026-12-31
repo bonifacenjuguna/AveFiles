@@ -4,6 +4,23 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.2-alpha] - 2026-12-31
+
+Not yet built or tested.
+
+### Added
+- App details is now in Tools: pick an app to see its page.
+- Install .apks files.
+- A page for APK files, with a comparison with the installed app.
+
+### Changed
+- App icons are drawn from the app's sharpest resources, and saved at their full size.
+- Deleting lyrics asks in its own window.
+- The paste icon is gone from the search bars.
+
+### Fixed
+- Remove details now finds locations in PNG, WebP and XMP data, and checks each copy before saving it.
+
 ## [1.78.1-alpha] - 2026-12-31
 
 Not yet built or tested.

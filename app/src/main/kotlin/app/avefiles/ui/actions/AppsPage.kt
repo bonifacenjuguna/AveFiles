@@ -33,8 +33,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
-import android.graphics.Canvas
-import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.text.format.Formatter
 import android.widget.Toast
@@ -63,6 +61,7 @@ import androidx.core.content.pm.PackageInfoCompat
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import app.avefiles.AveFilesViewModel
 import app.avefiles.data.AppExport
+import app.avefiles.data.AppIcon
 import app.avefiles.data.Options
 import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.theme.Motion
@@ -92,13 +91,6 @@ private class Row1(
 /** Sharp on the densest screens, at about 144 kB an app. */
 private const val ICON_PX = 192
 
-private fun bitmap(icon: Drawable?): Bitmap? = icon?.let {
-    Bitmap.createBitmap(ICON_PX, ICON_PX, Bitmap.Config.ARGB_8888).also { b ->
-        it.setBounds(0, 0, ICON_PX, ICON_PX)
-        it.draw(Canvas(b))
-    }
-}
-
 private fun loadApps(context: Context): List<Row1> {
     val manager = context.packageManager
     val exact = AppStats.allowed(context)
@@ -109,7 +101,7 @@ private fun loadApps(context: Context): List<Row1> {
         Row1(
             info.packageName, app.loadLabel(manager).toString(),
             if (size == null) Words.of(R.string.m_51_version, info.versionName.orEmpty()) else Formatter.formatFileSize(context, bytes),
-            bitmap(app.loadIcon(manager)), bytes, info.lastUpdateTime, info.firstInstallTime,
+            AppIcon.load(manager, app, ICON_PX), bytes, info.lastUpdateTime, info.firstInstallTime,
             // A system app without a launcher icon is a "system file" the person did not choose.
             system = AppStats.isSystem(info) && manager.getLaunchIntentForPackage(info.packageName) == null,
             version = info.versionName.orEmpty(), size = size, source = app.sourceDir,
@@ -133,7 +125,7 @@ private fun loadApks(context: Context, files: List<FileEntry>): List<Row1> = fil
     }
     Row1(
         file.path, file.name, "$status · ${Formatter.formatFileSize(context, file.size)}",
-        bitmap(info?.applicationInfo?.loadIcon(context.packageManager)), file.size, file.modified, file.modified,
+        info?.applicationInfo?.let { AppIcon.load(context.packageManager, it, ICON_PX) }, file.size, file.modified, file.modified,
         entry = file, status = status, version = info?.versionName.orEmpty(),
     )
 }

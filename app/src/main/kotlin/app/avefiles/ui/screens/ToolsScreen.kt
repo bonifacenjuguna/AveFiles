@@ -69,6 +69,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.duplicates), Glyphs.Copy) { storage(StoragePage.DUPLICATES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.clean_up), Glyphs.Trash) { storage(StoragePage.CLEAN_UP) },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.sw_title), Glyphs.Swipe) { swiping = true },
+        ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.tool_app_details), Glyphs.App) { model.openCategory(app.avefiles.Category.APPS) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.fr_title), Glyphs.FolderSize) { rulesOpen = true },

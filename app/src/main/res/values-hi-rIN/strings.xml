@@ -1636,7 +1636,6 @@
     <string name="lyrics_no_clip">क्लिपबोर्ड में बोल नहीं हैं</string>
     <string name="lyrics_lines">सभी पंक्तियाँ</string>
     <string name="lyrics_replace_ask">बोल की फ़ाइल पहले से है। बदलने के लिए फिर टैप करें।</string>
-    <string name="lyrics_delete_ask">हटाने के लिए फिर टैप करें</string>
     <string name="lyrics_size_reset">आकार रीसेट करें</string>
     <string name="free_of_total">%2$s में से %1$s खाली</string>
     <string name="new_playlist">नई प्लेलिस्ट</string>
@@ -1707,4 +1706,14 @@
     <string name="ap_links_unknown">Android यहाँ नहीं बताता कि किनकी पुष्टि हुई है। लिंक सेटिंग में यह दिखता है।</string>
     <string name="ap_links_settings">Android में लिंक सेटिंग</string>
     <string name="ap_link_types">ऐप के अपने लिंक प्रकार</string>
+    <string name="tool_app_details">ऐप का विवरण</string>
+    <string name="ap_compare">इंस्टॉल किए गए से तुलना</string>
+    <string name="ap_same_version">वही वर्शन</string>
+    <string name="ap_this_file">यह फ़ाइल</string>
+    <string name="ap_signer_same">उसी कुंजी से साइन किया गया</string>
+    <string name="ap_signer_differs">अलग कुंजी से साइन किया गया: इंस्टॉल ऐप अपडेट नहीं हो सकता</string>
+    <string name="ap_new_permissions">नई अनुमतियाँ</string>
+    <string name="ap_gone_permissions">अब नहीं माँगी जातीं</string>
+    <string name="ap_install_done">इंस्टॉल हो गया</string>
+    <string name="ap_install_failed">इंस्टॉल नहीं हो सका</string>
 </resources>

@@ -1625,7 +1625,6 @@
     <string name="lyrics_no_clip">ক্লিপবোর্ডে কোনো কথা নেই</string>
     <string name="lyrics_lines">সব লাইন</string>
     <string name="lyrics_replace_ask">কথার ফাইল আগে থেকেই আছে। বদলাতে আবার ট্যাপ করুন।</string>
-    <string name="lyrics_delete_ask">মুছতে আবার ট্যাপ করুন</string>
     <string name="lyrics_size_reset">আকার রিসেট করুন</string>
     <string name="free_of_total">%2$s-এর মধ্যে %1$s খালি</string>
     <string name="new_playlist">নতুন প্লেলিস্ট</string>
@@ -1696,4 +1695,14 @@
     <string name="ap_links_unknown">কোনগুলো যাচাই করা তা Android এখানে জানায় না। লিঙ্ক সেটিংসে দেখা যায়।</string>
     <string name="ap_links_settings">Android-এর লিঙ্ক সেটিংস</string>
     <string name="ap_link_types">অ্যাপের নিজস্ব লিঙ্কের ধরন</string>
+    <string name="tool_app_details">অ্যাপের বিবরণ</string>
+    <string name="ap_compare">ইনস্টল করা সংস্করণের সাথে তুলনা</string>
+    <string name="ap_same_version">একই সংস্করণ</string>
+    <string name="ap_this_file">এই ফাইল</string>
+    <string name="ap_signer_same">একই কী দিয়ে স্বাক্ষরিত</string>
+    <string name="ap_signer_differs">ভিন্ন কী দিয়ে স্বাক্ষরিত: ইনস্টল করা অ্যাপ আপডেট করতে পারবে না</string>
+    <string name="ap_new_permissions">নতুন অনুমতি</string>
+    <string name="ap_gone_permissions">যেগুলো আর চাওয়া হয় না</string>
+    <string name="ap_install_done">ইনস্টল হয়েছে</string>
+    <string name="ap_install_failed">ইনস্টল করা যায়নি</string>
 </resources>

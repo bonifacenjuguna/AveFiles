@@ -1676,7 +1676,6 @@
     <string name="lyrics_no_clip">В буфере нет текста песни</string>
     <string name="lyrics_lines">Все строки</string>
     <string name="lyrics_replace_ask">Файл текста уже есть. Коснитесь ещё раз для замены.</string>
-    <string name="lyrics_delete_ask">Коснитесь ещё раз для удаления</string>
     <string name="lyrics_size_reset">Сбросить размер</string>
     <string name="free_of_total">Свободно %1$s из %2$s</string>
     <string name="new_playlist">Новый плейлист</string>
@@ -1747,4 +1746,14 @@
     <string name="ap_links_unknown">Android не сообщает здесь, какие подтверждены. Это видно в настройках ссылок.</string>
     <string name="ap_links_settings">Настройки ссылок в Android</string>
     <string name="ap_link_types">Свои типы ссылок</string>
+    <string name="tool_app_details">Сведения о приложении</string>
+    <string name="ap_compare">Сравнение с установленным</string>
+    <string name="ap_same_version">Та же версия</string>
+    <string name="ap_this_file">Этот файл</string>
+    <string name="ap_signer_same">Подписано тем же ключом</string>
+    <string name="ap_signer_differs">Подписано другим ключом: установленное приложение обновить нельзя</string>
+    <string name="ap_new_permissions">Новые разрешения</string>
+    <string name="ap_gone_permissions">Больше не запрашиваются</string>
+    <string name="ap_install_done">Установлено</string>
+    <string name="ap_install_failed">Не удалось установить</string>
 </resources>

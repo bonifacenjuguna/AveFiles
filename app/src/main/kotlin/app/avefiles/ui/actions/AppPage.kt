@@ -54,6 +54,7 @@ import app.avefiles.core.ApkPart
 import app.avefiles.core.LinkState
 import app.avefiles.data.AppDetails
 import app.avefiles.data.AppExport
+import app.avefiles.data.AppInstall
 import app.avefiles.data.AppStats
 import app.avefiles.data.ComponentKind
 import app.avefiles.data.Options
@@ -136,7 +137,7 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                     style = MaterialTheme.typography.titleLarge, maxLines = 1, overflow = TextOverflow.Ellipsis,
                 )
                 WordButton({
-                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=$id"))) }
+                    runCatching { context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse("market://details?id=${app?.id ?: id}"))) }
                         .onFailure { say(context, Words.of(R.string.no_app_for_file)) }
                 }, Glyphs.Store, stringResource(R.string.m_60_play_store), words = false)
             }
@@ -178,33 +179,61 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                 }
                 item {
                     Column(Modifier.fillMaxWidth().padding(horizontal = 12.dp, vertical = 12.dp), Arrangement.spacedBy(14.dp)) {
-                        Row {
-                            Circle(Glyphs.OpenOut, stringResource(R.string.w_open), enabled = app.openable) {
-                                context.packageManager.getLaunchIntentForPackage(app.id)?.let { context.startActivity(it) }
-                            }
-                            Circle(Glyphs.Save, stringResource(R.string.m_57_save_apk), busy = working == "save") {
-                                work("save", { AppExport.saveApk(context, app.name, app.version, app.apks) }) { saved ->
-                                    if (saved != null && app.apks.size > 1 && !Options.appBundle) say(context, Words.of(R.string.m_59_saved_the_base_apk_only_this_a))
-                                    else saidSaved(context, saved)
-                                }
-                            }
-                            Circle(Glyphs.Share, stringResource(R.string.w_share), busy = working == "share") {
-                                work("share", { AppExport.shareCopy(context, app.id, app.name, app.version, app.apks) }) { copy ->
-                                    if (copy == null || !shareFiles(context, listOf(copy.path))) say(context, Words.of(R.string.m_9_could_not_share))
-                                }
-                            }
+                        fun saveIcon() = work("icon", { AppExport.saveIcon(context, app.name, if (app.file) id else app.id) }) { saidSaved(context, it) }
+                        fun share() = work("share", { AppExport.shareCopy(context, app.id, app.name, app.version, app.apks) }) { copy ->
+                            if (copy == null || !shareFiles(context, listOf(copy.path))) say(context, Words.of(R.string.m_9_could_not_share))
                         }
-                        Row {
-                            Circle(Glyphs.Image, stringResource(R.string.ap_save_icon), enabled = app.icon != null, busy = working == "icon") {
-                                val icon = app.icon ?: return@Circle
-                                work("icon", { AppExport.saveIcon(context, app.name, icon) }) { saidSaved(context, it) }
+                        if (app.file) Row {
+                            Circle(Glyphs.Download, stringResource(R.string.w_install)) { AppInstall.install(context, app.apks.first()) }
+                            Circle(Glyphs.Share, stringResource(R.string.w_share)) {
+                                if (!shareFiles(context, listOf(id))) say(context, Words.of(R.string.m_9_could_not_share))
                             }
-                            Circle(Glyphs.Gear, stringResource(R.string.m_55_app_settings)) { AppStats.openInfo(context, app.id) }
-                            Circle(Glyphs.Trash, stringResource(R.string.w_uninstall), enabled = !app.system, danger = true, click = uninstall)
+                            Circle(Glyphs.Image, stringResource(R.string.ap_save_icon), enabled = app.icon != null, busy = working == "icon") { saveIcon() }
+                        } else {
+                            Row {
+                                Circle(Glyphs.OpenOut, stringResource(R.string.w_open), enabled = app.openable) {
+                                    context.packageManager.getLaunchIntentForPackage(app.id)?.let { context.startActivity(it) }
+                                }
+                                Circle(Glyphs.Save, stringResource(R.string.m_57_save_apk), busy = working == "save") {
+                                    work("save", { AppExport.saveApk(context, app.name, app.version, app.apks) }) { saved ->
+                                        if (saved != null && app.apks.size > 1 && !Options.appBundle) say(context, Words.of(R.string.m_59_saved_the_base_apk_only_this_a))
+                                        else saidSaved(context, saved)
+                                    }
+                                }
+                                Circle(Glyphs.Share, stringResource(R.string.w_share), busy = working == "share") { share() }
+                            }
+                            Row {
+                                Circle(Glyphs.Image, stringResource(R.string.ap_save_icon), enabled = app.icon != null, busy = working == "icon") { saveIcon() }
+                                Circle(Glyphs.Gear, stringResource(R.string.m_55_app_settings)) { AppStats.openInfo(context, app.id) }
+                                Circle(Glyphs.Trash, stringResource(R.string.w_uninstall), enabled = !app.system, danger = true, click = uninstall)
+                            }
                         }
                     }
                 }
 
+                if (app.file) {
+                    section(R.string.ap_compare)
+                    item {
+                        val have = app.installedCopy
+                        Column {
+                            if (have == null) Muted(stringResource(R.string.m_52_not_installed))
+                            else {
+                                Muted(stringResource(when {
+                                    app.code > have.code -> R.string.w_update
+                                    app.code < have.code -> R.string.m_53_older_than_installed
+                                    else -> R.string.ap_same_version
+                                }))
+                                Fact(stringResource(R.string.w_installed), "${have.version} (${have.code}) · ${bytes(have.bytes)}")
+                                Fact(stringResource(R.string.ap_this_file), "${app.version} (${app.code}) · ${bytes(app.apkBytes)}")
+                                have.sameSigner?.let { Muted(stringResource(if (it) R.string.ap_signer_same else R.string.ap_signer_differs)) }
+                                if (have.added.isNotEmpty()) Fact(stringResource(R.string.ap_new_permissions), have.added.joinToString("\n") { it.substringAfterLast('.') })
+                                if (have.removed.isNotEmpty()) Fact(stringResource(R.string.ap_gone_permissions), have.removed.joinToString("\n") { it.substringAfterLast('.') })
+                            }
+                        }
+                    }
+                }
+
+                if (!app.file) {
                 section(R.string.w_storage)
                 item {
                     val size = app.size
@@ -231,28 +260,30 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                         )
                     }
                 }
+                }
 
                 section(R.string.ap_about)
                 item {
                     Column {
                         Fact(
                             stringResource(R.string.info_type),
-                            stringResource(if (app.updatedSystem) R.string.ap_updated_system else if (app.system) R.string.ap_system_app else R.string.ap_user_app),
+                            stringResource(if (app.file) R.string.ap_this_file else if (app.updatedSystem) R.string.ap_updated_system else if (app.system) R.string.ap_system_app else R.string.ap_user_app),
                         )
                         Fact(stringResource(R.string.ap_version), app.version.ifEmpty { "-" })
                         Fact(stringResource(R.string.ap_version_code), app.code.toString())
                         app.minSdk?.let { Fact(stringResource(R.string.ap_min), androidName(it)) }
                         Fact(stringResource(R.string.ap_target), androidName(app.targetSdk))
                         app.compileSdk?.let { Fact(stringResource(R.string.ap_compile), androidName(it)) }
-                        Fact(stringResource(R.string.w_installed), Words.date(app.installed))
+                        if (!app.file) Fact(stringResource(R.string.w_installed), Words.date(app.installed))
                         Fact(stringResource(R.string.ap_updated), Words.date(app.updated))
-                        Fact(stringResource(R.string.ap_installer), app.installer ?: stringResource(R.string.ap_unknown))
+                        if (!app.file) Fact(stringResource(R.string.ap_installer), app.installer ?: stringResource(R.string.ap_unknown))
                         Fact(stringResource(R.string.ap_abi), app.abis.joinToString("\n").ifEmpty { stringResource(R.string.ap_any_abi) })
-                        Fact(stringResource(R.string.ap_uid), app.uid.toString())
+                        if (!app.file) Fact(stringResource(R.string.ap_uid), app.uid.toString())
                         Fact(stringResource(R.string.ap_path), app.apks.first().path)
                     }
                 }
 
+                if (!app.file) {
                 val links = app.links
                 section(
                     R.string.ap_links,
@@ -308,6 +339,7 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                             Icon(Glyphs.Chevron, null, Modifier.size(20.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
                         }
                     }
+                }
                 }
 
                 section(R.string.ap_signature)
@@ -454,6 +486,7 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                     }
                 }
 
+                if (!app.file) {
                 section(R.string.ap_saving)
                 item {
                     Column {
@@ -489,6 +522,7 @@ internal fun AppPage(model: AveFilesViewModel, id: String, resumed: Int, close: 
                             TextButton({ Options.appFolder = "" }, Modifier.padding(horizontal = 8.dp)) { Text(stringResource(R.string.ap_default_folder)) }
                         }
                     }
+                }
                 }
             }
         }

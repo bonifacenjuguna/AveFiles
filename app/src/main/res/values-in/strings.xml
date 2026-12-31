@@ -1622,7 +1622,6 @@
     <string name="lyrics_no_clip">Tidak ada lirik di papan klip</string>
     <string name="lyrics_lines">Semua baris</string>
     <string name="lyrics_replace_ask">File lirik sudah ada. Ketuk lagi untuk menggantinya.</string>
-    <string name="lyrics_delete_ask">Ketuk lagi untuk menghapus</string>
     <string name="lyrics_size_reset">Atur ulang ukuran</string>
     <string name="free_of_total">%1$s kosong dari %2$s</string>
     <string name="new_playlist">Playlist baru</string>
@@ -1693,4 +1692,14 @@
     <string name="ap_links_unknown">Android tidak memberi tahu di sini mana yang terverifikasi. Setelan link menampilkannya.</string>
     <string name="ap_links_settings">Setelan link di Android</string>
     <string name="ap_link_types">Jenis link aplikasi</string>
+    <string name="tool_app_details">Detail aplikasi</string>
+    <string name="ap_compare">Dibandingkan dengan yang terpasang</string>
+    <string name="ap_same_version">Versi sama</string>
+    <string name="ap_this_file">File ini</string>
+    <string name="ap_signer_same">Ditandatangani dengan kunci yang sama</string>
+    <string name="ap_signer_differs">Ditandatangani dengan kunci berbeda: tidak bisa memperbarui aplikasi terpasang</string>
+    <string name="ap_new_permissions">Izin baru</string>
+    <string name="ap_gone_permissions">Tidak diminta lagi</string>
+    <string name="ap_install_done">Terpasang</string>
+    <string name="ap_install_failed">Tidak dapat memasang</string>
 </resources>

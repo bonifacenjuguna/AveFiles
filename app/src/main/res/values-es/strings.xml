@@ -1656,7 +1656,6 @@
     <string name="lyrics_no_clip">No hay letra en el portapapeles</string>
     <string name="lyrics_lines">Todos los versos</string>
     <string name="lyrics_replace_ask">Ya hay un archivo de letra. Toca otra vez para reemplazarlo.</string>
-    <string name="lyrics_delete_ask">Toca otra vez para eliminar</string>
     <string name="lyrics_size_reset">Restablecer tamaño</string>
     <string name="free_of_total">%1$s libres de %2$s</string>
     <string name="new_playlist">Nueva lista</string>
@@ -1727,4 +1726,14 @@
     <string name="ap_links_unknown">Android no indica aquí cuáles están verificados. Los ajustes de enlaces lo muestran.</string>
     <string name="ap_links_settings">Ajustes de enlaces en Android</string>
     <string name="ap_link_types">Tipos de enlace propios</string>
+    <string name="tool_app_details">Detalles de apps</string>
+    <string name="ap_compare">Comparación con la instalada</string>
+    <string name="ap_same_version">Misma versión</string>
+    <string name="ap_this_file">Este archivo</string>
+    <string name="ap_signer_same">Firmado con la misma clave</string>
+    <string name="ap_signer_differs">Firmado con otra clave: no puede actualizar la app instalada</string>
+    <string name="ap_new_permissions">Permisos nuevos</string>
+    <string name="ap_gone_permissions">Ya no se piden</string>
+    <string name="ap_install_done">Instalada</string>
+    <string name="ap_install_failed">No se pudo instalar</string>
 </resources>

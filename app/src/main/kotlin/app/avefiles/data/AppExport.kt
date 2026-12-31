@@ -60,8 +60,16 @@ object AppExport {
         File(context.externalCacheDir!!, "${stem(name, version)}_$id.${ending(take)}").also { write(take, it) }
     }.getOrNull()
 
-    fun saveIcon(context: Context, name: String, icon: Bitmap): File? =
+    /** [source] is a package name, or the path of an APK file. */
+    fun saveIcon(context: Context, name: String, source: String): File? =
         keep(context, "${Apk.safeName(name)}_icon.png") { part ->
+            val manager = context.packageManager
+            val app = if (source.startsWith("/")) {
+                manager.getPackageArchiveInfo(source, 0)?.applicationInfo?.also { it.sourceDir = source; it.publicSourceDir = source }
+            } else {
+                manager.getApplicationInfo(source, 0)
+            }
+            val icon = checkNotNull(AppIcon.load(manager, checkNotNull(app)))
             part.outputStream().use { check(icon.compress(Bitmap.CompressFormat.PNG, 100, it)) }
         }
 

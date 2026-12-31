@@ -276,9 +276,6 @@ fun CollectionPage(model: AveFilesViewModel) {
                         shape = androidx.compose.foundation.shape.CircleShape, placeholder = { Text(stringResource(R.string.search_hint)) },
                         keyboardOptions = androidx.compose.foundation.text.KeyboardOptions(imeAction = androidx.compose.ui.text.input.ImeAction.Search),
                         keyboardActions = androidx.compose.foundation.text.KeyboardActions(onSearch = { savePast() }),
-                        leadingIcon = if (query.isNotEmpty()) null else {
-                            { app.avefiles.ui.screens.PasteButton { query = it } }
-                        },
                     )
                 }
                 if (searching) app.avefiles.ui.screens.PathCard(model, query)

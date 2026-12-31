@@ -177,9 +177,6 @@ fun FindBar(model: AveFilesViewModel) {
             model.query, model::search, Modifier.fillMaxWidth().autoFocus(), singleLine = true,
             shape = androidx.compose.foundation.shape.CircleShape,
             placeholder = { Text(stringResource(R.string.search_hint)) },
-            leadingIcon = if (model.query.isNotEmpty()) null else {
-                { PasteButton(model::search) }
-            },
             trailingIcon = model.query.trim().takeIf { it.isNotEmpty() && PathText.of(it) == null && model.smart(it).terms.isEmpty() }?.let { text ->
                 {
                     IconButton({ model.savingSearch = SavedSearch(0, text, query = text, folder = model.stack?.current?.path.orEmpty()) }) {
@@ -195,17 +192,5 @@ fun FindBar(model: AveFilesViewModel) {
             style = androidx.compose.material3.MaterialTheme.typography.bodySmall,
             color = androidx.compose.material3.MaterialTheme.colorScheme.onSurfaceVariant,
         )
-    }
-}
-
-/** Reads the clipboard only when tapped. */
-@Composable
-fun PasteButton(paste: (String) -> Unit) {
-    val context = LocalContext.current
-    IconButton({
-        val clip = context.getSystemService(android.content.ClipboardManager::class.java)?.primaryClip
-        clip?.takeIf { it.itemCount > 0 }?.getItemAt(0)?.coerceToText(context)?.toString()?.trim()?.takeIf { it.isNotEmpty() }?.let(paste)
-    }) {
-        Icon(Glyphs.Paste, stringResource(R.string.paste))
     }
 }

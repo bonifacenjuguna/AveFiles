@@ -1625,7 +1625,6 @@
     <string name="lyrics_no_clip">Panoda söz yok</string>
     <string name="lyrics_lines">Tüm satırlar</string>
     <string name="lyrics_replace_ask">Bir söz dosyası zaten var. Değiştirmek için tekrar dokunun.</string>
-    <string name="lyrics_delete_ask">Silmek için tekrar dokunun</string>
     <string name="lyrics_size_reset">Boyutu sıfırla</string>
     <string name="free_of_total">%2$s alanın %1$s kadarı boş</string>
     <string name="new_playlist">Yeni çalma listesi</string>
@@ -1696,4 +1695,14 @@
     <string name="ap_links_unknown">Android hangilerinin doğrulandığını burada bildirmiyor. Bağlantı ayarları gösterir.</string>
     <string name="ap_links_settings">Android bağlantı ayarları</string>
     <string name="ap_link_types">Uygulamaya özel bağlantı türleri</string>
+    <string name="tool_app_details">Uygulama ayrıntıları</string>
+    <string name="ap_compare">Yüklü olanla karşılaştırma</string>
+    <string name="ap_same_version">Aynı sürüm</string>
+    <string name="ap_this_file">Bu dosya</string>
+    <string name="ap_signer_same">Aynı anahtarla imzalanmış</string>
+    <string name="ap_signer_differs">Farklı anahtarla imzalanmış: yüklü uygulamayı güncelleyemez</string>
+    <string name="ap_new_permissions">Yeni izinler</string>
+    <string name="ap_gone_permissions">Artık istenmeyenler</string>
+    <string name="ap_install_done">Yüklendi</string>
+    <string name="ap_install_failed">Yüklenemedi</string>
 </resources>

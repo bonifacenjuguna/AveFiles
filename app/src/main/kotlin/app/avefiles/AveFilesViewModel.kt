@@ -970,6 +970,8 @@ class AveFilesViewModel(
 
     /** The file whose compact window is open. */
     var quick by mutableStateOf<String?>(null)
+    /** The APK file whose app page is open. */
+    var apkPage by mutableStateOf<String?>(null)
     var usageAllowed by mutableStateOf(false)
         private set
     /** Installed apps with their data; null without Usage access. */
