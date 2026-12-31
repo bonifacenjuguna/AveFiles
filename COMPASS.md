@@ -40,6 +40,14 @@ Current version: 1.78.8-alpha
 - Change only what was asked. Never invent a date or claim something was tested.
 - Do not merge and re-sign split apps into one .apk without a yes.
 
+## What the build checks (CI fails otherwise)
+
+- New version: `versionName` and `versionCode` in `app/build.gradle.kts`, `## [version] - date` at the top of `CHANGELOG.md`, and the line `Current version: <version>` in **`README.md`, `ROADMAP.md` and `COMPASS.md`**.
+- `CHANGELOG.md` copied exactly to `app/src/main/assets/changelog.md`.
+- A new permission goes in the list in `gradle/checks.gradle.kts`; `INTERNET` stays removed.
+- No Android imports in `core/`, no emoji or symbol icons, no unfinished-work markers, `spring(` only in `Motion.kt`, no signing keys.
+- CI then runs `tools/check_translations.py`, `:core:test`, lint and the debug build. Read `gradle/checks.gradle.kts` before delivering.
+
 ## Waiting on the owner
 
 - File Galaxy (Orbit) is a first version: ask what to change.
@@ -48,4 +56,4 @@ Current version: 1.78.8-alpha
 
 ## Before you leave
 
-Rewrite "Current version" and "You are here", keep this file to one screen or two, then follow the delivery list in HANDOFF.
+Rewrite "Current version" (here, in README.md and in ROADMAP.md) and "You are here", keep this file to one screen or two, then follow the delivery list in HANDOFF.
