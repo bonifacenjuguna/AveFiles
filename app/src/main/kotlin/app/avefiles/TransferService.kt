@@ -69,10 +69,17 @@ object TransferRun {
         pause.set(false)
         cancel.set(false)
         active = true
-        ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java))
+        runCatching { ContextCompat.startForegroundService(context, Intent(context, TransferService::class.java)) }
+            .onFailure { refused() }
     }
 
     /** Sends chosen files of the last run again. */
+    /** Android would not let the run start: say so, and never sit at nought. */
+    internal fun refused() {
+        result = TransferOutcome(0, 0, emptyList(), cancelled = false, lost = true, touched = emptyList())
+        active = false
+    }
+
     fun retry(context: Context, sources: Set<String>) {
         val again = legs.map { it.copy(plan = it.plan.only(sources)) }.filter { it.plan.going.isNotEmpty() }
         if (again.isNotEmpty()) start(context, again, move, verify, label)
@@ -117,7 +124,12 @@ class TransferService : Service() {
         }
         getSystemService(NotificationManager::class.java).cancel(DONE_ID)
         val type = if (Build.VERSION.SDK_INT >= 29) ServiceInfo.FOREGROUND_SERVICE_TYPE_DATA_SYNC else 0
-        ServiceCompat.startForeground(this, ID, notification(0), type)
+        // Android refuses once a day's allowance for long copies is used up.
+        if (runCatching { ServiceCompat.startForeground(this, ID, notification(0), type) }.isFailure && worker == null) {
+            TransferRun.refused()
+            stopSelf(startId)
+            return START_NOT_STICKY
+        }
         timedOut = false
         if (worker == null) worker = Thread(::work).also { it.start() }
         return START_NOT_STICKY
@@ -141,8 +153,13 @@ class TransferService : Service() {
         try {
             for (leg in TransferRun.legs) {
                 val before = bytes
+                // The drive being read from, such as /storage/1A2B-3C4D: if it goes, the run is lost.
+                val origin = leg.plan.going.firstOrNull()?.source?.path?.split('/')?.take(3)?.joinToString("/")
                 val outcome = Transfer.run(
                     leg.plan, leg.destination, TransferRun.move, TransferRun.verify,
+                    present = {
+                        leg.destination.isDirectory && leg.destination.canWrite() && (origin == null || java.io.File(origin).isDirectory)
+                    },
                     cancelled = {
                         if (TransferRun.pause.get() && !TransferRun.cancel.get()) {
                             // A paused transfer lets the phone sleep.
@@ -189,9 +206,10 @@ class TransferService : Service() {
             if (awake.isHeld) awake.release()
             TransferRun.seconds = (SystemClock.elapsedRealtime() - began) / 1000
             touched.chunked(500).forEach { MediaScannerConnection.scanFile(this, it.toTypedArray(), null, null) }
-            TransferStore.record(this, TransferRun.label, sent, bytes, failed.size)
+            // History is a nicety: it must not leave the run stuck if it cannot be saved.
+            runCatching { TransferStore.record(this, TransferRun.label, sent, bytes, failed.size) }
             val outcome = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
-            if ((!cancelled || timedOut) && !inFront()) announce(sent, bytes, failed.size, lost || timedOut)
+            if ((!cancelled || timedOut) && !inFront()) runCatching { announce(sent, bytes, failed.size, lost || timedOut) }
             // Finished on the main thread, so a new run cannot start half way through this one ending.
             Handler(Looper.getMainLooper()).post {
                 worker = null

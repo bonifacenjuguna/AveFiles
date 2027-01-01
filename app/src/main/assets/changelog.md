@@ -4,6 +4,16 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.13-alpha] - 2027-01-01
+
+Not yet built or tested on a phone.
+
+### Fixed
+- Transfer never carries on from the half copy of a different file with the same name.
+- Transfer no longer sits at nought or closes the app when Android refuses to start it.
+- Pulling the drive being copied from now stops the run as lost.
+- A failure while saving history can no longer leave a run stuck.
+
 ## [1.78.12-alpha] - 2026-12-31
 
 Not yet built or tested.

@@ -38,7 +38,7 @@ class TransferTest {
 
     @Test fun continuesAPartFile() {
         val source = write(phone, "b.txt", "abcdefgh")
-        File(drive, ".8-${source.lastModified()}-${source.name.hashCode()}.avefiles-part").writeText("abcd")
+        File(drive, ".8-${source.lastModified()}-${source.path.hashCode()}.avefiles-part").writeText("abcd")
         Transfer.run(plan(), drive, move = false, verify = true)
         assertEquals("abcdefgh", File(drive, "b.txt").readText())
     }

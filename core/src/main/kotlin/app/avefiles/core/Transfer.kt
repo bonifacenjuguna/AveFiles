@@ -153,7 +153,7 @@ object Transfer {
             if (!present()) return outcome(lost = true)
             val source = item.source
             val folder = item.target.parentFile ?: continue
-            val part = File(folder, ".${source.length()}-${source.lastModified()}-${source.name.hashCode()}$PART")
+            val part = File(folder, ".${source.length()}-${source.lastModified()}-${source.path.hashCode()}$PART")
             var problem = TransferProblem.WRITE
             fun stop(why: TransferProblem): Nothing {
                 problem = why
