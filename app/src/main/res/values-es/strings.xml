@@ -1715,8 +1715,6 @@
     <string name="export_died">La última exportación se detuvo de forma inesperada (%1$s).</string>
     <string name="show_title">Modo mostrar</string>
     <string name="show_hint">Fija la pantalla si se pide. Suéltala para salir.</string>
-    <string name="scan_title">Escanear a PDF</string>
-    <string name="scan_hint">Páginas listas</string>
     <string name="scan_take">Hacer foto</string>
     <string name="scan_keep">Guardar página</string>
     <string name="scan_save">Guardar PDF</string>
@@ -1727,4 +1725,13 @@
     <string name="name_slash">Un nombre no puede tener /</string>
     <string name="name_hidden">Un punto inicial lo oculta</string>
     <string name="name_restore">Restaurar</string>
+    <string name="show_play">Presentación</string>
+    <string name="pdf_title">Imágenes a PDF</string>
+    <string name="pdf_empty">Añade fotos o haz una</string>
+    <string name="pdf_earlier">Adelantar</string>
+    <string name="pdf_corners">Esquinas</string>
+    <string name="pdf_mono">Blanco y negro</string>
+    <string name="pdf_name">Nombre del archivo</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">Añadir fotos</string>
 </resources>

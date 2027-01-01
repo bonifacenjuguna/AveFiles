@@ -1734,8 +1734,6 @@
     <string name="export_died">Последний экспорт неожиданно прервался (%1$s).</string>
     <string name="show_title">Режим показа</string>
     <string name="show_hint">Закрепите экран по запросу. Открепите, чтобы выйти.</string>
-    <string name="scan_title">Скан в PDF</string>
-    <string name="scan_hint">Готово страниц</string>
     <string name="scan_take">Сделать фото</string>
     <string name="scan_keep">Оставить</string>
     <string name="scan_save">Сохранить PDF</string>
@@ -1746,4 +1744,13 @@
     <string name="name_slash">В имени не может быть /</string>
     <string name="name_hidden">Точка в начале скрывает</string>
     <string name="name_restore">Восстановить</string>
+    <string name="show_play">Слайд-шоу</string>
+    <string name="pdf_title">Картинки в PDF</string>
+    <string name="pdf_empty">Добавьте или сделайте фото</string>
+    <string name="pdf_earlier">Раньше</string>
+    <string name="pdf_corners">Углы</string>
+    <string name="pdf_mono">Чёрно-белое</string>
+    <string name="pdf_name">Имя файла</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">Добавить фото</string>
 </resources>

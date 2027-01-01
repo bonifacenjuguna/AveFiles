@@ -1688,8 +1688,6 @@
     <string name="export_died">Son dışa aktarma beklenmedik şekilde durdu (%1$s).</string>
     <string name="show_title">Gösterim modu</string>
     <string name="show_hint">Sorulunca ekranı sabitleyin. Çıkmak için sabitlemeyi kaldırın.</string>
-    <string name="scan_title">PDF\'ye tara</string>
-    <string name="scan_hint">Hazır sayfa</string>
     <string name="scan_take">Fotoğraf çek</string>
     <string name="scan_keep">Sayfayı tut</string>
     <string name="scan_save">PDF kaydet</string>
@@ -1700,4 +1698,13 @@
     <string name="name_slash">Ad / içeremez</string>
     <string name="name_hidden">Baştaki nokta gizler</string>
     <string name="name_restore">Geri yükle</string>
+    <string name="show_play">Slayt gösterisi</string>
+    <string name="pdf_title">Görsellerden PDF</string>
+    <string name="pdf_empty">Fotoğraf ekleyin veya çekin</string>
+    <string name="pdf_earlier">Öne al</string>
+    <string name="pdf_corners">Köşeler</string>
+    <string name="pdf_mono">Siyah beyaz</string>
+    <string name="pdf_name">Dosya adı</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">Fotoğraf ekle</string>
 </resources>

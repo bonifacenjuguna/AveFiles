@@ -1689,8 +1689,6 @@
     <string name="export_died">The last export stopped unexpectedly (%1$s).</string>
     <string name="show_title">Show Mode</string>
     <string name="show_hint">Pin the screen when asked. Unpin to leave.</string>
-    <string name="scan_title">Scan to PDF</string>
-    <string name="scan_hint">Pages ready</string>
     <string name="scan_take">Take photo</string>
     <string name="scan_keep">Keep page</string>
     <string name="scan_save">Save PDF</string>
@@ -1701,4 +1699,13 @@
     <string name="name_slash">A name cannot contain /</string>
     <string name="name_hidden">A leading dot hides it</string>
     <string name="name_restore">Restore</string>
+    <string name="show_play">Slideshow</string>
+    <string name="pdf_title">Images to PDF</string>
+    <string name="pdf_empty">Add photos, or take one</string>
+    <string name="pdf_earlier">Move earlier</string>
+    <string name="pdf_corners">Corners</string>
+    <string name="pdf_mono">Black and white</string>
+    <string name="pdf_name">File name</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">Add photos</string>
 </resources>

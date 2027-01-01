@@ -1668,8 +1668,6 @@
     <string name="export_died">上次导出意外中断（%1$s）。</string>
     <string name="show_title">展示模式</string>
     <string name="show_hint">出现提示时固定屏幕。取消固定后退出。</string>
-    <string name="scan_title">扫描为 PDF</string>
-    <string name="scan_hint">已备页数</string>
     <string name="scan_take">拍照</string>
     <string name="scan_keep">保留此页</string>
     <string name="scan_save">保存 PDF</string>
@@ -1680,4 +1678,13 @@
     <string name="name_slash">名称不能包含 /</string>
     <string name="name_hidden">以点开头会被隐藏</string>
     <string name="name_restore">恢复</string>
+    <string name="show_play">幻灯片</string>
+    <string name="pdf_title">图片转 PDF</string>
+    <string name="pdf_empty">添加或拍摄照片</string>
+    <string name="pdf_earlier">前移</string>
+    <string name="pdf_corners">边角</string>
+    <string name="pdf_mono">黑白页面</string>
+    <string name="pdf_name">文件名</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">添加照片</string>
 </resources>

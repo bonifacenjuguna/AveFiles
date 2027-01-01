@@ -1683,8 +1683,6 @@
     <string name="export_died">Ekspor terakhir berhenti tiba-tiba (%1$s).</string>
     <string name="show_title">Mode pamer</string>
     <string name="show_hint">Sematkan layar saat diminta. Lepas untuk keluar.</string>
-    <string name="scan_title">Pindai ke PDF</string>
-    <string name="scan_hint">Halaman siap</string>
     <string name="scan_take">Ambil foto</string>
     <string name="scan_keep">Simpan halaman</string>
     <string name="scan_save">Simpan PDF</string>
@@ -1695,4 +1693,13 @@
     <string name="name_slash">Nama tidak boleh berisi /</string>
     <string name="name_hidden">Titik di depan menyembunyikannya</string>
     <string name="name_restore">Pulihkan</string>
+    <string name="show_play">Tayangan slide</string>
+    <string name="pdf_title">Gambar ke PDF</string>
+    <string name="pdf_empty">Tambah atau ambil foto</string>
+    <string name="pdf_earlier">Majukan</string>
+    <string name="pdf_corners">Sudut</string>
+    <string name="pdf_mono">Hitam putih</string>
+    <string name="pdf_name">Nama file</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">Tambah foto</string>
 </resources>

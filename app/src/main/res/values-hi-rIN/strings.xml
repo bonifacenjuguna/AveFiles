@@ -1696,8 +1696,6 @@
     <string name="export_died">पिछला एक्सपोर्ट अचानक रुक गया था (%1$s)।</string>
     <string name="show_title">शो मोड</string>
     <string name="show_hint">पूछने पर स्क्रीन पिन करें। बाहर आने के लिए अनपिन करें।</string>
-    <string name="scan_title">PDF में स्कैन</string>
-    <string name="scan_hint">तैयार पेज</string>
     <string name="scan_take">फ़ोटो लें</string>
     <string name="scan_keep">पेज रखें</string>
     <string name="scan_save">PDF सेव करें</string>
@@ -1708,4 +1706,13 @@
     <string name="name_slash">नाम में / नहीं हो सकता</string>
     <string name="name_hidden">शुरू का बिंदु इसे छिपा देता है</string>
     <string name="name_restore">वापस लाएँ</string>
+    <string name="show_play">स्लाइड शो</string>
+    <string name="pdf_title">तस्वीरों से PDF</string>
+    <string name="pdf_empty">फ़ोटो जोड़ें या लें</string>
+    <string name="pdf_earlier">पहले लाएँ</string>
+    <string name="pdf_corners">कोने</string>
+    <string name="pdf_mono">श्वेत-श्याम</string>
+    <string name="pdf_name">फ़ाइल का नाम</string>
+    <string name="pdf_a4">A4</string>
+    <string name="pdf_add">फ़ोटो जोड़ें</string>
 </resources>

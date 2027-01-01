@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.17-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Changed
+- Images to PDF is redesigned and includes scanning: page strip, reorder, rotate, corners, black and white, A4 and file name.
+- The photo picker opens on your images, with a folder button to browse for others.
+- Show Mode has double-tap zoom, a slideshow and keeps the screen on.
+
 ## [1.78.16-alpha] - 2027-01-01
 
 Not yet built or tested.

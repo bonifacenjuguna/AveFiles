@@ -66,8 +66,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_183_video_editor), Glyphs.VideoStudio) { studio = "video" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
-        ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Document) { studio = "pdf" },
-        ToolEntry(Words.of(R.string.w_create), stringResource(R.string.scan_title), Glyphs.Scan) { scanning = true },
+        ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Scan) { scanning = true },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.storage_title), Glyphs.Pie) { storage(null) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Sparkles) { storage(StoragePage.RECLAIM) },
@@ -133,7 +132,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         if (it == null) choosingVideo = true else model.videoEdit = it
     }
     if (studio == "resize") Studio("resize", stringResource(R.string.s_151_resize_convert), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.RESIZE }
-    if (studio == "pdf") Studio("pdf", stringResource(R.string.s_152_images_to_pdf), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.PDF }
     if (studio == "clean") Studio("clean", stringResource(R.string.s_153_remove_details), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.CLEAN }
     if (choosingVideo) MediaPicker({ choosingVideo = false }, needsVideo = true) { all ->
         choosingVideo = false
@@ -158,6 +156,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
 internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) -> Unit) {
     val context = LocalContext.current
     var chosen by remember { mutableStateOf(listOf<String>()) }
+    var browsing by remember { mutableStateOf(false) }
     val paths by produceState<List<String>?>(null) {
         value = withContext(Dispatchers.IO) {
             runCatching {
@@ -169,12 +168,27 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
             }.getOrNull().orEmpty()
         }
     }
+    if (browsing) {
+        // The same places as the phone shows: its own storage, then any card or drive.
+        val places = remember { context.getExternalFilesDirs(null).filterNotNull().map { File(it.path.substringBefore("/Android/")) to false } }
+        FilePicker(
+            stringResource(R.string.s_155_choose_photos), many,
+            { app.avefiles.core.FileKinds.of(it.name) == app.avefiles.core.FileKind.IMAGE },
+            { browsing = false }, places = places,
+        ) { found ->
+            browsing = false
+            // Anything already ticked in the grid comes first, in the order it was ticked.
+            pick((chosen.map(::File) + found).distinctBy { it.path })
+        }
+    }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
-                    Text(if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else Words.count(R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge)
+                    Text(if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else Words.count(R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
+                    // For pictures the gallery does not list, such as ones in hidden or new folders.
+                    WordButton({ browsing = true }, Glyphs.Folder, stringResource(R.string.tab_browse), words = false)
                 }
                 if (paths?.isEmpty() == true) Text(stringResource(R.string.ui_no_photos_found), Modifier.padding(16.dp))
                 val grid = rememberLazyGridState()
