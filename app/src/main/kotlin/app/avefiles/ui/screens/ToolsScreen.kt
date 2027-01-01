@@ -163,7 +163,7 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
                 @Suppress("DEPRECATION")
                 val column = MediaStore.Images.Media.DATA
                 context.contentResolver.query(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, arrayOf(column), null, null, "date_modified DESC")?.use {
-                    buildList { while (size < 600 && it.moveToNext()) it.getString(0)?.let(::add) }
+                    buildList { while (size < 5000 && it.moveToNext()) it.getString(0)?.let(::add) }
                 }
             }.getOrNull().orEmpty()
         }
@@ -184,17 +184,15 @@ internal fun Photos(close: () -> Unit, many: Boolean = true, pick: (List<File>) 
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
-                    Text(if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else Words.count(R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge, modifier = Modifier.weight(1f))
-                    // For pictures the gallery does not list, such as ones in hidden or new folders.
-                    WordButton({ browsing = true }, Glyphs.Folder, stringResource(R.string.tab_browse), words = false)
-                }
+                val shown = siftBar(
+                    if (!many) stringResource(R.string.s_154_choose_a_photo) else if (chosen.isEmpty()) stringResource(R.string.s_155_choose_photos) else Words.count(R.plurals.selected_count, chosen.size),
+                    paths.orEmpty(), Glyphs.Close, close,
+                ) { browsing = true }
                 if (paths?.isEmpty() == true) Text(stringResource(R.string.ui_no_photos_found), Modifier.padding(16.dp))
                 val grid = rememberLazyGridState()
                 LazyVerticalGrid(Fit(3, 140.dp), Modifier.weight(1f).fastScroll(grid), grid) {
-                    items(paths.orEmpty().size) { i ->
-                        val path = paths.orEmpty()[i]
+                    items(shown.size) { i ->
+                        val path = shown[i]
                         Box(Modifier.aspectRatio(1f).padding(1.dp).background(MaterialTheme.colorScheme.surfaceVariant).clickable {
                             if (!many) pick(listOf(File(path))) else chosen = if (path in chosen) chosen - path else chosen + path
                         }) {

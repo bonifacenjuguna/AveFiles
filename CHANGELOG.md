@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.18-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Changed
+- Photo, video and song pickers: a shelf of folders, sorting and a browse button.
+
 ## [1.78.17-alpha] - 2027-01-01
 
 Not yet built or tested.

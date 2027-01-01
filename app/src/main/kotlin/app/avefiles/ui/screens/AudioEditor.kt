@@ -538,14 +538,15 @@ internal fun Songs(close: () -> Unit, video: Boolean = false, pick: (String) -> 
             }.getOrNull().orEmpty()
         }
     }
-    val shown = paths.orEmpty().filter { app.avefiles.core.Letters.contains(File(it).name, query.trim()) }
+    var browsing by remember { mutableStateOf(false) }
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WordButton(close, Glyphs.Back, stringResource(R.string.ed_back))
-                    Text(if (video) stringResource(R.string.ed_choose_a_video) else stringResource(R.string.ed_choose_a_song), style = MaterialTheme.typography.titleLarge)
-                }
+                val sifted = siftBar(
+                    if (video) stringResource(R.string.ed_choose_a_video) else stringResource(R.string.ed_choose_a_song),
+                    paths.orEmpty(), Glyphs.Back, close,
+                ) { browsing = true }
+                val shown = sifted.filter { app.avefiles.core.Letters.contains(File(it).name, query.trim()) }
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     placeholder = { Text(stringResource(R.string.ui_search)) }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,
@@ -565,5 +566,13 @@ internal fun Songs(close: () -> Unit, video: Boolean = false, pick: (String) -> 
                 }
             }
         }
+    }
+    if (browsing) FilePicker(
+        if (video) stringResource(R.string.ed_choose_a_video) else stringResource(R.string.ed_choose_a_song), false,
+        { app.avefiles.core.FileKinds.of(it.name) == if (video) app.avefiles.core.FileKind.VIDEO else app.avefiles.core.FileKind.AUDIO },
+        { browsing = false },
+    ) { found ->
+        browsing = false
+        found.firstOrNull()?.let { pick(it.path) }
     }
 }

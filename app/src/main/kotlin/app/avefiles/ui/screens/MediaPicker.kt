@@ -38,6 +38,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
     val context = LocalContext.current
     var photos by remember { mutableStateOf(photosFirst) }
     var chosen by remember { mutableStateOf(listOf<String>()) }
+    var browsing by remember { mutableStateOf(false) }
     val paths by produceState<List<String>?>(null, photos) {
         value = null
         value = withContext(Dispatchers.IO) {
@@ -46,7 +47,7 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                 val column = MediaStore.MediaColumns.DATA
                 val from = if (photos) MediaStore.Images.Media.EXTERNAL_CONTENT_URI else MediaStore.Video.Media.EXTERNAL_CONTENT_URI
                 context.contentResolver.query(from, arrayOf(column), null, null, "date_modified DESC")?.use {
-                    buildList { while (size < 600 && it.moveToNext()) it.getString(0)?.let(::add) }
+                    buildList { while (size < 5000 && it.moveToNext()) it.getString(0)?.let(::add) }
                 }
             }.getOrNull().orEmpty()
         }
@@ -54,10 +55,10 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
     Dialog(close, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {
             Column(Modifier.safeDrawingPadding()) {
-                Row(verticalAlignment = Alignment.CenterVertically) {
-                    WordButton(close, Glyphs.Close, stringResource(R.string.s_53_close))
-                    Text(if (chosen.isEmpty()) stringResource(R.string.s_136_add_to_video) else Words.count(R.plurals.selected_count, chosen.size), style = MaterialTheme.typography.titleLarge)
-                }
+                val shown = siftBar(
+                    if (chosen.isEmpty()) stringResource(R.string.s_136_add_to_video) else Words.count(R.plurals.selected_count, chosen.size),
+                    paths.orEmpty(), Glyphs.Close, close,
+                ) { browsing = true }
                 Row(Modifier.fillMaxWidth()) {
                     for ((label, value) in listOf(Words.of(R.string.w_videos) to false, Words.of(R.string.w_photos) to true)) Text(
                         label, Modifier.weight(1f).clickable { photos = value }.padding(14.dp),
@@ -68,8 +69,8 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                 if (paths?.isEmpty() == true) Text(stringResource(R.string.ui_nothing_found), Modifier.padding(16.dp))
                 val grid = rememberLazyGridState()
                 LazyVerticalGrid(Fit(3, 140.dp), Modifier.weight(1f).fastScroll(grid), grid) {
-                    items(paths.orEmpty().size) { i ->
-                        val path = paths.orEmpty()[i]
+                    items(shown.size) { i ->
+                        val path = shown[i]
                         Box(Modifier.aspectRatio(1f).padding(1.dp).clickable { chosen = if (path in chosen) chosen - path else chosen + path }) {
                             val file = File(path)
                             Thumb(FileEntry(file.name, path, false, file.length(), file.lastModified(), null), Modifier.fillMaxSize())
@@ -85,5 +86,13 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                 }
             }
         }
+    }
+    if (browsing) FilePicker(
+        stringResource(R.string.s_136_add_to_video), true,
+        { FileKinds.of(it.name) == if (photos) FileKind.IMAGE else FileKind.VIDEO },
+        { browsing = false },
+    ) { found ->
+        browsing = false
+        chosen = (chosen + found.map { it.path }).distinct()
     }
 }
