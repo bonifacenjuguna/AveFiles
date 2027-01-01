@@ -1724,4 +1724,7 @@
     <string name="scan_failed">No ha funcionado</string>
     <string name="tr_estimate">Unos %1$s, según la última vez</string>
     <string name="tr_order">Primero documentos y fotos, al final vídeos</string>
+    <string name="name_slash">Un nombre no puede tener /</string>
+    <string name="name_hidden">Un punto inicial lo oculta</string>
+    <string name="name_restore">Restaurar</string>
 </resources>

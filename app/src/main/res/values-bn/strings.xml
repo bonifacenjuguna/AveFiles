@@ -1697,4 +1697,7 @@
     <string name="scan_failed">কাজটি হয়নি</string>
     <string name="tr_estimate">আগের বারের হিসেবে প্রায় %1$s</string>
     <string name="tr_order">আগে নথি ও ছবি, শেষে ভিডিও</string>
+    <string name="name_slash">নামে / থাকতে পারে না</string>
+    <string name="name_hidden">শুরুতে ডট থাকলে লুকানো হয়</string>
+    <string name="name_restore">আগেরটি</string>
 </resources>

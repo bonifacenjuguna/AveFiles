@@ -1698,4 +1698,7 @@
     <string name="scan_failed">That did not work</string>
     <string name="tr_estimate">About %1$s, going by your last run</string>
     <string name="tr_order">Documents and photos go first, videos last</string>
+    <string name="name_slash">A name cannot contain /</string>
+    <string name="name_hidden">A leading dot hides it</string>
+    <string name="name_restore">Restore</string>
 </resources>

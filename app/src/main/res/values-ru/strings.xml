@@ -1743,4 +1743,7 @@
     <string name="scan_failed">Не получилось</string>
     <string name="tr_estimate">Около %1$s, судя по прошлому разу</string>
     <string name="tr_order">Сначала документы и фото, видео в конце</string>
+    <string name="name_slash">В имени не может быть /</string>
+    <string name="name_hidden">Точка в начале скрывает</string>
+    <string name="name_restore">Восстановить</string>
 </resources>

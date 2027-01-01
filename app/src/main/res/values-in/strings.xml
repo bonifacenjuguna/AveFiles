@@ -1692,4 +1692,7 @@
     <string name="scan_failed">Gagal</string>
     <string name="tr_estimate">Sekitar %1$s, berdasarkan proses terakhir</string>
     <string name="tr_order">Dokumen dan foto dulu, video terakhir</string>
+    <string name="name_slash">Nama tidak boleh berisi /</string>
+    <string name="name_hidden">Titik di depan menyembunyikannya</string>
+    <string name="name_restore">Pulihkan</string>
 </resources>

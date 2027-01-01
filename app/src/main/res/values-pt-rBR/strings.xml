@@ -1648,4 +1648,7 @@
     <string name="scan_failed">Não deu certo</string>
     <string name="tr_estimate">Cerca de %1$s, pela última vez</string>
     <string name="tr_order">Documentos e fotos primeiro, vídeos por último</string>
+    <string name="name_slash">O nome não pode ter /</string>
+    <string name="name_hidden">Um ponto no início oculta</string>
+    <string name="name_restore">Restaurar</string>
 </resources>

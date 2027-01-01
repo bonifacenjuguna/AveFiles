@@ -1705,4 +1705,7 @@
     <string name="scan_failed">काम नहीं हुआ</string>
     <string name="tr_estimate">पिछली बार के हिसाब से लगभग %1$s</string>
     <string name="tr_order">पहले दस्तावेज़ और फ़ोटो, अंत में वीडियो</string>
+    <string name="name_slash">नाम में / नहीं हो सकता</string>
+    <string name="name_hidden">शुरू का बिंदु इसे छिपा देता है</string>
+    <string name="name_restore">वापस लाएँ</string>
 </resources>

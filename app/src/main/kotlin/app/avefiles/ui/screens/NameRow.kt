@@ -1,5 +1,14 @@
 package app.avefiles.ui.screens
 
+import androidx.compose.animation.core.Animatable
+import androidx.compose.animation.core.FastOutSlowInEasing
+import androidx.compose.animation.core.tween
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.remember
+import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.StrokeCap
+import app.avefiles.ui.theme.LocalReducedMotion
 import app.avefiles.ui.WordButton
 
 import androidx.compose.foundation.background
@@ -53,7 +62,15 @@ fun NameRow(
     val old = initial.substring(FileNames.stemLength(initial, folder))
     val typed = text.trim()
     val new = typed.substring(FileNames.stemLength(typed, folder))
+    // Only what can never work is refused while typing; the rest is still judged on saving.
+    val slash = '/' in typed
+    val bytes = typed.toByteArray().size
+    val valid = typed.isNotEmpty() && typed != "." && typed != ".." && !slash && bytes <= 255
+    val line = remember { Animatable(0f) }
+    val reduced = LocalReducedMotion.current
+    LaunchedEffect(Unit) { if (reduced) line.snapTo(1f) else line.animateTo(1f, tween(350, easing = FastOutSlowInEasing)) }
     fun submit() {
+        if (!valid) return
         if (old.isNotEmpty() && typed.isNotEmpty() && !new.equals(old, ignoreCase = true)) asking = true else onDone(text)
     }
     // A focused field must let go before its row is removed.
@@ -65,19 +82,14 @@ fun NameRow(
     val colors = MaterialTheme.colorScheme
     val hint = stringResource(R.string.new_folder_hint)
 
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(20.dp))
-            .background(colors.surfaceContainerHigh)
-            .padding(8.dp),
-    ) {
+    // No holder at all: the name is written in place, on a line that draws itself under it.
+    val wrong = error != null || slash || bytes > 255
+    Column(Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp)) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
-                Modifier.size(52.dp).clip(RoundedCornerShape(16.dp)).background(MaterialTheme.colorScheme.surfaceContainerHigh),
-                contentAlignment = Alignment.Center,
-            ) {
-                Icon(Glyphs.of(kind), contentDescription = null, tint = kindTint(kind))
+            // The icon follows the ending as it is typed.
+            val shown = if (folder) kind else FileKinds.of(typed)
+            Box(Modifier.size(52.dp), contentAlignment = Alignment.Center) {
+                Icon(Glyphs.of(shown), contentDescription = null, tint = kindTint(shown))
             }
             Spacer(Modifier.width(14.dp))
             FileNameField(
@@ -92,13 +104,29 @@ fun NameRow(
                     }
                 },
                 onDone = ::submit,
-                modifier = Modifier.weight(1f),
+                modifier = Modifier.weight(1f).drawBehind {
+                    val end = size.width * line.value
+                    drawLine(if (wrong) colors.error else colors.onSurface, Offset(0f, size.height), Offset(end, size.height), (if (wrong) 2.dp else 1.dp).toPx(), StrokeCap.Round)
+                },
             )
         }
-        // Under the name, so the whole of it, ending included, has the full width.
+        val note = when {
+            error != null -> error
+            slash -> stringResource(R.string.name_slash)
+            typed.startsWith(".") -> stringResource(R.string.name_hidden)
+            else -> null
+        }
+        Row(Modifier.fillMaxWidth().padding(start = 66.dp), verticalAlignment = Alignment.CenterVertically) {
+            Column(Modifier.weight(1f).padding(top = 6.dp)) {
+                if (note != null) Text(note, style = MaterialTheme.typography.bodySmall, color = if (wrong) colors.error else colors.onSurfaceVariant)
+                // The count shows only when the limit is near.
+                if (bytes > 200) Text("$bytes / 255", style = MaterialTheme.typography.labelSmall, color = if (bytes > 255) colors.error else colors.onSurfaceVariant)
+            }
+            if (initial.isNotEmpty() && text != initial) TextButton({ text = initial; asking = false; onChange() }) { Text(stringResource(R.string.name_restore)) }
+        }
         Row(Modifier.fillMaxWidth(), Arrangement.End, Alignment.CenterVertically) {
             WordButton(::cancel, Glyphs.Close, stringResource(R.string.action_cancel))
-            WordButton(::submit, Glyphs.Check, stringResource(R.string.action_confirm), tint = colors.primary, words = false)
+            WordButton(::submit, Glyphs.Check, stringResource(R.string.action_confirm), enabled = valid, tint = colors.primary, words = false)
         }
         if (asking) {
             Column(Modifier.padding(horizontal = 8.dp)) {
@@ -120,14 +148,6 @@ fun NameRow(
                     }
                 }
             }
-        }
-        if (error != null) {
-            Text(
-                error,
-                style = MaterialTheme.typography.bodySmall,
-                color = colors.primary,
-                modifier = Modifier.padding(start = 66.dp, bottom = 4.dp),
-            )
         }
     }
 }

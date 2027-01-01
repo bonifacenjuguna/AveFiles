@@ -1697,4 +1697,7 @@
     <string name="scan_failed">Olmadı</string>
     <string name="tr_estimate">Son aktarıma göre yaklaşık %1$s</string>
     <string name="tr_order">Önce belgeler ve fotoğraflar, en son videolar</string>
+    <string name="name_slash">Ad / içeremez</string>
+    <string name="name_hidden">Baştaki nokta gizler</string>
+    <string name="name_restore">Geri yükle</string>
 </resources>

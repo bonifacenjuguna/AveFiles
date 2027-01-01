@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.15-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Changed
+- Naming is written in place on a line, with ring handles, a light tick as the cursor moves, hints while typing and a way to restore the old name.
+
 ## [1.78.14-alpha] - 2027-01-01
 
 Not yet built or tested on a phone.
