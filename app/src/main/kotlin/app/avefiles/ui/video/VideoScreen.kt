@@ -19,7 +19,6 @@ import android.media.AudioManager
 import android.os.Build
 import android.provider.Settings
 import android.util.Rational
-import android.view.Surface
 import android.view.TextureView
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.BackHandler
@@ -248,18 +247,10 @@ fun VideoScreen(model: AveFilesViewModel) {
                 factory = { c ->
                     TextureView(c).also { t ->
                         t.surfaceTextureListener = object : TextureView.SurfaceTextureListener {
-                            private var surface: Surface? = null
-                            override fun onSurfaceTextureAvailable(s: SurfaceTexture, w: Int, h: Int) {
-                                surface = Surface(s).also(video::attach)
-                            }
+                            override fun onSurfaceTextureAvailable(s: SurfaceTexture, w: Int, h: Int) = video.show(t, s)
                             override fun onSurfaceTextureSizeChanged(s: SurfaceTexture, w: Int, h: Int) = Unit
                             override fun onSurfaceTextureUpdated(s: SurfaceTexture) = Unit
-                            override fun onSurfaceTextureDestroyed(s: SurfaceTexture): Boolean {
-                                video.detach(surface)
-                                surface?.release()
-                                surface = null
-                                return true
-                            }
+                            override fun onSurfaceTextureDestroyed(s: SurfaceTexture): Boolean = video.hide(t, s)
                         }
                         texture = t
                     }

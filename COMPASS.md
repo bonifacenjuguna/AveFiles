@@ -2,7 +2,7 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.22-alpha
+Current version: 1.78.23-alpha
 
 ## You are here
 
@@ -11,6 +11,8 @@ Current version: 1.78.22-alpha
 - 1.78.11-alpha: File Galaxy removed; Show Mode and Scan to PDF added (`ui/screens/ShowScan.kt`). Not built or tested.
 
 - 1.78.21-alpha: see CHANGELOG. Still open from the owner's 1.78.20 list: in-app overlay sync, vault design, check names of any other created files. Not built or tested.
+
+- 1.78.23-alpha: overlay handover (`VideoSession.show`/`hide`). Test both directions, paused, screen off and closing. Password ZIP already exists in the ZIP screen.
 
 ## Always read first
 

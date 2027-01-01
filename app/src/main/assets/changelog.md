@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.23-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Fixed
+- Switching between the in-app video window and full screen keeps one picture buffer, to stop the jump back.
+
 ## [1.78.22-alpha] - 2027-01-01
 
 Not yet built or tested.

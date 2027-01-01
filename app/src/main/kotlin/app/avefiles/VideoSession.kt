@@ -645,6 +645,51 @@ class VideoSession(private val context: Context, private val player: Player) {
         if (surface === old) attach(null)
     }
 
+    /*
+     * One picture buffer lives through the in-app window and full screen, as it does for
+     * Picture-in-Picture: the player never changes surface, so it has no reason to jump.
+     */
+    private var picture: android.graphics.SurfaceTexture? = null
+    private var pictureOn: android.view.TextureView? = null
+    private var pictureNext: android.view.TextureView? = null
+
+    fun show(view: android.view.TextureView, fresh: android.graphics.SurfaceTexture) {
+        val kept = picture
+        when {
+            kept == null -> { picture = fresh; pictureOn = view; attach(Surface(fresh)) }
+            pictureOn == null -> take(view, kept)
+            else -> pictureNext = view // The old view has not gone yet.
+        }
+    }
+
+    private fun take(view: android.view.TextureView, kept: android.graphics.SurfaceTexture) {
+        pictureOn = view
+        if (view.surfaceTexture !== kept) view.setSurfaceTexture(kept)
+        // A paused player has to be asked to draw again.
+        if (ready && media?.isPlaying == false) seek(position)
+    }
+
+    /** True when the view may release its buffer. */
+    fun hide(view: android.view.TextureView, buffer: android.graphics.SurfaceTexture): Boolean {
+        if (pictureNext === view) pictureNext = null
+        if (pictureOn === view) {
+            pictureOn = null
+            main.post { val next = pictureNext; val kept = picture; pictureNext = null; if (next != null && kept != null && pictureOn == null) take(next, kept) }
+            // Nobody took it over: the app has gone to the background.
+            main.postDelayed({ if (pictureOn == null) drop() }, 1500)
+        }
+        return buffer !== picture
+    }
+
+    private fun drop() {
+        val kept = picture ?: return
+        val old = surface
+        picture = null
+        attach(null)
+        old?.release()
+        kept.release()
+    }
+
     fun attach(new: Surface?) {
         // Changing surface makes Android jump back to the last key frame, often many seconds.
         // So note the exact place first and return to it afterwards.
@@ -749,6 +794,11 @@ class VideoSession(private val context: Context, private val player: Player) {
         session.isActive = false
         queue = emptyList()
         floating = false
+        // The views still showing it let go by themselves.
+        picture = null
+        pictureOn = null
+        pictureNext = null
+        surface = null
         // Off the main thread: a still may be in the middle of being read.
         kotlin.concurrent.thread {
             synchronized(grabbing) {
