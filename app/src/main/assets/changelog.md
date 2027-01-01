@@ -4,6 +4,20 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.20-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Fixed
+- Browse in the dock opens internal storage, not the last drive.
+- Duplicates and space tools keep their results when you come back to the app.
+- Extracting is no longer labelled Copying.
+
+### Changed
+- Similar photos come with the extra shots already ticked.
+- Folder info shows size beside the item count.
+- Hide and Restore have the right icons.
+
 ## [1.78.19-alpha] - 2027-01-01
 
 Not yet built or tested.

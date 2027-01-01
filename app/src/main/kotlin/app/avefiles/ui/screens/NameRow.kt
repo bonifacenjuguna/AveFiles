@@ -122,7 +122,11 @@ fun NameRow(
                 // The count shows only when the limit is near.
                 if (bytes > 200) Text("$bytes / 255", style = MaterialTheme.typography.labelSmall, color = if (bytes > 255) colors.error else colors.onSurfaceVariant)
             }
-            if (initial.isNotEmpty() && text != initial) TextButton({ text = initial; asking = false; onChange() }) { Text(stringResource(R.string.name_restore)) }
+            if (initial.isNotEmpty() && text != initial) TextButton({ text = initial; asking = false; onChange() }) {
+                androidx.compose.material3.Icon(Glyphs.Undo, null, Modifier.size(18.dp))
+                Spacer(Modifier.width(6.dp))
+                Text(stringResource(R.string.name_restore))
+            }
         }
         Row(Modifier.fillMaxWidth(), Arrangement.End, Alignment.CenterVertically) {
             WordButton(::cancel, Glyphs.Close, stringResource(R.string.action_cancel))

@@ -2,7 +2,7 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.19-alpha
+Current version: 1.78.20-alpha
 
 ## You are here
 

@@ -1707,4 +1707,5 @@
     <string name="pdf_name">Dosya adı</string>
     <string name="pdf_a4">A4</string>
     <string name="pdf_add">Fotoğraf ekle</string>
+    <string name="busy_extract">Çıkarılıyor</string>
 </resources>

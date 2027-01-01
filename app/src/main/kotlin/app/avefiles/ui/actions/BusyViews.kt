@@ -43,7 +43,7 @@ fun BusyView(busy: Busy, paused: Boolean, onPause: () -> Unit, onCancel: () -> U
                     Text(percent, style = MaterialTheme.typography.labelMedium.copy(fontFeatureSettings = "tnum"))
                 }
                 Column(Modifier.weight(1f).padding(horizontal = 12.dp)) {
-                    Text(stringResource(when (busy.kind) { OpKind.COPY -> R.string.busy_copy; OpKind.MOVE -> R.string.busy_move; OpKind.DELETE -> R.string.busy_delete }), style = MaterialTheme.typography.titleSmall, maxLines = 1)
+                    Text(stringResource(if (busy.label != 0) busy.label else when (busy.kind) { OpKind.COPY -> R.string.busy_copy; OpKind.MOVE -> R.string.busy_move; OpKind.DELETE -> R.string.busy_delete }), style = MaterialTheme.typography.titleSmall, maxLines = 1)
                     Text(stringResource(if (paused) R.string.tr_paused else R.string.keep_open), style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant, maxLines = 2)
                 }
                 if (busy.kind != OpKind.DELETE) {

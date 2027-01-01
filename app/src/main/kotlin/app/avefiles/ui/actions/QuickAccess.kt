@@ -1,5 +1,6 @@
 package app.avefiles.ui.actions
 
+import kotlinx.coroutines.ensureActive
 import app.avefiles.Words
 import app.avefiles.ui.DocumentViewer
 
@@ -55,7 +56,14 @@ fun DetailsSheet(model: AveFilesViewModel) {
             Column(Modifier.fillMaxWidth().padding(horizontal = 20.dp).padding(bottom = 20.dp), Arrangement.spacedBy(8.dp)) {
                 val colors = MaterialTheme.colorScheme
                 Text(file.name, style = MaterialTheme.typography.titleMedium, maxLines = 2)
-                val size = if (file.isDirectory) Words.count(R.plurals.item_count, file.list()?.size ?: 0) else Formatter.formatFileSize(context, file.length())
+                // A folder's weight is added up in the background and joins the count when ready.
+                val inside by androidx.compose.runtime.produceState<Long?>(null, file.path) {
+                    value = if (!file.isDirectory) null else kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+                        file.walk().onEnter { !java.nio.file.Files.isSymbolicLink(it.toPath()) }.filter { it.isFile }.sumOf { coroutineContext.ensureActive(); it.length() }
+                    }
+                }
+                val size = if (!file.isDirectory) Formatter.formatFileSize(context, file.length()) else
+                    Words.count(R.plurals.item_count, file.list()?.size ?: 0) + (inside?.let { " \u00b7 " + Formatter.formatFileSize(context, it) } ?: "")
                 val date = DateFormat.getMediumDateFormat(context).format(Date(file.lastModified()))
                 listOf(
                     R.string.info_size to size,

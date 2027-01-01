@@ -173,7 +173,7 @@ fun HomeScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
             }
         }
         Dock(wrap = true, modifier = Modifier.align(Alignment.CenterHorizontally), items = listOf(
-            DockItem(Glyphs.Browse, R.string.tab_browse) { model.select(Tab.BROWSE) },
+            DockItem(Glyphs.Browse, R.string.tab_browse) { model.openBrowse() },
             DockItem(Glyphs.Star, R.string.starred, click = model::openFavorites),
             DockItem(Glyphs.Lock, R.string.vault) { if (!model.needsAccess()) model.vaultPage = VaultPage.OPEN },
             DockItem(Glyphs.Tools, R.string.tab_tools) { model.select(Tab.TOOLS) },

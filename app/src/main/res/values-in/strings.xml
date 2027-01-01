@@ -1702,4 +1702,5 @@
     <string name="pdf_name">Nama file</string>
     <string name="pdf_a4">A4</string>
     <string name="pdf_add">Tambah foto</string>
+    <string name="busy_extract">Mengekstrak</string>
 </resources>

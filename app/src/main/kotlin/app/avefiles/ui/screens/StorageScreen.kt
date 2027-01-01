@@ -313,7 +313,7 @@ private fun similarPhotos(store: File, roots: List<File>, cancelled: () -> Boole
         listOf(top) + group.drop(1).map { (file, mark) ->
             val softer = if (mark.sharpness < bestMark.sharpness * 0.6f) Words.of(R.string.m_159_blurrier) else ""
             val lower = if (mark.pixels < bestMark.pixels * 0.8) Words.of(R.string.m_160_lower_resolution) else ""
-            Found(Candidate(file.path, file.length(), file.lastModified()), null, softer + lower + file.path, false, best.path)
+            Found(Candidate(file.path, file.length(), file.lastModified()), null, softer + lower + file.path, true, best.path)
         }
     }
 }
@@ -394,7 +394,14 @@ private fun Results(model: AveFilesViewModel, empty: String, scan: (List<File>, 
     // Set after a tick that would have left nothing of a set.
     var held by remember { mutableStateOf(false) }
     val muted = MaterialTheme.colorScheme.onSurfaceVariant
-    LaunchedEffect(model.volumes.map { it.path }, model.revision) {
+    // Coming back to the app must not throw results away: only what is gone is taken off the list.
+    LaunchedEffect(model.revision) {
+        val before = found ?: return@LaunchedEffect
+        val left = withContext(Dispatchers.IO) { before.filter { File(it.item.path).exists() } }
+        found = left
+        picked = picked.intersect(left.map { it.item.path }.toSet())
+    }
+    LaunchedEffect(model.volumes.map { it.path }) {
         found = null
         val roots = model.volumes.map { File(it.path) }
         val result = withContext(Dispatchers.IO) { scan(roots) { !isActive } }

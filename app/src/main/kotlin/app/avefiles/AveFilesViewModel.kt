@@ -80,7 +80,7 @@ sealed interface Editing {
     data class Rename(val path: String) : Editing
 }
 
-data class Busy(val kind: OpKind, val fraction: Float)
+data class Busy(val kind: OpKind, val fraction: Float, val label: Int = 0)
 
 sealed interface Notice {
     data class Text(val message: Int) : Notice
@@ -648,6 +648,15 @@ class AveFilesViewModel(
 
     fun filesMade(paths: List<String>) = changed(OpReport(touched = paths))
 
+    /** The dock's Browse is the phone's own storage; a drive is opened from its own card. */
+    fun openBrowse() {
+        select(Tab.BROWSE)
+        if (tab != Tab.BROWSE) return
+        val own = volumes.firstOrNull { !it.removable }?.path ?: return
+        val at = stack?.current?.path
+        if (at == null || (at != own && !at.startsWith("$own/"))) browse(own)
+    }
+
     fun showInFolder(file: File) {
         val root = volumes.firstOrNull { file.path.startsWith(it.path) } ?: return
         imageTool = null
@@ -1068,7 +1077,7 @@ class AveFilesViewModel(
         cancelFlag = flag
         paused = false
         pauseFlag.set(false)
-        busy = Busy(OpKind.COPY, 0f)
+        busy = Busy(OpKind.COPY, 0f, app.avefiles.R.string.busy_extract)
         val job = app.avefiles.Jobs.begin(getApplication(), app.avefiles.R.string.ui_extract_here) { flag.set(true) }
         viewModelScope.launch {
             val made = withContext(Dispatchers.IO) {
@@ -1076,7 +1085,7 @@ class AveFilesViewModel(
                     Zips.extract(File(path), {
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { busy = Busy(OpKind.COPY, it); app.avefiles.Jobs.progress(job, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password, to)
+                    }, { busy = Busy(OpKind.COPY, it, app.avefiles.R.string.busy_extract); app.avefiles.Jobs.progress(job, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password, to)
                 }
             }
             app.avefiles.Jobs.end(job, if (flag.get()) null else made.isSuccess)

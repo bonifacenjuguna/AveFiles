@@ -1734,4 +1734,5 @@
     <string name="pdf_name">Nombre del archivo</string>
     <string name="pdf_a4">A4</string>
     <string name="pdf_add">Añadir fotos</string>
+    <string name="busy_extract">Extrayendo</string>
 </resources>

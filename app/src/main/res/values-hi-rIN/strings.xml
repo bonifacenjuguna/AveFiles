@@ -1715,4 +1715,5 @@
     <string name="pdf_name">फ़ाइल का नाम</string>
     <string name="pdf_a4">A4</string>
     <string name="pdf_add">फ़ोटो जोड़ें</string>
+    <string name="busy_extract">निकाला जा रहा है</string>
 </resources>

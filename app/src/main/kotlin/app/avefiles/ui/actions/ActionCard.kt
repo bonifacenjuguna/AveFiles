@@ -125,7 +125,7 @@ fun FileCard(model: AveFilesViewModel) {
             }
         },
         Act(stringResource(R.string.move_to_vault), Glyphs.Lock) { model.moveToVault(listOf(path)) },
-        Act(stringResource(R.string.hide), Glyphs.Lock) { close(); model.hideFiles(listOf(path)) },
+        Act(stringResource(R.string.hide), Glyphs.EyeOff) { close(); model.hideFiles(listOf(path)) },
         Act(Words.of(R.string.w_delete), Glyphs.Trash) { model.askDelete(setOf(path)) },
     )
     val size = Formatter.formatFileSize(context, file.length())
