@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.19-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Changed
+- Search reads pasted and typed folder addresses, including a file name at the end.
+- Search offers near misses when nothing matches as typed.
+
 ## [1.78.18-alpha] - 2027-01-01
 
 Not yet built or tested.

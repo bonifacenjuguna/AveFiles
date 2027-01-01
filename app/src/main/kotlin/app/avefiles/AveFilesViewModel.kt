@@ -366,18 +366,29 @@ class AveFilesViewModel(
         query = text
         found = emptyList()
         searching?.cancel()
-        val root = stack?.current?.path ?: return
-        if (text.isBlank() || app.avefiles.core.PathText.of(text) != null) return
+        val here = stack?.current?.path ?: return
+        if (text.isBlank()) return
+        val address = app.avefiles.core.PathText.of(text)
+        val bases = listOf(here) + volumes.map { it.path }
         searching = viewModelScope.launch {
             delay(250)
-            val asked = smart(text)
             found = withContext(Dispatchers.IO) {
-                File(root).walkTopDown().onEnter { it.path == root || !it.name.startsWith('.') }
+                // An address narrows the search to its folder, and looks there for the name at its end.
+                val scoped = app.avefiles.core.PathText.scoped(text, bases)
+                if (scoped == null && address != null) return@withContext emptyList()
+                if (scoped != null && scoped.second.isEmpty()) return@withContext emptyList()
+                val root = scoped?.first ?: here
+                val line = scoped?.second ?: text
+                val asked = smart(line)
+                fun walk(wanted: (File) -> Boolean) = File(root).walkTopDown().onEnter { it.path == root || !it.name.startsWith('.') }
                     .onEach { ensureActive() }
-                    .filter { it.path != root && !it.name.startsWith('.') && asked.matches(it.name, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified()) }
+                    .filter { it.path != root && !it.name.startsWith('.') && wanted(it) }
                     .take(200)
                     .map { FileEntry(it.name, it.path, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified(), it.list()?.size) }
                     .toList()
+                // Near misses are offered only when nothing matches as typed.
+                walk { asked.matches(it.name, it.isDirectory, if (it.isFile) it.length() else 0L, it.lastModified()) }
+                    .ifEmpty { walk { app.avefiles.core.Fuzzy.close(line, it.name) } }
             }
         }
     }

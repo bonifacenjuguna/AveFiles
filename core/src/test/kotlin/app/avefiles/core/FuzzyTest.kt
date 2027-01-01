@@ -5,6 +5,11 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class FuzzyTest {
+    @org.junit.Test fun nearMissesHaveLimits() {
+        org.junit.Assert.assertTrue(Fuzzy.close("holliday", "Holiday.jpg"))
+        org.junit.Assert.assertFalse(Fuzzy.close("1.73", "1.75"))
+    }
+
     private fun found(token: String, text: String) = Fuzzy.ranges(token, text).isNotEmpty()
 
     @Test fun findsPartsSlipsAndShortenedWords() {

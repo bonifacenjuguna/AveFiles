@@ -546,7 +546,10 @@ internal fun Songs(close: () -> Unit, video: Boolean = false, pick: (String) -> 
                     if (video) stringResource(R.string.ed_choose_a_video) else stringResource(R.string.ed_choose_a_song),
                     paths.orEmpty(), Glyphs.Back, close,
                 ) { browsing = true }
-                val shown = sifted.filter { app.avefiles.core.Letters.contains(File(it).name, query.trim()) }
+                // A pasted address is read for the name at its end. Near misses only when nothing matches.
+                val typed = query.trim().trimEnd('/').substringAfterLast('/')
+                val shown = sifted.filter { app.avefiles.core.Letters.contains(File(it).name, typed) }
+                    .ifEmpty { sifted.filter { app.avefiles.core.Fuzzy.close(typed, File(it).name) } }
                 OutlinedTextField(
                     query, { query = it }, Modifier.fillMaxWidth().padding(horizontal = 16.dp),
                     placeholder = { Text(stringResource(R.string.ui_search)) }, leadingIcon = { Icon(Glyphs.Search, null) }, singleLine = true, shape = CircleShape,

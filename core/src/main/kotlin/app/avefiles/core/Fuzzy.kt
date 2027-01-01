@@ -5,6 +5,15 @@ object Fuzzy {
     fun tokens(query: String): List<String> = query.lowercase().split(Regex("\\s+")).filter { it.isNotEmpty() }
 
     /** Where [token] (lower case) is found in [text]; empty when it is not. */
+    /**
+     * Whether a name is a near miss for what was typed: every word must be found, slips allowed.
+     * Long pastes are never guessed at, and neither are short words or numbers (see [ranges]).
+     */
+    fun close(query: String, name: String): Boolean {
+        val words = tokens(query)
+        return query.length <= 60 && words.size in 1..6 && words.all { ranges(it, name).isNotEmpty() }
+    }
+
     fun ranges(token: String, text: String): List<IntRange> {
         val low = text.lowercase()
         // A letter that changes length in lower case would shift every position after it.
@@ -14,7 +23,7 @@ object Fuzzy {
         }.map { it until it + token.length }.toList()
         // Numbers are never guessed at: 1.73 must not find 1.75.
         if (exact.isNotEmpty() || token.length < 4 || token.any { it.isDigit() }) return exact
-        return Regex("[^\\s,.;:()/\"-]+").findAll(low).filter { near(token, it.value) }.map { it.range }.toList()
+        return Regex("[^\\s,.;:()/\"-]+").findAll(low).filter { it.value.length <= 40 && near(token, it.value) }.map { it.range }.toList()
     }
 
     private fun near(token: String, word: String): Boolean {
