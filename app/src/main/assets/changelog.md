@@ -4,6 +4,15 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.22-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Changed
+- Block screenshots now covers the vault only, and is on unless you turn it off.
+- The vault delete panel matches the delete panel in the rest of the app.
+- Boxed choice chips in the pickers and editors are now plain words with a line.
+
 ## [1.78.21-alpha] - 2027-01-01
 
 Not yet built or tested.

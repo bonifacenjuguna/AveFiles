@@ -2,7 +2,7 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.21-alpha
+Current version: 1.78.22-alpha
 
 ## You are here
 
@@ -11,8 +11,6 @@ Current version: 1.78.21-alpha
 - 1.78.11-alpha: File Galaxy removed; Show Mode and Scan to PDF added (`ui/screens/ShowScan.kt`). Not built or tested.
 
 - 1.78.21-alpha: see CHANGELOG. Still open from the owner's 1.78.20 list: in-app overlay sync, vault design, check names of any other created files. Not built or tested.
-
-- Vault screenshot block removed for the owner's design review (1.78.21). Restore `BlockScreenshots` in `ui/lock/VaultContents.kt` after that review, before any release.
 
 ## Always read first
 

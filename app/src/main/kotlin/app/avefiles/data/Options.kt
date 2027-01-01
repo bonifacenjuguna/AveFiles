@@ -74,7 +74,7 @@ object Options {
     var lyricsSize by kept("lyrics_size", 27f)
     var lyricsDown by kept("lyrics_down", false)
     var videoSwipes by kept("video_swipes", true)
-    var blockScreenshots by kept("block_screenshots", false)
+    var blockScreenshots by kept("block_screenshots", true)
     /** 0 small, 1 normal, 2 large. */
     var textSize by kept("text_size", 1, listOf(0, 1, 2))
     /** How many times longer than usual a message stays. */

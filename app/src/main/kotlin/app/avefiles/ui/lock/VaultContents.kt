@@ -1,5 +1,7 @@
 package app.avefiles.ui.lock
 
+import androidx.activity.compose.LocalActivity
+import android.view.WindowManager
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.heightIn
 import app.avefiles.ui.rememberChoice
@@ -80,6 +82,8 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
     var viewing by remember { mutableStateOf<VaultItem?>(null) }
     var deleting by remember { mutableStateOf(emptyList<VaultItem>()) }
 
+    BlockScreenshots()
+
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -100,7 +104,10 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
         if (deleting.isNotEmpty()) {
             BackHandler { deleting = emptyList() }
             Box(Modifier.fillMaxSize().background(Color.Black.copy(alpha = 0.5f)).clickable { deleting = emptyList() })
-            Surface(Modifier.align(Alignment.BottomCenter).fillMaxWidth(), shape = RoundedCornerShape(topStart = 28.dp, topEnd = 28.dp), tonalElevation = 3.dp) {
+            Surface(
+                Modifier.align(Alignment.BottomCenter).navigationBarsPadding().padding(12.dp).fillMaxWidth(),
+                shape = RoundedCornerShape(28.dp), color = MaterialTheme.colorScheme.surfaceContainerHigh, shadowElevation = 16.dp,
+            ) {
                 Column(Modifier.padding(24.dp), Arrangement.spacedBy(12.dp), Alignment.CenterHorizontally) {
                     Text(
                         if (deleting.size == 1) Words.of(R.string.m_134_delete, deleting[0].name) else Words.count(R.plurals.delete_files, deleting.size),
@@ -419,5 +426,16 @@ private fun ChangePassword(model: AveFilesViewModel, back: () -> Unit) {
             Modifier.fillMaxWidth().height(54.dp),
             enabled = !working && VaultSecret.fits(current) && VaultSecret.fits(password) && password == again,
         ) { Text(stringResource(R.string.ui_change_password)) }
+    }
+}
+
+/** Keeps the vault, with its menus, out of screenshots and the recent apps preview while the setting is on. */
+@Composable
+private fun BlockScreenshots() {
+    val window = LocalActivity.current?.window ?: return
+    val on = app.avefiles.data.Options.blockScreenshots
+    DisposableEffect(window, on) {
+        if (on) window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
+        onDispose { window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
 }

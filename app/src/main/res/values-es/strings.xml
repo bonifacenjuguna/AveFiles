@@ -1530,7 +1530,7 @@
     <string name="opt_hold">Velocidad al mantener pulsado un video</string>
     <string name="opt_swipes">Deslizar para brillo y volumen</string>
     <string name="opt_swipes_body">Desliza hacia arriba o abajo cerca de los lados del video.</string>
-    <string name="opt_screens">Bloquear capturas de pantalla</string>
+    <string name="opt_screens">Bloquear capturas en la bóveda</string>
     <string name="opt_screens_body">También oculta AveFiles en las apps recientes.</string>
     <string name="opt_thumbs">Vistas previas guardadas</string>
     <string name="opt_thumbs_clear">Borrar</string>

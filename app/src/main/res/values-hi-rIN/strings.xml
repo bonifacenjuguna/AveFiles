@@ -1511,7 +1511,7 @@
     <string name="opt_hold">वीडियो दबाए रखने पर गति</string>
     <string name="opt_swipes">रोशनी और आवाज़ के लिए स्वाइप</string>
     <string name="opt_swipes_body">वीडियो के किनारों के पास ऊपर या नीचे स्वाइप करें।</string>
-    <string name="opt_screens">स्क्रीनशॉट रोकें</string>
+    <string name="opt_screens">वॉल्ट में स्क्रीनशॉट रोकें</string>
     <string name="opt_screens_body">हाल के ऐप्लिकेशन में AveFiles को भी छिपाता है।</string>
     <string name="opt_thumbs">सहेजी गई झलकियाँ</string>
     <string name="opt_thumbs_clear">साफ़ करें</string>

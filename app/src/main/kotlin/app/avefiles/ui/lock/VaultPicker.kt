@@ -1,5 +1,6 @@
 package app.avefiles.ui.lock
 
+import app.avefiles.ui.FlatTab
 import app.avefiles.Words
 import app.avefiles.ui.WordButton
 import androidx.compose.ui.res.stringResource
@@ -65,7 +66,7 @@ private fun SortedPicker(model: AveFilesViewModel, kind: FileKind, browse: () ->
         }
         if (albums.size > 1) LazyRow(contentPadding = PaddingValues(horizontal = 16.dp), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
             items(listOf<String?>(null) + albums) { path ->
-                FilterChip(album == path, { album = path }, { Text(path?.let { File(it).name } ?: stringResource(R.string.all)) })
+                FlatTab(album == path, { album = path }, { Text(path?.let { File(it).name } ?: stringResource(R.string.all)) })
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {
@@ -148,7 +149,7 @@ private fun FolderPicker(model: AveFilesViewModel, kind: FileKind?, close: () ->
         }
         if (roots.size > 1) Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
             roots.forEach { volume ->
-                FilterChip(folder?.startsWith(volume.path) == true, { folder = volume.path }, { Text(if (volume.removable) stringResource(R.string.s_91_external) else stringResource(R.string.s_92_internal)) })
+                FlatTab(folder?.startsWith(volume.path) == true, { folder = volume.path }, { Text(if (volume.removable) stringResource(R.string.s_91_external) else stringResource(R.string.s_92_internal)) })
             }
         }
         Box(Modifier.weight(1f).fillMaxWidth()) {

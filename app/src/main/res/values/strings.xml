@@ -1504,7 +1504,7 @@
     <string name="opt_hold">Speed while holding a video</string>
     <string name="opt_swipes">Light and volume swipes</string>
     <string name="opt_swipes_body">Swipe up or down near the sides of a video.</string>
-    <string name="opt_screens">Block screenshots</string>
+    <string name="opt_screens">Block screenshots in the vault</string>
     <string name="opt_screens_body">Also hides AveFiles in recent apps.</string>
     <string name="opt_thumbs">Saved previews</string>
     <string name="opt_thumbs_clear">Clear</string>

@@ -1503,7 +1503,7 @@
     <string name="opt_hold">Videoya basılı tutarken hız</string>
     <string name="opt_swipes">Kaydırarak parlaklık ve ses</string>
     <string name="opt_swipes_body">Videonun kenarlarına yakın yukarı veya aşağı kaydır.</string>
-    <string name="opt_screens">Ekran görüntüsünü engelle</string>
+    <string name="opt_screens">Kasada ekran görüntüsünü engelle</string>
     <string name="opt_screens_body">AveFiles’ı son uygulamalarda da gizler.</string>
     <string name="opt_thumbs">Kayıtlı önizlemeler</string>
     <string name="opt_thumbs_clear">Temizle</string>

@@ -1503,7 +1503,7 @@
     <string name="opt_hold">ভিডিও চেপে ধরলে গতি</string>
     <string name="opt_swipes">আলো ও শব্দের জন্য সোয়াইপ</string>
     <string name="opt_swipes_body">ভিডিওর দুই পাশের কাছে ওপরে বা নিচে সোয়াইপ করুন।</string>
-    <string name="opt_screens">স্ক্রিনশট বন্ধ রাখুন</string>
+    <string name="opt_screens">ভল্টে স্ক্রিনশট বন্ধ রাখুন</string>
     <string name="opt_screens_body">সাম্প্রতিক অ্যাপেও AveFiles লুকায়।</string>
     <string name="opt_thumbs">সংরক্ষিত প্রিভিউ</string>
     <string name="opt_thumbs_clear">মুছুন</string>

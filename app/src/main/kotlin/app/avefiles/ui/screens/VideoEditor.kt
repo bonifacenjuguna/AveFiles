@@ -2,6 +2,7 @@
 
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.FlatTab
 import app.avefiles.Words
 import app.avefiles.ui.IconAct
 import app.avefiles.ui.WordButton
@@ -771,7 +772,7 @@ private fun VideoEditor(
 @Composable
 private fun Choices(all: List<Pair<Int, String>>, chosen: Int, pick: (Int) -> Unit) {
     FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-        all.forEach { (value, label) -> FilterChip(chosen == value, { pick(value) }, { Text(label) }) }
+        all.forEach { (value, label) -> FlatTab(chosen == value, { pick(value) }, { Text(label) }) }
     }
 }
 

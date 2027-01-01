@@ -1483,7 +1483,7 @@
     <string name="opt_hold">长按视频时的速度</string>
     <string name="opt_swipes">滑动调节亮度和音量</string>
     <string name="opt_swipes_body">在视频两侧附近上下滑动。</string>
-    <string name="opt_screens">禁止截屏</string>
+    <string name="opt_screens">禁止在保险库中截屏</string>
     <string name="opt_screens_body">同时在最近任务中隐藏 AveFiles。</string>
     <string name="opt_thumbs">已保存的预览</string>
     <string name="opt_thumbs_clear">清除</string>

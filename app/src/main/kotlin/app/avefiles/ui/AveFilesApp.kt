@@ -133,7 +133,6 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                         key(it) { VideoEditorWindow(model, it) { model.videoExtra = emptyList(); model.videoEdit = null } }
                     }
 
-                    ScreenGuard()
                     LockGate(model)
                 }
             }

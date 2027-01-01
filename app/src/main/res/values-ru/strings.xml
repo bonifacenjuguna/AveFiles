@@ -1549,7 +1549,7 @@
     <string name="opt_hold">Скорость при удержании видео</string>
     <string name="opt_swipes">Яркость и громкость свайпом</string>
     <string name="opt_swipes_body">Проведите вверх или вниз у краёв видео.</string>
-    <string name="opt_screens">Запретить снимки экрана</string>
+    <string name="opt_screens">Запретить снимки экрана в сейфе</string>
     <string name="opt_screens_body">Также скрывает AveFiles в недавних приложениях.</string>
     <string name="opt_thumbs">Сохранённые превью</string>
     <string name="opt_thumbs_clear">Очистить</string>

@@ -1,5 +1,6 @@
 package app.avefiles.ui.screens
 
+import app.avefiles.ui.FlatTab
 import app.avefiles.Words
 import app.avefiles.ui.WordButton
 
@@ -41,7 +42,7 @@ internal fun FilePicker(title: String, multi: Boolean, accept: (File) -> Boolean
                 }
                 if (places.size > 1) Row(Modifier.padding(horizontal = 16.dp), Arrangement.spacedBy(8.dp)) {
                     places.forEach { (place, removable) ->
-                        FilterChip(root == place, { root = place; folder = place }, { Text(stringResource(if (removable) R.string.s_91_external else R.string.s_92_internal)) })
+                        FlatTab(root == place, { root = place; folder = place }, { Text(stringResource(if (removable) R.string.s_91_external else R.string.s_92_internal)) })
                     }
                 }
                 LazyColumn(Modifier.weight(1f)) {
