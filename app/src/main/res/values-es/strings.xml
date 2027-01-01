@@ -1722,4 +1722,6 @@
     <string name="scan_save">Guardar PDF</string>
     <string name="scan_saved">Guardado en Documents:</string>
     <string name="scan_failed">No ha funcionado</string>
+    <string name="tr_estimate">Unos %1$s, según la última vez</string>
+    <string name="tr_order">Primero documentos y fotos, al final vídeos</string>
 </resources>

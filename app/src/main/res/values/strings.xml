@@ -1696,4 +1696,6 @@
     <string name="scan_save">Save PDF</string>
     <string name="scan_saved">Saved to Documents:</string>
     <string name="scan_failed">That did not work</string>
+    <string name="tr_estimate">About %1$s, going by your last run</string>
+    <string name="tr_order">Documents and photos go first, videos last</string>
 </resources>

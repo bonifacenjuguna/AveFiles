@@ -207,6 +207,7 @@ class TransferService : Service() {
             TransferRun.seconds = (SystemClock.elapsedRealtime() - began) / 1000
             touched.chunked(500).forEach { MediaScannerConnection.scanFile(this, it.toTypedArray(), null, null) }
             // History is a nicety: it must not leave the run stuck if it cannot be saved.
+            runCatching { TransferStore.saveSpeed(this, TransferRun.label, TransferRun.speed) }
             runCatching { TransferStore.record(this, TransferRun.label, sent, bytes, failed.size) }
             val outcome = TransferOutcome(sent, bytes, failed, cancelled, lost, touched, moved)
             if ((!cancelled || timedOut) && !inFront()) runCatching { announce(sent, bytes, failed.size, lost || timedOut) }

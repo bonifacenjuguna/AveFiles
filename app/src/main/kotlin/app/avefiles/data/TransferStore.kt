@@ -61,6 +61,13 @@ object TransferStore {
         write(context, "last", (listOf(kept) + others).take(10).map(::json))
     }
 
+    /** Bytes a second the last time this pair of places was used, or 0 if not yet known. */
+    fun speed(context: Context, label: String): Long = prefs(context).getLong("speed:$label", 0)
+
+    fun saveSpeed(context: Context, label: String, speed: Long) {
+        if (speed > 0) prefs(context).edit().putLong("speed:$label", speed).apply()
+    }
+
     fun history(context: Context): List<TransferRecord> = read(context, "history").map {
         TransferRecord(it.getLong("time"), it.getString("label"), it.getInt("sent"), it.getLong("bytes"), it.getInt("failed"))
     }

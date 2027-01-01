@@ -66,6 +66,11 @@ class TransferTest {
         assertEquals(1, plan.overflow(5).size)
     }
 
+    @Test fun sendsWhatIsHardestToReplaceFirst() {
+        val names = listOf("a.mp4", "b.zip", "c.jpg", "d.pdf").map { File(it) }
+        assertEquals(listOf("d.pdf", "c.jpg", "b.zip", "a.mp4"), Transfer.important(names).map { it.name })
+    }
+
     @Test fun secondRunSendsNothing() {
         write(phone, "d.txt", "d")
         Transfer.run(plan(), drive, move = false, verify = false)

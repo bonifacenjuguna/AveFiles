@@ -73,7 +73,7 @@ private fun build(spec: TransferSpec, cancelled: () -> Boolean): List<TransferLe
             (byKind + byFolder + byHand).distinctBy { it.path }
         }
         val plan = Transfer.plan(
-            chosen.sortedByDescending { it.lastModified() }, from, to,
+            Transfer.important(chosen), from, to,
             layout = if (spec.dates && !spec.sync) TransferLayout.DATE else TransferLayout.KEEP,
             limit = if (TransferStore.isFat32(to.path)) Transfer.FAT_LIMIT else null,
             strictNames = to.path != android.os.Environment.getExternalStorageDirectory().path,
@@ -418,6 +418,9 @@ internal fun TransferScreen(model: AveFilesViewModel, preset: TransferSpec, clos
                     ready.forEach { leg ->
                         val plan = leg.plan.without(excluded)
                         if (spec.sync) Head("→ " + (named(leg.destination.path) ?: leg.destination.name))
+                        val usual = TransferStore.speed(context, title(spec))
+                        if (usual > 0 && plan.bytes / usual > 0) Line(Words.of(R.string.tr_estimate, DateUtils.formatElapsedTime(plan.bytes / usual)))
+                        if (plan.going.size > 1) Line(Words.of(R.string.tr_order))
                         Line(Words.of(R.string.tr_new, plan.count(TransferKind.NEW)))
                         Line(Words.of(R.string.tr_duplicates, plan.count(TransferKind.DUPLICATE)))
                         Line(Words.of(R.string.tr_clashes, plan.count(TransferKind.CLASH)))

@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.14-alpha] - 2027-01-01
+
+Not yet built or tested on a phone.
+
+### Added
+- Transfer sends documents and photos first and videos last.
+- Transfer estimates the time from the last run between the same places.
+
 ## [1.78.13-alpha] - 2027-01-01
 
 Not yet built or tested on a phone.

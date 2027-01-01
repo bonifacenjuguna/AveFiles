@@ -1690,4 +1690,6 @@
     <string name="scan_save">Simpan PDF</string>
     <string name="scan_saved">Disimpan di Documents:</string>
     <string name="scan_failed">Gagal</string>
+    <string name="tr_estimate">Sekitar %1$s, berdasarkan proses terakhir</string>
+    <string name="tr_order">Dokumen dan foto dulu, video terakhir</string>
 </resources>

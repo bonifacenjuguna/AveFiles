@@ -1675,4 +1675,6 @@
     <string name="scan_save">保存 PDF</string>
     <string name="scan_saved">已保存到 Documents：</string>
     <string name="scan_failed">操作失败</string>
+    <string name="tr_estimate">按上次速度约需 %1$s</string>
+    <string name="tr_order">先传文档和照片，最后传视频</string>
 </resources>

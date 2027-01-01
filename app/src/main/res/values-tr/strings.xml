@@ -1695,4 +1695,6 @@
     <string name="scan_save">PDF kaydet</string>
     <string name="scan_saved">Documents klasörüne kaydedildi:</string>
     <string name="scan_failed">Olmadı</string>
+    <string name="tr_estimate">Son aktarıma göre yaklaşık %1$s</string>
+    <string name="tr_order">Önce belgeler ve fotoğraflar, en son videolar</string>
 </resources>

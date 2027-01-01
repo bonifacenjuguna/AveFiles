@@ -1695,4 +1695,6 @@
     <string name="scan_save">PDF সেভ করুন</string>
     <string name="scan_saved">Documents-এ সেভ হয়েছে:</string>
     <string name="scan_failed">কাজটি হয়নি</string>
+    <string name="tr_estimate">আগের বারের হিসেবে প্রায় %1$s</string>
+    <string name="tr_order">আগে নথি ও ছবি, শেষে ভিডিও</string>
 </resources>

@@ -1741,4 +1741,6 @@
     <string name="scan_save">Сохранить PDF</string>
     <string name="scan_saved">Сохранено в Documents:</string>
     <string name="scan_failed">Не получилось</string>
+    <string name="tr_estimate">Около %1$s, судя по прошлому разу</string>
+    <string name="tr_order">Сначала документы и фото, видео в конце</string>
 </resources>

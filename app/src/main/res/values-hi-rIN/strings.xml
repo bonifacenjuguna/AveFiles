@@ -1703,4 +1703,6 @@
     <string name="scan_save">PDF सेव करें</string>
     <string name="scan_saved">Documents में सेव हुआ:</string>
     <string name="scan_failed">काम नहीं हुआ</string>
+    <string name="tr_estimate">पिछली बार के हिसाब से लगभग %1$s</string>
+    <string name="tr_order">पहले दस्तावेज़ और फ़ोटो, अंत में वीडियो</string>
 </resources>

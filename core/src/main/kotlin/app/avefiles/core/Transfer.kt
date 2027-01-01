@@ -60,6 +60,21 @@ object Transfer {
             .distinctBy { it.path }.toList()
 
     /** A download or temporary file that is not ready to be kept. */
+    /**
+     * What is hardest to replace goes first, so a pulled drive or a full one costs the least:
+     * documents, then pictures, then the rest. Videos go last. Newest first within each.
+     */
+    fun important(files: List<File>): List<File> = files.sortedWith(
+        compareBy<File> {
+            when (FileKinds.of(it.name)) {
+                FileKind.DOCUMENT -> 0
+                FileKind.IMAGE -> 1
+                FileKind.VIDEO -> 3
+                else -> 2
+            }
+        }.thenByDescending { it.lastModified() },
+    )
+
     fun unfinished(name: String) = name.lowercase().let { it == "thumbs.db" || it == "desktop.ini" || it.substringAfterLast('.') in setOf("tmp", "crdownload", "part", "partial") }
 
     /**
