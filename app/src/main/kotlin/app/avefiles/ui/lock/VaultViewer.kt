@@ -1,5 +1,12 @@
 package app.avefiles.ui.lock
 
+import androidx.compose.foundation.gestures.detectTapGestures
+import androidx.compose.foundation.layout.Row
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.rememberUpdatedState
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalView
 import app.avefiles.ui.documentZoom
 import app.avefiles.Words
 import app.avefiles.ui.SeekBar
@@ -55,7 +62,7 @@ private val textTypes = setOf("txt", "md", "json", "xml", "csv", "log", "html", 
  * The readable copy lives in private cache and is erased on leaving.
  */
 @Composable
-internal fun VaultViewer(model: AveFilesViewModel, item: VaultItem, back: () -> Unit, delete: () -> Unit) {
+internal fun VaultViewer(model: AveFilesViewModel, item: VaultItem, back: () -> Unit, delete: () -> Unit, show: (VaultItem) -> Unit) {
     var menu by remember { mutableStateOf(false) }
     var info by remember { mutableStateOf(false) }
     var failed by remember(item.id) { mutableStateOf(false) }
@@ -98,6 +105,14 @@ internal fun VaultViewer(model: AveFilesViewModel, item: VaultItem, back: () -> 
                 else -> Words(file)
             }
         }
+        // Step through the other items of the same kind without going back to the list.
+        val kin = model.vault.items.filter { it.kind == item.kind }
+        val at = kin.indexOfFirst { it.id == item.id }
+        if (at >= 0 && kin.size > 1) Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), Arrangement.SpaceBetween, Alignment.CenterVertically) {
+            WordButton({ show(kin[at - 1]) }, Glyphs.Previous, stringResource(R.string.previous), enabled = at > 0)
+            Text("${at + 1} / ${kin.size}", style = MaterialTheme.typography.bodySmall)
+            WordButton({ show(kin[at + 1]) }, Glyphs.Next, stringResource(R.string.next), enabled = at < kin.lastIndex)
+        }
     }
     if (info) Details(item) { info = false }
 }
@@ -132,81 +147,133 @@ private fun Picture(file: File) {
     }
     var zoom by remember { mutableFloatStateOf(1f) }
     var shift by remember { mutableStateOf(Offset.Zero) }
+    var turns by remember { mutableIntStateOf(0) }
     val gestures = rememberTransformableState { scale, pan, _ ->
         zoom = (zoom * scale).coerceIn(1f, 6f)
         shift = if (zoom == 1f) Offset.Zero else shift + pan
     }
-    picture?.let {
+    val shown = picture ?: return CircularProgressIndicator()
+    Box(Modifier.fillMaxSize()) {
         Image(
-            it.asImageBitmap(), null,
-            Modifier.fillMaxSize().transformable(gestures).graphicsLayer {
-                scaleX = zoom
-                scaleY = zoom
-                translationX = shift.x
-                translationY = shift.y
-            },
+            shown.asImageBitmap(), null,
+            Modifier.fillMaxSize()
+                .pointerInput(Unit) { detectTapGestures(onDoubleTap = { zoom = if (zoom > 1f) 1f else 2.5f; shift = Offset.Zero }) }
+                .transformable(gestures)
+                .graphicsLayer {
+                    // A picture on its side is fitted again to the room there is.
+                    val fit = minOf(size.width / shown.width, size.height / shown.height)
+                    val side = minOf(size.width / shown.height, size.height / shown.width)
+                    val scale = zoom * if (turns % 2 == 1 && fit > 0f) side / fit else 1f
+                    scaleX = scale
+                    scaleY = scale
+                    rotationZ = turns * 90f
+                    translationX = shift.x
+                    translationY = shift.y
+                },
             contentScale = ContentScale.Fit,
         )
-    } ?: CircularProgressIndicator()
+        // Only the view turns: the stored picture is never rewritten.
+        Box(Modifier.align(Alignment.BottomEnd)) {
+            WordButton({ turns = (turns + 1) % 4; zoom = 1f; shift = Offset.Zero }, Glyphs.Rotate, stringResource(R.string.viewer_rotate))
+        }
+    }
 }
 
 @Composable
 private fun Video(file: File, fail: () -> Unit) {
     var view by remember { mutableStateOf<VideoView?>(null) }
-    var length by remember { mutableIntStateOf(0) }
-    var position by remember { mutableIntStateOf(0) }
-    var playing by remember { mutableStateOf(false) }
-    LaunchedEffect(Unit) {
-        while (isActive) {
-            view?.let { position = it.currentPosition; playing = it.isPlaying }
-            delay(300)
-        }
-    }
+    var media by remember { mutableStateOf<MediaPlayer?>(null) }
     DisposableEffect(Unit) { onDispose { view?.stopPlayback() } }
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
-            AndroidView({ context ->
-                VideoView(context).apply {
-                    setOnPreparedListener { length = it.duration; start() }
-                    setOnErrorListener { _, _, _ -> fail(); true }
-                    setVideoPath(file.path)
-                    view = this
-                }
-            })
-        }
-        Transport(position, length, playing, { view?.let { if (it.isPlaying) it.pause() else it.start() } }) { view?.seekTo(it) }
+    Playing(media, { view?.currentPosition ?: 0 }, { view?.isPlaying == true }, { view?.start() }, { view?.pause() }, { view?.seekTo(it) }) {
+        AndroidView({ context ->
+            VideoView(context).apply {
+                setOnPreparedListener { media = it; it.start() }
+                setOnErrorListener { _, _, _ -> fail(); true }
+                setVideoPath(file.path)
+                view = this
+            }
+        })
     }
 }
 
 @Composable
 private fun Sound(file: File, fail: () -> Unit) {
     val player = remember(file) { MediaPlayer() }
-    var length by remember { mutableIntStateOf(0) }
-    var position by remember { mutableIntStateOf(0) }
-    var playing by remember { mutableStateOf(false) }
     var ready by remember { mutableStateOf(false) }
     DisposableEffect(player) {
         runCatching {
             player.setDataSource(file.path)
-            player.setOnPreparedListener { ready = true; length = it.duration; it.start() }
+            player.setOnPreparedListener { ready = true; it.start() }
             player.setOnErrorListener { _, _, _ -> fail(); true }
             player.prepareAsync()
         }.onFailure { fail() }
         onDispose { player.release() }
     }
-    LaunchedEffect(ready) {
-        while (ready && isActive) {
-            position = player.currentPosition
-            playing = player.isPlaying
+    Playing(
+        if (ready) player else null,
+        { if (ready) player.currentPosition else 0 }, { ready && player.isPlaying },
+        { if (ready) player.start() }, { if (ready) player.pause() }, { if (ready) player.seekTo(it) },
+    ) {
+        Icon(Glyphs.Audio, null, Modifier.size(120.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+    }
+}
+
+/** Playback for sound and film: tap to pause, double tap a side to skip ten seconds. */
+@Composable
+private fun Playing(
+    media: MediaPlayer?,
+    now: () -> Int,
+    running: () -> Boolean,
+    play: () -> Unit,
+    pause: () -> Unit,
+    seek: (Int) -> Unit,
+    picture: @Composable () -> Unit,
+) {
+    var position by remember { mutableIntStateOf(0) }
+    var playing by remember { mutableStateOf(false) }
+    var speed by rememberSaveable { mutableFloatStateOf(1f) }
+    var repeat by rememberSaveable { mutableStateOf(false) }
+    var skipped by remember { mutableStateOf<Pair<Int, Long>?>(null) }
+    val length = media?.let { runCatching { it.duration }.getOrDefault(0) } ?: 0
+    // Setting a speed starts a paused player, so it is only set while playing.
+    fun pace() { runCatching { media?.let { if (it.isPlaying) it.playbackParams = it.playbackParams.setSpeed(speed) } } }
+    val toggle by rememberUpdatedState({ if (running()) pause() else { play(); pace() } })
+    val skip by rememberUpdatedState({ seconds: Int ->
+        seek((now() + seconds * 1000).coerceIn(0, length.coerceAtLeast(0)))
+        skipped = seconds to System.nanoTime()
+    })
+    LaunchedEffect(media) {
+        runCatching { media?.isLooping = repeat }
+        pace()
+        while (isActive) {
+            position = now()
+            playing = running()
             delay(300)
         }
     }
+    LaunchedEffect(skipped) { delay(700); skipped = null }
+    val screen = LocalView.current
+    DisposableEffect(playing) {
+        screen.keepScreenOn = playing
+        onDispose { screen.keepScreenOn = false }
+    }
     Column(Modifier.fillMaxSize()) {
         Box(Modifier.weight(1f).fillMaxWidth(), Alignment.Center) {
-            Icon(Glyphs.Audio, null, Modifier.size(120.dp), tint = MaterialTheme.colorScheme.onSurfaceVariant)
+            picture()
+            Box(
+                Modifier.matchParentSize().pointerInput(Unit) {
+                    detectTapGestures(onTap = { toggle() }, onDoubleTap = { skip(if (it.x < size.width / 2) -10 else 10) })
+                },
+            )
+            skipped?.let { Text((if (it.first > 0) "+" else "\u2212") + "10 s", style = MaterialTheme.typography.headlineMedium) }
         }
-        Transport(position, length, playing, { if (ready) { if (player.isPlaying) player.pause() else player.start() } }) {
-            if (ready) player.seekTo(it)
+        Transport(position, length, playing, { toggle() }) { seek(it) }
+        Row(Modifier.fillMaxWidth(), Arrangement.Center, Alignment.CenterVertically) {
+            TextButton({
+                speed = when (speed) { 1f -> 1.25f; 1.25f -> 1.5f; 1.5f -> 2f; 2f -> 0.75f; else -> 1f }
+                pace()
+            }) { Text("$speed\u00d7") }
+            WordButton({ repeat = !repeat; runCatching { media?.isLooping = repeat } }, Glyphs.Repeat, stringResource(R.string.repeat), tint = if (repeat) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline)
         }
     }
 }

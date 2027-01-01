@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.16-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Added
+- Vault: double tap to skip ten seconds, playback speed and repeat, double tap to zoom and rotate pictures, previous and next.
+
 ## [1.78.15-alpha] - 2027-01-01
 
 Not yet built or tested.

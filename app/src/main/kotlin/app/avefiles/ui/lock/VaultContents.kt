@@ -90,7 +90,8 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
                 val item = viewing
                 val open = shelf
                 when {
-                    item != null -> VaultViewer(model, item, { viewing = null }, { deleting = listOf(item) })
+                    // A fresh viewer for each item, so nothing of the last one is ever shown as the next.
+                    item != null -> key(item.id) { VaultViewer(model, item, { viewing = null }, { deleting = listOf(item) }, { viewing = it }) }
                     adding -> VaultPicker(model, open?.kind) { adding = false }
                     password -> ChangePassword(model) { password = false }
                     open != null -> ShelfPage(model, open, { shelf = null }, { adding = true }, { viewing = it }, { deleting = it })
