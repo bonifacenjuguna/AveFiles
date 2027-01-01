@@ -1519,6 +1519,10 @@
     <string name="ext_use">Взять %1$s</string>
     <string name="ext_remove">Убрать</string>
     <string name="dup_identical">Одинаковые файлы: %1$s</string>
+    <string name="dup_same_name">Похожие названия: %1$s · проверьте перед удалением</string>
+    <string name="drives_mixed">Память: вместе</string>
+    <string name="drives_internal">Сначала внутренняя</string>
+    <string name="drives_first">Сначала OTG / SD</string>
     <string name="dup_alike">Похожие фото: %1$s</string>
     <string name="dup_original">Оригинал</string>
     <string name="dup_best">Лучшее</string>

@@ -4,6 +4,24 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.21-alpha] - 2027-01-01
+
+Not yet built or tested.
+
+### Fixed
+- The back arrow in the video player opens the in-app overlay when the mini window is on.
+- Deleting the playing video starts the next one.
+- The delete animation also shows over the video player.
+- Cancel frees the screen at once, also on a stalled drive, and stops while sizes are still being counted.
+- After moving or copying in Browse you see the destination, and Back returns to the source.
+
+### Changed
+- Lists with files from both internal storage and a drive or card can put either first.
+- Image tiles on a drive or card carry its tag.
+- New PDFs, saved video frames, video exports, audio edits, edited pictures and app icons have AveFiles in their names.
+- For now the vault allows screenshots, unless Block screenshots is on in Settings.
+- Duplicates also lists songs and videos with the same words in their names, for you to check.
+
 ## [1.78.20-alpha] - 2027-01-01
 
 Not yet built or tested.

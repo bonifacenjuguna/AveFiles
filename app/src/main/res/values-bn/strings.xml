@@ -1473,6 +1473,10 @@
     <string name="ext_use">%1$s দিন</string>
     <string name="ext_remove">সরিয়ে দিন</string>
     <string name="dup_identical">হুবহু একই ফাইল: %1$s</string>
+    <string name="dup_same_name">একই রকম নাম: %1$s · মোছার আগে দেখুন</string>
+    <string name="drives_mixed">স্টোরেজ: মিশ্রিত</string>
+    <string name="drives_internal">অভ্যন্তরীণ আগে</string>
+    <string name="drives_first">OTG / SD আগে</string>
     <string name="dup_alike">একই রকম ছবি: %1$s</string>
     <string name="dup_original">আসল</string>
     <string name="dup_best">সেরা</string>

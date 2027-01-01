@@ -1481,6 +1481,10 @@
     <string name="ext_use">%1$s लगाएँ</string>
     <string name="ext_remove">हटा दें</string>
     <string name="dup_identical">एक जैसी फ़ाइलें: %1$s</string>
+    <string name="dup_same_name">मिलते-जुलते नाम: %1$s · हटाने से पहले जाँचें</string>
+    <string name="drives_mixed">स्टोरेज: मिला-जुला</string>
+    <string name="drives_internal">इंटरनल पहले</string>
+    <string name="drives_first">OTG / SD पहले</string>
     <string name="dup_alike">मिलती-जुलती फ़ोटो: %1$s</string>
     <string name="dup_original">मूल</string>
     <string name="dup_best">सबसे अच्छी</string>

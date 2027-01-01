@@ -17,9 +17,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import android.graphics.BitmapFactory
 import android.text.format.DateFormat
 import android.text.format.Formatter
-import android.view.WindowManager
 import androidx.activity.compose.BackHandler
-import androidx.activity.compose.LocalActivity
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -82,7 +80,6 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
     var viewing by remember { mutableStateOf<VaultItem?>(null) }
     var deleting by remember { mutableStateOf(emptyList<VaultItem>()) }
 
-    BlockScreenshots()
 
     Box(Modifier.fillMaxSize()) {
         Column(Modifier.fillMaxSize()) {
@@ -123,20 +120,6 @@ internal fun VaultContents(model: AveFilesViewModel, lock: () -> Unit) {
                 }
             }
         }
-    }
-}
-
-/**
- * No screenshots, screen recording or recent-apps preview while the vault is open.
- * Its menus and dialogs inherit this; leaving the vault lifts it for the rest of the app.
- */
-@Composable
-private fun BlockScreenshots() {
-    val window = LocalActivity.current?.window ?: return
-    DisposableEffect(window) {
-        window.addFlags(WindowManager.LayoutParams.FLAG_SECURE)
-        // The Settings switch keeps the block on after the vault is left.
-        onDispose { if (!app.avefiles.data.Options.blockScreenshots) window.clearFlags(WindowManager.LayoutParams.FLAG_SECURE) }
     }
 }
 

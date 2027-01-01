@@ -94,7 +94,7 @@ object FileOps {
         onProgress: (copied: Long, total: Long) -> Unit = { _, _ -> },
     ): OpReport {
         if (!destination.isDirectory) return failure(OpProblem.MISSING, sources.size)
-        val total = sources.sumOf { sizeOf(it) }
+        val total = sources.sumOf { sizeOf(it, isCancelled) }
         var copied = 0L
         var done = 0
         var failed = 0
@@ -128,7 +128,8 @@ object FileOps {
             }
             val target = FileNames.free(destination, source.name, source.isDirectory)
             val newName = target.name != source.name
-            val size = sizeOf(source)
+            val size = sizeOf(source, isCancelled)
+            if (isCancelled()) return report(cancelled = true)
 
             if (move) {
                 val before = filesUnder(source)
@@ -264,9 +265,9 @@ object FileOps {
             .map { it.path }
             .toList()
 
-    private fun sizeOf(root: File): Long =
+    private fun sizeOf(root: File, isCancelled: () -> Boolean = { false }): Long =
         root.walkTopDown()
-            .onEnter { !Files.isSymbolicLink(it.toPath()) }
+            .onEnter { !isCancelled() && !Files.isSymbolicLink(it.toPath()) }
             .filter { it.isFile }
             .sumOf { it.length() }
 

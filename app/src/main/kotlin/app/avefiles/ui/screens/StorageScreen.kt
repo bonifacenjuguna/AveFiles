@@ -242,11 +242,19 @@ private fun Duplicates(model: AveFilesViewModel) {
             Results(model, stringResource(R.string.s_142_no_similar_photos)) { roots, cancelled -> similarPhotos(store, roots, cancelled) }
         } else {
             Results(model, stringResource(R.string.no_duplicates)) { roots, cancelled ->
-                Care.duplicates(roots, cancelled).flatMap { group ->
+                val exact = Care.duplicates(roots, cancelled)
+                val taken = exact.flatMap { g -> (g.copies + g.original).map { it.path } }.toSet()
+                exact.flatMap { group ->
                     val set = group.original.path
                     val heading = Words.of(R.string.dup_identical, group.copies.size + 1)
                     listOf(Found(group.original, heading, Words.of(R.string.dup_original) + "  ·  " + set, false, set, true)) +
                         group.copies.map { Found(it, null, it.path, true, set) }
+                } + Care.lookAlikes(roots, taken, cancelled).flatMap { group ->
+                    val set = group.original.path
+                    val heading = Words.of(R.string.dup_same_name, group.copies.size + 1)
+                    // Different content is possible, so nothing here is ticked for the owner.
+                    listOf(Found(group.original, heading, set, false, set)) +
+                        group.copies.map { Found(it, null, it.path, false, set) }
                 }
             }
         }

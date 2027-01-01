@@ -278,7 +278,7 @@ private fun AudioEditor(model: AveFilesViewModel, file: File, close: () -> Unit,
                     if (folder.usableSpace < seconds * perSecond * 1.1) {
                         full = true
                         null
-                    } else SafeSave.publish(folder, "$clean.$type", OpJournal(File(context.filesDir, "operations"))) { part ->
+                    } else SafeSave.publish(folder, "$clean - AveFiles.$type", OpJournal(File(context.filesDir, "operations"))) { part ->
                         val made = exportAudio(file, start * 1000, end * 1000, fx, peaks.max(), part, clean, type, kbps, cancel::get) { progress = it; app.avefiles.Jobs.progress(id, it) }
                         made?.also {
                             val tags = Tags(title, artist, album, cover)

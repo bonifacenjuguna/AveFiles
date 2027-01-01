@@ -2,13 +2,17 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.20-alpha
+Current version: 1.78.21-alpha
 
 ## You are here
 
 - An offline Android file manager: Kotlin and Compose. `app/` is Android, `core/` is plain Kotlin with tests.
 - 1.78.10-alpha and older: checked on phone (owner, 31 December 2026).
 - 1.78.11-alpha: File Galaxy removed; Show Mode and Scan to PDF added (`ui/screens/ShowScan.kt`). Not built or tested.
+
+- 1.78.21-alpha: see CHANGELOG. Still open from the owner's 1.78.20 list: in-app overlay sync, vault design, check names of any other created files. Not built or tested.
+
+- Vault screenshot block removed for the owner's design review (1.78.21). Restore `BlockScreenshots` in `ui/lock/VaultContents.kt` after that review, before any release.
 
 ## Always read first
 

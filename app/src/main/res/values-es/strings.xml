@@ -1500,6 +1500,10 @@
     <string name="ext_use">Usar %1$s</string>
     <string name="ext_remove">Quitarla</string>
     <string name="dup_identical">Archivos idénticos: %1$s</string>
+    <string name="dup_same_name">Nombres parecidos: %1$s · revisa antes de borrar</string>
+    <string name="drives_mixed">Almacenamiento: mezclado</string>
+    <string name="drives_internal">Interno primero</string>
+    <string name="drives_first">OTG / SD primero</string>
     <string name="dup_alike">Fotos parecidas: %1$s</string>
     <string name="dup_original">Original</string>
     <string name="dup_best">Mejor</string>

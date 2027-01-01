@@ -44,6 +44,25 @@ object Care {
             }
             .sortedByDescending { it.original.size * it.copies.size }
 
+    private val media = setOf("mp3", "m4a", "aac", "flac", "wav", "ogg", "opus", "mp4", "mkv", "webm", "avi", "mov", "3gp")
+    private val copyMark = Regex("\\(\\d{1,2}\\)|\\bcopy\\b")
+
+    /** The same words in any order, copy marks aside. Null when too little is left to compare. */
+    internal fun nameKey(name: String): String? {
+        val words = name.substringBeforeLast('.').lowercase().replace(copyMark, " ")
+            .split(Regex("[^\\p{L}\\p{M}\\p{N}]+")).filter { it.isNotEmpty() }
+        return if (words.size < 2) null else words.sorted().joinToString(" ")
+    }
+
+    /** Songs and videos named alike whose sizes may differ. Largest first; never certain copies. */
+    fun lookAlikes(roots: List<File>, skip: Set<String>, cancelled: () -> Boolean = { false }): List<DuplicateGroup> =
+        roots.asSequence().flatMap { walk(it, cancelled) }
+            .filter { it.isFile && it.extension.lowercase() in media && it.length() > 0 && it.path !in skip }
+            .distinctBy { runCatching { it.canonicalPath }.getOrDefault(it.path) }
+            .groupBy { file -> nameKey(file.name) }
+            .filter { it.key != null && it.value.size > 1 }.values
+            .map { files -> files.map { candidate(it) }.sortedByDescending { it.size }.let { DuplicateGroup(it.first(), it.drop(1)) } }
+
     private fun same(files: List<File>, limit: Long, cancelled: () -> Boolean, sampled: Boolean = false) =
         files.mapNotNull { file -> (if (sampled) sample(file, limit.toInt()) else hash(file, limit, cancelled))?.let { it to file } }
             .groupBy({ it.first }, { it.second }).values.filter { it.size > 1 }

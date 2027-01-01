@@ -274,6 +274,7 @@ private fun More(model: AveFilesViewModel, texture: TextureView?, close: () -> U
     Choice(stringResource(R.string.tg_tags), false, Glyphs.Tag) { close(); model.tagging = listOf(path) }
     Choice(stringResource(R.string.move_to_vault), false, Glyphs.Lock) { close(); model.moveToVault(listOf(path)) }
     Choice(stringResource(R.string.delete_label), false, Glyphs.Trash) {
+        video.startNext = true
         video.pause()
         close()
         model.clearSelection()
@@ -286,7 +287,7 @@ private fun saveFrame(context: Context, picture: Bitmap): Boolean = runCatching 
     @Suppress("DEPRECATION")
     val folder = File(Environment.getExternalStoragePublicDirectory(Environment.DIRECTORY_PICTURES), "AveFiles")
     folder.mkdirs()
-    val file = File(folder, "${app.avefiles.Words.of(app.avefiles.R.string.name_frame)}_${System.currentTimeMillis()}.jpg")
+    val file = File(folder, "AveFiles_${app.avefiles.Words.of(app.avefiles.R.string.name_frame)}_${System.currentTimeMillis()}.jpg")
     file.outputStream().use { check(picture.compress(Bitmap.CompressFormat.JPEG, 100, it)) }
     MediaScannerConnection.scanFile(context, arrayOf(file.path), null, null)
 }.isSuccess

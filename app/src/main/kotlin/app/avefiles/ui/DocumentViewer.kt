@@ -308,7 +308,7 @@ private fun Pdf(model: AveFilesViewModel, path: String, swipe: Boolean, tone: To
     fun copy(new: String?, label: String) {
         scope.launch {
             val saved = withContext(Dispatchers.IO) {
-                val target = FileNames.free(source.parentFile!!, "${source.nameWithoutExtension} ($label).pdf", false)
+                val target = FileNames.free(source.parentFile!!, "${source.nameWithoutExtension} ($label) - AveFiles.pdf", false)
                 runCatching { rewrite(context, source, password, new, target) }.onFailure { target.delete() }.isSuccess
             }
             Toast.makeText(context, if (saved) Words.of(R.string.m_1_saved_a_copy_beside_the_origin) else Words.of(R.string.m_2_could_not_save_the_copy), Toast.LENGTH_LONG).show()

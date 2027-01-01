@@ -979,6 +979,12 @@ class AveFilesViewModel(
         perform(kind, onDone = { report ->
             // Nothing happened because of where it was dropped: keep holding it.
             if (report.done == 0 && report.problem == OpProblem.INTO_ITSELF) carry = held
+            // Show where it went; Back from there returns to where it came from, once.
+            val source = File(held.paths.first()).parent
+            if (report.done > 0 && !report.cancelled && tab == Tab.BROWSE && source != null && source != destination) {
+                if (stack?.current?.path != destination) goTo(destination)
+                cameFrom = destination to source
+            }
         }) { cancelled, progress ->
             var percent = -1
             journaled(destination) {
@@ -1160,7 +1166,13 @@ class AveFilesViewModel(
         }
     }
 
-    fun cancelOperation() = cancelFlag.set(true)
+    fun cancelOperation() = stop(cancelFlag)
+
+    /** Frees the screen at once: a stalled drive may not answer for a long time. */
+    private fun stop(flag: AtomicBoolean) {
+        flag.set(true)
+        if (cancelFlag === flag) busy = null
+    }
 
     fun startNewFolder() {
         stopEditing()
@@ -1274,8 +1286,9 @@ class AveFilesViewModel(
             OpKind.MOVE -> R.string.busy_move
             OpKind.DELETE -> R.string.busy_delete
         }
-        val job = app.avefiles.Jobs.begin(getApplication(), title) { flag.set(true) }
+        val job = app.avefiles.Jobs.begin(getApplication(), title) { stop(flag) }
         // Not tied to the screen: a started copy finishes even if the activity closes.
+        var shown = 0f
         viewModelScope.launch {
             val report = withContext(Dispatchers.IO) {
                 try {
@@ -1283,7 +1296,14 @@ class AveFilesViewModel(
                         // The copy loop asks often, so waiting here pauses it.
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
-                    }, { fraction -> busy = Busy(kind, fraction); app.avefiles.Jobs.progress(job, fraction) })
+                    }, { fraction ->
+                        // Thousands of updates a second would choke the screen and the notification.
+                        if (!flag.get() && cancelFlag === flag && (fraction - shown >= 0.005f || fraction >= 1f)) {
+                            shown = fraction
+                            busy = Busy(kind, fraction)
+                            app.avefiles.Jobs.progress(job, fraction)
+                        }
+                    })
                 } catch (_: Exception) {
                     // A drive pulled out mid-way must end in a message, not close the app.
                     OpReport(failed = 1, problem = OpProblem.FAILED)
@@ -1374,9 +1394,13 @@ class AveFilesViewModel(
         saved[KEY_TAB] = newTab.ordinal
     }
 
+    /** Destination to source of the last move or copy. */
+    private var cameFrom: Pair<String, String>? = null
+
     fun openFolder(path: String, originX: Float, originY: Float) {
         val open = stack ?: return
         leaveModes()
+        cameFrom = null
         updateStack(open.open(path, originX, originY))
         load(path)
     }
@@ -1384,6 +1408,9 @@ class AveFilesViewModel(
     fun up() {
         val open = stack ?: return
         leaveModes()
+        val from = cameFrom
+        cameFrom = null
+        if (from != null && from.first == open.current.path && File(from.second).isDirectory) return goTo(from.second)
         updateStack(open.up())
         stack?.let { load(it.current.path) }
     }

@@ -1474,6 +1474,10 @@
     <string name="ext_use">Use %1$s</string>
     <string name="ext_remove">Remove it</string>
     <string name="dup_identical">Identical files: %1$s</string>
+    <string name="dup_same_name">Similar names: %1$s · check before deleting</string>
+    <string name="drives_mixed">Storage: mixed</string>
+    <string name="drives_internal">Internal first</string>
+    <string name="drives_first">OTG / SD first</string>
     <string name="dup_alike">Alike photos: %1$s</string>
     <string name="dup_original">Original</string>
     <string name="dup_best">Best</string>

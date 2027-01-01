@@ -28,6 +28,9 @@ import kotlin.math.*
  * A black hole that reaches for what was deleted: its edge stretches into an arm, takes each file,
  * reels it in and ripples as it swallows. Flat fills only: no rings, gradients or accent colour.
  */
+/** The last one played, so that the screen behind does not play it again. */
+private var shownBurst = 0
+
 @Composable
 fun Swallow(trigger: Int, centre: Boolean = false) {
     if (LocalReducedMotion.current) return
@@ -35,7 +38,8 @@ fun Swallow(trigger: Int, centre: Boolean = false) {
     var seen by remember { mutableIntStateOf(trigger) }
     val haptics = app.avefiles.ui.rememberHaptics()
     LaunchedEffect(trigger) {
-        if (trigger != seen) {
+        if (trigger != seen && trigger != shownBurst) {
+            shownBurst = trigger
             seen = trigger
             time.snapTo(0f)
             time.animateTo(SNAP, tween((LENGTH * SNAP).toInt(), easing = LinearEasing))

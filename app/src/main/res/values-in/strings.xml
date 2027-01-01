@@ -1468,6 +1468,10 @@
     <string name="ext_use">Pakai %1$s</string>
     <string name="ext_remove">Hapus saja</string>
     <string name="dup_identical">File identik: %1$s</string>
+    <string name="dup_same_name">Nama mirip: %1$s · periksa sebelum menghapus</string>
+    <string name="drives_mixed">Penyimpanan: campur</string>
+    <string name="drives_internal">Internal dulu</string>
+    <string name="drives_first">OTG / SD dulu</string>
     <string name="dup_alike">Foto mirip: %1$s</string>
     <string name="dup_original">Asli</string>
     <string name="dup_best">Terbaik</string>

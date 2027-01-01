@@ -151,6 +151,8 @@ class VideoSession(private val context: Context, private val player: Player) {
 
     // Self-healing: what the person wants, and how often this video has been rebuilt.
     private var wanted = true
+    /** Set when deleting from the player: the next video then starts by itself. */
+    var startNext = false
     private var repairs = 0
     private var healthySince = 0L
     private val stall = StallWatch()
@@ -213,7 +215,8 @@ class VideoSession(private val context: Context, private val player: Player) {
         // The old place is not remembered for a file that has just gone.
         queue = left
         index = left.indexOf(next)
-        if (next != video) freshKeepingPause()
+        if (next != video) { if (startNext) fresh() else freshKeepingPause() }
+        startNext = false
     }
 
     fun skip(step: Int) {

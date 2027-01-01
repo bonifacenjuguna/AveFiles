@@ -381,7 +381,7 @@ private fun VideoEditor(
                     val saved = withContext(Dispatchers.IO) {
                         // Memory cards and drives refuse these characters in a name.
                         val safe = name.replace(Regex("[\\\\/:*?\"<>|]"), "_").trim().ifBlank { Words.of(R.string.w_untitled) }
-                        SafeSave.publish(folder, "$safe.mp4", journal) { part ->
+                        SafeSave.publish(folder, "$safe - AveFiles.mp4", journal) { part ->
                             temp.inputStream().use { from -> part.outputStream().use { from.copyTo(it) } }
                             // Taken from the export, so the cover has the text and filters too.
                             runCatching {
@@ -555,7 +555,7 @@ private fun VideoEditor(
                     val at = c.from + ((time - p.startOf(i)) * c.speed).toLong()
                     lastPicture(c.copy(to = at + 60), w, h, p.fill)?.let { picture ->
                         paintOver(android.graphics.Canvas(picture), w.toFloat(), h.toFloat(), p, time, old.toMap(), images.toMap())
-                        SafeSave.publish(File(path).parentFile!!, "${File(path).nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_picture)}).jpg", journal) { part ->
+                        SafeSave.publish(File(path).parentFile!!, "${File(path).nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_picture)}) - AveFiles.jpg", journal) { part ->
                             part.outputStream().use { picture.compress(Bitmap.CompressFormat.JPEG, 100, it) }
                         }
                     }

@@ -173,10 +173,16 @@ fun CollectionPage(model: AveFilesViewModel) {
             }
             kept.sortedWith(compareBy<FileEntry> { !it.isFolder }.then(Arrange.files(order)))
         }
+        var drives by rememberChoice("drive_order", 0) // 0 mixed, 1 internal first, 2 drives first
+        fun onDrive(path: String) = app.avefiles.data.StorageVolumes.known.any { it.removable && path.startsWith(it.path + "/") }
+        val mixed = listed.any { onDrive(it.path) } && listed.any { !onDrive(it.path) }
+        val placed = remember(entries, drives, mixed) {
+            if (!mixed || drives == 0) entries else entries.sortedBy { onDrive(it.path) == (drives == 1) }
+        }
         val today = stringResource(R.string.today)
         val yesterday = stringResource(R.string.yesterday)
-        val sections = remember(entries, order) {
-            Headings.runs(entries) {
+        val sections = remember(placed, order) {
+            Headings.runs(placed) {
                 sortHeading(order, it.name, it.extension, it.modified, it.size, today, yesterday, it.isFolder)
             }
         }
@@ -403,6 +409,12 @@ fun CollectionPage(model: AveFilesViewModel) {
                     horizontalArrangement = Arrangement.spacedBy(4.dp),
                     verticalArrangement = Arrangement.spacedBy(4.dp),
                 ) {
+                    if (mixed) item(key = "drives", span = { GridItemSpan(maxLineSpan) }) {
+                        Row {
+                            val label = listOf(R.string.drives_mixed, R.string.drives_internal, R.string.drives_first)[drives.coerceIn(0, 2)]
+                            WordButton({ drives = (drives + 1) % 3 }, Glyphs.Down, stringResource(label))
+                        }
+                    }
                     sections.forEachIndexed { at, (heading, files) ->
                         if (heading.isNotEmpty()) item(key = "h:$at:$heading", span = { GridItemSpan(maxLineSpan) }) {
                             Row(Modifier.animateItem().padding(start = 10.dp, top = 8.dp), verticalAlignment = Alignment.CenterVertically) {
@@ -424,6 +436,9 @@ fun CollectionPage(model: AveFilesViewModel) {
                                 Box(press.aspectRatio(1f).clip(RoundedCornerShape(if (selected) 32.dp else 14.dp))) {
                                     Thumb(entry, Modifier.fillMaxSize())
                                     TagDots(entry.path, Modifier.align(Alignment.TopStart))
+                                    if (onDrive(entry.path)) Box(Modifier.align(Alignment.BottomStart).padding(4.dp).background(MaterialTheme.colorScheme.surface, RoundedCornerShape(6.dp))) {
+                                        DeviceTag(entry.path)
+                                    }
                                     Text(
                                         size,
                                         Modifier.align(Alignment.TopEnd).padding(6.dp)

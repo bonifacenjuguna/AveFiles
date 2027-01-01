@@ -119,7 +119,11 @@ class PlayerActivity : ComponentActivity() {
                     if (!video.floating) {
                         VideoScreen(model)
                         // Too small for questions once it is Picture-in-Picture.
-                        if (!inPictureInPicture) PlayerOverlay(model)
+                        if (!inPictureInPicture) {
+                            PlayerOverlay(model)
+                            // The delete animation, on the screen you deleted from.
+                            app.avefiles.ui.actions.Swallow(model.burst, model.burstCentre)
+                        }
                     }
                 }
             }

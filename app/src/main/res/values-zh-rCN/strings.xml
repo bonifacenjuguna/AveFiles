@@ -1453,6 +1453,10 @@
     <string name="ext_use">使用 %1$s</string>
     <string name="ext_remove">仍然去掉</string>
     <string name="dup_identical">相同文件：%1$s</string>
+    <string name="dup_same_name">名称相似：%1$s · 删除前请检查</string>
+    <string name="drives_mixed">存储：混合</string>
+    <string name="drives_internal">内部存储优先</string>
+    <string name="drives_first">OTG / SD 优先</string>
     <string name="dup_alike">相似照片：%1$s</string>
     <string name="dup_original">原件</string>
     <string name="dup_best">最佳</string>

@@ -62,7 +62,7 @@ object AppExport {
 
     /** [source] is a package name, or the path of an APK file. */
     fun saveIcon(context: Context, name: String, source: String): File? =
-        keep(context, "${Apk.safeName(name)}_icon.png") { part ->
+        keep(context, "${Apk.safeName(name)}_icon - AveFiles.png") { part ->
             val manager = context.packageManager
             val app = if (source.startsWith("/")) {
                 manager.getPackageArchiveInfo(source, 0)?.applicationInfo?.also { it.sourceDir = source; it.publicSourceDir = source }

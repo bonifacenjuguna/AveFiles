@@ -97,7 +97,7 @@ fun VideoControls(
                     Modifier.align(Alignment.TopCenter).fillMaxWidth().safeDrawingPadding().padding(horizontal = 4.dp),
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Press(Glyphs.Back, R.string.back_label) { model.video.close() }
+                    Press(Glyphs.Back, R.string.back_label) { if (model.video.miniWindow) model.video.floating = true else model.video.close() }
                     Text(entry.name.substringBeforeLast('.'), Modifier.weight(1f), color = Color.White, maxLines = 1, overflow = TextOverflow.Ellipsis, style = MaterialTheme.typography.titleMedium)
                     Press(Glyphs.Captions, R.string.subtitles, 44, video.subtitleFile != null || video.textTrack >= 0, words = false) { onPanel(Panel.SUBTITLES) }
                     Press(Glyphs.Tracks, R.string.audio_track, 44, words = false) { onPanel(Panel.AUDIO) }

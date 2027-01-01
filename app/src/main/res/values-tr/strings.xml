@@ -1473,6 +1473,10 @@
     <string name="ext_use">%1$s kullan</string>
     <string name="ext_remove">Uzantıyı kaldır</string>
     <string name="dup_identical">Birebir aynı dosyalar: %1$s</string>
+    <string name="dup_same_name">Benzer adlar: %1$s · silmeden önce kontrol edin</string>
+    <string name="drives_mixed">Depolama: karışık</string>
+    <string name="drives_internal">Önce dahili</string>
+    <string name="drives_first">Önce OTG / SD</string>
     <string name="dup_alike">Benzer fotoğraflar: %1$s</string>
     <string name="dup_original">Asıl</string>
     <string name="dup_best">En iyi</string>

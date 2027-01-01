@@ -287,7 +287,7 @@ private fun write(pages: List<Leaf>, folder: File, title: String, a4: Boolean): 
     folder.mkdirs()
     val base = title.trim().replace(Regex("[/\\\\:*?\"<>|]"), "_").take(80).trimStart('.').ifEmpty { "Scan-" + System.currentTimeMillis() }
     // Never over a file that is already there.
-    val out = generateSequence(0) { it + 1 }.map { File(folder, if (it == 0) "$base.pdf" else "$base ($it).pdf") }.first { !it.exists() }
+    val out = generateSequence(0) { it + 1 }.map { File(folder, if (it == 0) "$base - AveFiles.pdf" else "$base - AveFiles ($it).pdf") }.first { !it.exists() }
     val document = PdfDocument()
     try {
         pages.forEachIndexed { i, leaf ->
