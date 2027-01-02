@@ -304,7 +304,7 @@
     <string name="move_to_vault">移到保险箱</string>
     <string name="extracted">已解压到压缩包所在位置</string>
     <string name="extract_failed">无法解压。文件可能已损坏、加密或过大。</string>
-    <string name="zip_only">目前仅支持查看和解压 .zip 文件</string>
+    <string name="zip_only">目前仅支持查看和解压 .zip / .rar 文件</string>
     <string name="no_playlists">还没有播放列表。点按“新建播放列表”开始。</string>
     <string name="hide">隐藏</string>
     <string name="edit_audio">编辑音频</string>

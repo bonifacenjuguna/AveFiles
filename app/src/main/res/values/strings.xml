@@ -325,7 +325,7 @@
     <string name="move_to_vault">Move to vault</string>
     <string name="extracted">Extracted next to the archive</string>
     <string name="extract_failed">Could not extract. It may be damaged, locked or too big.</string>
-    <string name="zip_only">Only .zip files can be viewed or extracted for now</string>
+    <string name="zip_only">Only .zip / .rar files can be viewed or extracted for now</string>
     <string name="no_playlists">No playlists yet. Tap New playlist to start.</string>
     <string name="hide">Hide</string>
     <string name="edit_audio">Edit audio</string>

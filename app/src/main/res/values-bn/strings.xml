@@ -324,7 +324,7 @@
     <string name="move_to_vault">ভল্টে সরান</string>
     <string name="extracted">আর্কাইভের পাশে এক্সট্র্যাক্ট করা হয়েছে</string>
     <string name="extract_failed">এক্সট্র্যাক্ট করা যায়নি। ফাইলটি নষ্ট, লক করা বা খুব বড় হতে পারে।</string>
-    <string name="zip_only">আপাতত শুধু .zip ফাইল দেখা বা এক্সট্র্যাক্ট করা যায়</string>
+    <string name="zip_only">আপাতত শুধু .zip / .rar ফাইল দেখা বা এক্সট্র্যাক্ট করা যায়</string>
     <string name="no_playlists">এখনও কোনো প্লেলিস্ট নেই। শুরু করতে নতুন প্লেলিস্টে ট্যাপ করুন।</string>
     <string name="hide">লুকান</string>
     <string name="edit_audio">অডিও সম্পাদনা করুন</string>

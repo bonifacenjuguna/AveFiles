@@ -1075,7 +1075,7 @@ class AveFilesViewModel(
         if (busy != null) return
         if (password == null) extractInto = into
         val to = extractInto
-        if (password == null && app.avefiles.core.ZipLock.locked(File(path))) {
+        if (password == null && (if (app.avefiles.data.Rar.handles(path)) app.avefiles.data.Rar.locked(File(path)) else app.avefiles.core.ZipLock.locked(File(path)))) {
             unlocking = path
             return
         }
@@ -1088,7 +1088,8 @@ class AveFilesViewModel(
         viewModelScope.launch {
             val made = withContext(Dispatchers.IO) {
                 runCatching {
-                    Zips.extract(File(path), {
+                    val unpack = if (app.avefiles.data.Rar.handles(path)) app.avefiles.data.Rar::extract else Zips::extract
+                    unpack(File(path), {
                         while (pauseFlag.get() && !flag.get()) Thread.sleep(80)
                         flag.get()
                     }, { busy = Busy(OpKind.COPY, it, app.avefiles.R.string.busy_extract); app.avefiles.Jobs.progress(job, it) }, app.avefiles.Words.of(app.avefiles.R.string.name_extracted), password, to)

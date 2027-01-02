@@ -95,7 +95,7 @@ fun FileCard(model: AveFilesViewModel) {
     val context = LocalContext.current
     val file = File(path)
     val apk = FileKinds.of(file.name) == FileKind.APP
-    val zip = FileKinds.extensionOf(file.name) == "zip"
+    val zip = FileKinds.extensionOf(file.name) in listOf("zip", "rar")
     val close = { model.quick = null }
     fun open() {
         if (!openWithAnotherApp(context, model.entry(file))) model.show(R.string.no_app_for_file)
@@ -169,7 +169,7 @@ private fun ArchiveActions(title: String, size: String, actions: List<Act>, clos
 private fun ArchivePage(model: AveFilesViewModel, path: String) {
     val context = LocalContext.current
     val read by produceState<Result<List<ZipItem>>?>(null, path) {
-        value = withContext(Dispatchers.IO) { runCatching { Zips.list(File(path)) } }
+        value = withContext(Dispatchers.IO) { runCatching { if (app.avefiles.data.Rar.handles(path)) app.avefiles.data.Rar.list(File(path)) else Zips.list(File(path)) } }
     }
     Dialog({ model.archive = null }, DialogProperties(usePlatformDefaultWidth = false)) {
         Surface(Modifier.fillMaxSize()) {

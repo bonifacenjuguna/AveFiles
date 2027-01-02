@@ -331,7 +331,7 @@
     <string name="move_to_vault">Mover a la caja fuerte</string>
     <string name="extracted">Extraído junto al comprimido</string>
     <string name="extract_failed">No se pudo extraer. Puede estar dañado, protegido o ser demasiado grande.</string>
-    <string name="zip_only">Por ahora solo se pueden ver o extraer archivos .zip</string>
+    <string name="zip_only">Por ahora solo se pueden ver o extraer archivos .zip / .rar</string>
     <string name="no_playlists">Aún no hay listas. Toca Nueva lista para empezar.</string>
     <string name="hide">Ocultar</string>
     <string name="edit_audio">Editar audio</string>

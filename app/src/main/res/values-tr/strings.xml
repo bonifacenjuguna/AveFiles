@@ -324,7 +324,7 @@
     <string name="move_to_vault">Kasaya taşı</string>
     <string name="extracted">Arşivin yanına çıkarıldı</string>
     <string name="extract_failed">Çıkarılamadı. Arşiv bozuk, kilitli veya çok büyük olabilir.</string>
-    <string name="zip_only">Şimdilik yalnızca .zip dosyaları görüntülenebilir veya çıkarılabilir</string>
+    <string name="zip_only">Şimdilik yalnızca .zip / .rar dosyaları görüntülenebilir veya çıkarılabilir</string>
     <string name="no_playlists">Henüz çalma listesi yok. Başlamak için Yeni çalma listesi’ne dokunun.</string>
     <string name="hide">Gizle</string>
     <string name="edit_audio">Sesi düzenle</string>

@@ -261,7 +261,7 @@
     <string name="move_to_vault">वॉल्ट में ले जाएँ</string>
     <string name="extracted">आर्काइव के पास ही निकाल दिया गया</string>
     <string name="extract_failed">निकाला नहीं जा सका। फ़ाइल खराब, लॉक या बहुत बड़ी हो सकती है।</string>
-    <string name="zip_only">अभी सिर्फ़ .zip फ़ाइलें देखी या निकाली जा सकती हैं</string>
+    <string name="zip_only">अभी सिर्फ़ .zip / .rar फ़ाइलें देखी या निकाली जा सकती हैं</string>
     <string name="no_playlists">अभी कोई प्लेलिस्ट नहीं है। शुरू करने के लिए नई प्लेलिस्ट पर टैप करें।</string>
     <string name="hide">छिपाएँ</string>
     <string name="edit_audio">ऑडियो में बदलाव करें</string>

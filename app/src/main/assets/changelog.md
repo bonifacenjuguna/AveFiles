@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.27-alpha] - 2027-01-02
+
+Not yet built or tested.
+
+### Added
+- RAR files can be viewed and extracted, including password-protected ones.
+
 ## [1.78.26-alpha] - 2027-01-02
 
 Not yet built or tested.

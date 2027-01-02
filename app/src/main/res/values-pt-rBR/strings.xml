@@ -275,7 +275,7 @@
     <string name="move_to_vault">Mover para o cofre</string>
     <string name="extracted">Extraído ao lado do arquivo compactado</string>
     <string name="extract_failed">Não foi possível extrair. O arquivo pode estar danificado, protegido ou grande demais.</string>
-    <string name="zip_only">Por enquanto, só arquivos .zip podem ser vistos ou extraídos</string>
+    <string name="zip_only">Por enquanto, só arquivos .zip / .rar podem ser vistos ou extraídos</string>
     <string name="no_playlists">Ainda não há playlists. Toque em Nova playlist para começar.</string>
     <string name="hide">Ocultar</string>
     <string name="edit_audio">Editar áudio</string>

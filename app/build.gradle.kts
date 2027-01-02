@@ -22,8 +22,8 @@ android {
         applicationId = "app.avefiles"
         minSdk = 26
         targetSdk = 36
-        versionCode = 194
-        versionName = "1.78.26-alpha"
+        versionCode = 195
+        versionName = "1.78.27-alpha"
         if (file("src/main/cpp/lame").exists()) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
@@ -79,6 +79,8 @@ android {
 
 dependencies {
     implementation(project(":core"))
+    // RAR reading. 7-Zip is LGPL; its RAR code carries the unRAR restriction.
+    implementation("com.sorrowblue.sevenzipjbinding:7-Zip-JBinding-4Android:16.02-2.03.1")
 
     implementation(platform(libs.compose.bom))
     implementation(libs.compose.ui)

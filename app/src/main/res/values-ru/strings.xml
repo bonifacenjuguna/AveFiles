@@ -345,7 +345,7 @@
     <string name="move_to_vault">Переместить в сейф</string>
     <string name="extracted">Распаковано рядом с архивом</string>
     <string name="extract_failed">Не удалось распаковать. Возможно, архив повреждён, защищён или слишком велик.</string>
-    <string name="zip_only">Пока можно просматривать и распаковывать только файлы .zip</string>
+    <string name="zip_only">Пока можно просматривать и распаковывать только файлы .zip / .rar</string>
     <string name="no_playlists">Плейлистов пока нет. Нажмите «Новый плейлист».</string>
     <string name="hide">Скрыть</string>
     <string name="edit_audio">Изменить аудио</string>

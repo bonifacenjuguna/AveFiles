@@ -46,7 +46,7 @@ fun UnlockZip(model: AveFilesViewModel, path: String) {
         busy = true
         scope.launch {
             val secret = pass.toCharArray()
-            if (withContext(Dispatchers.IO) { runCatching { ZipLock.accepts(File(path), secret) }.getOrDefault(false) }) {
+            if (withContext(Dispatchers.IO) { runCatching { if (app.avefiles.data.Rar.handles(path)) app.avefiles.data.Rar.accepts(File(path), secret) else ZipLock.accepts(File(path), secret) }.getOrDefault(false) }) {
                 model.unlocking = null
                 model.extract(path, secret)
             } else {
