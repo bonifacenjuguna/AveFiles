@@ -1201,9 +1201,14 @@
     <string name="z_unit_minutes">%1$s min</string>
     <string name="fr_title">Regras de pastas</string>
     <string name="vf_title">Versões</string>
-    <string name="vf_sub">Mantém as 3 mais novas de cada em Downloads</string>
+    <string name="vf_rules">Regras</string>
+    <string name="vf_count">Manter as mais novas</string>
+    <string name="vf_auto">Fazer automaticamente</string>
+    <string name="vf_keep">Manter</string>
+    <string name="vf_trash">Para a lixeira</string>
+    <string name="vf_differs">Cópia diferente, mantida</string>
+    <string name="vf_sub">Mantém as mais novas em Downloads</string>
     <string name="vf_line">Mais nova %1$s · %2$s para a lixeira</string>
-    <string name="vf_differ">%1$s cópias diferentes mantidas</string>
     <string name="vf_done">Organizado. Desfazer devolve tudo.</string>
     <string name="fr_close">Fechar</string>
     <string name="fr_undo">Desfazer última execução</string>

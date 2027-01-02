@@ -1,6 +1,6 @@
 # AveFiles Roadmap
 
-Current version: 1.78.24-alpha
+Current version: 1.78.25-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started

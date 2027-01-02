@@ -4,6 +4,14 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.25-alpha] - 2027-01-02
+
+Not yet built or tested.
+
+### Changed
+- Folder rules has three tabs: Versions, Rules and Templates.
+- Versions lists every file before you run it, lets each family keep 1 to 10, and can act by itself when a new one arrives.
+
 ## [1.78.24-alpha] - 2027-01-02
 
 Not yet built or tested.

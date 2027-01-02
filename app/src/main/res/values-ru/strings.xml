@@ -1296,9 +1296,14 @@
     <string name="z_unit_minutes">%1$s мин</string>
     <string name="fr_title">Правила папок</string>
     <string name="vf_title">Версии</string>
-    <string name="vf_sub">Хранит 3 последние каждой в «Загрузках»</string>
+    <string name="vf_rules">Правила</string>
+    <string name="vf_count">Сколько новых хранить</string>
+    <string name="vf_auto">Делать автоматически</string>
+    <string name="vf_keep">Оставить</string>
+    <string name="vf_trash">В корзину</string>
+    <string name="vf_differs">Другая копия, не тронута</string>
+    <string name="vf_sub">Хранит новейшие в «Загрузках»</string>
     <string name="vf_line">Новейшая %1$s · в корзину: %2$s</string>
-    <string name="vf_differ">Отличающиеся копии оставлены: %1$s</string>
     <string name="vf_done">Готово. Отмена всё вернёт.</string>
     <string name="fr_close">Закрыть</string>
     <string name="fr_undo">Отменить последний запуск</string>

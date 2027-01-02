@@ -7,7 +7,7 @@ object Versions {
     data class Release(val family: String, val numbers: List<Long>, val stage: Int)
 
     /** [older] go to Trash; [differing] share a version with a kept file but not its bytes, so they stay. */
-    data class Family(val name: String, val latest: List<File>, val older: List<File>, val differing: List<File>)
+    data class Family(val key: String, val name: String, val latest: List<File>, val older: List<File>, val differing: List<File>)
 
     private val shape = Regex("""^(.+?)[-_ ]v?(\d+(?:[._]\d+)+)(?:[-_ ]?(alpha|beta|rc)\d*)?(?: ?\(\d+\))?\.[A-Za-z0-9]+$""", RegexOption.IGNORE_CASE)
     private val copy = Regex("""\(\d+\)\.[^.]+$""")
@@ -27,13 +27,15 @@ object Versions {
         a.stage - b.stage
     }
 
-    fun families(files: List<File>, keep: Int = 3): List<Family> =
+    fun families(files: List<File>, keep: (String) -> Int = { 3 }): List<Family> =
         // Releases only: dated photos and documents must never be taken for versions.
         files.filter { it.extension.lowercase() in setOf("zip", "apk", "apks", "xapk", "7z", "rar", "jar", "exe", "html") }
             .mapNotNull { file -> read(file.name)?.let { file to it } }
             // Different file types are different families: an APK never replaces a ZIP.
             .groupBy { it.second.family.lowercase() to it.first.extension.lowercase() }.values
             .mapNotNull { members ->
+                val key = members[0].second.family.lowercase() + "." + members[0].first.extension.lowercase()
+                val kept = keep(key).coerceAtLeast(1)
                 val releases = members.groupBy { it.second.numbers.dropLastWhile { n -> n == 0L } to it.second.stage }.values
                     .sortedWith { a, b -> order.compare(b[0].second, a[0].second) }
                 val latest = mutableListOf<File>()
@@ -41,12 +43,12 @@ object Versions {
                 val differing = mutableListOf<File>()
                 releases.forEachIndexed { at, same ->
                     val sorted = same.map { it.first }.sortedWith(compareBy<File> { copy.containsMatchIn(it.name) }.thenByDescending { it.lastModified() })
-                    if (at >= keep) older += sorted else {
+                    if (at >= kept) older += sorted else {
                         latest += sorted[0]
                         sorted.drop(1).forEach { if (identical(it, sorted[0])) older += it else differing += it }
                     }
                 }
-                if (older.isEmpty()) null else Family(members[0].second.family, latest, older, differing)
+                if (members.size < 2) null else Family(key, members[0].second.family, latest, older, differing)
             }.sortedBy { it.name.lowercase() }
 
     private fun identical(a: File, b: File): Boolean = a.length() == b.length() && runCatching {

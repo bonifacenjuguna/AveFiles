@@ -1245,9 +1245,14 @@
     <string name="z_unit_minutes">%1$s mnt</string>
     <string name="fr_title">Aturan folder</string>
     <string name="vf_title">Versi</string>
-    <string name="vf_sub">Menyimpan 3 terbaru tiap file di Unduhan</string>
+    <string name="vf_rules">Aturan</string>
+    <string name="vf_count">Simpan yang terbaru</string>
+    <string name="vf_auto">Lakukan otomatis</string>
+    <string name="vf_keep">Pertahankan</string>
+    <string name="vf_trash">Ke Sampah</string>
+    <string name="vf_differs">Salinan berbeda, dibiarkan</string>
+    <string name="vf_sub">Menyimpan yang terbaru di Unduhan</string>
     <string name="vf_line">Terbaru %1$s · %2$s ke Sampah</string>
-    <string name="vf_differ">%1$s salinan berbeda dibiarkan</string>
     <string name="vf_done">Dirapikan. Urungkan mengembalikan semua.</string>
     <string name="fr_close">Tutup</string>
     <string name="fr_undo">Urungkan proses terakhir</string>

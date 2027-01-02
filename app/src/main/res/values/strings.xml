@@ -1251,9 +1251,14 @@
     <string name="z_unit_minutes">%1$sm</string>
     <string name="fr_title">Folder rules</string>
     <string name="vf_title">Versions</string>
-    <string name="vf_sub">Keeps the latest 3 of each in Downloads</string>
+    <string name="vf_rules">Rules</string>
+    <string name="vf_count">Keep the latest</string>
+    <string name="vf_auto">Do this automatically</string>
+    <string name="vf_keep">Keep</string>
+    <string name="vf_trash">To Trash</string>
+    <string name="vf_differs">Different copy, left alone</string>
+    <string name="vf_sub">Keeps the latest of each in Downloads</string>
     <string name="vf_line">Latest %1$s · %2$s to Trash</string>
-    <string name="vf_differ">%1$s different copies left alone</string>
     <string name="vf_done">Tidied. Undo puts everything back.</string>
     <string name="fr_close">Close</string>
     <string name="fr_undo">Undo last run</string>

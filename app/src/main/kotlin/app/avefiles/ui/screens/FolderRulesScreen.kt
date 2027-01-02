@@ -135,11 +135,13 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
     var rules by remember { mutableStateOf(store.rules()) }
     var editing by remember { mutableStateOf<Rule?>(null) }
     var reviewing by remember { mutableStateOf(false) }
-    var versions by remember { mutableStateOf(false) }
-    if (versions) {
-        BackHandler { versions = false }
-        VersionsScreen(model) { versions = false }
-        return
+    var section by remember { mutableIntStateOf(0) }
+    val tabs: @Composable () -> Unit = {
+        Row(Modifier.fillMaxWidth().padding(horizontal = 12.dp)) {
+            listOf(R.string.vf_title, R.string.vf_rules, R.string.fr_templates).forEachIndexed { at, label ->
+                app.avefiles.ui.FlatTab(section == at, { section = at }) { Text(Words.of(label)) }
+            }
+        }
     }
     var last by remember { mutableStateOf(store.last()) }
     var onOpen by remember { mutableStateOf(store.onOpen) }
@@ -172,7 +174,7 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                 reviewing = false; last = store.last(); tick++
                 note = Words.of(R.string.fr_moved).format(moved); model.refresh()
             }
-            else -> Page(Words.of(R.string.fr_title), close, note ?: Words.of(R.string.fr_match).format(plan.size), actions = {
+            else -> if (section == 0) VersionsScreen(model, close, tabs) else Page(Words.of(R.string.fr_title), close, note ?: Words.of(R.string.fr_match).format(plan.size), actions = {
                 if (last.isNotEmpty()) Circle(Glyphs.Undo, Words.of(R.string.fr_undo), on = false) {
                     val moves = last
                     last = emptyList()
@@ -190,11 +192,9 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                 Circle(Glyphs.Plus, Words.of(R.string.fr_new)) { editing = Rule(System.currentTimeMillis(), "") }
             }) {
                 val waiting = plan.groupingBy { it.rule.id }.eachCount()
+                tabs()
                 LazyColumn {
-                    item {
-                        FlatRow({ Mark(Glyphs.Archive) }, Words.of(R.string.vf_title), Words.of(R.string.vf_sub), Modifier.clickable { versions = true })
-                    }
-                    items(rules, key = { it.id }) { rule ->
+                    if (section == 1) items(rules, key = { it.id }) { rule ->
                         val at = rules.indexOf(rule)
                         FlatRow(
                             { Box(Modifier.clip(CircleShape).clickable { editing = rule }) { Mark(iconFor(rule), rule.on) } },
@@ -208,14 +208,12 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
                             Switch(rule.on, { on -> keep(rules.map { if (it.id == rule.id) it.copy(on = on) else it }) })
                         }
                     }
-                    item {
+                    if (section == 1) item {
                         FlatRow({ Mark(Glyphs.Eye, onOpen) }, Words.of(R.string.fr_open), Words.of(R.string.fr_open_sub)) {
                             Switch(onOpen, { onOpen = it; store.onOpen = it })
                         }
-                        Text(Words.of(R.string.fr_templates), Modifier.padding(20.dp, 24.dp, 20.dp, 8.dp),
-                            style = MaterialTheme.typography.labelLarge, color = MaterialTheme.colorScheme.onSurfaceVariant)
                     }
-                    items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }.sortedByDescending { ideas[it] ?: 0 }) { t ->
+                    if (section == 2) items(templates.filter { t -> rules.none { it.from == t.from && it.to == t.to && it.types == t.types } }.sortedByDescending { ideas[it] ?: 0 }) { t ->
                         val count = ideas[t] ?: 0
                         FlatRow(
                             { Mark(iconFor(t)) }, t.label(), if (count > 0) Words.of(R.string.fr_waiting).format(count) else null,
@@ -349,6 +347,8 @@ private fun Review(plan: List<Planned>, close: () -> Unit, below: Int = dockRoom
 /** Once per launch: offer what the rules would move. Nothing moves without a tap. */
 @Composable
 fun RulesOnOpen(model: AveFilesViewModel) {
+    val here = LocalContext.current.applicationContext
+    LaunchedEffect(Unit) { app.avefiles.data.VersionWatch.schedule(here) }
     val context = LocalContext.current
     var checked by rememberSaveable { mutableStateOf(false) }
     var plan by remember { mutableStateOf(emptyList<Planned>()) }

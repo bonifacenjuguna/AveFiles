@@ -1258,9 +1258,14 @@
     <string name="z_unit_minutes">%1$s मि॰</string>
     <string name="fr_title">फ़ोल्डर नियम</string>
     <string name="vf_title">संस्करण</string>
-    <string name="vf_sub">डाउनलोड में हर एक के नए 3 रखता है</string>
+    <string name="vf_rules">नियम</string>
+    <string name="vf_count">नए कितने रखें</string>
+    <string name="vf_auto">अपने-आप करें</string>
+    <string name="vf_keep">रखें</string>
+    <string name="vf_trash">ट्रैश में</string>
+    <string name="vf_differs">अलग कॉपी, छोड़ी गई</string>
+    <string name="vf_sub">डाउनलोड में हर एक के नए रखता है</string>
     <string name="vf_line">नवीनतम %1$s · %2$s ट्रैश में</string>
-    <string name="vf_differ">%1$s अलग कॉपियाँ छोड़ी गईं</string>
     <string name="vf_done">व्यवस्थित। पूर्ववत करने पर सब लौटेगा।</string>
     <string name="fr_close">बंद करें</string>
     <string name="fr_undo">पिछली बार का काम पलटें</string>
