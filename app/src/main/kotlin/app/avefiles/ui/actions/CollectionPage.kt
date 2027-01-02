@@ -485,7 +485,6 @@ fun CollectionPage(model: AveFilesViewModel) {
                                                 if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { model.setAs = entry.path }
                                                 if (FileKinds.of(entry.path) == FileKind.AUDIO) item(R.string.set_as, Glyphs.Bell) { model.setAs = entry.path }
                                                 if (FileKinds.of(entry.name) == FileKind.AUDIO) item(R.string.edit_audio, Glyphs.Scissors) { model.audioEdit = entry.path }
-                                                if (FileKinds.of(entry.name) == FileKind.VIDEO) item(R.string.open_in_editor, Glyphs.Edit) { model.videoEdit = entry.path }
                                                 item(R.string.share, Glyphs.Share) { shareFiles(context, listOf(entry.path)) }
                                                 item(if (entry.path in model.favorites) R.string.starred else R.string.favorite_short, if (entry.path in model.favorites) Glyphs.StarFilled else Glyphs.Star) { model.toggleFavorite(entry.path) }
                                                 item(R.string.move_to_vault, Glyphs.Lock) { model.moveToVault(listOf(entry.path)) }

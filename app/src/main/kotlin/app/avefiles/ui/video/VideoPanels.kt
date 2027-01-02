@@ -244,12 +244,6 @@ private fun More(model: AveFilesViewModel, texture: TextureView?, close: () -> U
         video.loopEnd >= 0, Glyphs.RepeatOne,
     ) { video.markLoop() }
     Choice(if (video.sleepMinutes == 0) stringResource(R.string.sleep) else "${stringResource(R.string.sleep)}: ${app.avefiles.Words.of(app.avefiles.R.string.z_unit_minutes, video.sleepMinutes.toString())}", video.sleepMinutes > 0, Glyphs.Moon) { video.nextSleep() }
-    Choice(stringResource(R.string.open_in_editor), false, Glyphs.Edit) {
-        // The editor lives in the main window, so bring that forward.
-        video.close()
-        model.videoEdit = path
-        PlayerActivity.sendAppFront(context)
-    }
     Choice(stringResource(R.string.play_as_audio), false, Glyphs.Audio) {
         val entry = video.current ?: return@Choice
         val at = video.position

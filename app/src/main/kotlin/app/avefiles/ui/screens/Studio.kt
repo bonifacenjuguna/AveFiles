@@ -151,7 +151,6 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                             Text(title, style = MaterialTheme.typography.headlineMedium)
                             Text(when (kind) {
                                 "photo" -> Words.of(R.string.m_78_your_gallery_of_edits, files.size)
-                                "video" -> Words.of(R.string.m_79_cut_layer_and_export)
                                 "audio" -> Words.of(R.string.c_tracks, files.size)
                                 "resize" -> Words.of(R.string.m_80_smaller_files_any_format)
                                 else -> Words.of(R.string.m_82_share_photos_without_the_priva)
@@ -176,11 +175,11 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                                 Text(step, Modifier.padding(start = 14.dp))
                             }
                         }
-                        if (steps.isEmpty()) Text(if (files.isEmpty()) stringResource(R.string.s_145_nothing_yet_what_you_save_show) else if (kind == "video") stringResource(R.string.s_146_your_videos) else stringResource(R.string.s_147_recent_work),
+                        if (steps.isEmpty()) Text(if (files.isEmpty()) stringResource(R.string.s_145_nothing_yet_what_you_save_show) else stringResource(R.string.s_147_recent_work),
                             Modifier.padding(20.dp), style = MaterialTheme.typography.titleMedium)
                     }
                 }
-                if (steps.isEmpty()) itemsIndexed(files, key = { _, f -> f.path }) { n, file ->
+                if (steps.isEmpty()) itemsIndexed(files, key = { _, f -> f.path }) { _, file ->
                     when {
                         kind == "photo" -> Box(Modifier.aspectRatio(1f).padding(2.dp).clip(RoundedCornerShape(12.dp)).clickable { start(file.path) }) {
                             Picture(file, Modifier.fillMaxSize())
@@ -188,19 +187,8 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                                 CompositionLocalProvider(LocalContentColor provides Color.White) { More(file) }
                             }
                         }
-                        // The first video gets a wide poster; the rest are a compact list.
-                        kind == "video" && n == 0 -> Column(Modifier.padding(horizontal = 20.dp, vertical = 6.dp).clickable { start(file.path) }) {
-                            Picture(file, Modifier.fillMaxWidth().aspectRatio(16f / 9f).clip(RoundedCornerShape(20.dp)))
-                            Row(verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                                Column(Modifier.weight(1f).padding(top = 8.dp)) {
-                                    Text(file.name, maxLines = 1, style = MaterialTheme.typography.titleMedium)
-                                    Text(facts(file), style = MaterialTheme.typography.labelMedium)
-                                }
-                                More(file)
-                            }
-                        }
                         else -> Row(Modifier.clickable { start(file.path) }.padding(start = 20.dp, end = 6.dp, top = 8.dp, bottom = 8.dp), verticalAlignment = androidx.compose.ui.Alignment.CenterVertically) {
-                            Picture(file, if (kind == "video") Modifier.size(112.dp, 64.dp).clip(RoundedCornerShape(12.dp)) else Modifier.size(56.dp).clip(CircleShape))
+                            Picture(file, Modifier.size(56.dp).clip(CircleShape))
                             Column(Modifier.weight(1f).padding(horizontal = 14.dp)) {
                                 Text(file.name, maxLines = 1)
                                 Text(facts(file), style = MaterialTheme.typography.labelMedium, color = colors.onSurfaceVariant)

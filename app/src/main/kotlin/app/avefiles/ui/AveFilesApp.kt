@@ -6,7 +6,6 @@ import app.avefiles.data.Options
 import app.avefiles.R
 import kotlinx.coroutines.delay
 import app.avefiles.ui.screens.StorageScreen
-import app.avefiles.ui.screens.VideoEditorWindow
 import app.avefiles.ui.screens.WatchStorage
 import app.avefiles.ui.theme.ThemeReveal
 
@@ -128,10 +127,6 @@ fun AveFilesApp(model: AveFilesViewModel = viewModel()) {
                     }
                     WatchStorage(model)
                     if (!model.lock.locked) model.audioEdit?.let { AudioEditorWindow(model, it) }
-                    // Not gated on the lock here: the editor hides its own window and keeps the work.
-                    model.videoEdit?.let {
-                        key(it) { VideoEditorWindow(model, it) { model.videoExtra = emptyList(); model.videoEdit = null } }
-                    }
 
                     LockGate(model)
                 }

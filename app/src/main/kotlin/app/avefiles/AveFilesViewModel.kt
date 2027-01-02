@@ -633,8 +633,6 @@ class AveFilesViewModel(
     var playerFull by mutableStateOf(false)
     /** The song open in the audio editor. */
     var audioEdit by mutableStateOf<String?>(null)
-    var videoEdit by mutableStateOf<String?>(null)
-    var videoExtra: List<String> = emptyList() // picked along with it, joined on once it opens
     var audioPage by mutableStateOf<AudioPage?>(null)
 
     var renaming by mutableStateOf<List<String>?>(null)

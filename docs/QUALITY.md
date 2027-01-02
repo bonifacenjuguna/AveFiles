@@ -282,6 +282,7 @@
 - [x] Video editor: save, add a clip, add a picture, freeze and reverse still work
 - [x] Audio editor: save M4A and WAV; save to a card and pull it: a message, no crash
 - [x] Trim both ends of a clip and a title; also in a video under one second
+- [x] Images to PDF with the name cleared: the file is visible
 
 ## Phone checklist for 1.75.11-alpha
 

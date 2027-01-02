@@ -50,7 +50,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var editing by remember { mutableStateOf<FileEntry?>(null) }
     var choosingSong by remember { mutableStateOf(false) }
     var studio by remember { mutableStateOf("") }
-    var choosingVideo by remember { mutableStateOf(false) }
     var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var choosingShow by remember { mutableStateOf(false) }
     var showing by remember { mutableStateOf(emptyList<File>()) }
@@ -63,7 +62,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     }
     val tools = listOf(
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_182_photo_editor), Glyphs.PhotoStudio) { studio = "photo" },
-        ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_183_video_editor), Glyphs.VideoStudio) { studio = "video" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
@@ -129,17 +127,8 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     if (studio == "audio") Studio("audio", stringResource(R.string.s_149_audio_studio), listOf(Words.of(R.string.z_compress) to "compress", Words.of(R.string.z_convert) to "export", Words.of(R.string.z_ring) to "ringtone"), { studio = "" }) {
         if (it == null) choosingSong = true else model.audioEdit = it
     }
-    if (studio == "video") Studio("video", stringResource(R.string.s_150_video_studio), emptyList(), { studio = "" }) {
-        if (it == null) choosingVideo = true else model.videoEdit = it
-    }
     if (studio == "resize") Studio("resize", stringResource(R.string.s_151_resize_convert), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.RESIZE }
     if (studio == "clean") Studio("clean", stringResource(R.string.s_153_remove_details), emptyList(), { studio = "" }) { studio = ""; pickingFor = ImageTool.CLEAN }
-    if (choosingVideo) MediaPicker({ choosingVideo = false }, needsVideo = true) { all ->
-        choosingVideo = false
-        val first = all.first { !isPicture(it) }
-        model.videoExtra = all - first
-        model.videoEdit = first
-    }
     if (choosingShow) Photos({ choosingShow = false }) { choosingShow = false; showing = it }
     if (showing.isNotEmpty()) ShowViewer(showing) { showing = emptyList() }
     if (picking) Photos({ picking = false }, many = false) { picking = false; editing = model.entry(it.first()) }

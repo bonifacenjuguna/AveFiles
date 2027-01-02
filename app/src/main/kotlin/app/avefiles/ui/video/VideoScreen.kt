@@ -399,7 +399,7 @@ fun VideoScreen(model: AveFilesViewModel) {
     }
 
     // The in-app window goes outside too. Not under a full page, which would be shrunk in its place.
-    val covered = model.lock.locked || model.audioEdit != null || model.videoEdit != null ||
+    val covered = model.lock.locked || model.audioEdit != null ||
         model.video.floating && (model.document != null || model.preview != null || model.archive != null || model.zipping != null)
     if (video.miniWindow && !covered) PictureInPictureSetup(activity, video, pictureAt.takeUnless { pip })
 }

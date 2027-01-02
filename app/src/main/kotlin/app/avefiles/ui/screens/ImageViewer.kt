@@ -162,7 +162,6 @@ fun Preview(model: AveFilesViewModel, fromPage: Boolean = false) {
                             item(R.string.info, Glyphs.Info) { model.details = entry.path }
                             item(R.string.tg_tags, Glyphs.Tag) { playing = false; model.tagging = listOf(entry.path) }
                             if (entry.kind == FileKind.IMAGE) item(R.string.set_as, Glyphs.Image) { playing = false; model.setAs = entry.path }
-                            if (entry.kind == FileKind.VIDEO) item(R.string.open_in_editor, Glyphs.Edit) { val path = entry.path; model.preview = null; model.videoEdit = path }
                             item(R.string.action_rename, Glyphs.Rename) { playing = false; model.startNaming(entry.path) }
                             item(R.string.zip_short, Glyphs.Archive) { playing = false; model.zipping = listOf(entry.path) }
                             item(R.string.copy_label, Glyphs.Copy) { carry(false) }

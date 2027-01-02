@@ -8,7 +8,7 @@
 ![Kotlin and Compose](https://img.shields.io/badge/Kotlin-Compose-1E1F29?style=for-the-badge&logo=kotlin&logoColor=FFB547)
 ![Offline](https://img.shields.io/badge/Internet-none-FFB547?style=for-the-badge&labelColor=1E1F29)
 
-Current version: 1.78.27-alpha
+Current version: 1.78.28-alpha
 
 [**Features**](#one-app-six-jobs) &nbsp;·&nbsp; [**Privacy**](#private-by-design) &nbsp;·&nbsp; [**Changelog**](CHANGELOG.md) &nbsp;·&nbsp; [**Roadmap**](ROADMAP.md) &nbsp;·&nbsp; [**Setup**](docs/SETUP.md)
 
@@ -58,7 +58,7 @@ Synced lyrics · Playlists · Equalizer<br>Subtitles · Pictures · Documents ·
 <img src="docs/assets/create.svg" width="44" alt="">
 <h3>Create</h3>
 <b>Edit without leaving.</b><br><br>
-Photo · Audio · Video · Text editors<br>Convert · Resize
+Photo · Audio · Text editors<br>Convert · Resize
 </td>
 </tr>
 </table>

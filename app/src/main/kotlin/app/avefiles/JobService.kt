@@ -90,7 +90,7 @@ object Jobs {
         context.getSystemService(NotificationManager::class.java).cancel(ID)
     }
 
-    /** Video and audio exports are media processing from Android 15; everything else moves data. */
+    /** Audio exports are media processing from Android 15; everything else moves data. */
     @Synchronized
     internal fun types(): Int {
         if (Build.VERSION.SDK_INT < 29) return 0

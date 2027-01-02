@@ -1,6 +1,6 @@
 # AveFiles Roadmap
 
-Current version: 1.78.27-alpha
+Current version: 1.78.28-alpha
 Last reviewed: 2026-12-31
 
 `[x]` in the code  ·  `[~]` partly done or not reachable  ·  `[ ]` not started
@@ -41,7 +41,7 @@ Last reviewed: 2026-12-31
 - [x] 1.75.15-alpha: changelog redesign, README moved into docs (checked on phone)
 - [x] 1.75.14-alpha: in-app changelog, tag badges, matching tag delete, app tap, HD previews (checked on phone)
 - [x] 1.75.13-alpha: deeper debug: paused delete, audio editor waveform, JPG transparency, lock and transfer fixes (checked on phone)
-- [x] 1.75.12-alpha: editor crash fixes (checked on phone)
+- [x] 1.75.12-alpha: editor crash fixes, PDF name (checked on phone)
 - [x] 1.75.11-alpha: fixes from a code review: PNG, APK copies, skip position, large subtitles (checked on phone)
 - [x] 1.75.10-alpha: hidden-folder search, copy names, seek-bar reader (checked on phone)
 - [x] 1.75.9-alpha: Home icons, ZIP name case, damaged WebP (checked on phone)

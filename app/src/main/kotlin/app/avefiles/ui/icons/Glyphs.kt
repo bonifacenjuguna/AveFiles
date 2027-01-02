@@ -27,7 +27,6 @@ object Glyphs {
 
     val PhotoStudio = glyph("photostudio", "M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-5 4h-2a2 2 0 0 0-1.5 3.3c1 1.2.2 2.7-1.5 2.7zM13.5 6.5h.01M17.5 10.5h.01M8.5 7.5h.01M6.5 12.5h.01")
     val AudioStudio = glyph("audiostudio", "M2 10v3M6 6v11M10 3v18M14 8v7M18 5v13M22 10v3")
-    val VideoStudio = glyph("videostudio", "M3 11h18v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2zM3 11l-.9-2.4a2 2 0 0 1 1.3-2.5l13.5-4a2 2 0 0 1 2.5 1.3l.6 2.1zM6.2 5.3l3.1 3.9M12.4 3.4l3.1 4")
     val Usb = glyph("usb", "M9 7a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M3 20a1 1 0 1 0 2 0a1 1 0 1 0 -2 0M4.7 19.3 19 5M21 3l-3 1 2 2ZM9.26 7.68 5 12l2 5M10 14l5 2 3.5-3.5M18 12l1-1 1 1-1 1Z")
     val Transfer = glyph("transfer", "M4 8h14M14 4l4 4-4 4M20 16H6M10 12l-4 4 4 4")
     val SdCard = glyph("sdcard", "M6 22a2 2 0 0 1-2-2V8l6-6h8a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2zM8 10V8M12 10V6M16 10V6")
@@ -38,8 +37,6 @@ object Glyphs {
     val NewFolder = glyph("new_folder", "M12 10v6M9 13h6M20 20a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.690-.9L9.600 3.900A2 2 0 0 0 7.930 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2z")
     val NewWindow = glyph("new_window", "M4 4h16a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2zM2 8h20M6 4v4M10 4v4")
     val FolderSize = glyph("folder_size", "M22 12H2M5.450 5.110L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.450-6.890A2 2 0 0 0 16.760 4H7.240a2 2 0 0 0-1.790 1.110zM6 16h.01M10 16h.01")
-    val Diamond = glyph("diamond", "M12 3l9 9l-9 9l-9-9z")
-    val DiamondFilled = glyph("diamond_filled", "M12 3l9 9l-9 9l-9-9z", solid = true)
     val Code = glyph("code", "M16 18l6-6-6-6M8 6l-6 6 6 6")
     val Plus = glyph("plus", "M5 12h14M12 5v14")
     val Copy = glyph("copy", "M10 8h10a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-10a2 2 0 0 1 -2 -2v-10a2 2 0 0 1 2 -2zM4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2")

@@ -50,14 +50,10 @@ SOFTWARE.
 
 BSD 2-Clause License. Renders Markdown.
 
-## AndroidX Media3 1.8.0
-
-Apache License 2.0. Video editor preview and export.
-
 ## Also shipped
 
 - autolink-java (MIT), used by commonmark's autolink extension.
-- Guava and JSpecify (Apache 2.0), used by Media3.
+- JSpecify (Apache 2.0), code annotations used by the libraries.
 - Kotlin, kotlinx.coroutines, kotlinx.serialization and JetBrains annotations (Apache 2.0), Jetpack Compose and AndroidX (Apache 2.0).
 - LAME 3.100 (LGPL 2), only in builds that include its source.
 

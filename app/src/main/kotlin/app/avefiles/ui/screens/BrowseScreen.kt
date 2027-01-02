@@ -337,9 +337,6 @@ private fun SelectionHeader(model: AveFilesViewModel) {
                     if (FileKinds.of(java.io.File(path).name) == FileKind.AUDIO) {
                         DropdownMenuItem({ Text(stringResource(R.string.edit_audio)) }, { more = false; model.clearSelection(); model.audioEdit = path }, leadingIcon = { iconFor(stringResource(R.string.edit_audio))?.let { Icon(it, null) } })
                     }
-                    if (FileKinds.of(java.io.File(path).name) == FileKind.VIDEO) {
-                        DropdownMenuItem({ Text(stringResource(R.string.open_in_editor)) }, { more = false; model.clearSelection(); model.videoEdit = path }, leadingIcon = { iconFor(stringResource(R.string.open_in_editor))?.let { Icon(it, null) } })
-                    }
                 }
                 model.selection.singleOrNull()?.takeIf { FileKinds.of(java.io.File(it).name) == FileKind.IMAGE }?.let { path ->
                     DropdownMenuItem({ Text(stringResource(R.string.set_as)) }, { more = false; model.clearSelection(); model.setAs = path }, leadingIcon = { Icon(Glyphs.Image, null) })

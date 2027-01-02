@@ -30,11 +30,10 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 
-internal fun isPicture(path: String) = FileKinds.of(File(path).name) == FileKind.IMAGE
 
 /** Videos and photos, picked together across both tabs and numbered in the order they will play. */
 @Composable
-internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsVideo: Boolean = false, pick: (List<String>) -> Unit) {
+internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, pick: (List<String>) -> Unit) {
     val context = LocalContext.current
     var photos by remember { mutableStateOf(photosFirst) }
     var chosen by remember { mutableStateOf(listOf<String>()) }
@@ -80,9 +79,9 @@ internal fun MediaPicker(close: () -> Unit, photosFirst: Boolean = false, needsV
                         }
                     }
                 }
-                val ready = chosen.isNotEmpty() && (!needsVideo || chosen.any { !isPicture(it) })
+                val ready = chosen.isNotEmpty()
                 Button({ pick(chosen) }, Modifier.fillMaxWidth().padding(16.dp).height(52.dp), enabled = ready) {
-                    Text(if (needsVideo && !ready) stringResource(R.string.s_137_choose_at_least_one_video) else Words.of(R.string.m_156_add, chosen.size))
+                    Text(Words.of(R.string.m_156_add, chosen.size))
                 }
             }
         }
