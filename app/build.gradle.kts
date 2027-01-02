@@ -22,8 +22,8 @@ android {
         applicationId = "app.avefiles"
         minSdk = 26
         targetSdk = 36
-        versionCode = 194
-        versionName = "1.78.26-alpha"
+        versionCode = 195
+        versionName = "1.78.27-alpha"
         if (file("src/main/cpp/lame").exists()) ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
     }
 
@@ -92,7 +92,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.lifecycle.viewmodel.savedstate)
     implementation(libs.coroutines.android)
-    implementation(libs.pdfbox.android)
     // The video editor: preview and hardware export.
     implementation(libs.media3.common)
     implementation(libs.media3.effect)

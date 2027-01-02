@@ -346,7 +346,7 @@ private fun SelectionHeader(model: AveFilesViewModel) {
                 }
                 if (count > 1) DropdownMenuItem({ Text(stringResource(R.string.batch_rename)) }, { more = false; model.renaming = model.selection.sorted() }, leadingIcon = { iconFor(stringResource(R.string.batch_rename))?.let { Icon(it, null) } })
                 if (model.selection.all { isPhoto(it) && java.io.File(it).isFile }) {
-                    listOf(Words.of(R.string.m_111_resize_convert) to ImageTool.RESIZE, Words.of(R.string.m_112_make_pdf) to ImageTool.PDF, Words.of(R.string.m_113_remove_details) to ImageTool.CLEAN).forEach { (label, tool) ->
+                    listOf(Words.of(R.string.m_111_resize_convert) to ImageTool.RESIZE, Words.of(R.string.m_113_remove_details) to ImageTool.CLEAN).forEach { (label, tool) ->
                         DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, model.selection.sorted()) }, leadingIcon = { iconFor(label)?.let { Icon(it, null) } })
                     }
                 }

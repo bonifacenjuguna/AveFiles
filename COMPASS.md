@@ -2,17 +2,19 @@
 
 The owner says "read COMPASS.md". Read this, then only the docs your task points to, then start.
 
-Current version: 1.78.26-alpha
+Current version: 1.78.27-alpha
 
 ## You are here
 
 - An offline Android file manager: Kotlin and Compose. `app/` is Android, `core/` is plain Kotlin with tests.
 - 1.78.10-alpha and older: checked on phone (owner, 31 December 2026).
-- 1.78.11-alpha: File Galaxy removed; Show Mode and Scan to PDF added (`ui/screens/ShowScan.kt`). Not built or tested.
+- 1.78.11-alpha: File Galaxy removed; Show Mode added (`ui/screens/ShowViewer.kt`). Not built or tested.
 
 - 1.78.21-alpha: see CHANGELOG. Still open from the owner's 1.78.20 list: in-app overlay sync, vault design, check names of any other created files. Not built or tested.
 
 - 1.78.23-alpha: overlay handover (`VideoSession.show`/`hide`). Test both directions, paused, screen off and closing. Password ZIP already exists in the ZIP screen.
+
+- 1.78.27-alpha: PdfBox removed; PDFs open as plain text. Not built or tested.
 
 ## Always read first
 
@@ -51,7 +53,7 @@ Current version: 1.78.26-alpha
 
 ## Waiting on the owner
 
-- Show Mode and Scan to PDF (1.78.11): ask how they feel.
+- Show Mode (1.78.11): ask how they feel.
 - Video editor: a clip dropped as a layer loses its speed, filter, rotation, mirror and zoom; texts, music and layers stay at their times when clips move; a layer's volume has no control; a system light/dark switch rebuilds the editor and stops an export.
 - Later: storage history, password ZIP from the three-dots menu, delete-rule confirmation.
 

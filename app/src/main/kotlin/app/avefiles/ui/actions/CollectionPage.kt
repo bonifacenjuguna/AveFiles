@@ -268,7 +268,7 @@ fun CollectionPage(model: AveFilesViewModel) {
                                 }
                                 item(R.string.tg_tags, Glyphs.Tag) { model.tagging = chosen.map { it.path } }
                                 if (chosen.isNotEmpty() && chosen.all { isPhoto(it.path) }) {
-                                    listOf(Triple(Words.of(R.string.m_111_resize_convert), Glyphs.Resize, ImageTool.RESIZE), Triple(Words.of(R.string.m_112_make_pdf), Glyphs.Document, ImageTool.PDF), Triple(Words.of(R.string.m_113_remove_details), Glyphs.Wand, ImageTool.CLEAN)).forEach { (label, icon, tool) ->
+                                    listOf(Triple(Words.of(R.string.m_111_resize_convert), Glyphs.Resize, ImageTool.RESIZE), Triple(Words.of(R.string.m_113_remove_details), Glyphs.Wand, ImageTool.CLEAN)).forEach { (label, icon, tool) ->
                                         DropdownMenuItem({ Text(label) }, { more = false; model.openImages(tool, chosen.map { it.path }) }, leadingIcon = { Icon(icon, null, tint = if (icon === Glyphs.StarFilled) Glyphs.LikedBlue else LocalContentColor.current) })
                                     }
                                 }

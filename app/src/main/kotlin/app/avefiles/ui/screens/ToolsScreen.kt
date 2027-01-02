@@ -52,7 +52,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var studio by remember { mutableStateOf("") }
     var choosingVideo by remember { mutableStateOf(false) }
     var swiping by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
-    var scanning by androidx.compose.runtime.saveable.rememberSaveable { mutableStateOf(false) }
     var choosingShow by remember { mutableStateOf(false) }
     var showing by remember { mutableStateOf(emptyList<File>()) }
     var query by remember { mutableStateOf("") }
@@ -67,7 +66,6 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_183_video_editor), Glyphs.VideoStudio) { studio = "video" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_184_audio_editor), Glyphs.AudioStudio) { studio = "audio" },
         ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_111_resize_convert), Glyphs.Resize) { studio = "resize" },
-        ToolEntry(Words.of(R.string.w_create), Words.of(R.string.m_120_images_to_pdf), Glyphs.Scan) { scanning = true },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tr_title), Glyphs.Transfer) { model.transfer = app.avefiles.data.TransferSpec("", "") },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.storage_title), Glyphs.Pie) { storage(null) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.reclaim), Glyphs.Sparkles) { storage(StoragePage.RECLAIM) },
@@ -84,11 +82,7 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.show_title), Glyphs.ShowMode) { choosingShow = true },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
-    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, emptyOpen, hidden, scanning))
-    if (scanning) {
-        ScanScreen(model) { scanning = false }
-        return
-    }
+    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, emptyOpen, hidden))
     if (swiping) {
         SwipeClean(model) { swiping = false }
         return

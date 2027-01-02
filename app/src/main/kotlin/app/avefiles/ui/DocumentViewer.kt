@@ -3,14 +3,12 @@ package app.avefiles.ui
 import app.avefiles.Words
 
 import androidx.compose.ui.res.stringResource
-import android.content.Context
 import android.widget.Toast
 import androidx.compose.foundation.pager.HorizontalPager
 import androidx.compose.foundation.pager.rememberPagerState
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
-import androidx.compose.ui.text.input.PasswordVisualTransformation
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.text.style.TextAlign
@@ -19,18 +17,9 @@ import android.text.format.Formatter
 import app.avefiles.data.shareFiles
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.core.DocHtml
-import app.avefiles.core.FileNames
 import kotlinx.coroutines.launch
-import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
-import com.tom_roush.pdfbox.io.MemoryUsageSetting
-import com.tom_roush.pdfbox.pdmodel.PDDocument
-import com.tom_roush.pdfbox.pdmodel.encryption.AccessPermission
-import com.tom_roush.pdfbox.pdmodel.encryption.StandardProtectionPolicy
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
-import android.graphics.Color
-import android.graphics.pdf.PdfRenderer
-import android.os.ParcelFileDescriptor
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
@@ -62,10 +51,9 @@ private enum class Tone(val labelId: Int, val paper: String, val ink: String, va
     val label: String get() = Words.of(labelId)
 }
 
-/** The page number and the file's own menu entry, set by whichever page is showing. */
+/** The page number, set by whichever page is showing. */
 private class ViewerState {
     var position by mutableStateOf<String?>(null)
-    var action by mutableStateOf<Pair<String, () -> Unit>?>(null)
 }
 
 @Composable
@@ -88,7 +76,7 @@ fun DocumentViewer(model: AveFilesViewModel) {
         val file = File(path)
         val extension = FileKinds.extensionOf(path)
         val markdown = extension == "md" || extension == "markdown"
-        val paged = extension == "pdf" || extension == "cbz" || extension in DocText.extensions
+        val paged = extension == "cbz" || extension in DocText.extensions
         val scope = rememberCoroutineScope()
         // Files lent by another app are temporary copies, so editing them would lose the work.
         val editable = (markdown || FileKinds.isText(file.name)) && !path.startsWith(context.cacheDir.path)
@@ -137,7 +125,6 @@ fun DocumentViewer(model: AveFilesViewModel) {
                                     saved.edit().putBoolean("swipe", swipe).apply()
                                 })
                                 if (markdown) MenuRow(if (source) stringResource(R.string.s_7_show_preview) else stringResource(R.string.s_8_show_source), if (source) Glyphs.Eye else Glyphs.Code, pick { source = !source })
-                                state.action?.let { (label, act) -> MenuRow(label, Glyphs.Lock, pick(act)) }
                                 MenuRow(stringResource(R.string.s_9_details), Glyphs.Info, pick { model.details = path })
                                 if (!path.startsWith(context.cacheDir.path)) MenuRow(stringResource(R.string.tg_tags), Glyphs.Tag, pick { model.tagging = listOf(path) })
                                 // A file another app lent us is only a temporary copy here.
@@ -154,7 +141,6 @@ fun DocumentViewer(model: AveFilesViewModel) {
                 Box(Modifier.weight(1f).fillMaxWidth()) {
                     Column(Modifier.fillMaxSize()) {
                         when {
-                            extension == "pdf" -> Pdf(model, path, swipe, tone, state, toggle)
                             markdown -> MarkdownPage(model, path, tone.paper, tone.ink, source, toggle)
                             extension == "cbz" -> Comic(path, swipe, tone, state, toggle)
                             extension in DocText.extensions -> Office(path, swipe, tone, toggle)
@@ -169,9 +155,10 @@ fun DocumentViewer(model: AveFilesViewModel) {
 
 private const val MOST_TEXT = 1_000_000
 
-/** Plain text, whatever it is called. Anything else gets its name and size, never another app. */
+/** Plain text, whatever it is called. A PDF is shown as its raw text. Anything else gets its name and size, never another app. */
 @Composable
 private fun Other(path: String, onTap: () -> Unit) {
+    val pdf = FileKinds.extensionOf(File(path).name) == "pdf"
     val read by produceState<Result<List<String>?>?>(null, path) {
         value = withContext(Dispatchers.IO) {
             runCatching {
@@ -187,7 +174,9 @@ private fun Other(path: String, onTap: () -> Unit) {
                     // Zero bytes or many unreadable characters mean it is not text.
                     val start = text.take(4_000)
                     val odd = start.count { it == '\uFFFD' || (it < ' ' && it !in "\n\r\t\u000C") }
-                    if (!FileKinds.isText(File(path).name) && (start.contains('\u0000') || odd > start.length / 20)) null
+                    if (!pdf && !FileKinds.isText(File(path).name) && (start.contains('\u0000') || odd > start.length / 20)) null
+                    // A PDF can hold huge unbroken runs, which would stall the layout.
+                    else if (pdf) text.lines().flatMap { if (it.isEmpty()) listOf(it) else it.chunked(2_000) }
                     else text.lines()
                 }
             }
@@ -255,95 +244,6 @@ private fun Web(body: String, tone: Tone, onTap: () -> Unit) {
             settings.displayZoomControls = false
         },
     ) { if (it.tag != html) { it.tag = html; it.loadDataWithBaseURL(null, html, "text/html", "utf-8", null) } }
-}
-
-private fun renderer(file: File) = PdfRenderer(ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY))
-
-/** Saves a copy of [source], unlocked with [old] and then locked with [new] if one is given. */
-private fun rewrite(context: Context, source: File, old: String, new: String?, target: File) {
-    PDFBoxResourceLoader.init(context.applicationContext)
-    PDDocument.load(source, old, MemoryUsageSetting.setupTempFileOnly()).use { pdf ->
-        pdf.isAllSecurityToBeRemoved = new == null
-        if (new != null) {
-            pdf.protect(StandardProtectionPolicy(new, new, AccessPermission()).apply {
-                encryptionKeyLength = 256
-                setPreferAES(true)
-            })
-        }
-        pdf.save(target)
-    }
-}
-
-@Composable
-private fun Pdf(model: AveFilesViewModel, path: String, swipe: Boolean, tone: Tone, state: ViewerState, onTap: () -> Unit) {
-    val context = LocalContext.current
-    val scope = rememberCoroutineScope()
-    val source = File(path)
-    var password by remember(path) { mutableStateOf("") }
-    var opened by remember(path) { mutableStateOf(runCatching { renderer(source) }.getOrNull()) }
-    var wrong by remember(path) { mutableStateOf(false) }
-    var asking by remember { mutableStateOf(false) }
-    val pdf = opened
-    if (pdf == null) {
-        PasswordField(if (wrong) stringResource(R.string.s_13_wrong_password_or_a_damaged_fi) else stringResource(R.string.s_14_this_pdf_needs_a_password), stringResource(R.string.s_15_unlock)) { typed ->
-            scope.launch {
-                opened = withContext(Dispatchers.IO) {
-                    var plain: File? = null
-                    // The unlocked copy is removed at once; the open file stays readable until closed.
-                    runCatching {
-                        val copy = File.createTempFile("unlocked", ".pdf", context.cacheDir).also { plain = it }
-                        rewrite(context, source, typed, null, copy)
-                        renderer(copy)
-                    }.getOrNull().also { plain?.delete() }
-                }
-                password = typed
-                wrong = opened == null
-            }
-        }
-        return
-    }
-    val lock = remember(pdf) { Any() }
-    var closed by remember(pdf) { mutableStateOf(false) }
-    DisposableEffect(pdf) { onDispose { synchronized(lock) { closed = true; pdf.close() } } }
-    fun copy(new: String?, label: String) {
-        scope.launch {
-            val saved = withContext(Dispatchers.IO) {
-                val target = FileNames.free(source.parentFile!!, "${source.nameWithoutExtension} ($label) - AveFiles.pdf", false)
-                runCatching { rewrite(context, source, password, new, target) }.onFailure { target.delete() }.isSuccess
-            }
-            Toast.makeText(context, if (saved) Words.of(R.string.m_1_saved_a_copy_beside_the_origin) else Words.of(R.string.m_2_could_not_save_the_copy), Toast.LENGTH_LONG).show()
-            if (saved) model.refresh()
-        }
-    }
-    DisposableEffect(password) {
-        state.action = if (password.isEmpty()) Words.of(R.string.m_46_set_password) to { asking = !asking }
-        else Words.of(R.string.m_47_save_without_password) to { copy(null, app.avefiles.Words.of(app.avefiles.R.string.name_unlocked)) }
-        onDispose { state.action = null }
-    }
-    if (asking) PasswordField(stringResource(R.string.s_16_new_password_for_a_copy), stringResource(R.string.s_17_lock)) { asking = false; copy(it, app.avefiles.Words.of(app.avefiles.R.string.name_locked)) }
-    Pages(pdf.pageCount, path, swipe, tone, state, onTap) { index ->
-        synchronized(lock) {
-            if (closed) return@synchronized null
-            pdf.openPage(index).use { page ->
-                // Sharp enough to zoom; very long pages are narrowed instead of squashed.
-                val width = minOf(2400L, 5120L * page.width / page.height.coerceAtLeast(1)).toInt().coerceAtLeast(1)
-                val height = (width.toLong() * page.height / page.width).toInt().coerceIn(1, 5120)
-                Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
-                    it.eraseColor(Color.WHITE)
-                    page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                }
-            }
-        }
-    }
-}
-
-@Composable
-private fun PasswordField(title: String, action: String, done: (String) -> Unit) {
-    var text by remember { mutableStateOf("") }
-    Column(Modifier.padding(16.dp)) {
-        OutlinedTextField(text, { text = it }, label = { Text(title) }, singleLine = true, visualTransformation = PasswordVisualTransformation())
-        Button({ done(text) }, enabled = text.isNotEmpty()) { Text(action) }
-    }
 }
 
 @Composable

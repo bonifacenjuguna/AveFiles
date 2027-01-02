@@ -78,7 +78,6 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
     // Tools that change many pictures at once keep no history, so they explain themselves instead.
     val steps = when (kind) {
         "resize" -> listOf(Words.of(R.string.m_19_pick_one_photo_or_many), Words.of(R.string.m_20_choose_a_size_format_and_quali), Words.of(R.string.m_21_save_new_copies))
-        "pdf" -> listOf(Words.of(R.string.m_22_pick_photos_in_page_order), Words.of(R.string.m_23_choose_how_the_pages_look), Words.of(R.string.m_24_save_them_as_one_pdf))
         "clean" -> listOf(Words.of(R.string.m_25_pick_the_photos_to_share), Words.of(R.string.m_26_location_and_camera_details_ar), Words.of(R.string.m_27_send_the_clean_copies))
         else -> emptyList()
     }
@@ -155,7 +154,6 @@ internal fun Studio(kind: String, title: String, shortcuts: List<Pair<String, St
                                 "video" -> Words.of(R.string.m_79_cut_layer_and_export)
                                 "audio" -> Words.of(R.string.c_tracks, files.size)
                                 "resize" -> Words.of(R.string.m_80_smaller_files_any_format)
-                                "pdf" -> Words.of(R.string.m_81_photos_into_a_tidy_document)
                                 else -> Words.of(R.string.m_82_share_photos_without_the_priva)
                             }, color = colors.primary)
                         }

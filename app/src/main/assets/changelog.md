@@ -4,6 +4,17 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.27-alpha] - 2027-01-02
+
+Not yet built or tested.
+
+### Changed
+- PDF files now open as plain text, like other files, also in the vault.
+
+### Removed
+- The PDF page viewer, and locking or unlocking a PDF with a password.
+- PdfBox-Android and what came with it, also from Open source licences.
+
 ## [1.78.26-alpha] - 2027-01-02
 
 Not yet built or tested.
@@ -59,7 +70,7 @@ Not yet built or tested.
 ### Changed
 - Lists with files from both internal storage and a drive or card can put either first.
 - Image tiles on a drive or card carry its tag.
-- New PDFs, saved video frames, video exports, audio edits, edited pictures and app icons have AveFiles in their names.
+- Saved video frames, video exports, audio edits, edited pictures and app icons have AveFiles in their names.
 - For now the vault allows screenshots, unless Block screenshots is on in Settings.
 - Duplicates also lists songs and videos with the same words in their names, for you to check.
 
@@ -97,7 +108,6 @@ Not yet built or tested.
 Not yet built or tested.
 
 ### Changed
-- Images to PDF is redesigned and includes scanning: page strip, reorder, rotate, corners, black and white, A4 and file name.
 - The photo picker opens on your images, with a folder button to browse for others.
 - Show Mode has double-tap zoom, a slideshow and keeps the screen on.
 
@@ -148,7 +158,6 @@ Not yet built or tested.
 
 ### Added
 - Show Mode, under Privacy in Tools: shows only the photos you choose, with the screen pinned.
-- Scan to PDF, under Create in Tools.
 
 ### Removed
 - File Galaxy.
@@ -570,7 +579,6 @@ Video editor review.
 
 - Fixed: a full or removed drive could close the app while saving or adding in the video and audio editors.
 - Fixed: trimming a clip or title in a very short video could close the app.
-- Fixed: Images to PDF with an empty name saved a hidden file.
 - Fixed: unlocking a PDF with no free space could close the app.
 - Checked on phone.
 
@@ -879,7 +887,7 @@ Video editor review.
 - Fixed: Russian Hz, kHz, dB, kbps, bytes and seconds showed in Latin letters.
 - Fixed: the skip and timeline seconds use the unit of the language in Bengali, Hindi, Indonesian and Chinese.
 - Fixed: the Russian "Next in" countdown had no unit.
-- Fixed: Russian PDF margin, detail and max side choices agree with their headings.
+- Fixed: Russian max side choices agree with their heading.
 - Added: translation checks for units typed into Kotlin and plural forms that lose their number.
 - Checked on phone.
 
@@ -953,7 +961,7 @@ Video editor review.
 ## [1.60.1-beta] - 2026-12-27
 
 - Fixed: Portuguese messages that could read wrongly for one item or for a feminine word (deleted, skipped, restored, saved, connected, hidden).
-- Fixed: the PDF margin and detail choices agree in gender, and two "Keep going" buttons no longer say "processing".
+- Fixed: two "Keep going" buttons no longer say "processing".
 - Checked on phone.
 
 ## [1.60.0-beta] - 2026-12-27
@@ -964,7 +972,7 @@ Video editor review.
 
 ## [1.59.2-beta] - 2026-12-27
 
-- Fixed: words added to saved file names (copy, edited, new, clean, picture) and the default PDF name follow the app language.
+- Fixed: words added to saved file names (copy, edited, new, clean, picture) follow the app language.
 - Fixed: the language list sorts by the app language's rules.
 - Fixed: punctuation in a Bengali JSON error, and a Chinese rename button that said files for items.
 - Added: checks for leftover English, missing plural forms, untranslated core errors and English in file names.
@@ -1085,7 +1093,7 @@ Video editor review.
 - Text editor: undo, redo, find and replace, line numbers, wrap, text size, go to line, JSON check and format, safe saving.
 - Folder sizes and Organise Downloads with undo.
 - Coloured tools, sharper upright thumbnails, icon buttons, layouts and sorting remembered.
-- Resize and convert pictures, make PDFs from pictures, remove hidden photo details.
+- Resize and convert pictures, remove hidden photo details.
 - Fixed: Equalizer from the full player now opens over the player.
 - Batch rename: find and replace, letter case, date, numbering, live preview, undo.
 - Compare two files byte for byte, with SHA-256.

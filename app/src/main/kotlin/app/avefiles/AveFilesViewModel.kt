@@ -60,7 +60,7 @@ import java.util.concurrent.atomic.AtomicBoolean
 enum class Tab { HOME, BROWSE, TOOLS, STORAGE }
 
 /** Pages inside Storage; null is the overview. */
-enum class ImageTool { RESIZE, PDF, CLEAN }
+enum class ImageTool { RESIZE, CLEAN }
 
 enum class StoragePage { RECLAIM, DUPLICATES, CLEAN_UP, SIZES, ORGANISE }
 

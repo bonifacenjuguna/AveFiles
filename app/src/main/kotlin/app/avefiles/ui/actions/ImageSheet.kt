@@ -30,21 +30,19 @@ import app.avefiles.ui.SeekBar
 import app.avefiles.ui.icons.Glyphs
 import app.avefiles.ui.screens.Photos
 import app.avefiles.ui.screens.Thumb
-import app.avefiles.core.FileNames
 import java.io.File
 import kotlin.math.roundToInt
 import kotlinx.coroutines.*
 
 private class Outcome(val made: List<File>, val failed: List<String>, val before: Long, val stopped: Boolean)
 
-/** One sheet for the three picture tools: the pictures, the choices, then progress and the result. */
+/** One sheet for the two picture tools: the pictures, the choices, then progress and the result. */
 @Composable
 fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var files by remember(tool, paths) { mutableStateOf(paths.map(::File)) }
     var rule by remember { mutableStateOf(PictureRule()) }
-    var pdf by remember { mutableStateOf(PdfRule(name = app.avefiles.Words.of(app.avefiles.R.string.z_c0))) }
     var job by remember { mutableStateOf<Job?>(null) }
     var at by remember { mutableIntStateOf(0) }
     var outcome by remember(tool, paths) { mutableStateOf<Outcome?>(null) }
@@ -69,15 +67,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
             var stopped = false
             try {
                 withContext(Dispatchers.IO) {
-                    if (tool == ImageTool.PDF) {
-                        try {
-                            savePdf(context, source, pdf) { at = it; isActive }?.let(made::add)
-                        } catch (e: Exception) {
-                            failed += "PDF: ${e.message?.takeIf { Words.locale().language == "en" } ?: Words.of(R.string.z_nosave)}"
-                        } catch (_: OutOfMemoryError) {
-                            failed += Words.of(R.string.pdf_memory)
-                        }
-                    } else source.forEachIndexed { i, file ->
+                    source.forEachIndexed { i, file ->
                         ensureActive()
                         at = i
                         try {
@@ -105,7 +95,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
         val count = files.size
         val pictures = Words.of(R.string.c_pictures, count)
         Text(
-            when (tool) { ImageTool.RESIZE -> Words.of(R.string.m_111_resize_convert); ImageTool.PDF -> Words.of(R.string.m_120_images_to_pdf); ImageTool.CLEAN -> Words.of(R.string.m_113_remove_details) },
+            when (tool) { ImageTool.RESIZE -> Words.of(R.string.m_111_resize_convert); ImageTool.CLEAN -> Words.of(R.string.m_113_remove_details) },
             style = MaterialTheme.typography.titleLarge,
         )
         val done = outcome
@@ -115,9 +105,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
                 itemsIndexed(files, key = { _, f -> f.path }) { i, file ->
                     Column(Modifier.width(72.dp), horizontalAlignment = Alignment.CenterHorizontally) {
                         Thumb(model.entry(file), Modifier.size(72.dp).clip(RoundedCornerShape(12.dp)))
-                        if (tool == ImageTool.PDF) Text(Words.of(R.string.m_121_page, i + 1), style = MaterialTheme.typography.labelSmall)
                         Row {
-                            if (tool == ImageTool.PDF) WordButton({ files = files.toMutableList().also { it.add(i - 1, it.removeAt(i)) } }, Glyphs.Back, stringResource(R.string.s_63_move_earlier), modifier = Modifier.size(36.dp), enabled = i > 0 && !running)
                             WordButton({ files = files - file }, Glyphs.Close, stringResource(R.string.s_64_leave_out), modifier = Modifier.size(36.dp), enabled = count > 1 && !running)
                         }
                     }
@@ -159,12 +147,6 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
                     Text(trial, color = colors.onSurfaceVariant)
                     Text(stringResource(R.string.ui_new_copies_carry_no_location_or_camera_d), style = MaterialTheme.typography.bodySmall, color = colors.onSurfaceVariant)
                 }
-                tool == ImageTool.PDF -> {
-                    Field(pdf.name, stringResource(R.string.s_66_file_name)) { pdf = pdf.copy(name = it) }
-                    Picks(Words.of(R.string.w_page), listOf(PagePaper.A4 to "A4", PagePaper.LETTER to Words.of(R.string.w_letter), PagePaper.PICTURE to Words.of(R.string.m_130_fit_picture)), pdf.paper) { pdf = pdf.copy(paper = it) }
-                    Picks(Words.of(R.string.w_margin), listOf(0 to Words.of(R.string.w_none), 18 to Words.of(R.string.w_small), 54 to Words.of(R.string.w_wide)), pdf.margin) { pdf = pdf.copy(margin = it) }
-                    Picks(Words.of(R.string.w_detail), listOf(1240 to Words.of(R.string.w_small), 2480 to Words.of(R.string.w_sharp), 0 to Words.of(R.string.w_full)), pdf.longest) { pdf = pdf.copy(longest = it) }
-                }
                 else -> {
                     val found by produceState<List<Pair<String, List<String>>>?>(null, files) {
                         value = withContext(Dispatchers.IO) { files.map { it.name to hiddenDetails(it) } }
@@ -198,8 +180,7 @@ fun ImageSheet(model: AveFilesViewModel, tool: ImageTool, paths: List<String>) {
             }
         } else Button(
             ::start, Modifier.fillMaxWidth().padding(top = 8.dp).height(52.dp),
-            enabled = tool != ImageTool.PDF || FileNames.problem(pdf.name.trim()) == null,
-        ) { Text(when (tool) { ImageTool.RESIZE -> Words.of(R.string.m_131_save, pictures); ImageTool.PDF -> Words.of(R.string.m_112_make_pdf); ImageTool.CLEAN -> Words.of(R.string.m_132_save_clean_copies) }) }
+        ) { Text(when (tool) { ImageTool.RESIZE -> Words.of(R.string.m_131_save, pictures); ImageTool.CLEAN -> Words.of(R.string.m_132_save_clean_copies) }) }
     }
     if (adding) Photos({ adding = false }) { more -> adding = false; files = (files + more).distinct() }
 }

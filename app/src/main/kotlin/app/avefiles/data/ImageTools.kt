@@ -3,7 +3,6 @@ package app.avefiles.data
 import app.avefiles.R
 import app.avefiles.Words
 
-import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Canvas
@@ -14,23 +13,13 @@ import android.os.Build
 import app.avefiles.core.FileKinds
 import app.avefiles.core.FileNames
 import app.avefiles.core.MetadataStrip
-import com.tom_roush.pdfbox.android.PDFBoxResourceLoader
-import com.tom_roush.pdfbox.io.MemoryUsageSetting
-import com.tom_roush.pdfbox.pdmodel.PDDocument
-import com.tom_roush.pdfbox.pdmodel.PDPage
-import com.tom_roush.pdfbox.pdmodel.PDPageContentStream
-import com.tom_roush.pdfbox.pdmodel.common.PDRectangle
-import com.tom_roush.pdfbox.pdmodel.graphics.image.JPEGFactory
 import java.io.ByteArrayOutputStream
 import java.io.File
 import kotlin.math.max
-import kotlin.math.roundToInt
 
 enum class PictureFormat { KEEP, JPG, PNG, WEBP }
 /** [longest] caps the longer side in pixels and [percent] scales; pictures are never enlarged. */
 data class PictureRule(val format: PictureFormat = PictureFormat.KEEP, val percent: Int = 100, val longest: Int = 0, val quality: Int = 85)
-enum class PagePaper { PICTURE, A4, LETTER }
-data class PdfRule(val name: String = "Images", val paper: PagePaper = PagePaper.A4, val margin: Int = 18, val longest: Int = 2480)
 
 private val photoTypes = setOf("jpg", "jpeg", "png", "webp", "bmp", "gif", "heic", "heif")
 fun isPhoto(path: String) = FileKinds.extensionOf(File(path).name) in photoTypes
@@ -138,34 +127,4 @@ fun saveClean(file: File): File {
     // Never hand out a copy as clean while it still says where it was taken.
     check(!MetadataStrip.hasLocation(clean))
     return save(file.parentFile!!, "${file.nameWithoutExtension} (${app.avefiles.Words.of(app.avefiles.R.string.name_clean)}).${file.extension}") { it.writeBytes(clean) }
-}
-
-/** One page per picture. [step] is told the page being made and returns false to stop. */
-fun savePdf(context: Context, files: List<File>, rule: PdfRule, step: (Int) -> Boolean): File? {
-    PDFBoxResourceLoader.init(context.applicationContext)
-    return PDDocument(MemoryUsageSetting.setupMixed(32L shl 20)).use { document ->
-        files.forEachIndexed { i, file ->
-            if (!step(i)) return null
-            val bitmap = load(file, 100, rule.longest)
-            val image = JPEGFactory.createFromByteArray(document, encode(bitmap, "jpg", 88))
-            val width = bitmap.width.toFloat()
-            val height = bitmap.height.toFloat()
-            bitmap.recycle()
-            val margin = rule.margin.toFloat()
-            var paper = when (rule.paper) {
-                PagePaper.PICTURE -> PDRectangle(width * 0.48f + margin * 2, height * 0.48f + margin * 2)
-                PagePaper.A4 -> PDRectangle.A4
-                PagePaper.LETTER -> PDRectangle.LETTER
-            }
-            // Wide pictures get a page turned sideways.
-            if (rule.paper != PagePaper.PICTURE && width > height) paper = PDRectangle(paper.height, paper.width)
-            val page = PDPage(paper)
-            document.addPage(page)
-            val fit = minOf((paper.width - margin * 2) / width, (paper.height - margin * 2) / height)
-            val w = (width * fit).roundToInt().toFloat()
-            val h = (height * fit).roundToInt().toFloat()
-            PDPageContentStream(document, page).use { it.drawImage(image, (paper.width - w) / 2, (paper.height - h) / 2, w, h) }
-        }
-        save(files.first().parentFile!!, "${rule.name.trim().ifEmpty { Words.of(R.string.z_c0) }} - AveFiles.pdf") { document.save(it) }
-    }
 }

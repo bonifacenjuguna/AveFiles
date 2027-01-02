@@ -17,10 +17,8 @@ import app.avefiles.R
 import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.ImageDecoder
-import android.graphics.pdf.PdfRenderer
 import android.media.MediaPlayer
 import android.os.Build
-import android.os.ParcelFileDescriptor
 import android.widget.VideoView
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.Image
@@ -51,11 +49,9 @@ import java.io.File
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.isActive
-import kotlinx.coroutines.sync.Mutex
-import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-private val textTypes = setOf("txt", "md", "json", "xml", "csv", "log", "html", "srt")
+private val textTypes = setOf("txt", "md", "json", "xml", "csv", "log", "html", "srt", "pdf")
 
 /**
  * Opens a file inside the vault, so no other app, history or notification learns its name.
@@ -68,7 +64,7 @@ internal fun VaultViewer(model: AveFilesViewModel, item: VaultItem, back: () -> 
     var failed by remember(item.id) { mutableStateOf(false) }
     val extension = FileKinds.extensionOf(item.name)
     val previews = item.kind == FileKind.IMAGE || item.kind == FileKind.VIDEO || item.kind == FileKind.AUDIO ||
-        extension == "pdf" || extension in textTypes
+        extension in textTypes
     val copy by produceState<File?>(null, item.id) {
         if (!previews) return@produceState
         val job = coroutineContext
@@ -101,7 +97,6 @@ internal fun VaultViewer(model: AveFilesViewModel, item: VaultItem, back: () -> 
                 item.kind == FileKind.IMAGE -> Picture(file)
                 item.kind == FileKind.VIDEO -> Video(file) { failed = true }
                 item.kind == FileKind.AUDIO -> Sound(file) { failed = true }
-                extension == "pdf" -> Pages(file) { failed = true }
                 else -> Words(file)
             }
         }
@@ -292,55 +287,6 @@ private fun Transport(position: Int, length: Int, playing: Boolean, toggle: () -
             Text(clock(position), style = MaterialTheme.typography.bodySmall)
             FilledIconButton(toggle, Modifier.size(50.dp)) { Icon(if (playing) Glyphs.Pause else Glyphs.Play, if (playing) stringResource(R.string.s_96_pause) else stringResource(R.string.s_97_play)) }
             Text(clock(length), style = MaterialTheme.typography.bodySmall)
-        }
-    }
-}
-
-private class Pdf(file: File) {
-    private val descriptor = ParcelFileDescriptor.open(file, ParcelFileDescriptor.MODE_READ_ONLY)
-    private val renderer = PdfRenderer(descriptor)
-    private val turn = Mutex()
-    private var closed = false
-    val count = renderer.pageCount
-
-    suspend fun page(index: Int): Bitmap? = turn.withLock {
-        if (closed) return null
-        withContext(Dispatchers.IO) {
-            renderer.openPage(index).use { page ->
-                val width = minOf(2400L, 5120L * page.width / page.height.coerceAtLeast(1)).toInt().coerceAtLeast(1)
-                val height = (width.toLong() * page.height / page.width.coerceAtLeast(1)).toInt().coerceIn(1, 5120)
-                Bitmap.createBitmap(width, height, Bitmap.Config.ARGB_8888).also {
-                    it.eraseColor(android.graphics.Color.WHITE)
-                    page.render(it, null, null, PdfRenderer.Page.RENDER_MODE_FOR_DISPLAY)
-                }
-            }
-        }
-    }
-
-    fun close() {
-        // A page still rendering keeps the renderer; the next collection closes the descriptor.
-        if (turn.tryLock()) {
-            closed = true
-            renderer.close()
-            descriptor.close()
-            turn.unlock()
-        } else closed = true
-    }
-}
-
-@Composable
-private fun Pages(file: File, fail: () -> Unit) {
-    val pdf = remember(file) { runCatching { Pdf(file) }.getOrNull() }
-    if (pdf == null) {
-        LaunchedEffect(Unit) { fail() }
-        return
-    }
-    DisposableEffect(pdf) { onDispose { pdf.close() } }
-    LazyColumn(Modifier.fillMaxSize().documentZoom(file), verticalArrangement = Arrangement.spacedBy(8.dp)) {
-        items(pdf.count) { index ->
-            val picture by produceState<Bitmap?>(null, index) { value = pdf.page(index) }
-            picture?.let { Image(it.asImageBitmap(), Words.of(R.string.m_48_page, index + 1), Modifier.fillMaxWidth(), contentScale = ContentScale.FillWidth) }
-                ?: Box(Modifier.fillMaxWidth().aspectRatio(0.7f))
         }
     }
 }
