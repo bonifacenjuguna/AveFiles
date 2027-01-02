@@ -241,7 +241,7 @@ private fun RuleEditor(start: Rule, rules: List<Rule>, close: () -> Unit, copy: 
     if (browsing.isEmpty()) Page(Words.of(if (exists) R.string.fr_edit else R.string.fr_new), close, actions = {
         if (exists) RedCircle(Glyphs.Trash, Words.of(R.string.fr_delete), delete)
         if (exists) Circle(Glyphs.Copy, Words.of(R.string.fr_duplicate), on = false, enabled = valid) { copy(rule) }
-        Circle(Glyphs.Check, Words.of(R.string.fr_save), enabled = valid) { save(rule) }
+        Circle(Glyphs.Check, Words.of(R.string.fr_save), enabled = valid && (!exists || rule != start)) { save(rule) }
     }) {
         Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             @Composable fun field(label: String, value: String, browse: String? = null, change: (String) -> Unit) =

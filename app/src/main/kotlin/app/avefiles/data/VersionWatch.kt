@@ -17,7 +17,7 @@ import kotlin.concurrent.thread
 class VersionWatch : JobService() {
     override fun onStartJob(params: JobParameters): Boolean {
         thread {
-            runCatching { tidy(scan(this).filter { auto(this, it.key) }, emptySet()) }
+            runCatching { tidy(this, scan(this).filter { auto(this, it.key) }, emptySet()) }
             jobFinished(params, false)
             schedule(this)
         }
@@ -47,24 +47,31 @@ class VersionWatch : JobService() {
                 .setTriggerContentUpdateDelay(60_000).build())
         }
 
-        private fun downloads() = File(Environment.getExternalStorageDirectory(), Environment.DIRECTORY_DOWNLOADS)
+        private val projectMarks = setOf(".git", "build.gradle", "build.gradle.kts", "package.json", "Cargo.toml", "pom.xml")
 
-        fun scan(context: Context): List<Versions.Family> {
-            val top = downloads()
-            val files = top.listFiles().orEmpty().flatMap { if (it.isDirectory) it.listFiles().orEmpty().toList() else listOf(it) }
-            // A file in a subfolder counts only in its own family folder, so projects are left alone.
-            return Versions.families(files.filter {
-                it.isFile && (it.parentFile == top || Versions.read(it.name)?.family.equals(it.parentFile?.name, ignoreCase = true))
-            }) { keep(context, it) }
+        /** All shared storage and drives. Hidden folders, app data and code projects are left alone. */
+        fun scan(context: Context, at: (String, Int) -> Unit = { _, _ -> }): List<Versions.Family> {
+            var seen = 0
+            val files = StorageVolumes.roots(context).flatMap { root ->
+                root.walkTopDown().onEnter { dir ->
+                    val wanted = dir == root || !(dir.name.startsWith(".") || (dir.name == "Android" && dir.parentFile == root) ||
+                        projectMarks.any { File(dir, it).exists() })
+                    if (wanted) at(dir.name, seen)
+                    wanted
+                }.filter { it.isFile && Versions.read(it.name) != null }.onEach { seen++ }.toList()
+            }
+            return Versions.families(files) { keep(context, it) }
         }
 
+        private fun volumeOf(context: Context, file: File) = StorageVolumes.roots(context).first { file.path.startsWith(it.path + "/") }
+
         /** Returns how to put everything back. */
-        fun tidy(families: List<Versions.Family>, skip: Set<String>): () -> Unit {
-            val root = Environment.getExternalStorageDirectory()
+        fun tidy(context: Context, families: List<Versions.Family>, skip: Set<String>): () -> Unit {
             val moved = mutableListOf<Pair<File, File>>()
             val trashed = families.flatMap { family ->
-                val home = File(downloads(), family.name)
-                val gone = family.older.filter { it.path !in skip }.mapNotNull { Trash.put(it, root) }
+                val parent = family.latest[0].parentFile!!
+                val home = if (parent.name.equals(family.name, ignoreCase = true)) parent else File(parent, family.name)
+                val gone = family.older.filter { it.path !in skip }.mapNotNull { Trash.put(it, volumeOf(context, it)) }
                 home.mkdirs()
                 family.latest.filter { it.path !in skip }.forEach { file ->
                     val to = File(home, file.name)

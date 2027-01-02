@@ -269,7 +269,7 @@ private fun Point(icon: ImageVector, title: String, body: String) {
 }
 
 @Composable
-internal fun Secret(value: String, label: String, show: Boolean, toggle: () -> Unit, done: (() -> Unit)? = null, change: (String) -> Unit) {
+internal fun Secret(value: String, label: String, show: Boolean, toggle: (() -> Unit)?, done: (() -> Unit)? = null, change: (String) -> Unit) {
     OutlinedTextField(
         value, { if (it.length <= VaultSecret.MAX) change(it) }, Modifier.fillMaxWidth(), singleLine = true,
         shape = CircleShape, placeholder = { Text(label) },
@@ -279,10 +279,10 @@ internal fun Secret(value: String, label: String, show: Boolean, toggle: () -> U
             imeAction = if (done != null) ImeAction.Done else ImeAction.Default,
         ),
         keyboardActions = if (done != null) KeyboardActions(onDone = { done() }) else KeyboardActions.Default,
-        trailingIcon = {
+        trailingIcon = if (toggle == null) null else ({
             androidx.compose.material3.IconButton(toggle, Modifier.padding(end = 4.dp)) {
                 androidx.compose.material3.Icon(if (show) Glyphs.EyeOff else Glyphs.Eye, if (show) stringResource(R.string.vault_hide_pw) else stringResource(R.string.vault_show_pw))
             }
-        },
+        }),
     )
 }

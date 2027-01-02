@@ -2,6 +2,8 @@ package app.avefiles.ui.screens
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -15,6 +17,7 @@ import app.avefiles.AveFilesViewModel
 import app.avefiles.R
 import app.avefiles.Words
 import app.avefiles.data.VersionWatch
+import app.avefiles.ui.FlatField
 import app.avefiles.ui.FlatTab
 import app.avefiles.ui.icons.Glyphs
 import kotlinx.coroutines.Dispatchers
@@ -27,12 +30,19 @@ internal fun VersionsScreen(model: AveFilesViewModel, close: () -> Unit, tabs: @
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var tick by remember { mutableIntStateOf(0) }
+    var at by remember { mutableStateOf<String?>("") }
+    var query by remember { mutableStateOf("") }
+    var type by remember { mutableStateOf<String?>(null) }
+    var largest by remember { mutableStateOf(true) }
+    var asking by remember { mutableStateOf(false) }
     var skip by remember { mutableStateOf(emptySet<String>()) }
     var open by remember { mutableStateOf<String?>(null) }
     var busy by remember { mutableStateOf(false) }
     var undo by remember { mutableStateOf<(() -> Unit)?>(null) }
     val families by produceState(emptyList<app.avefiles.core.Versions.Family>(), tick) {
-        value = withContext(Dispatchers.IO) { VersionWatch.scan(context) }
+        at = ""
+        value = withContext(Dispatchers.IO) { VersionWatch.scan(context) { name, n -> at = "$name · $n" } }
+        at = null
     }
     fun work(block: () -> Unit) {
         busy = true
@@ -41,20 +51,49 @@ internal fun VersionsScreen(model: AveFilesViewModel, close: () -> Unit, tabs: @
             busy = false; tick++; model.refresh()
         }
     }
-    Page(Words.of(R.string.fr_title), close, Words.of(if (undo != null) R.string.vf_done else R.string.vf_sub), actions = {
+    fun going(f: app.avefiles.core.Versions.Family) = f.older.filter { it.path !in skip }
+    fun size(bytes: Long) = android.text.format.Formatter.formatShortFileSize(context, bytes)
+    val shown = families.filter { (type == null || it.key.endsWith(".$type")) && it.name.contains(query.trim(), ignoreCase = true) }
+        .let { list -> if (largest) list.sortedByDescending { f -> going(f).sumOf { it.length() } } else list.sortedBy { it.name.lowercase() } }
+    // Only what is on screen is acted on.
+    val files = shown.sumOf { going(it).size }
+    val bytes = shown.sumOf { f -> going(f).sumOf { it.length() } }
+    Page(Words.of(R.string.vf_title), close, Words.of(if (undo != null) R.string.vf_done else R.string.vf_sub), actions = {
         undo?.let { back -> Circle(Glyphs.Undo, Words.of(R.string.fr_undo), on = false, enabled = !busy) { undo = null; work(back) } }
-        Circle(Glyphs.Play, Words.of(R.string.fr_run), enabled = families.isNotEmpty() && !busy) {
-            work { undo = VersionWatch.tidy(families, skip) }
-        }
+        Circle(Glyphs.Play, Words.of(R.string.fr_run), enabled = shown.isNotEmpty() && at == null && !busy) { asking = true }
     }) {
         tabs()
+        if (at != null || busy) {
+            LinearProgressIndicator(Modifier.fillMaxWidth().padding(horizontal = 20.dp))
+            at?.let { Text(Words.of(R.string.vx_scanning).format(it), Modifier.padding(20.dp, 8.dp), maxLines = 1, style = MaterialTheme.typography.bodySmall) }
+        }
         LazyColumn {
-            items(families, key = { it.key }) { family ->
+            item {
+                Column(Modifier.padding(horizontal = 20.dp, vertical = 12.dp)) {
+                    Text(size(bytes), style = MaterialTheme.typography.displayMedium)
+                    Text(Words.of(R.string.vx_space).format(files.toString(), shown.size.toString()), color = MaterialTheme.colorScheme.onSurfaceVariant)
+                    FlatField(query, { query = it }, Words.of(R.string.vx_find), Modifier.fillMaxWidth().padding(top = 12.dp))
+                    Row(Modifier.horizontalScroll(rememberScrollState())) {
+                        FlatTab(type == null, { type = null }) { Text(Words.of(R.string.all)) }
+                        families.map { it.key.substringAfterLast('.') }.distinct().sorted().forEach { t ->
+                            FlatTab(type == t, { type = t }) { Text(t.uppercase()) }
+                        }
+                    }
+                    Row {
+                        FlatTab(largest, { largest = true }) { Text(Words.of(R.string.vx_largest)) }
+                        FlatTab(!largest, { largest = false }) { Text(Words.of(R.string.vx_name)) }
+                    }
+                }
+                HorizontalDivider()
+            }
+            items(shown, key = { it.key }) { family ->
                 Column(Modifier.animateItem()) {
-                    val going = family.older.count { it.path !in skip }
+                    val old = going(family).sumOf { it.length() }
                     FlatRow({ Mark(Glyphs.Archive) }, family.name,
-                        Words.of(R.string.vf_line).format(family.latest[0].name, going.toString()),
+                        family.latest[0].name + "\n" + size(old) + " · " + family.latest[0].parentFile?.path?.removePrefix("/storage/emulated/0/").orEmpty(),
                         Modifier.clickable { open = if (open == family.key) null else family.key })
+                    // This family's share of everything that can be freed.
+                    LinearProgressIndicator({ if (bytes > 0) old.toFloat() / bytes else 0f }, Modifier.fillMaxWidth().padding(horizontal = 20.dp).height(2.dp))
                     AnimatedVisibility(open == family.key) {
                         Column(Modifier.padding(horizontal = 20.dp)) {
                             Text(Words.of(R.string.vf_count), style = MaterialTheme.typography.labelLarge)
@@ -77,7 +116,7 @@ internal fun VersionsScreen(model: AveFilesViewModel, close: () -> Unit, tabs: @
                                 Row(verticalAlignment = Alignment.CenterVertically) {
                                     Column(Modifier.weight(1f)) {
                                         Text(file.name, style = MaterialTheme.typography.bodyMedium)
-                                        Text(Words.of(what), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                                        Text(Words.of(what) + " · " + size(file.length()), style = MaterialTheme.typography.labelSmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
                                     }
                                     if (file !in family.differing) Checkbox(file.path !in skip, { on -> skip = if (on) skip - file.path else skip + file.path })
                                 }
@@ -89,4 +128,11 @@ internal fun VersionsScreen(model: AveFilesViewModel, close: () -> Unit, tabs: @
             }
         }
     }
+    if (asking) AlertDialog(
+        onDismissRequest = { asking = false },
+        text = { Text(Words.of(R.string.vx_confirm).format(files.toString(), size(bytes))) },
+        confirmButton = { TextButton({ asking = false; val list = shown; work { undo = VersionWatch.tidy(context, list, skip) } }) { Text(Words.of(R.string.fr_run)) } },
+        dismissButton = { TextButton({ asking = false }) { Text(Words.of(R.string.action_cancel)) } },
+        containerColor = MaterialTheme.colorScheme.surfaceContainerHigh, tonalElevation = 0.dp,
+    )
 }

@@ -69,15 +69,17 @@ fun NameRow(
     val line = remember { Animatable(0f) }
     val reduced = LocalReducedMotion.current
     LaunchedEffect(Unit) { if (reduced) line.snapTo(1f) else line.animateTo(1f, tween(350, easing = FastOutSlowInEasing)) }
-    fun submit() {
-        if (!valid) return
-        if (old.isNotEmpty() && typed.isNotEmpty() && !new.equals(old, ignoreCase = true)) asking = true else onDone(text)
-    }
     // A focused field must let go before its row is removed.
     val view = LocalView.current
     fun cancel() {
         releaseNameField()
         view.post { onCancel() }
+    }
+    fun submit() {
+        if (!valid) return
+        // The same name is no change: close as Cancel does. A new item starts empty.
+        if (initial.isNotEmpty() && typed == initial) return cancel()
+        if (old.isNotEmpty() && typed.isNotEmpty() && !new.equals(old, ignoreCase = true)) asking = true else onDone(text)
     }
     val colors = MaterialTheme.colorScheme
     val hint = stringResource(R.string.new_folder_hint)

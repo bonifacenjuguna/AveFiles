@@ -403,17 +403,19 @@ private fun ChangePassword(model: AveFilesViewModel, back: () -> Unit) {
     var password by remember { mutableStateOf("") }
     var again by remember { mutableStateOf("") }
     var show by remember { mutableStateOf(false) }
+    var showNew by remember { mutableStateOf(false) }
     var working by remember { mutableStateOf(false) }
     var problem by remember { mutableStateOf(false) }
     BackHandler(onBack = back)
     Door(stringResource(R.string.s_86_change_password), back) {
         Secret(current, stringResource(R.string.s_87_current_password), show, { show = !show }) { current = it; problem = false }
-        Secret(password, stringResource(R.string.s_88_new_password), show, { show = !show }) { password = it }
-        Secret(again, stringResource(R.string.s_89_type_it_again), show, { show = !show }) { again = it }
+        Secret(password, stringResource(R.string.s_88_new_password), showNew, { showNew = !showNew }) { password = it }
+        Secret(again, stringResource(R.string.s_89_type_it_again), showNew, null) { again = it }
+        val same = password.isNotEmpty() && password == current
         Text(
-            if (problem) stringResource(R.string.s_90_the_current_password_is_not_ri) else lengthHint(password, again),
+            if (same) stringResource(R.string.pw_same) else if (problem) stringResource(R.string.s_90_the_current_password_is_not_ri) else lengthHint(password, again),
             style = MaterialTheme.typography.bodySmall,
-            color = if (problem) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
+            color = if (problem || same) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onSurfaceVariant,
         )
         Button(
             {
@@ -424,7 +426,7 @@ private fun ChangePassword(model: AveFilesViewModel, back: () -> Unit) {
                 }
             },
             Modifier.fillMaxWidth().height(54.dp),
-            enabled = !working && VaultSecret.fits(current) && VaultSecret.fits(password) && password == again,
+            enabled = !working && !same && VaultSecret.fits(current) && VaultSecret.fits(password) && password == again,
         ) { Text(stringResource(R.string.ui_change_password)) }
     }
 }

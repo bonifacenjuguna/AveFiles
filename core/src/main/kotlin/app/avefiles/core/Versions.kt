@@ -27,14 +27,20 @@ object Versions {
         a.stage - b.stage
     }
 
+    /** Where the family lives: beside its files, or above them once they are filed. */
+    private fun home(file: File, release: Release): File {
+        val parent = file.absoluteFile.parentFile!!
+        return if (parent.name.equals(release.family, ignoreCase = true)) parent.parentFile ?: parent else parent
+    }
+
     fun families(files: List<File>, keep: (String) -> Int = { 3 }): List<Family> =
         // Releases only: dated photos and documents must never be taken for versions.
         files.filter { it.extension.lowercase() in setOf("zip", "apk", "apks", "xapk", "7z", "rar", "jar", "exe", "html") }
             .mapNotNull { file -> read(file.name)?.let { file to it } }
             // Different file types are different families: an APK never replaces a ZIP.
-            .groupBy { it.second.family.lowercase() to it.first.extension.lowercase() }.values
+            .groupBy { Triple(home(it.first, it.second).path.lowercase(), it.second.family.lowercase(), it.first.extension.lowercase()) }.values
             .mapNotNull { members ->
-                val key = members[0].second.family.lowercase() + "." + members[0].first.extension.lowercase()
+                val key = File(home(members[0].first, members[0].second), members[0].second.family).path.lowercase() + "." + members[0].first.extension.lowercase()
                 val kept = keep(key).coerceAtLeast(1)
                 val releases = members.groupBy { it.second.numbers.dropLastWhile { n -> n == 0L } to it.second.stage }.values
                     .sortedWith { a, b -> order.compare(b[0].second, a[0].second) }

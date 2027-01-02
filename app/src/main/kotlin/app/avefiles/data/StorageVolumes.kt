@@ -18,6 +18,10 @@ object StorageVolumes {
     var known: List<Volume> = emptyList()
         private set
 
+    /** The top folder of the phone and of every mounted drive or card. */
+    fun roots(context: Context): List<File> =
+        (listOf(Environment.getExternalStorageDirectory()) + list(context).map { File(it.path) }).distinctBy { it.path }
+
     fun list(context: Context): List<Volume> {
         val internal = Environment.getExternalStorageDirectory()
         val manager = context.getSystemService(StorageManager::class.java)
