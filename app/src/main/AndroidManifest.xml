@@ -166,6 +166,5 @@
             </intent-filter>
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/storage_widget" />
         </receiver>
-        <service android:name=".data.VersionWatch" android:exported="false" android:permission="android.permission.BIND_JOB_SERVICE" />
-    </application>
+        </application>
 </manifest>

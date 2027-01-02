@@ -44,7 +44,7 @@ private class ToolEntry(val group: String, val name: String, val icon: ImageVect
 fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
     var hidden by remember { mutableStateOf(false) }
     var rulesOpen by remember { mutableStateOf(false) }
-    var versionsOpen by remember { mutableStateOf(false) }
+    var emptyOpen by remember { mutableStateOf(false) }
     var picking by remember { mutableStateOf(false) }
     var pickingFor by remember { mutableStateOf<ImageTool?>(null) }
     var editing by remember { mutableStateOf<FileEntry?>(null) }
@@ -78,13 +78,13 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.folder_sizes), Glyphs.Folder) { storage(StoragePage.SIZES) },
         ToolEntry(Words.of(R.string.w_storage), stringResource(R.string.organise), Glyphs.Sort) { storage(StoragePage.ORGANISE) },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.fr_title), Glyphs.FolderSize) { rulesOpen = true },
-        ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.vf_title), Glyphs.Archive) { versionsOpen = true },
+        ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.junk_empty), Glyphs.FolderSize) { emptyOpen = true },
         ToolEntry(Words.of(R.string.w_storage), Words.of(R.string.tg_tags), Glyphs.Tag) { model.openTags() },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.hidden_files), Glyphs.EyeOff) { hidden = true },
         ToolEntry(Words.of(R.string.w_privacy), Words.of(R.string.m_113_remove_details), Glyphs.Wand) { studio = "clean" },
         ToolEntry(Words.of(R.string.w_privacy), stringResource(R.string.show_title), Glyphs.ShowMode) { choosingShow = true },
     ).filter { app.avefiles.core.Letters.contains(it.name, query.trim()) }
-    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, versionsOpen, hidden, scanning))
+    app.avefiles.ui.DropKeyboard(listOf(studio, swiping, rulesOpen, emptyOpen, hidden, scanning))
     if (scanning) {
         ScanScreen(model) { scanning = false }
         return
@@ -93,9 +93,9 @@ fun ToolsScreen(model: AveFilesViewModel, onMenu: () -> Unit) {
         SwipeClean(model) { swiping = false }
         return
     }
-    if (versionsOpen) {
-        androidx.activity.compose.BackHandler { versionsOpen = false }
-        VersionsScreen(model, { versionsOpen = false }) {}
+    if (emptyOpen) {
+        androidx.activity.compose.BackHandler { emptyOpen = false }
+        EmptyFoldersScreen(model) { emptyOpen = false }
         return
     }
     if (rulesOpen) {

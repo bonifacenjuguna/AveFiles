@@ -9,10 +9,10 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 Not yet built or tested.
 
 ### Changed
-- Version cleaner is its own tool: it scans all storage and drives, and files each family where it already is.
+- Version cleaner and the Versions tab are removed.
+- New Empty folders tool: finds folder branches with no files on all storage, with Undo.
 - A vault password cannot be changed to itself; the current and new password have their own eye buttons.
 - Renaming to the same name does nothing, and Save is off for an unchanged folder rule.
-- Shows the space to free, each family's share, search, type filters and sorting, and asks before moving anything.
 
 ## [1.78.25-alpha] - 2027-01-02
 
