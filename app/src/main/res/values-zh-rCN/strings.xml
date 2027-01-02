@@ -1229,6 +1229,11 @@
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s分钟</string>
     <string name="fr_title">文件夹规则</string>
+    <string name="vf_title">版本</string>
+    <string name="vf_sub">在“下载”中每组保留最新 3 个</string>
+    <string name="vf_line">最新 %1$s · %2$s 个移至回收站</string>
+    <string name="vf_differ">%1$s 个不同副本保持不动</string>
+    <string name="vf_done">已整理。撤销可全部还原。</string>
     <string name="fr_close">关闭</string>
     <string name="fr_undo">撤销上次运行</string>
     <string name="fr_run">预览并运行</string>

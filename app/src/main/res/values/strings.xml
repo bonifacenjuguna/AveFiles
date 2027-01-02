@@ -1250,6 +1250,11 @@
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$sm</string>
     <string name="fr_title">Folder rules</string>
+    <string name="vf_title">Versions</string>
+    <string name="vf_sub">Keeps the latest 3 of each in Downloads</string>
+    <string name="vf_line">Latest %1$s · %2$s to Trash</string>
+    <string name="vf_differ">%1$s different copies left alone</string>
+    <string name="vf_done">Tidied. Undo puts everything back.</string>
     <string name="fr_close">Close</string>
     <string name="fr_undo">Undo last run</string>
     <string name="fr_run">Preview and run</string>

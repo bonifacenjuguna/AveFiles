@@ -1249,6 +1249,11 @@
     <string name="z_unit_percent">%%%1$s</string>
     <string name="z_unit_minutes">%1$s dk</string>
     <string name="fr_title">Klasör kuralları</string>
+    <string name="vf_title">Sürümler</string>
+    <string name="vf_sub">İndirilenlerde her birinin son 3’ünü tutar</string>
+    <string name="vf_line">En yeni %1$s · çöpe: %2$s</string>
+    <string name="vf_differ">%1$s farklı kopyaya dokunulmadı</string>
+    <string name="vf_done">Düzenlendi. Geri al her şeyi döndürür.</string>
     <string name="fr_close">Kapat</string>
     <string name="fr_undo">Son işlemi geri al</string>
     <string name="fr_run">Önizle ve çalıştır</string>

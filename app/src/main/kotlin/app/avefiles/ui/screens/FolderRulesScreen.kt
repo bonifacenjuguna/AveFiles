@@ -135,6 +135,12 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
     var rules by remember { mutableStateOf(store.rules()) }
     var editing by remember { mutableStateOf<Rule?>(null) }
     var reviewing by remember { mutableStateOf(false) }
+    var versions by remember { mutableStateOf(false) }
+    if (versions) {
+        BackHandler { versions = false }
+        VersionsScreen(model) { versions = false }
+        return
+    }
     var last by remember { mutableStateOf(store.last()) }
     var onOpen by remember { mutableStateOf(store.onOpen) }
     var note by remember { mutableStateOf<String?>(null) }
@@ -185,6 +191,9 @@ fun FolderRulesScreen(model: AveFilesViewModel, close: () -> Unit) {
             }) {
                 val waiting = plan.groupingBy { it.rule.id }.eachCount()
                 LazyColumn {
+                    item {
+                        FlatRow({ Mark(Glyphs.Archive) }, Words.of(R.string.vf_title), Words.of(R.string.vf_sub), Modifier.clickable { versions = true })
+                    }
                     items(rules, key = { it.id }) { rule ->
                         val at = rules.indexOf(rule)
                         FlatRow(

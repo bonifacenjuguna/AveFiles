@@ -1200,6 +1200,11 @@
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s min</string>
     <string name="fr_title">Regras de pastas</string>
+    <string name="vf_title">Versões</string>
+    <string name="vf_sub">Mantém as 3 mais novas de cada em Downloads</string>
+    <string name="vf_line">Mais nova %1$s · %2$s para a lixeira</string>
+    <string name="vf_differ">%1$s cópias diferentes mantidas</string>
+    <string name="vf_done">Organizado. Desfazer devolve tudo.</string>
     <string name="fr_close">Fechar</string>
     <string name="fr_undo">Desfazer última execução</string>
     <string name="fr_run">Visualizar e executar</string>

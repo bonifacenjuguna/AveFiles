@@ -4,6 +4,13 @@ Format follows [Keep a Changelog](https://keepachangelog.com/). Versions follow 
 
 ## [Unreleased]
 
+## [1.78.24-alpha] - 2027-01-02
+
+Not yet built or tested.
+
+### Added
+- Versions, in Folder rules: keeps the latest 3 of each file family in Downloads in its own folder and moves older ones to Trash, with Undo.
+
 ## [1.78.23-alpha] - 2027-01-01
 
 Not yet built or tested.

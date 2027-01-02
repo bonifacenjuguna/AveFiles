@@ -1276,6 +1276,11 @@
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s min</string>
     <string name="fr_title">Reglas de carpetas</string>
+    <string name="vf_title">Versiones</string>
+    <string name="vf_sub">Conserva las 3 últimas de cada una en Descargas</string>
+    <string name="vf_line">Última %1$s · %2$s a la papelera</string>
+    <string name="vf_differ">%1$s copias distintas sin tocar</string>
+    <string name="vf_done">Ordenado. Deshacer lo devuelve todo.</string>
     <string name="fr_close">Cerrar</string>
     <string name="fr_undo">Deshacer la última ejecución</string>
     <string name="fr_run">Previsualizar y ejecutar</string>

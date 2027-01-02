@@ -1244,6 +1244,11 @@
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s mnt</string>
     <string name="fr_title">Aturan folder</string>
+    <string name="vf_title">Versi</string>
+    <string name="vf_sub">Menyimpan 3 terbaru tiap file di Unduhan</string>
+    <string name="vf_line">Terbaru %1$s · %2$s ke Sampah</string>
+    <string name="vf_differ">%1$s salinan berbeda dibiarkan</string>
+    <string name="vf_done">Dirapikan. Urungkan mengembalikan semua.</string>
     <string name="fr_close">Tutup</string>
     <string name="fr_undo">Urungkan proses terakhir</string>
     <string name="fr_run">Pratinjau dan jalankan</string>

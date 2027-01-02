@@ -1249,6 +1249,11 @@
     <string name="z_unit_percent">%1$s%%</string>
     <string name="z_unit_minutes">%1$s মি</string>
     <string name="fr_title">ফোল্ডার নিয়ম</string>
+    <string name="vf_title">সংস্করণ</string>
+    <string name="vf_sub">ডাউনলোডে প্রতিটির শেষ ৩টি রাখে</string>
+    <string name="vf_line">সর্বশেষ %1$s · %2$sটি ট্র্যাশে</string>
+    <string name="vf_differ">%1$sটি ভিন্ন কপি রাখা হলো</string>
+    <string name="vf_done">গোছানো হয়েছে। আনডু করলে সব ফিরবে।</string>
     <string name="fr_close">বন্ধ করুন</string>
     <string name="fr_undo">শেষ চালনা ফেরান</string>
     <string name="fr_run">দেখে চালান</string>
